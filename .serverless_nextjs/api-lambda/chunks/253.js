@@ -1,5 +1,5 @@
 exports.id = 253;
-exports.ids = [253,151];
+exports.ids = [253];
 exports.modules = {
 
 /***/ 67151:

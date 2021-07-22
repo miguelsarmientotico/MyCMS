@@ -159,19 +159,6 @@ function UserIcon(props) {
 
 /* unused harmony default export */ var __WEBPACK_DEFAULT_EXPORT__ = ((/* unused pure expression or super */ null && (UserIcon)));
 
-/***/ }),
-
-/***/ 67294:
-/***/ (function(module, __unused_webpack_exports, __webpack_require__) {
-
-"use strict";
-
-
-if (true) {
-  module.exports = __webpack_require__(72408);
-} else {}
-
-
 /***/ })
 
 };

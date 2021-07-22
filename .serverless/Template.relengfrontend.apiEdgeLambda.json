@@ -1,6 +1,6 @@
 {
   "name": "64hbae-q35ddgl",
-  "hash": "QHxCK2kIu9FajG9GXhi1+YmJevFuXOUzVyImK3JzPgo=",
+  "hash": "yD8ucc/9YgJJO0YxQIbBSF3mmtvNbFWc8tbixvTfMaY=",
   "description": "API Lambda@Edge for Next CloudFront distribution",
   "memory": 512,
   "timeout": 10,
