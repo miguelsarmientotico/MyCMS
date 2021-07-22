@@ -8,6 +8,16 @@ import PageWithLayoutType from '../../types/pageWithLayout';
 
 import MainLayout from '../../layouts/mainLayout';
 
+const dataGlobal = require('./../../public/temp-data.json').areas[0];
+const data = dataGlobal.subarea[0];
+const dataSubarea = dataGlobal.subarea[0].seccion;
+
+interface Seccion{
+  nombre: string,
+  icon: string,
+  descripcion: string,
+}
+
 const General:React.FunctionComponent = () => {
   const Router = useRouter();
   const changePagePrevious = () => {
@@ -77,8 +87,8 @@ const General:React.FunctionComponent = () => {
                 </button>
               </div>
             <div className="flex items-center justify-center h-full">
-              <p className="w-1/2 py-56 text-4xl font-semibold text-center text-white">
-                ACOPIO Y RECUPERACIÓN DE MINERAL GRUESO.
+              <p className="w-1/2 py-56 text-4xl font-semibold text-center text-white uppercase">
+                {data.nombre}
               </p>
             </div>
           </div>
@@ -89,296 +99,30 @@ const General:React.FunctionComponent = () => {
                 <p className="px-3 font-sans text-3xl font-bold text-center text-yellow-500 uppercase"> Información General</p>
               </div>
               <div className="flex-1 h-0 overflow-y-auto ">
-                <div className="flex flex-wrap flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="flex items-center justify-center flex-1 w-full h-full">
-                      <ChevronDownIcon className="w-32 h-32 text-white"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+                <div className="flex flex-wrap justify-center flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
+                  {
+                    dataSubarea.map((elem:Seccion, index:number) => {
+                      return(
+                        <div key={index} className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorcard1 w-44 h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
+                          <div className="relative flex items-center justify-center flex-1 w-full h-full ">
+                            <Image src={elem.icon} alt="Logo" layout="fill" objectFit="contain" className=""/>
+                          </div>
+                          <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                            <div className="flex items-center justify-center h-1/5 ">
+                              <p className="text-base font-semibold text-center text-white">
+                                {elem.nombre}
+                              </p>
+                            </div>
+                            <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                              <p className="items-center text-xs text-center text-white align-middle">
+                                {elem.descripcion}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })
+                  }
                 </div>
               </div>
             </div>

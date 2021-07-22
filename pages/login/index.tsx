@@ -44,17 +44,19 @@ const Login:React.FunctionComponent = () => {
   const handleLogin = async() => {
     setLoading(true);
     const settings = {
-      mode: 'no-cors',
       method: 'POST',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({username: username, password: password}),
+      body: JSON.stringify({email: username, password: password}),
     };
     try{
       const login = await fetch('http://relengapiv1.relengcorp.com/api/login', settings);
       const respuesta = await login.json();
+      const rtoken = respuesta.accessToken;
+      if(!rtoken)
+        throw new Error("desarrollo de la aplicacion");
       router.push("/main");
     }
     catch (e){
