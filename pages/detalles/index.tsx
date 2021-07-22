@@ -80,18 +80,18 @@ const Detail:React.FunctionComponent = () => {
                 <p className="px-3 font-sans text-3xl font-bold text-green-600"> Criterios y Visión</p>
               </div>
               <div className="flex-1 h-0 overflow-y-auto ">
-                <div className="flex flex-wrap justify-center flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
+                <div className="flex flex-wrap justify-start flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
                   <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
                     <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                      <Image src="/img/login/minaLogin.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
+                      <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                       <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
+                        <p className="text-base font-semibold text-center text-white">
+                          1. Criterios de Diseño
                         </p>
                       </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
+                      <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
                         <p className="items-center text-xs text-center text-white align-middle">
                           lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
                         </p>
@@ -100,15 +100,15 @@ const Detail:React.FunctionComponent = () => {
                   </div>
                   <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
                     <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                      <Image src="/img/login/minaLogin.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
+                      <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                       <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
+                        <p className="text-base font-semibold text-center text-white">
+                          2. Filosofia de Control
                         </p>
                       </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
+                      <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
                         <p className="items-center text-xs text-center text-white align-middle">
                           lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
                         </p>
@@ -117,168 +117,15 @@ const Detail:React.FunctionComponent = () => {
                   </div>
                   <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
                     <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                      <Image src="/img/login/minaLogin.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
+                      <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                       <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
+                        <p className="text-base font-semibold text-center text-white">
+                          3. Filosofia de operación
                         </p>
                       </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                      <Image src="/img/login/minaLogin.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                      <Image src="/img/login/minaLogin.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                      <Image src="/img/login/minaLogin.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                      <Image src="/img/login/minaLogin.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                      <Image src="/img/login/minaLogin.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                      <Image src="/img/login/minaLogin.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                      <Image src="/img/login/minaLogin.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                      <Image src="/img/login/minaLogin.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
-                        <p className="items-center text-xs text-center text-white align-middle">
-                          lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                    <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                      <Image src="/img/login/minaLogin.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg"/>
-                    </div>
-                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                      <div className="flex items-center justify-center h-1/5 ">
-                        <p className="text-xl font-semibold text-center text-white">
-                          Titulo
-                        </p>
-                      </div>
-                      <div className="flex items-center justify-center px-4 py-2 h-4/5">
+                      <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
                         <p className="items-center text-xs text-center text-white align-middle">
                           lorem iosum fd fsd ffsad fs dafdsa fdsaf dsaf 
                         </p>
@@ -297,7 +144,7 @@ const Detail:React.FunctionComponent = () => {
                   <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
                 </div>
                 <p className="w-56 text-xs text-justify">
-                  jflksjf lsfjlkfj lfjlds kfjlkfjsldkfj sadlkfj lsdkfj dslfkjsd lkfj alskdj 
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
                 </p>
               </div>
               <div className="flex flex-col justify-center px-2 ">
