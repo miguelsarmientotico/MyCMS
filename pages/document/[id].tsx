@@ -6,7 +6,7 @@ import Head from 'next/head';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon } from '@heroicons/react/solid';
-
+import PDFViewer from "../../components/PDFViewer";
 
 const url = "http://relengapiv1.relengcorp.com/api";
 export const getStaticPaths = async () => {
@@ -43,6 +43,7 @@ const DocumentView: React.FunctionComponent = ({ fileFolder }) => {
     };
     return (
         <div>
+            <PDFViewer></PDFViewer>
             <Head>
                 <title>Main</title>
                 <meta name="description" content="Login de la aplicacion" />

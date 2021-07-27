@@ -47,11 +47,11 @@ const url = "http://relengapiv1.relengcorp.com/api";
 //NIVEL GENERAL
 const level = "6";
 
-  /**
-   * @filesData Arreglo de información general de los Files que son hijos del nivel GENERAL
-   * @levelChild Arreglo de información de los niveles hijos del Nivel GENERAL
-   * @generalImgLevel Arreglo de las imagenes ligadas al nivel General
-   */
+/**
+ * @filesData Arreglo de información general de los Files que son hijos del nivel GENERAL
+ * @levelChild Arreglo de información de los niveles hijos del Nivel GENERAL
+ * @generalImgLevel Arreglo de las imagenes ligadas al nivel General
+ */
 const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel }) => {
 
   const [numImage, setNumImage] = useState<number>(0);
@@ -69,7 +69,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
   const changePageGeneral = () => {
     Router.push('/especifico');
   };
-  
+
 
   const changeImage = (move: number) => {
     setNumImage(move);
@@ -100,7 +100,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
       </Head>
       <main> <div className="static">
         {
-          generalImgLevel.map((elem: GeneralImageLevel, index:number) => {
+          generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
             if (index == numImage) {
               return (
                 <div className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
@@ -129,12 +129,14 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                 {
                   levelChild.map((level: GeneralLevel) => {
                     return (
-                      <Link href={{pathname: '/especifico',
-                      query: {id: level.id}}}>
-                      <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
-                        <p>{level.name}</p>
-                        <ChevronDownIcon className="w-5 h-5" />
-                      </div>
+                      <Link href={{
+                        pathname: '/especifico',
+                        query: { id: level.id }
+                      }}>
+                        <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
+                          <p>{level.name}</p>
+                          <ChevronDownIcon className="w-5 h-5" />
+                        </div>
                       </Link>
                     )
                   })
@@ -152,8 +154,8 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                   <div className="flex flex-wrap justify-center h-full px-4 pt-12 overflow-y-auto border border-gray-200 rounded-lg shadow-xl">
                     {
                       filesData.map((file: GeneralFile) => {
-                          return (
-                            <Link href={'/document/'+file.id}>
+                        return (
+                          <Link href={'/document/' + file.id}>
                             <button
                               key={file.id}
                               className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 
@@ -174,9 +176,9 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                                 </div>
                               </div>
                             </button>
-                            </Link>
-                          )
-                        }
+                          </Link>
+                        )
+                      }
                       )
                     }
                   </div>
@@ -259,7 +261,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                 </button>
                 <div className="space-x-4">
                   {
-                    generalImgLevel.map((elem: GeneralImageLevel, index : number) => {
+                    generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
                       if (index == numImage) {
                         return (
                           <button className="w-4 h-4 bg-yellow-500 border-2 border-yellow-500 rounded-full" onClick={() => changeImage(index)}>
