@@ -283,9 +283,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
           </div>
           <div className="flex items-center justify-between h-20 bg-white shadow-2xl lg:hidden">
             <div className="flex items-center justify-end mr-20 font-semibold tracking-tighter text-blue-900 space-x-12">
-              <div className="h-12 mx-3 my-2 ml-8 bg-gray-200 w-44">
-                <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
-              </div>
+              
               {
                 levelChild.map((level: GeneralLevel) => {
                   return (

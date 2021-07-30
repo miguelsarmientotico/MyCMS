@@ -3,7 +3,9 @@ import { defaultLayoutPlugin } from '@react-pdf-viewer/default-layout';
 import '@react-pdf-viewer/core/lib/styles/index.css';
 import '@react-pdf-viewer/default-layout/lib/styles/index.css';
 import { Worker } from '@react-pdf-viewer/core';
-//const 
+
+
+//https://unpkg.com/pdfjs-dist@2.6.347/build/pdf.worker.min.js
 export const PDFViewer = ({ closeModal, fileInfo }) => {
     const defaultLayoutPluginInstance = defaultLayoutPlugin();
     return (
@@ -27,7 +29,7 @@ export const PDFViewer = ({ closeModal, fileInfo }) => {
                     </div>
                     <div className="bg-colorbottom1 h-8 w-8 rounded mt-3 mr-4 justify-self-end">
                         <button onClick={() => { closeModal(false) }}>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="white">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" viewBox="0 0 20 20" fill="white">
                                 <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
                             </svg>
                         </button>
@@ -37,10 +39,10 @@ export const PDFViewer = ({ closeModal, fileInfo }) => {
                 <div className="mt-3">
                     {
                         <><Worker workerUrl="https://unpkg.com/pdfjs-dist@2.6.347/build/pdf.worker.min.js">
-                            <Viewer fileUrl= {fileInfo.file_url}
-                            plugins={[
-                                defaultLayoutPluginInstance
-                            ]} />
+                            <Viewer fileUrl={fileInfo.file_url}
+                                plugins={[
+                                    defaultLayoutPluginInstance
+                                ]} />
                         </Worker></>
                     }
                 </div>
