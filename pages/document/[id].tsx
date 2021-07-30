@@ -4,6 +4,7 @@ import MainLayout from '../../layouts/mainLayout';
 import axios from 'axios';
 import Head from 'next/head';
 import Image from 'next/image';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon } from '@heroicons/react/solid';
 import PDFViewer from "../../components/PDFViewer";
@@ -41,9 +42,12 @@ const DocumentView: React.FunctionComponent = ({ fileFolder }) => {
     const changePagePrevious = () => {
         Router.back();
     };
+    const [openModal, setOpenModal] = useState(false);
+    const [myFile, setMyFile] = useState([]);
     return (
         <div>
-            <PDFViewer></PDFViewer>
+            {openModal && <PDFViewer closeModal={setOpenModal} fileInfo={myFile} />}
+            
             <Head>
                 <title>Main</title>
                 <meta name="description" content="Login de la aplicacion" />
@@ -113,23 +117,29 @@ const DocumentView: React.FunctionComponent = ({ fileFolder }) => {
                                     {
                                         fileFolder.files.map((file) => {
                                             return (
-                                                <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                                                    <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                                                        <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />
-                                                    </div>
-                                                    <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                                                        <div className="flex items-center justify-center h-1/5 ">
-                                                            <p className="text-base font-semibold text-center text-white">
-                                                                {file.tag}
-                                                            </p>
+                                                <button 
+                                                onClick={() => {
+                                                    setOpenModal(true);
+                                                    setMyFile(file);
+                                                }}>
+                                                    <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
+                                                        <div className="relative flex items-center justify-center flex-1 w-full h-full ">
+                                                            <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />
                                                         </div>
-                                                        <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
-                                                            <p className="items-center text-xs text-center text-white align-middle">
-                                                                {file.tag}
-                                                            </p>
+                                                        <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                                                            <div className="flex items-center justify-center h-1/5 ">
+                                                                <p className="text-base font-semibold text-center text-white">
+                                                                    {file.tag}
+                                                                </p>
+                                                            </div>
+                                                            <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                                                                <p className="items-center text-xs text-center text-white align-middle">
+                                                                    {file.tag}
+                                                                </p>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
+                                                </button>
                                             )
                                         })
                                     }
