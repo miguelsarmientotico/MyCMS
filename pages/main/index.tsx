@@ -86,16 +86,16 @@ const Main:React.FunctionComponent = () => {
       </Head>
       <main> <div className="static">
           {
-            dataIMG.map((elem: Image) => {
+            dataIMG.map((elem: Image, index: number) => {
               if(elem.index==numImage){
                 return(
-                  <div className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
+                  <div className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"} key={index}>
                     <Image src={elem.src} alt="Logo" layout="fill" objectFit="cover" />
                   </div>
                 );
               }
               return(
-                <div className="absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
+                <div className="absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide" key={index}>
                   <Image src={elem.src} alt="Logo" layout="fill" objectFit="cover" />
                 </div>
               );
@@ -256,15 +256,15 @@ const Main:React.FunctionComponent = () => {
                 </button>
                 <div className="space-x-4">
                   {
-                    dataIMG.map((elem: Image) => {
+                    dataIMG.map((elem: Image, index: number) => {
                       if(elem.index==numImage){
                         return(
-                          <button className="w-4 h-4 bg-yellow-500 border-2 border-yellow-500 rounded-full" onClick={()=>changeImage(elem.index)}>
+                          <button className="w-4 h-4 bg-yellow-500 border-2 border-yellow-500 rounded-full" onClick={()=>changeImage(elem.index)} key={index}>
                           </button>
                         );
                       }
                       return(
-                        <button className="w-4 h-4 border-2 border-yellow-500 rounded-full bg-yellow-0" onClick={()=>changeImage(elem.index)}>
+                        <button className="w-4 h-4 border-2 border-yellow-500 rounded-full bg-yellow-0" onClick={()=>changeImage(elem.index)} key={index}>
                         </button>
                       );
                     })

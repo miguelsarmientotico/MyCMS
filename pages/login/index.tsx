@@ -52,7 +52,7 @@ const Login:React.FunctionComponent = () => {
       body: JSON.stringify({email: username, password: password}),
     };
     try{
-      const login = await fetch('http://relengapiv1.relengcorp.com/api/login', settings);
+      const login = await fetch('https://relengapiv1.relengcorp.com/api/login', settings);
       const respuesta = await login.json();
       const rtoken = respuesta.accessToken;
       if(!rtoken)

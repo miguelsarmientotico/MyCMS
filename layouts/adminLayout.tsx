@@ -59,7 +59,7 @@ const options = [
   {
     name: 'Subir individual',
     description: 'Get a better understanding of where your traffic is coming from.',
-    route: "/",
+    route: "/admin/AddDocument",
     href: '#',
     icon: ChartBarIcon,
   },
@@ -308,8 +308,6 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
                                 <div className="flex items-center justify-between">
                                   <div className="-mr-2">
                                     <Popover.Button className="inline-flex items-center justify-center p-2 text-gray-400 bg-white rounded-md hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
-                                      <span className="sr-only">Close menu</span>
-                                      <XIcon className="w-6 h-6" aria-hidden="true" />
                                     </Popover.Button>
                                   </div>
                                   <div>
@@ -431,7 +429,7 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
                       className="flex items-center p-3 -m-3 rounded-md hover:bg-gray-50"
                     >
                       {item.icon && <item.icon className="flex-shrink-0 w-6 h-6 text-indigo-600" aria-hidden="true" />}
-                      {item.icon!==null && <span className="ml-3 text-base font-medium text-gray-900">{item.name}</span>}
+                      {item.icon !== null && <span className="ml-3 text-base font-medium text-gray-900">{item.name}</span>}
                       {item.icon === null && <span className="w-full ml-3 text-xl font-medium text-indigo-500 border-b-2">{item.name}</span>}
                     </a>
                   </Link>
