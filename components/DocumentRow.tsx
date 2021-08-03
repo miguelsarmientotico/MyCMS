@@ -1,31 +1,47 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import Image from 'next/image';
 const url = "http://relengapiv1.relengcorp.com/api";
 
-export const DocumentRow = ({ unitFileDataID, setModal, fileInfo }) => {
-    const [infoFileData, setInfoFileData] = useState([]);
+const DocumentRow = ({ unitFileDataID, setModal, fileInfo }) => {
+
+    const [myData, setMyData] = useState([]);
+    const [myFiles, setMyFiles] = useState([]);
+    const fetchData = () => {
+        axios.get(url + '/fileEspecific/' + unitFileDataID)
+            .then((res) => {
+                console.log(res.data.data[0])
+                setMyData(res.data.data[0]);
+                setMyFiles(res.data.data[0].files)
+            })
+            .catch((err) => {
+                console.log(err);
+            })
+            .finally(() => {
+                console.log(myData);
+                console.log(myFiles);
+            })
+    }
+
     useEffect(() => {
-        axios.get(url + '/fileEspecific/' + unitFileDataID).then((res) => {
-            setInfoFileData(res.data.data[0])
-        })
-    }, [unitFileDataID])
+        fetchData();
+    }, [])
 
     return (
-        <div>
+        <div className="flex flex-col flex-grow max-h-full min-h-full space-y-3">
             <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                <p className="px-3 text-base font-semibold text-green-500">Manual Interactivo</p>
-                <p className="px-3 font-sans text-3xl font-bold text-green-600">title </p>
+                <p className="px-3 font-sans text-3xl font-bold text-green-600">{myData.name} </p>
             </div>
-            <div className="flex-1 h-0 overflow-y-auto ">
-                <div className="flex flex-wrap justify-start flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
+            <div className="flex-1 h-0 overflow-y-auto border border-gray-200 rounded-lg shadow-xl">
+                <div className="flex flex-wrap justify-start flex-1 px-4 pt-4">
                     {
-                        infoFileData.files.map((file) => {
-                            if (file.documentType == 2) {
+                        myFiles.map((unitFile) => {
+                            if (unitFile.documentType == 2) {
                                 return (
                                     <button className="transform hover:scale-110 duration-500"
                                         onClick={() => {
-                                            setOpenModal(true);
-                                            setMyFile(file);
+                                            setModal(true);
+                                            fileInfo(unitFile);
                                         }}>
                                         <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
                                             <div className="relative flex items-center justify-center flex-1 w-full h-full ">
@@ -34,12 +50,12 @@ export const DocumentRow = ({ unitFileDataID, setModal, fileInfo }) => {
                                             <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                                                 <div className="flex items-center justify-center h-1/5 ">
                                                     <p className="text-base font-semibold text-center text-white">
-                                                        {file.tag}
+                                                        {unitFile.tag}
                                                     </p>
                                                 </div>
                                                 <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
                                                     <p className="items-center text-xs text-center text-white align-middle">
-                                                        {file.tag}
+                                                        {unitFile.tag}
                                                     </p>
                                                 </div>
                                             </div>
@@ -51,6 +67,7 @@ export const DocumentRow = ({ unitFileDataID, setModal, fileInfo }) => {
                         })
                     }
                 </div>
+                
             </div>
         </div>
 

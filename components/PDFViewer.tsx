@@ -90,8 +90,8 @@ export const PDFViewer = ({ closeModal, fileInfo }) => {
     });
 
     return (
-        <div className="bg-black bg-opacity-50 absolute inset-0 flex justify-center items-center">
-            <div className="bg-white w-11/12 h-5/6 z-10">
+        <div className="bg-black bg-opacity-50 fixed inset-0 flex justify-center items-center z-40">
+            <div className="bg-white w-11/12 h-5/6 z-50">
                 {/*Titulo*/}
                 <div className="grid grid-cols-12 gap-4 grid justify-items-stretch">
                     <div className="flex mt-5 ml-4 col-span-10">
@@ -120,7 +120,7 @@ export const PDFViewer = ({ closeModal, fileInfo }) => {
                 {/*PDF Viewer*/}
                 <div className="mt-3 w-full h-full">
                     {
-                        <><Worker workerUrl="https://unpkg.com/pdfjs-dist@2.6.347/build/pdf.worker.min.js">
+                        <><Worker workerUrl="https://relengcorp.com/wp-content/uploads/pdf.worker.min.js">
                             <Viewer
                                 fileUrl={fileInfo.file_url}
                                 defaultScale={1}

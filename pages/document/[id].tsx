@@ -157,7 +157,7 @@ const DocumentView: React.FunctionComponent = ({ fileFolder }) => {
                                     fileFolder.files.map((section) => {
                                         if (section.documentType == 1) {
                                             return (
-                                                <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={myFile} />
+                                                <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={setMyFile} />
                                             )
                                         }
                                     })
