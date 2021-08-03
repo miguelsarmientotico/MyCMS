@@ -67,7 +67,34 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }) => {
                         })
                     }
                 </div>
-                
+                <div className="px-4 pt-4 pb-4 flex flex-wrap">
+                    {
+                        myFiles.map((section) => {
+                            if (section.documentType == 1) {
+                                return (
+                                    <button className="transform hover:scale-110 duration-500 flex items-center justify-center flex-col w-44 h-auto">
+                                        <div className="relative w-32 h-32 mx-px my-4 ">
+                                            <Image src={ section.icon_url } alt="Logo" layout="fill" objectFit="cover" className="rounded-full bg-colorbottom1" />
+                                        </div>
+                                        <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                                            <div className="flex items-center justify-center h-1/5 ">
+                                                <p className="text-base font-semibold text-center text-black">
+                                                    {section.name}
+                                                </p>
+                                            </div>
+                                            <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                                                <p className="items-center text-xs text-center text-blac align-middle">
+                                                    {section.name}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </button>
+                                )
+                            }
+
+                        })
+                    }
+                </div>
             </div>
         </div>
 
