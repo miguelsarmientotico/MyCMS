@@ -154,30 +154,31 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                   <div className="flex flex-wrap justify-center h-full px-4 pt-12 overflow-y-auto border border-gray-200 rounded-lg shadow-xl">
                     {
                       filesData.map((file: GeneralFile) => {
-                        return (
-                          <Link href={'/document/' + file.id}>
-                            <button
-                              key={file.id}
-                              className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 
-                              transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
-                              <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                                <Image src={file.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />
-                              </div>
-                              <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                                <div className="flex items-center justify-center pb-6 h-1/5">
-                                  <p className="text-xl font-semibold text-center text-white">
-                                    {file.name}
-                                  </p>
+                        if (file.documentType == 1 || file.documentType == 0)
+                          return (
+                            <Link href={'/document/' + file.id}>
+                              <button
+                                key={file.id}
+                                className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 
+                                transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
+                                <div className="relative flex items-center justify-center flex-1 w-full h-full ">
+                                  <Image src={file.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />
                                 </div>
-                                <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
-                                  <p className="items-center text-xs text-center text-white align-middle">
-                                    {file.description}
-                                  </p>
+                                <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                                  <div className="flex items-center justify-center pb-6 h-1/5">
+                                    <p className="text-xl font-semibold text-center text-white">
+                                      {file.name}
+                                    </p>
+                                  </div>
+                                  <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                                    <p className="items-center text-xs text-center text-white align-middle">
+                                      {file.description}
+                                    </p>
+                                  </div>
                                 </div>
-                              </div>
-                            </button>
-                          </Link>
-                        )
+                              </button>
+                            </Link>
+                          )
                       }
                       )
                     }
@@ -283,7 +284,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
           </div>
           <div className="flex items-center justify-between h-20 bg-white shadow-2xl lg:hidden">
             <div className="flex items-center justify-end mr-20 font-semibold tracking-tighter text-blue-900 space-x-12">
-              
+
               {
                 levelChild.map((level: GeneralLevel) => {
                   return (

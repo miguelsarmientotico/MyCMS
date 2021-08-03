@@ -3,6 +3,7 @@ import { defaultLayoutPlugin, SidebarTab } from '@react-pdf-viewer/default-layou
 import '@react-pdf-viewer/core/lib/styles/index.css';
 import '@react-pdf-viewer/default-layout/lib/styles/index.css';
 import { Worker } from '@react-pdf-viewer/core';
+import Link from 'next/link'
 
 
 //https://unpkg.com/pdfjs-dist@2.6.347/build/pdf.worker.min.js
@@ -99,13 +100,14 @@ export const PDFViewer = ({ closeModal, fileInfo }) => {
                         </svg>
                         <p className="font-semibold text-2xl text-colorbottom1">{fileInfo.tag}</p>
                     </div>
-                    <div className="block border-2 border-green-700 mt-7 rounded">
-                        <button className="text-colorbottom1 flex">
+                    <div className=" mt-7 ">
+                        <a href={fileInfo.file_url} target="_blank" rel="noopener noreferrer" className="flex border-2 border-green-700 rounded">
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#006c84">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                             </svg>
-                            <p>Descargar</p>
-                        </button>
+                            <span>Descargar</span>
+                            
+                        </a>
                     </div>
                     <div className="bg-colorbottom1 h-8 w-8 rounded mt-3 mr-4 justify-self-end">
                         <button onClick={() => { closeModal(false) }}>

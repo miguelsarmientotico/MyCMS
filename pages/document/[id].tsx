@@ -8,13 +8,14 @@ import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon } from '@heroicons/react/solid';
 import PDFViewer from "../../components/PDFViewer";
+import DocumentRow from "../../components/DocumentRow";
 
-const url = "http://relengapiv1.relengcorp.com/api";
+    const url = "http://relengapiv1.relengcorp.com/api";
 export const getStaticPaths = async () => {
     const res = await axios.get(url + '/files');
     const data = await res.data.data;
     const paths = data.map(files => {
-        if (files.documentType == 0) {
+        if (files.documentType == 1 || files.documentType == 0) {
             return {
                 params: { id: files.id.toString() }
             }
@@ -22,7 +23,7 @@ export const getStaticPaths = async () => {
     })
     return {
         paths,
-        fallback: false
+        fallback: true
     }
 }
 
@@ -44,10 +45,11 @@ const DocumentView: React.FunctionComponent = ({ fileFolder }) => {
     };
     const [openModal, setOpenModal] = useState(false);
     const [myFile, setMyFile] = useState([]);
+
     return (
         <div>
             {openModal && <PDFViewer closeModal={setOpenModal} fileInfo={myFile} />}
-            
+
             <Head>
                 <title>Main</title>
                 <meta name="description" content="Login de la aplicacion" />
@@ -98,55 +100,72 @@ const DocumentView: React.FunctionComponent = ({ fileFolder }) => {
                         </div>
                     </div>
                     {/* Seccion Intemedia */}
-                    <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
-                        <div className="flex flex-col flex-grow max-h-full min-h-full space-y-3">
-                            <div className="flex ">
-                                <button className="w-auto px-3 border-2 border-white rounded-lg" onClick={changePagePrevious}>
-                                    <div className="flex items-center">
-                                        <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-blue-700" />
-                                        <p className="text-blue-700">Atras</p>
-                                    </div>
-                                </button>
-                            </div>
-                            <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                                <p className="px-3 text-base font-semibold text-green-500">Menu Interactivo</p>
-                                <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
-                            </div>
-                            <div className="flex-1 h-0 overflow-y-auto ">
-                                <div className="flex flex-wrap justify-start flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
-                                    {
-                                        fileFolder.files.map((file) => {
-                                            return (
-                                                <button 
-                                                onClick={() => {
-                                                    setOpenModal(true);
-                                                    setMyFile(file);
-                                                }}>
-                                                    <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                                                        <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                                                            <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />
-                                                        </div>
-                                                        <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                                                            <div className="flex items-center justify-center h-1/5 ">
-                                                                <p className="text-base font-semibold text-center text-white">
-                                                                    {file.tag}
-                                                                </p>
-                                                            </div>
-                                                            <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
-                                                                <p className="items-center text-xs text-center text-white align-middle">
-                                                                    {file.tag}
-                                                                </p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </button>
-                                            )
-                                        })
-                                    }
+                    {
+                        <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
+                            <div className="flex flex-col flex-grow max-h-full min-h-full space-y-3">
+                                <div className="flex ">
+                                    <button className="w-auto px-3 border-2 border-white rounded-lg" onClick={changePagePrevious}>
+                                        <div className="flex items-center">
+                                            <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-blue-700" />
+                                            <p className="text-blue-700">Atras</p>
+                                        </div>
+                                    </button>
                                 </div>
+
+                                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                                    <p className="px-3 text-base font-semibold text-green-500">Manual Interactivo</p>
+                                    <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
+                                </div>
+                                <div className="flex-1 h-0 overflow-y-auto ">
+                                    <div className="flex flex-wrap justify-start flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
+                                        {
+                                            fileFolder.files.map((file) => {
+                                                if (file.documentType == 2) {
+                                                    return (
+                                                        <button className="transform hover:scale-110 duration-500"
+                                                            onClick={() => {
+                                                                setOpenModal(true);
+                                                                setMyFile(file);
+                                                            }}>
+                                                            <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
+                                                                <div className="relative flex items-center justify-center flex-1 w-full h-full ">
+                                                                    <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />
+                                                                </div>
+                                                                <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                                                                    <div className="flex items-center justify-center h-1/5 ">
+                                                                        <p className="text-base font-semibold text-center text-white">
+                                                                            {file.tag}
+                                                                        </p>
+                                                                    </div>
+                                                                    <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                                                                        <p className="items-center text-xs text-center text-white align-middle">
+                                                                            {file.tag}
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </button>
+                                                    )
+                                                }
+
+                                            })
+                                        }
+                                    </div>
+                                </div>
+
+                                {
+                                    fileFolder.files.map((section) => {
+                                        if (section.documentType == 1) {
+                                            return (
+                                                <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={myFile} />
+                                            )
+                                        }
+                                    })
+                                }
                             </div>
-                        </div>
-                    </section>
+                        </section>
+
+                    }
                     {/* Seccion Final */}
                     <div className="flex flex-col justify-center px-6 py-5 text-white bg-white shadow-2xl bg-colorbottom1 md:justify-between md:flex-row space-y-2">
                         <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1 md:space-x-10">
