@@ -187,7 +187,6 @@ function  AddNivel(props: Props) {
             <div className="flex flex-row items-center w-auto space-x-1">
               {
                 enlaceHistory.map((enlace, index) => {
-                  console.log(idParent);
                   return(
                     <div key={index} className="flex flex-row items-center space-x-1">
                       <p>
@@ -217,17 +216,17 @@ function  AddNivel(props: Props) {
             {
               levelTemp?
               levelTemp.map((nivel, index) => 
-                               <ButtonLevel 
-                                 key={index} 
-                                 id={nivel.id}
-                                 name={nivel.name} 
-                                 parent_id={nivel.parent_id} 
-                                 functions={[()=>{},()=>changeLevel(nivel.name, nivel.id, nivel.levels)]}
-                                 levels={nivel.levels}
-                               />
-                            )
-                            :
-                              console.log("error")
+              <ButtonLevel 
+                key={index} 
+                id={nivel.id}
+                name={nivel.name} 
+                parent_id={nivel.parent_id} 
+                functions={[()=>{},()=>changeLevel(nivel.name, nivel.id, nivel.levels)]}
+                levels={nivel.levels}
+              />
+                           )
+                           :
+                             console.log("error")
             }
             <button >
             </button>
