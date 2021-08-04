@@ -28,7 +28,7 @@ const Detail:React.FunctionComponent = () => {
           <div className="flex items-center justify-between hidden h-20 bg-white shadow-2xl lg:flex">
             <div className="flex justify-between w-1/2 mx-3 my-2 ml-8 ">
               <div className="relative h-12 w-44">
-                <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
+                <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
               </div>
               <div className="flex items-center justify-end mr-20 font-semibold tracking-tighter text-blue-900 space-x-12">
                 <div className="flex items-center justify-start">  
