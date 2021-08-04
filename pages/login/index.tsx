@@ -78,7 +78,7 @@ const Login:React.FunctionComponent = () => {
           </div>
           <div className="relative flex flex-col items-center justify-center flex-1 h-full bg-bluelogin bg-opacity-80">
             <div className="absolute top-4 right-4 h-14 w-52">
-              <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
+              <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
             </div>
             <div className="flex items-center w-5/6 sm:w-1/2">
               <form className="flex flex-col min-w-full space-y-4">

@@ -13,19 +13,19 @@ const data = require('./../../public/temp-data.json').generales;
 const dataIMG = [
   {
     index: 0,
-    src:"/img/login/fondo1.jpg",
+    src:"/img/login/minaLogin.jpg",
   },
   {
     index: 1,
-    src:"/img/login/fondo2.jpg",
+    src:"/img/login/minaLogin.jpg",
   },
   {
     index: 2,
-    src:"/img/login/fondo3.jpg",
+    src:"/img/login/minaLogin.jpg",
   },
   {
     index: 3,
-    src:"/img/login/fondo4.jpg",
+    src:"/img/login/minaLogin.jpg",
   },
 ];
 
@@ -109,7 +109,7 @@ const Main:React.FunctionComponent = () => {
             {/* Header Menu */}
             <div className="flex items-center justify-between hidden h-20 bg-white shadow-2xl lg:flex">
               <div className="relative h-12 mx-3 my-2 ml-8 w-44">
-                <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
+                <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
               </div>
               <div className="flex items-center justify-end h-full mr-20 font-semibold tracking-tighter text-blue-900">
                 <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10" onClick={changePageGeneral}>  
@@ -187,17 +187,17 @@ const Main:React.FunctionComponent = () => {
                 */}
               <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1">
                 <div className="relative w-56 mx-auto h-14">
-                  <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
+                  <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
                 </div>
                 <div className="flex flex-col justify-center px-2 ">
-                  <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Informacion</p>
+                  <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Información</p>
                   <div className="flex flex-row items-center justify-center md:justify-start">
                     <LocationMarkerIcon className="w-5 h-5 mx-3 "/>
-                    <p className="text-xs text-justify">Av. Apoquindo 4001, Piso 18. Los Condes, Santiago, Chile </p>
+                    <p className="text-xs text-justify">Direccion de Antapacay</p>
                   </div>
                   <div className="flex flex-row items-center justify-center md:justify-start">
                     <PhoneIcon className="w-5 h-5 mx-3 "/>
-                    <p className="text-xs text-justify">(56-2) 2798 7000</p>
+                    <p className="text-xs text-justify">Telefono de Antapacay</p>
                   </div>
                 </div>
                 {/* 
@@ -217,7 +217,7 @@ const Main:React.FunctionComponent = () => {
               <div className="flex items-center justify-center sm:justify-end">
                 <div className="flex items-center">
                   <LightningBoltIcon className="h-5"/>
-                  <p className="text-sm font-semibold">Cerrar Sesion</p>
+                  <p className="text-sm font-semibold">Cerrar sesion</p>
                 </div>
               </div>
             </div>
@@ -228,7 +228,7 @@ const Main:React.FunctionComponent = () => {
               <div>
                 <div className="flex flex-col h-auto max-w-full py-2 pl-5 text-white bg-gray-500 md:py-5 pr-14 space-y-2 md:space-y-6 bg-opacity-50">
                   <p className="flex justify-end text-xl font-bold md:text-5xl ">
-                    PROYECTO INCO.
+                    ANTAPACAY
                   </p>
                   <p className="flex justify-end text-lg font-normal md:text-4xl ">
                     Infraestuctura Complementaria.
