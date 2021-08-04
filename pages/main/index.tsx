@@ -52,7 +52,7 @@ const level = "6";
  * @levelChild Arreglo de información de los niveles hijos del Nivel GENERAL
  * @generalImgLevel Arreglo de las imagenes ligadas al nivel General
  */
-const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel }) => {
+const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel }:any) => {
 
   const [numImage, setNumImage] = useState<number>(0);
 
@@ -159,8 +159,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                             <Link href={'/document/' + file.id}>
                               <button
                                 key={file.id}
-                                className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 
-                                transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
+                                className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
                                 <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                   <Image src={file.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />
                                 </div>

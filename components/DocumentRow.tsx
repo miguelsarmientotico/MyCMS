@@ -5,10 +5,16 @@ import Link from 'next/link';
 
 const url = "http://relengapiv1.relengcorp.com/api";
 
-const DocumentRow = ({ unitFileDataID, setModal, fileInfo }) => {
+interface Input{
+  unitFileDataID: any;
+  setModal: (elem:boolean)=>void;
+  fileInfo: any
+};
 
-    const [myData, setMyData] = useState([]);
-    const [myFiles, setMyFiles] = useState([]);
+const DocumentRow = ({ unitFileDataID, setModal, fileInfo }:Input) => {
+
+  const [myData, setMyData] = useState<any>([]);
+  const [myFiles, setMyFiles] = useState<any>([]);
     const fetchData = () => {
         axios.get(url + '/fileEspecific/' + unitFileDataID)
             .then((res) => {
@@ -37,7 +43,7 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }) => {
             <div className="flex-1 h-0 overflow-y-auto border border-gray-200 rounded-lg shadow-xl">
                 <div className="flex flex-wrap justify-start flex-1 px-4 pt-4">
                     {
-                        myFiles.map((unitFile) => {
+                      myFiles.map((unitFile:any) => {
                             if (unitFile.documentType == 2) {
                                 return (
                                     <button className="transform hover:scale-110 duration-500"
@@ -69,13 +75,13 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }) => {
                         })
                     }
                 </div>
-                <div className="px-4 pt-4 pb-4 flex flex-wrap">
+                <div className="flex flex-wrap px-4 pt-4 pb-4">
                     {
-                        myFiles.map((section) => {
+                      myFiles.map((section:any) => {
                             if (section.documentType == 1) {
                                 return (
                                     <Link href={'/document/' + section.id}>
-                                        <button className="transform hover:scale-110 duration-500 flex items-center justify-center flex-col w-44 h-auto">
+                                        <button className="flex flex-col items-center justify-center h-auto transform hover:scale-110 duration-500 w-44">
                                             <div className="relative w-32 h-32 mx-px my-4 ">
                                                 <Image src={section.icon_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-full bg-colorbottom1" />
                                             </div>
@@ -86,7 +92,7 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }) => {
                                                     </p>
                                                 </div>
                                                 <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
-                                                    <p className="items-center text-xs text-center text-blac align-middle">
+                                                    <p className="items-center text-xs text-center align-middle text-blac">
                                                         {section.name}
                                                     </p>
                                                 </div>
