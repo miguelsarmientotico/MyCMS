@@ -52,7 +52,7 @@ const level = "6";
  * @levelChild Arreglo de información de los niveles hijos del Nivel GENERAL
  * @generalImgLevel Arreglo de las imagenes ligadas al nivel General
  */
-const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel }:any) => {
+const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel } : any ) => {
 
   const [numImage, setNumImage] = useState<number>(0);
 
@@ -98,8 +98,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <main> 
-        <div className="static">
+      <main> <div className="static">
         {
           generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
             if (index == numImage) {
@@ -133,7 +132,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                       <Link href={{
                         pathname: '/especifico',
                         query: { id: level.id }
-                      }}>
+                        }}>
                         <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
                           <p>{level.name}</p>
                           <ChevronDownIcon className="w-5 h-5" />
@@ -180,7 +179,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                             </Link>
                           )
                       }
-                      )
+                                   )
                     }
                   </div>
                 </div>
@@ -323,3 +322,4 @@ export async function getServerSideProps() {
 }
 
 export default Main;
+

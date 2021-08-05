@@ -13,7 +13,7 @@ const url = "http://relengapiv1.relengcorp.com/api";
 export const getStaticPaths = async () => {
   const res = await axios.get(url + '/files');
   const data = await res.data.data;
-  const paths = data.map((files:any) => {
+  const paths = data.map((files :any) => {
     if (files.documentType == 1 || files.documentType == 0) {
       return {
         params: { id: files.id.toString() }
@@ -22,11 +22,11 @@ export const getStaticPaths = async () => {
   })
   return {
     paths,
-    fallback: true
+    fallback: false
   }
 }
 
-export const getStaticProps = async (context:any) => {
+export const getStaticProps = async (context :any) => {
   const id = context.params.id;
   const res = await axios.get(url + '/fileEspecific/' + id);
   const data = await res.data.data[0];
@@ -37,7 +37,7 @@ export const getStaticProps = async (context:any) => {
     }
   }
 }
-const DocumentView: React.FunctionComponent = ({ fileFolder }:any) => {
+const DocumentView: React.FunctionComponent = ({ fileFolder } :any) => {
   const Router = useRouter();
   const changePagePrevious = () => {
     Router.back();
@@ -100,68 +100,120 @@ const DocumentView: React.FunctionComponent = ({ fileFolder }:any) => {
           </div>
           {/* Seccion Intemedia */}
           {/*
-            <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
+              <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
               <div className="flex flex-col flex-grow max-h-full min-h-full space-y-3">
-                <div className="flex ">
-                  <button className="w-auto px-3 border-2 border-white rounded-lg" onClick={changePagePrevious}>
-                    <div className="flex items-center">
-                      <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-blue-700" />
-                      <p className="text-blue-700">Atras</p>
-                    </div>
-                  </button>
-                </div>
-
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                  <p className="px-3 text-base font-semibold text-green-500">Manual Interactivo</p>
-                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
-                </div>
-                <div className="flex-1 h-0 overflow-y-auto ">
-                  <div className="flex flex-wrap justify-start flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
-                    {
-                      fileFolder.files.map((file:any) => {
-                        if (file.documentType == 2) {
-                          return (
-                            <button className="transform hover:scale-110 duration-500"
-                              onClick={() => {
-                                setOpenModal(true);
-                                setMyFile(file);
-                              }}>
-                              <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
-                                <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                                  <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />
-                                </div>
-                                <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                                  <div className="flex items-center justify-center h-1/5 ">
-                                    <p className="text-base font-semibold text-center text-white">
-                                      {file.tag}
-                                    </p>
-                                  </div>
-                                  <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
-                                    <p className="items-center text-xs text-center text-white align-middle">
-                                      {file.tag}
-                                    </p>
-                                  </div>
-                                </div>
-                              </div>
-                            </button>
-                          )
-                        }
-
-                      })
-                    }
-                  </div>
-                </div>
-
-                {
-                  fileFolder.files.map((section:any) => {
-                    if (section.documentType == 1) {
-                      return (
-                        <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={setMyFile} />
-                      )
-                    }
-                  })
-                }
+              <div className="flex ">
+              <button className="w-auto px-3 border-2 border-white rounded-lg" onClick={changePagePrevious}>
+              <div className="flex items-center">
+              <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-blue-700" />
+              <p className="text-blue-700">Atras</p>
               </div>
+              </button>
+              </div>
+
+              <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+              <p className="px-3 text-base font-semibold text-green-500">Manual Interactivo</p>
+              <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
+              </div>
+              <div className="flex-1 h-0 overflow-y-auto ">
+              <div className="flex flex-wrap justify-start flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
+              {
+              fileFolder.files.map((file:any) => {
+              if (file.documentType == 2) {
+              return (
+              <button className="transform hover:scale-110 duration-500"
+              onClick={() => {
+              setOpenModal(true);
+              setMyFile(file);
+              }}>
+              <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
+              <div className="relative flex items-center justify-center flex-1 w-full h-full ">
+              <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />
+              </div>
+              <<<<<<< HEAD
+              <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+              <div className="flex items-center justify-center h-1/5 ">
+              <p className="text-base font-semibold text-center text-white">
+              {file.tag}
+              </p>
+              </div>
+              <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+              <p className="items-center text-xs text-center text-white align-middle">
+              {file.tag}
+              </p>
+              </div>
+              =======
+              <div className="flex-1 h-0 overflow-y-auto ">
+              <div className="flex flex-wrap justify-start flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
+              {
+              fileFolder.files.map((file :any) => {
+              if (file.documentType == 2) {
+              return (
+              <button className="transform hover:scale-110 duration-500"
+              onClick={() => {
+              setOpenModal(true);
+              setMyFile(file);
+              }}>
+              <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
+              <div className="relative flex items-center justify-center flex-1 w-full h-full ">
+              <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />
+              </div>
+              <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+              <div className="flex items-center justify-center h-1/5 ">
+              <p className="text-base font-semibold text-center text-white">
+              {file.tag}
+              </p>
+              </div>
+              <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+              <p className="items-center text-xs text-center text-white align-middle">
+              {file.tag}
+              </p>
+              </div>
+              </div>
+            </div>
+              </button>
+              )
+          }
+
+          })
+          }
+          </div>
+            >>>>>>> jose
+            </div>
+            </div>
+            </button>
+            )
+          }
+
+          <<<<<<< HEAD
+          })
+          }
+          </div>
+            </div>
+            =======
+            {
+              fileFolder.files.map((section :any) => {
+                  if (section.documentType == 1) {
+                  return (
+                      <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={setMyFile} />
+                      )
+                  }
+                  })
+            }
+          </div>
+            </section>
+            >>>>>>> jose
+
+            {
+              fileFolder.files.map((section:any) => {
+                  if (section.documentType == 1) {
+                  return (
+                      <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={setMyFile} />
+                      )
+                  }
+                  })
+            }
+          </div>
             </section>
             */
           }
