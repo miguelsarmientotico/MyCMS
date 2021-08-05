@@ -52,7 +52,7 @@ const level = "6";
  * @levelChild Arreglo de información de los niveles hijos del Nivel GENERAL
  * @generalImgLevel Arreglo de las imagenes ligadas al nivel General
  */
-const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel }) => {
+const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel } : any ) => {
 
   const [numImage, setNumImage] = useState<number>(0);
 

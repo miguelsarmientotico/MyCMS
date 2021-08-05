@@ -3,14 +3,12 @@ import { defaultLayoutPlugin, SidebarTab } from '@react-pdf-viewer/default-layou
 import '@react-pdf-viewer/core/lib/styles/index.css';
 import '@react-pdf-viewer/default-layout/lib/styles/index.css';
 import { Worker } from '@react-pdf-viewer/core';
-import Link from 'next/link'
-
 
 //https://unpkg.com/pdfjs-dist@2.6.347/build/pdf.worker.min.js
-export const PDFViewer = ({ closeModal, fileInfo }) => {
-    const renderToolbar = (Toolbar: (props: ToolbarProps) => ReactElement) => (
+export const PDFViewer = ({ closeModal, fileInfo } : any) => {
+    const renderToolbar = (Toolbar: (props: any ) => JSX.Element) => (
         <Toolbar>
-            {(slots: ToolbarSlot) => {
+            {(slots: any) => {
                 const {
                     CurrentPageInput,
                     CurrentScale,
@@ -21,10 +19,10 @@ export const PDFViewer = ({ closeModal, fileInfo }) => {
                 } = slots;
                 return (
                     <div className="grid grid-cols-3 justify-items-stretch">
-                        <div className="justify-self-center grid grid-cols-3">
+                        <div className="justify-self-center grid grid-cols-3 border-2 rounded border-gray-500 shadow-xl">
                             <div style={{ padding: '0px 2px' }}>
                                 <ZoomOut>
-                                    {(props) => (
+                                    {(props :any) => (
                                         <button onClick={props.onClick}>
 
                                             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#006c84">
@@ -35,11 +33,11 @@ export const PDFViewer = ({ closeModal, fileInfo }) => {
                                 </ZoomOut>
                             </div>
                             <div style={{ padding: '0px 2px' }}>
-                                <CurrentScale>{(props) => <span>{`${Math.round(props.scale * 100)}%`}</span>}</CurrentScale>
+                                <CurrentScale>{(props:any) => <span>{`${Math.round(props.scale * 100)}%`}</span>}</CurrentScale>
                             </div>
                             <div style={{ padding: '0px 2px' }}>
                                 <ZoomIn>
-                                    {(props) => (
+                                    {(props:any) => (
                                         <button onClick={props.onClick} >
                                             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#006c84">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
@@ -60,7 +58,7 @@ export const PDFViewer = ({ closeModal, fileInfo }) => {
                         </div>
                         <div className="justify-self-center grid grid-cols-3">
                             <EnterFullScreen>
-                                {(props) => (
+                                {(props :any) => (
                                     <button className="flex" onClick={props.onClick} >
                                         <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#006c84">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
@@ -120,7 +118,7 @@ export const PDFViewer = ({ closeModal, fileInfo }) => {
                 {/*PDF Viewer*/}
                 <div className="mt-3 w-full h-full">
                     {
-                        <><Worker workerUrl="https://relengcorp.com/wp-content/uploads/pdf.worker.min.js">
+                        <><Worker workerUrl="https://unpkg.com/pdfjs-dist@2.4.456/build/pdf.worker.min.js">
                             <Viewer
                                 fileUrl={fileInfo.file_url}
                                 defaultScale={1}

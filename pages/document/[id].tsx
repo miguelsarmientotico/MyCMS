@@ -10,11 +10,12 @@ import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserI
 import PDFViewer from "../../components/PDFViewer";
 import DocumentRow from "../../components/DocumentRow";
 
-    const url = "http://relengapiv1.relengcorp.com/api";
+
+const url = "http://relengapiv1.relengcorp.com/api";
 export const getStaticPaths = async () => {
     const res = await axios.get(url + '/files');
     const data = await res.data.data;
-    const paths = data.map(files => {
+    const paths = data.map((files :any) => {
         if (files.documentType == 1 || files.documentType == 0) {
             return {
                 params: { id: files.id.toString() }
@@ -23,11 +24,11 @@ export const getStaticPaths = async () => {
     })
     return {
         paths,
-        fallback: true
+        fallback: false
     }
 }
 
-export const getStaticProps = async (context) => {
+export const getStaticProps = async (context :any) => {
     const id = context.params.id;
     const res = await axios.get(url + '/fileEspecific/' + id);
     const data = await res.data.data[0];
@@ -38,7 +39,7 @@ export const getStaticProps = async (context) => {
         }
     }
 }
-const DocumentView: React.FunctionComponent = ({ fileFolder }) => {
+const DocumentView: React.FunctionComponent = ({ fileFolder } :any) => {
     const Router = useRouter();
     const changePagePrevious = () => {
         Router.back();
@@ -119,7 +120,7 @@ const DocumentView: React.FunctionComponent = ({ fileFolder }) => {
                                 <div className="flex-1 h-0 overflow-y-auto ">
                                     <div className="flex flex-wrap justify-start flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
                                         {
-                                            fileFolder.files.map((file) => {
+                                            fileFolder.files.map((file :any) => {
                                                 if (file.documentType == 2) {
                                                     return (
                                                         <button className="transform hover:scale-110 duration-500"
@@ -154,7 +155,7 @@ const DocumentView: React.FunctionComponent = ({ fileFolder }) => {
                                 </div>
 
                                 {
-                                    fileFolder.files.map((section) => {
+                                    fileFolder.files.map((section :any) => {
                                         if (section.documentType == 1) {
                                             return (
                                                 <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={setMyFile} />
