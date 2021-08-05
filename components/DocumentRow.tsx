@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Image from 'next/image';
 import Link from 'next/link';
 
-const url = "http://relengapiv1.relengcorp.com/api";
+const url = "https://relengapiv1.relengcorp.com/api";
 
 const DocumentRow = ({ unitFileDataID, setModal, fileInfo } :any) => {
 

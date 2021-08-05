@@ -72,20 +72,20 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
       }}
     </Toolbar>
   );
-  //const handleDocumentLoad = (e: DocumentLoadEvent) => {
-  //const { activateTab } = defaultLayoutPluginInstance;
-  //
-  //// Activate the bookmark tab whose index is `1`
-  //activateTab(0);
-  //};
-  //const defaultLayoutPluginInstance = defaultLayoutPlugin({
-  //renderToolbar,
-  //sidebarTabs: defaultTabs => [
-  //// Remove the attachments tab (\`defaultTabs[2]\`)
-  ////defaultTabs[0], // Bookmarks tab
-  //defaultTabs[0], // Thumbnails tab
-  //],
-  //});
+  const handleDocumentLoad = (e: DocumentLoadEvent) => {
+    const { activateTab } = defaultLayoutPluginInstance;
+
+    // Activate the bookmark tab whose index is `1`
+    activateTab(0);
+  };
+  const defaultLayoutPluginInstance = defaultLayoutPlugin({
+    renderToolbar,
+    sidebarTabs: defaultTabs => [
+      // Remove the attachments tab (\`defaultTabs[2]\`)
+      //defaultTabs[0], // Bookmarks tab
+      defaultTabs[0], // Thumbnails tab
+    ],
+  });
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-black bg-opacity-50">

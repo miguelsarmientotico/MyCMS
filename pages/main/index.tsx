@@ -42,7 +42,7 @@ interface Image {
 };
 
 //URL del ENDPOINT API
-const url = "http://relengapiv1.relengcorp.com/api";
+const url = "https://relengapiv1.relengcorp.com/api";
 
 //NIVEL GENERAL
 const level = "6";
