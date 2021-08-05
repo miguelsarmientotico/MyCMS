@@ -98,7 +98,8 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <main> <div className="static">
+      <main> 
+        <div className="static">
         {
           generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
             if (index == numImage) {
@@ -109,7 +110,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
               );
             }
             return (
-              <div className="absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
+              <div className="absolute inset-0 flex w-0 h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
                 <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
               </div>
             );
