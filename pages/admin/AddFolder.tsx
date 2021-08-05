@@ -104,15 +104,6 @@ interface EnlaceHistory{
   id: number|null;
 };
 
-//export const getServerSideProps: GetServerSideProps<{
-//session: Session | null
-//}> = async (context) => {
-//return {
-//props: {
-//session: await getSession(context),
-//},
-////}
-//}
 export const getServerSideProps: GetServerSideProps<{
   data: Nivel[] | null
 }> = async({res})=> {
