@@ -42,10 +42,10 @@ const Especifico:React.FunctionComponent = () => {
         <div className="flex flex-col justify-start min-h-screen bg-white">
           {/* Header Menu */}
           <div className="flex flex-col bg-center bg-no-repeat bg-cover bg-fondo-login">
-            <div className="flex items-center justify-between hidden h-20 bg-black shadow-2xl bg-opacity-30 lg:flex ">
+            <div className="flex items-center justify-between hidden h-20 bg-black shadow-2xl bg-opacity-50 lg:flex ">
               <div className="flex items-center justify-between w-1/2 mx-3 my-2 ml-8 ">
                 <div className="relative h-12 w-44">
-                  <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
+                  <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
                 </div>
                 <div className="flex items-center justify-end mr-20 font-semibold tracking-tighter text-white space-x-12">
                   <div className="flex items-center justify-start">  
@@ -79,9 +79,7 @@ const Especifico:React.FunctionComponent = () => {
                   <p>
                     Menu Principal
                   </p>
-                  <p>
-                    Menu Principal
-                  </p>
+                  
                 </div>  
               </div>
             </div>
@@ -95,7 +93,7 @@ const Especifico:React.FunctionComponent = () => {
             </div>
             <div className="flex items-center justify-center h-full">
               <p className="w-1/2 py-56 text-4xl font-semibold text-center text-white">
-                ACOPIO Y RECUPERACIÓN DE MINERAL GRUESO.
+                MANUAL DE OPERACIONES 
               </p>
             </div>
           </div>
@@ -178,7 +176,7 @@ const Especifico:React.FunctionComponent = () => {
             <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1 md:space-x-10">
               <div className="flex flex-col justify-center w-56 space-y-4">
                 <div className="relative w-56 mx-auto h-14">
-                  <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
+                  <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
                 </div>
                 <p className="w-56 text-xs text-justify">
                   jflksjf lsfjlkfj lfjlds kfjlkfjsldkfj sadlkfj lsdkfj dslfkjsd lkfj alskdj 

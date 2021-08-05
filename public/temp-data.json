@@ -46,8 +46,8 @@
       "subarea": 
       [
         {
-          "nombre": "Transporte, Acopio y Recuperación de Mineral Grueso",
-          "img": "/img/login/fondo4.jpg",
+          "nombre": "Chancado Primario",
+          "img": "/img/login/fondo4.png",
           "seccion": 
           [
             {
@@ -119,7 +119,7 @@
         },
         {
           "nombre": "Molienda",
-          "img": "/img/login/fondo1.jpg",
+          "img": "/img/login/fondo1.png",
           "seccion": 
           [
             {
@@ -190,8 +190,8 @@
           ]
         },
         {
-          "nombre": "Transferencia de Pebbles",
-          "img": "/img/login/fondo2.jpg",
+          "nombre": "Flotación y Remolienda",
+          "img": "/img/login/fondo2.png",
           "seccion": 
           [
             {
@@ -262,8 +262,8 @@
           ]
         },
         {
-          "nombre": "Flotación Colectiva",
-          "img": "/img/login/fondo3.jpg",
+          "nombre": "Espesamiento",
+          "img": "/img/login/fondo3.png",
           "seccion": 
           [
             {
@@ -334,8 +334,8 @@
           ]
         },
         {
-          "nombre": "Reactivos",
-          "img": "/img/login/fondo4.jpg",
+          "nombre": "Filtrado y Despacho",
+          "img": "/img/login/fondo5.png",
           "seccion": 
           [
             {

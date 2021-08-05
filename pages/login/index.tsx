@@ -76,7 +76,7 @@ const Login:React.FunctionComponent = () => {
         <div className="flex flex-row w-full h-screen bg-center bg-cover bg-fondo-login">
           <div className="flex-1 hidden md:block">
           </div>
-          <div className="relative flex flex-col items-center justify-center flex-1 h-full bg-bluelogin bg-opacity-80">
+          <div className="relative flex flex-col items-center justify-center flex-1 h-full bg-yellow-500 bg-opacity-80">
             <div className="absolute top-4 right-4 h-14 w-52">
               <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
             </div>
