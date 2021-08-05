@@ -105,13 +105,13 @@ interface EnlaceHistory{
 };
 
 //export const getServerSideProps: GetServerSideProps<{
-  //session: Session | null
+//session: Session | null
 //}> = async (context) => {
-  //return {
-    //props: {
-      //session: await getSession(context),
-    //},
-  ////}
+//return {
+//props: {
+//session: await getSession(context),
+//},
+////}
 //}
 export const getServerSideProps: GetServerSideProps<{
   data: Nivel[] | null
@@ -143,7 +143,8 @@ export const getServerSideProps: GetServerSideProps<{
 
 const endpoints = {
   init: 'https://relengapiv1.relengcorp.com/api/levels',
-  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/'
+  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
+  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
 };
 
 interface Response{
@@ -151,8 +152,33 @@ interface Response{
   message: string;
   data: Nivel[];
 }
+async function postLevel(name:string, parentId:number|null){
+  const settings = {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({name:name, parent_id:parentId})
+  };
+  try{
+    console.log(parentId);
+    const levelsData = await fetch(endpoints.post, settings);
+    const respuesta= await levelsData.json();
+    return {
+      props:{
+        data: respuesta.data,
+      },
+    };
+  }
+  catch(error){
+    console.log("error");
+  }
+}
 //const fetcher = (url:string) => fetch(url).then((res)=> res.json());
-const fetcher = async(url:string):Promise<Response> => {
+async function fetcher(url:string):Promise<Response>;
+async function fetcher(url:string, level?:number):Promise<Response>;
+async function fetcher(url:string, level?:number):Promise<Response>{
   const settings = {
     method: 'GET',
     headers: {
@@ -160,9 +186,29 @@ const fetcher = async(url:string):Promise<Response> => {
       'Content-Type': 'application/json',
     },
   };
-  const levelsData = await fetch(url, settings);
-  const respuesta= await levelsData.json();
-  return respuesta;
+  if(level === undefined){
+    const levelsData = await fetch(url, settings);
+    const respuesta= await levelsData.json();
+    return respuesta;
+  }
+  else if(typeof level === 'number'){
+    const levelsData = await fetch(url+level, settings);
+    const respuesta= await levelsData.json();
+    const levels:Nivel[] = respuesta.data[0].levels;
+    const response:Response = {
+      status: respuesta.status,
+      message: respuesta.message,
+      data: levels,
+    }
+    return response;
+  }
+  else{
+    return {
+      status: "errorr",
+      message: "error",
+      data: [],
+    };
+  }
 }
 
 interface DataError{
@@ -171,35 +217,55 @@ interface DataError{
 
 function  AddFolder() {
 
-  const {data: dataFetch,error, mutate} = useSWR(endpoints.init, fetcher);
-  
-  const [levelTemp, setLevelTemp]=useState<Response|undefined>(dataFetch);
-  if(levelTemp!==undefined){
-    console.log("Valor inicial");
-    console.log(dataFetch);
-  }
+  const {data: dataFetch, error, mutate} = useSWR(endpoints.init, fetcher);
+
+  //const [levelTemp, setLevelTemp]=useState<Response|undefined>(dataFetch);
 
   //const [levelTemp, setLevelTemp] = useState<Nivel[]|undefined>(levelLocal);
-  const [idParent, setIdParent] = useState<number|null>(null);
 
+  /**Funcion de Historial de Navegación*/
   const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:null}]);
+  /**Funcion de Abrir Dialog*/
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  /**Funcion de Nuevo Nivel*/
   const [newLevel, setNewLevel] = useState<string>("");
 
   React.useEffect(() => {
-    setLevelTemp(dataFetch);
-    console.log("datos actualizados");
-    console.log(levelTemp);
-  }, [dataFetch]);
+    if(enlaceHistory.length==1){
+      changeLevel(endpoints.init,null);
+    }
+    else{
+      changeLevel(endpoints.others, enlaceHistory[enlaceHistory.length-1].id);
+    }
+  }, [enlaceHistory]);
 
   const changeReturnLevel = (index:number) => {
     setEnlaceHistory(enlaceHistory.slice(0,index+1));
   }
-  const changeLevel= async(name: string, id: number|null)=> {
+  const changeAddLevel= async(name: string, id: number|null)=> {
     setEnlaceHistory([...enlaceHistory, {name:name,id:id}]);
-    const fetch = await fetcher(endpoints.others+6) ;
-    console.log(fetch);
-    mutate(fetch);
+  }
+  const changeLevel= async(name: string, id: number|null)=> {
+    let fetchTemp:Response;
+    if(typeof id === 'number'){
+      fetchTemp = await fetcher(endpoints.others, id) ;
+    }
+    else if(id === null){
+      fetchTemp = await fetcher(endpoints.init) ;
+    }
+    else {
+      fetchTemp = await fetcher(endpoints.init) ;
+    }
+    mutate(fetchTemp,false);
+  }
+
+  const Refresh = () => {
+    if(enlaceHistory.length==1){
+      changeLevel(endpoints.init,null);
+    }
+    else{
+      changeLevel(endpoints.others, enlaceHistory[enlaceHistory.length-1].id);
+    }
   }
 
   const closeModal = () => {
@@ -239,7 +305,13 @@ function  AddFolder() {
                 })
               }
             </div>
-            <div className="flex flex-row items-center">
+            <div className="flex flex-row items-center space-x-2">
+              <button 
+                className="px-4 py-2 text-white bg-indigo-500 rounded-lg"
+                onClick={Refresh}
+              >
+                Refresh
+              </button>
               <button 
                 className="px-4 py-2 text-white bg-indigo-500 rounded-lg"
                 onClick={openModal}
@@ -250,19 +322,20 @@ function  AddFolder() {
           </div>
           <div className="flex flex-row flex-wrap items-start justify-start w-full h-auto p-8 border-2 rounded-lg ">
             {
-              levelTemp instanceof Response
-                ?levelTemp.data.map((nivel, index) => 
-              <ButtonLevel 
-                key={index} 
-                id={nivel.id}
-                name={nivel.name} 
-                parent_id={nivel.parent_id} 
-                functions={[()=>{},()=>changeLevel(nivel.name, nivel.id)]}
-                levels={nivel.levels}
-              />
-                           )
-                           :
-                             console.log("levelTemp:"+levelTemp)
+              dataFetch ?
+                (dataFetch.data.map((nivel:Nivel, index:number) => 
+                <ButtonLevel 
+                  key={index} 
+                  id={nivel.id}
+                  name={nivel.name} 
+                  parent_id={nivel.parent_id} 
+                  functions={[()=>{},()=>changeAddLevel(nivel.name, nivel.id)]}
+                  levels={nivel.levels}
+                />
+                                   )
+                )
+                :
+                  console.log("levelTemp:")
             }
             <button >
             </button>
@@ -331,7 +404,11 @@ function  AddFolder() {
                   <button
                     type="button"
                     className="inline-flex justify-center px-8 py-2 text-sm font-medium text-blue-900 bg-blue-100 border border-transparent rounded-md hover:bg-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
-                    onClick={()=>{postLevel(newLevel, idParent)}}
+                    onClick={()=>{
+                      postLevel(newLevel, enlaceHistory[enlaceHistory.length-1].id);
+                      Refresh();
+                      closeModal();
+                    }}
                   >
                     Añadir
                   </button>
