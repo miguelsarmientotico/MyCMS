@@ -51,23 +51,8 @@
           "seccion": 
           [
             {
-              "nombre": "Seguridad",
+              "nombre": "Descripción General",
               "icon": "/icon-temp/seguridad.png",
-              "descripcion": ""
-            },
-            {
-              "nombre": "Fundamentos del Proceso",
-              "icon": "/icon-temp/fund_proc.png",
-              "descripcion": ""
-            },
-            {
-              "nombre": "Descripción del Proceso",
-              "icon": "/icon-temp/desc_proc.png",
-              "descripcion": ""
-            },
-            {
-              "nombre": "Procedimientos de Operación",
-              "icon": "/icon-temp/proc_ope.png",
               "descripcion": ""
             },
             {
@@ -76,13 +61,18 @@
               "descripcion": ""
             },
             {
-              "nombre": "Control de Procesos",
-              "icon": "/icon-temp/cont_proc.png",
+              "nombre": "Control del Proceso",
+              "icon": "/icon-temp/desc_proc.png",
               "descripcion": ""
             },
             {
-              "nombre": "Procedimientos de Mantenimiento",
-              "icon": "/icon-temp/proc_mant.png",
+              "nombre": "Procedimientos",
+              "icon": "/icon-temp/proc_ope.png",
+              "descripcion": ""
+            },
+            {
+              "nombre": "Fundamentos del Proceso",
+              "icon": "/icon-temp/desc_equi.png",
               "descripcion": ""
             },
             {
@@ -91,28 +81,8 @@
               "descripcion": ""
             },
             {
-              "nombre": "Interactivos PFD's",
-              "icon": "/icon-temp/inter_pfd.png",
-              "descripcion": ""
-            },
-            {
-              "nombre": "Interactivos P&IDs",
-              "icon": "/icon-temp/inter_pids.png",
-              "descripcion": ""
-            },
-            {
-              "nombre": "Equipos Interactivos",
-              "icon": "/icon-temp/equi_inter.png",
-              "descripcion": ""
-            },
-            {
-              "nombre": "Plantas Interactivas",
-              "icon": "/icon-temp/plant_inter.png",
-              "descripcion": ""
-            },
-            {
-              "nombre": "Sistema de Evaluación",
-              "icon": "/icon-temp/sis_eval.png",
+              "nombre": "Infografias",
+              "icon": "/icon-temp/glo_term.png",
               "descripcion": ""
             }
           ]
@@ -409,22 +379,32 @@
       "secciones": 
       [
         {
-          "nombre": "Seguridad General",
-          "icon": "/icon-temp/seg_gen.png",
+          "nombre": "Diagramas de Flujo PFD's",
+          "icon": "/icon-temp/pfd.png",
           "descripcion": ""
         },
         {
-          "nombre": "Criterios y Visión",
-          "icon": "/icon-temp/crit_vis_gen.png",
+          "nombre": "Ubicación",
+          "icon": "/icon-temp/ubicacion.png",
           "descripcion": ""
         },
         {
-          "nombre": "Fundamentos de Control de Procesos",
+          "nombre": "Control Room",
           "icon": "/icon-temp/fund_control.png",
           "descripcion": ""
         },
         {
-          "nombre": "Glosario de Terminos",
+          "nombre": "Seguridad",
+          "icon": "/icon-temp/seg_gen.png",
+          "descripcion": ""
+        },
+        {
+          "nombre": "Paseo Virtual",
+          "icon": "/icon-temp/pas_vir.png",
+          "descripcion": ""
+        },
+        {
+          "nombre": "Infografias",
           "icon": "/icon-temp/glo_term.png",
           "descripcion": ""
         }

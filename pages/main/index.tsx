@@ -15,18 +15,6 @@ const dataIMG = [
     index: 0,
     src:"/img/login/minaLogin.jpg",
   },
-  {
-    index: 1,
-    src:"/img/login/minaLogin.jpg",
-  },
-  {
-    index: 2,
-    src:"/img/login/minaLogin.jpg",
-  },
-  {
-    index: 3,
-    src:"/img/login/minaLogin.jpg",
-  },
 ];
 
 interface General{
