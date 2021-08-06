@@ -95,7 +95,7 @@ const Main:React.FunctionComponent = () => {
                 );
               }
               return(
-                <div className="absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
+                <div className="absolute inset-0 flex w-0 h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
                   <Image src={elem.src} alt="Logo" layout="fill" objectFit="cover" />
                 </div>
               );

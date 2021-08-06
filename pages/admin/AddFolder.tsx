@@ -1,7 +1,6 @@
 import React, {useState, Fragment} from 'react';
 import useSWR from 'swr';
 import {GetServerSideProps} from 'next';
-//
 import Image from 'next/image';
 import {Dialog} from '@headlessui/react';
 import { Listbox, Transition } from '@headlessui/react'
@@ -132,7 +131,12 @@ export const getServerSideProps: GetServerSideProps<{
   }
 };
 
-const endpoints = {
+const endpointsLevel = {
+  init: 'https://relengapiv1.relengcorp.com/api/levels',
+  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
+  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
+};
+const endpointsFile = {
   init: 'https://relengapiv1.relengcorp.com/api/levels',
   others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
   post: 'https://relengapiv1.relengcorp.com/api/createLevel'
@@ -154,7 +158,7 @@ async function postLevel(name:string, parentId:number|null){
   };
   try{
     console.log(parentId);
-    const levelsData = await fetch(endpoints.post, settings);
+    const levelsData = await fetch(endpointsLevel.post, settings);
     const respuesta= await levelsData.json();
     return {
       props:{
@@ -208,11 +212,7 @@ interface DataError{
 
 function  AddFolder() {
 
-  const {data: dataFetch, error, mutate} = useSWR(endpoints.init, fetcher);
-
-  //const [levelTemp, setLevelTemp]=useState<Response|undefined>(dataFetch);
-
-  //const [levelTemp, setLevelTemp] = useState<Nivel[]|undefined>(levelLocal);
+  const {data: dataFetchLevel, error: errorFetchLevel, mutate: mutateFetchLevel} = useSWR(endpointsLevel.init, fetcher);
 
   /**Funcion de Historial de Navegación*/
   const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:null}]);
@@ -223,10 +223,10 @@ function  AddFolder() {
 
   React.useEffect(() => {
     if(enlaceHistory.length==1){
-      changeLevel(endpoints.init,null);
+      changeLevel(endpointsLevel.init,null);
     }
     else{
-      changeLevel(endpoints.others, enlaceHistory[enlaceHistory.length-1].id);
+      changeLevel(endpointsLevel.others, enlaceHistory[enlaceHistory.length-1].id);
     }
   }, [enlaceHistory]);
 
@@ -239,23 +239,23 @@ function  AddFolder() {
   const changeLevel= async(name: string, id: number|null)=> {
     let fetchTemp:Response;
     if(typeof id === 'number'){
-      fetchTemp = await fetcher(endpoints.others, id) ;
+      fetchTemp = await fetcher(endpointsLevel.others, id) ;
     }
     else if(id === null){
-      fetchTemp = await fetcher(endpoints.init) ;
+      fetchTemp = await fetcher(endpointsLevel.init) ;
     }
     else {
-      fetchTemp = await fetcher(endpoints.init) ;
+      fetchTemp = await fetcher(endpointsLevel.init) ;
     }
-    mutate(fetchTemp,false);
+    mutateFetchLevel(fetchTemp,false);
   }
 
   const Refresh = () => {
     if(enlaceHistory.length==1){
-      changeLevel(endpoints.init,null);
+      changeLevel(endpointsLevel.init,null);
     }
     else{
-      changeLevel(endpoints.others, enlaceHistory[enlaceHistory.length-1].id);
+      changeLevel(endpointsLevel.others, enlaceHistory[enlaceHistory.length-1].id);
     }
   }
 
@@ -313,8 +313,8 @@ function  AddFolder() {
           </div>
           <div className="flex flex-row flex-wrap items-start justify-start w-full h-auto p-8 border-2 rounded-lg ">
             {
-              dataFetch ?
-                (dataFetch.data.map((nivel:Nivel, index:number) => 
+              dataFetchLevel ?
+                (dataFetchLevel.data.map((nivel:Nivel, index:number) => 
                 <ButtonLevel 
                   key={index} 
                   id={nivel.id}

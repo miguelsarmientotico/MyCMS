@@ -1,4 +1,5 @@
 import React, {useState, Fragment} from 'react';
+import {GetServerSideProps, GetStaticProps, GetStaticPropsContext} from 'next';
 import Image from 'next/image';
 import {Dialog} from '@headlessui/react';
 import { Listbox, Transition } from '@headlessui/react'
@@ -57,7 +58,66 @@ function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>v
     }
   }
 }
-export async function getStaticProps(){
+
+//export const getStaticProps:GetStaticProps = async():Promise<{props:{data: Nivel[]}}> => {
+  //const settings = {
+    //method: 'GET',
+    //headers: {
+      //'Accept': 'application/json',
+      //'Content-Type': 'application/json',
+    //},
+  //};
+  //try{
+    //const levelsData = await fetch('https://relengapiv1.relengcorp.com/api/levels', settings);
+    //const respuesta= await levelsData.json();
+    //return {
+      //props:{
+        //data: respuesta.data,
+      //},
+    //};
+  //}
+  //catch(error){
+    //return {
+      //props:{
+        //data: [],
+      //},
+    //};
+  //}
+//}
+
+//async function postLevel(name:string, parentId:number|null):Promise<{
+  //props:{data: Nivel[]}
+//}|null>{
+  //const settings = {
+    //method: 'POST',
+    //headers: {
+      //'Accept': 'application/json',
+      //'Content-Type': 'application/json',
+    //},
+    //body: JSON.stringify({name:name, parent_id:parentId})
+  //};
+  //try{
+    //console.log(parentId);
+    //const levelsData = await fetch('https://relengapiv1.relengcorp.com/api/createLevel', settings);
+    //const respuesta= await levelsData.json();
+    //return {
+      //props:{
+        //data: respuesta.data,
+      //},
+    //};
+  //}
+  //catch(error){
+    //return {
+      //props:{
+        //data: [],
+      //},
+    //};
+  //}
+//}
+//
+export const getServerSideProps: GetServerSideProps<{
+  data: Nivel[] | null
+}> = async({res})=> {
   const settings = {
     method: 'GET',
     headers: {
@@ -75,34 +135,13 @@ export async function getStaticProps(){
     };
   }
   catch(error){
-    console.log("error");
-  }
-}
-
-async function postLevel(name:string, parentId:number|null){
-  const settings = {
-    method: 'POST',
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({name:name, parent_id:parentId})
-  };
-  try{
-    console.log(parentId);
-    const levelsData = await fetch('https://relengapiv1.relengcorp.com/api/createLevel', settings);
-    const respuesta= await levelsData.json();
     return {
       props:{
-        data: respuesta.data,
+        data: null,
       },
     };
   }
-  catch(error){
-    console.log("error");
-  }
-}
-
+};
 
 const foo = () => {
   console.log("un click");
@@ -145,8 +184,8 @@ interface EnlaceHistory{
   enlaces: Nivel[];
 };
 
-function  AddNivel(props: Props) {
-  const levelLocal:Nivel[] = props.data;
+function  AddNivel() {
+  const levelLocal:Nivel[]= [];
   const [levelTemp, setLevelTemp] = useState<Nivel[]>(levelLocal);
   const [idParent, setIdParent] = useState<number|null>(null);
   const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", parent_id:null, enlaces: levelLocal}]);
@@ -295,7 +334,7 @@ function  AddNivel(props: Props) {
                   <button
                     type="button"
                     className="inline-flex justify-center px-8 py-2 text-sm font-medium text-blue-900 bg-blue-100 border border-transparent rounded-md hover:bg-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
-                    onClick={()=>{postLevel(newLevel, idParent)}}
+                    onClick={()=>{/*postLevel(newLevel, idParent)*/}}
                   >
                     Añadir
                   </button>
