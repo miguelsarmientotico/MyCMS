@@ -42,7 +42,7 @@ interface Image {
 };
 
 //URL del ENDPOINT API
-const url = "http://relengapiv1.relengcorp.com/api";
+const url = "https://relengapiv1.relengcorp.com/api";
 
 //NIVEL GENERAL
 const level = "6";
@@ -109,7 +109,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
               );
             }
             return (
-              <div className="absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
+              <div className="absolute inset-0 flex w-0 h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
                 <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
               </div>
             );
@@ -132,7 +132,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                       <Link href={{
                         pathname: '/especifico',
                         query: { id: level.id }
-                      }}>
+                        }}>
                         <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
                           <p>{level.name}</p>
                           <ChevronDownIcon className="w-5 h-5" />
@@ -159,8 +159,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                             <Link href={'/document/' + file.id}>
                               <button
                                 key={file.id}
-                                className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 
-                                transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
+                                className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
                                 <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                   <Image src={file.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />
                                 </div>
@@ -180,7 +179,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                             </Link>
                           )
                       }
-                      )
+                                   )
                     }
                   </div>
                 </div>
@@ -323,3 +322,4 @@ export async function getServerSideProps() {
 }
 
 export default Main;
+
