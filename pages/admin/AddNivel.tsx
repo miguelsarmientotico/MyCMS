@@ -115,9 +115,10 @@ function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>v
   //}
 //}
 //
-export const getServerSideProps: GetServerSideProps<{
-  data: Nivel[] | null
-}> = async({res})=> {
+//export const getServerSideProps: GetServerSideProps<{
+export const getStaticProps: GetStaticProps<{
+  data: Nivel[]
+}> = async()=> {
   const settings = {
     method: 'GET',
     headers: {
@@ -137,7 +138,7 @@ export const getServerSideProps: GetServerSideProps<{
   catch(error){
     return {
       props:{
-        data: null,
+        data: [],
       },
     };
   }
@@ -184,8 +185,8 @@ interface EnlaceHistory{
   enlaces: Nivel[];
 };
 
-function  AddNivel() {
-  const levelLocal:Nivel[]= [];
+function  AddNivel(props:Props) {
+  const levelLocal:Nivel[]= props.data;
   const [levelTemp, setLevelTemp] = useState<Nivel[]>(levelLocal);
   const [idParent, setIdParent] = useState<number|null>(null);
   const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", parent_id:null, enlaces: levelLocal}]);
