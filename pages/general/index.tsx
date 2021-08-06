@@ -16,6 +16,7 @@ interface Seccion{
   nombre: string,
   icon: string,
   descripcion: string,
+  href: string,
 }
 
 const General:React.FunctionComponent = () => {
@@ -23,6 +24,10 @@ const General:React.FunctionComponent = () => {
   const changePagePrevious = () => {
     Router.back();
   };
+
+  const onClickOpenWindow = (href:string) => {
+    window.open(href);
+  }
   return (
     <div>
       <Head>
@@ -101,7 +106,7 @@ const General:React.FunctionComponent = () => {
                   {
                     dataSubarea.map((elem:Seccion, index:number) => {
                       return(
-                        <div key={index} className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorcard1 w-44 h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
+                        <div key={index} className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorcard1 w-44 h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 " onClick={()=>onClickOpenWindow(elem.href)}>
                           <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                             <Image src={elem.icon} alt="Logo" layout="fill" objectFit="contain" className=""/>
                           </div>

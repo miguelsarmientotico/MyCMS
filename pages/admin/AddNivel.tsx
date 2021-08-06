@@ -66,7 +66,7 @@ export async function getStaticProps(){
     },
   };
   try{
-    const levelsData = await fetch('https://relengapiv1.relengcorp.com/api/levels', settings);
+    const levelsData = await fetch('https://relengapiv1-test.relengcorp.com/api/levels', settings);
     const respuesta= await levelsData.json();
     return {
       props:{
@@ -90,7 +90,7 @@ async function postLevel(name:string, parentId:number|null){
   };
   try{
     console.log(parentId);
-    const levelsData = await fetch('https://relengapiv1.relengcorp.com/api/createLevel', settings);
+    const levelsData = await fetch('https://relengapiv1-test.relengcorp.com/api/createLevel', settings);
     const respuesta= await levelsData.json();
     return {
       props:{

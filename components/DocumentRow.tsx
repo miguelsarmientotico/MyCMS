@@ -1,0 +1,108 @@
+import axios from "axios";
+import { useEffect, useState } from "react";
+import Image from 'next/image';
+import Link from 'next/link';
+
+const url = "https://relengapiv1-test.relengcorp.com/api";
+
+const DocumentRow = ({ unitFileDataID, setModal, fileInfo } :any) => {
+
+  const [myData, setMyData] = useState<any>([]);
+  const [myFiles, setMyFiles] = useState<any>([]);
+  const fetchData = () => {
+    axios.get(url + '/fileEspecific/' + unitFileDataID)
+    .then((res) => {
+      console.log(res.data.data[0])
+      setMyData(res.data.data[0]);
+      setMyFiles(res.data.data[0].files)
+    })
+    .catch((err) => {
+      console.log(err);
+    })
+    .finally(() => {
+      console.log(myData);
+      console.log(myFiles);
+    })
+  }
+
+  useEffect(() => {
+    fetchData();
+  }, [])
+
+  return (
+    <div className="flex flex-col flex-grow max-h-full min-h-full space-y-3">
+      <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+        <p className="px-3 font-sans text-3xl font-bold text-green-600">{myData.name} </p>
+      </div>
+      <div className="flex-1 h-0 overflow-y-auto border border-gray-200 rounded-lg shadow-xl">
+        <div className="flex flex-wrap justify-start flex-1 px-4 pt-4">
+          {
+            myFiles.map((unitFile :any) => {
+              if (unitFile.documentType == 2) {
+                return (
+                  <button className="transform hover:scale-110 duration-500"
+                    onClick={() => {
+                      setModal(true);
+                      fileInfo(unitFile);
+                    }}>
+                    <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
+                      <div className="relative flex items-center justify-center flex-1 w-full h-full ">
+                        <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />
+                      </div>
+                      <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                        <div className="flex items-center justify-center h-1/5 ">
+                          <p className="text-base font-semibold text-center text-white">
+                            {unitFile.tag}
+                          </p>
+                        </div>
+                        <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                          <p className="items-center text-xs text-center text-white align-middle">
+                            {unitFile.tag}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+                )
+              }
+
+            })
+          }
+        </div>
+        <div className="flex flex-wrap px-4 pt-4 pb-4">
+          {
+            myFiles.map((section :any) => {
+              if (section.documentType == 1) {
+                return (
+                  <Link href={'/document/' + section.id}>
+                    <button className="flex flex-col items-center justify-center h-auto transform hover:scale-110 duration-500 w-44">
+                      <div className="relative w-32 h-32 mx-px my-4 ">
+                        <Image src={section.icon_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-full bg-colorbottom1" />
+                      </div>
+                      <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                        <div className="flex items-center justify-center h-1/5 ">
+                          <p className="text-base font-semibold text-center text-black">
+                            {section.name}
+                          </p>
+                        </div>
+                        <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                          <p className="items-center text-xs text-center align-middle text-blac">
+                            {section.name}
+                          </p>
+                        </div>
+                      </div>
+                    </button>
+                  </Link>
+                )
+              }
+
+            })
+          }
+        </div>
+      </div>
+    </div>
+
+  )
+}
+
+export default DocumentRow;
