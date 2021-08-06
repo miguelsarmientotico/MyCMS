@@ -53,67 +53,80 @@
             {
               "nombre": "Seguridad",
               "icon": "/icon-temp/seguridad.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href" : "#"
             },
             {
               "nombre": "Fundamentos del Proceso",
               "icon": "/icon-temp/fund_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href" : "#"
             },
             {
               "nombre": "Descripción del Proceso",
               "icon": "/icon-temp/desc_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Procedimientos de Operación",
               "icon": "/icon-temp/proc_ope.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Descripción de Equipos",
               "icon": "/icon-temp/desc_equi.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Control de Procesos",
               "icon": "/icon-temp/cont_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Procedimientos de Mantenimiento",
               "icon": "/icon-temp/proc_mant.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Paseo Virtual",
               "icon": "/icon-temp/pas_vir.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Interactivos PFD's",
               "icon": "/icon-temp/inter_pfd.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Interactivos P&IDs",
               "icon": "/icon-temp/inter_pids.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "https://manualincomlp.relengcorp.com/daes_nuevo/alarmas1-1.php"
             },
             {
               "nombre": "Equipos Interactivos",
               "icon": "/icon-temp/equi_inter.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Plantas Interactivas",
               "icon": "/icon-temp/plant_inter.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Sistema de Evaluación",
               "icon": "/icon-temp/sis_eval.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             }
           ]
         },
@@ -125,67 +138,80 @@
             {
               "nombre": "Seguridad",
               "icon": "/icon-temp/seguridad.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Fundamentos del Proceso",
               "icon": "/icon-temp/fund_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Descripción del Proceso",
               "icon": "/icon-temp/desc_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Procedimientos de Operación",
               "icon": "/icon-temp/proc_ope.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Descripción de Equipos",
               "icon": "/icon-temp/desc_equi.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Control de Procesos",
               "icon": "/icon-temp/cont_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Procedimientos de Mantenimiento",
               "icon": "/icon-temp/proc_mant.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Paseo Virtual",
               "icon": "/icon-temp/pas_vir.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Interactivos PFD's",
               "icon": "/icon-temp/inter_pfd.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Interactivos P&IDs",
               "icon": "/icon-temp/inter_pids.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "https://manualincomlp.relengcorp.com/daes_nuevo/alarmas1-1.php"
             },
             {
               "nombre": "Equipos Interactivos",
               "icon": "/icon-temp/equi_inter.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Plantas Interactivas",
               "icon": "/icon-temp/plant_inter.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Sistema de Evaluación",
               "icon": "/icon-temp/sis_eval.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             }
           ]
         },
@@ -197,67 +223,80 @@
             {
               "nombre": "Seguridad",
               "icon": "/icon-temp/seguridad.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Fundamentos del Proceso",
               "icon": "/icon-temp/fund_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Descripción del Proceso",
               "icon": "/icon-temp/desc_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Procedimientos de Operación",
               "icon": "/icon-temp/proc_ope.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Descripción de Equipos",
               "icon": "/icon-temp/desc_equi.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Control de Procesos",
               "icon": "/icon-temp/cont_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Procedimientos de Mantenimiento",
               "icon": "/icon-temp/proc_mant.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Paseo Virtual",
               "icon": "/icon-temp/pas_vir.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Interactivos PFD's",
               "icon": "/icon-temp/inter_pfd.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Interactivos P&IDs",
               "icon": "/icon-temp/inter_pids.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "https://manualincomlp.relengcorp.com/daes_nuevo/alarmas1-1.php"
             },
             {
               "nombre": "Equipos Interactivos",
               "icon": "/icon-temp/equi_inter.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Plantas Interactivas",
               "icon": "/icon-temp/plant_inter.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Sistema de Evaluación",
               "icon": "/icon-temp/sis_eval.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             }
           ]
         },
@@ -269,67 +308,80 @@
             {
               "nombre": "Seguridad",
               "icon": "/icon-temp/seguridad.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Fundamentos del Proceso",
               "icon": "/icon-temp/fund_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Descripción del Proceso",
               "icon": "/icon-temp/desc_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Procedimientos de Operación",
               "icon": "/icon-temp/proc_ope.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Descripción de Equipos",
               "icon": "/icon-temp/desc_equi.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Control de Procesos",
               "icon": "/icon-temp/cont_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Procedimientos de Mantenimiento",
               "icon": "/icon-temp/proc_mant.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Paseo Virtual",
               "icon": "/icon-temp/pas_vir.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Interactivos PFD's",
               "icon": "/icon-temp/inter_pfd.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Interactivos P&IDs",
               "icon": "/icon-temp/inter_pids.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "https://manualincomlp.relengcorp.com/daes_nuevo/alarmas1-1.php"
             },
             {
               "nombre": "Equipos Interactivos",
               "icon": "/icon-temp/equi_inter.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Plantas Interactivas",
               "icon": "/icon-temp/plant_inter.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Sistema de Evaluación",
               "icon": "/icon-temp/sis_eval.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             }
           ]
         },
@@ -341,67 +393,80 @@
             {
               "nombre": "Seguridad",
               "icon": "/icon-temp/seguridad.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Fundamentos del Proceso",
               "icon": "/icon-temp/fund_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Descripción del Proceso",
               "icon": "/icon-temp/desc_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Procedimientos de Operación",
               "icon": "/icon-temp/proc_ope.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Descripción de Equipos",
               "icon": "/icon-temp/desc_equi.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Control de Procesos",
               "icon": "/icon-temp/cont_proc.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Procedimientos de Mantenimiento",
               "icon": "/icon-temp/proc_mant.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Paseo Virtual",
               "icon": "/icon-temp/pas_vir.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Interactivos PFD's",
               "icon": "/icon-temp/inter_pfd.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Interactivos P&IDs",
               "icon": "/icon-temp/inter_pids.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "https://manualincomlp.relengcorp.com/daes_nuevo/alarmas1-1.php"
             },
             {
               "nombre": "Equipos Interactivos",
               "icon": "/icon-temp/equi_inter.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Plantas Interactivas",
               "icon": "/icon-temp/plant_inter.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             },
             {
               "nombre": "Sistema de Evaluación",
               "icon": "/icon-temp/sis_eval.png",
-              "descripcion": ""
+              "descripcion": "",
+              "href": "#"
             }
           ]
         }
