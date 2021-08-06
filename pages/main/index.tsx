@@ -181,7 +181,7 @@ const Main:React.FunctionComponent = () => {
                   <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Información</p>
                   <div className="flex flex-row items-center justify-center md:justify-start">
                     <LocationMarkerIcon className="w-5 h-5 mx-3 "/>
-                    <p className="text-xs text-justify">Direccion de Antapacay</p>
+                    <p className="text-xs text-justify">Ed. República, Pasaje Los Delfines 159, Urb. Las Gardenias, Surco, Lima</p>
                   </div>
                   <div className="flex flex-row items-center justify-center md:justify-start">
                     <PhoneIcon className="w-5 h-5 mx-3 "/>

@@ -172,7 +172,7 @@ const Especifico:React.FunctionComponent = () => {
             </div>
           </section>
           {/* Seccion Final */}
-          <div className="flex flex-col justify-center px-6 py-5 text-white bg-white shadow-2xl bg-colorbottom1 md:justify-between md:flex-row space-y-2">
+          <div className="flex flex-col justify-center px-6 py-5 text-white bg-white shadow-2xl bg-colorbottom1 md:justify-between md:flex-row space-y-2" >
             <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1 md:space-x-10">
               <div className="flex flex-col justify-center w-56 space-y-4">
                 <div className="relative w-56 mx-auto h-14">
@@ -203,11 +203,11 @@ const Especifico:React.FunctionComponent = () => {
                 <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Informacion</p>
                 <div className="flex flex-row items-center justify-center md:justify-start">
                   <LocationMarkerIcon className="w-5 h-5 mx-3 "/>
-                  <p className="text-xs text-justify">Av. Apoquindo 4001, Piso 18. Los Condes, Santiago, Chile </p>
+                  <p className="text-xs text-justify">Ed. República, Pasaje Los Delfines 159, Urb. Las Gardenias, Surco, Lima </p>
                 </div>
                 <div className="flex flex-row items-center justify-center md:justify-start">
                   <PhoneIcon className="w-5 h-5 mx-3 "/>
-                  <p className="text-xs text-justify">(56-2) 2798 7000</p>
+                  <p className="text-xs text-justify">Telefono Antapacay</p>
                 </div>
               </div>
             </div>
