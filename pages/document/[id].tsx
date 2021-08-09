@@ -5,7 +5,7 @@ import Head from 'next/head';
 import Image from 'next/image';
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
-import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon } from '@heroicons/react/solid';
+import { ChevronLeftIcon, PhoneIcon, LocationMarkerIcon, ChevronDownIcon, LightningBoltIcon } from '@heroicons/react/solid';
 import PDFViewer from "../../components/PDFViewer";
 import DocumentRow from "../../components/DocumentRow";
 
@@ -14,7 +14,7 @@ const url = "https://relengapiv1.relengcorp.com/api";
 export const getStaticPaths = async () => {
   const res = await axios.get(url + '/files');
   const data = await res.data.data;
-  const paths = data.map((files :any) => {
+  const paths = data.map((files: any) => {
     if (files.documentType == 1 || files.documentType == 0) {
       return {
         params: { id: files.id.toString() }
@@ -23,14 +23,23 @@ export const getStaticPaths = async () => {
   })
   return {
     paths,
-    fallback: false
+    fallback: true
   }
 }
 
-export const getStaticProps = async (context :any) => {
+export const getStaticProps = async (context: any) => {
   const id = context.params.id;
   const res = await axios.get(url + '/fileEspecific/' + id);
   const data = await res.data.data[0];
+
+  if (!data) {
+    return {
+      redirect: {
+        destination: '/main',
+        permanent: false,
+      },
+    }
+  }
 
   return {
     props: {
@@ -38,7 +47,9 @@ export const getStaticProps = async (context :any) => {
     }
   }
 }
-const DocumentView: React.FunctionComponent = ({ fileFolder } :any) => {
+const DocumentView: React.FunctionComponent = ({ fileFolder }: any) => {
+  if (!fileFolder)
+    return <h1>Redirigiendo...</h1>;
   const Router = useRouter();
   const changePagePrevious = () => {
     Router.back();
@@ -119,7 +130,7 @@ const DocumentView: React.FunctionComponent = ({ fileFolder } :any) => {
                 <div className="flex-1 h-0 overflow-y-auto ">
                   <div className="flex flex-wrap justify-start flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
                     {
-                      fileFolder.files.map((file :any) => {
+                      fileFolder.files.map((file: any) => {
                         if (file.documentType == 2) {
                           return (
                             <button className="transform hover:scale-110 duration-500"
@@ -154,7 +165,7 @@ const DocumentView: React.FunctionComponent = ({ fileFolder } :any) => {
                 </div>
 
                 {
-                  fileFolder.files.map((section :any) => {
+                  fileFolder.files.map((section: any) => {
                     if (section.documentType == 1) {
                       return (
                         <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={setMyFile} />
