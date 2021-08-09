@@ -216,7 +216,7 @@ const Main:React.FunctionComponent = () => {
               <div>
                 <div className="flex flex-col h-auto max-w-full py-2 pl-5 text-white bg-gray-500 md:py-5 pr-14 space-y-2 md:space-y-6 bg-opacity-50">
                   <p className="flex justify-end text-xl font-bold md:text-5xl ">
-                    PROYECTO INCO.
+                    ANTAPACAY
                   </p>
                   <p className="flex justify-end text-lg font-normal md:text-4xl ">
                     Infraestuctura Complementaria.
@@ -226,13 +226,13 @@ const Main:React.FunctionComponent = () => {
             </div>
             <div className="flex flex-row items-center justify-end flex-1 min-w-full py-2">
               <div className="flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6">
-                <p className="pb-4 text-xl font-semibold border-b-4 md:text-4xl">EPC2</p>
+                <p className="pb-4 text-xl font-semibold border-b-4 md:text-4xl">Area 1</p>
                 <p className="flex-1 text-lg">
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam
                 </p>
                 <div className="flex justify-center">
                   <button className="px-6 py-2 text-base text-white border-4 border-solid border-colorcard2 md:text-lg rounded-3xl">
-                    Planta Concentradora
+                    Area 1
                   </button>
                 </div>
               </div>
