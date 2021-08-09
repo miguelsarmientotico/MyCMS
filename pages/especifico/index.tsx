@@ -50,25 +50,25 @@ const Especifico:React.FunctionComponent = () => {
                 <div className="flex items-center justify-end mr-20 font-semibold tracking-tighter text-white space-x-12">
                   <div className="flex items-center justify-start">  
                     <p>
-                      EPC1
+                      Area 1
                     </p>
                     <ChevronDownIcon className="w-5 "/>
                   </div>  
                   <div className="flex items-center justify-start">  
                     <p>
-                      EPC2
+                      Area 2
                     </p>
                     <ChevronDownIcon className="w-5 h-5"/>
                   </div>  
                   <div className="flex items-center justify-start">  
                     <p>
-                      EPC2 SAID
+                      Area 3
                     </p>
                     <ChevronDownIcon className="w-5 h-5"/>
                   </div>  
                   <div className="flex items-center justify-start">  
                     <p>
-                      EPC2 RAR
+                      Area 4
                     </p>
                     <ChevronDownIcon className="w-5 h-5"/>
                   </div>  
@@ -179,7 +179,7 @@ const Especifico:React.FunctionComponent = () => {
                   <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
                 </div>
                 <p className="w-56 text-xs text-justify">
-                  jflksjf lsfjlkfj lfjlds kfjlkfjsldkfj sadlkfj lsdkfj dslfkjsd lkfj alskdj 
+                  
                 </p>
               </div>
               <div className="flex flex-col justify-center px-2 ">
@@ -187,16 +187,16 @@ const Especifico:React.FunctionComponent = () => {
                   <p className="text-xs font-bold text-justify">Areas</p>
                 </div>
                 <div className="flex flex-row items-center justify-center md:justify-start">
-                  <p className="text-xs text-justify">EPC1</p>
+                  <p className="text-xs text-justify">Area 1</p>
                 </div>
                 <div className="flex flex-row items-center justify-center md:justify-start">
-                  <p className="text-xs text-justify">EPC1</p>
+                  <p className="text-xs text-justify">Area 2</p>
                 </div>
                 <div className="flex flex-row items-center justify-center md:justify-start">
-                  <p className="text-xs text-justify">EPC1</p>
+                  <p className="text-xs text-justify">Area 3</p>
                 </div>
                 <div className="flex flex-row items-center justify-center md:justify-start">
-                  <p className="text-xs text-justify">EPC1</p>
+                  <p className="text-xs text-justify">Area 4</p>
                 </div>
               </div>
               <div className="flex flex-col justify-center px-2 ">

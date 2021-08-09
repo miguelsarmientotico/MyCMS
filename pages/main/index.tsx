@@ -1,66 +1,40 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, {useState, useRef, useEffect} from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
-import { useRouter } from 'next/router';
-import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon } from '@heroicons/react/solid';
-import axios from 'axios';
+import {useRouter} from 'next/router';
+import {ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon} from '@heroicons/react/solid';
+
 import PageWithLayoutType from '../../types/pageWithLayout';
+
 import MainLayout from '../../layouts/mainLayout';
-import Link from 'next/link';
 
+const data = require('./../../public/temp-data.json').generales;
 
-interface GeneralFile {
-  id: number,
-  name: string,
-  icon_url: string,
-  description: string,
-  tag: string,
-  cover_url: string,
-  documentType: number,
-  file_url: string,
-  parent_id: number,
-  level_id: number,
+const dataIMG = [
+  {
+    index: 0,
+    src:"/img/login/minaLogin.jpg",
+  }
+];
+
+interface General{
+  nombre: string,
+  icon: string,
+  descripcion: string,
+  route: string,
 };
-interface GeneralLevel {
-  id: string,
-  name: string,
-  imgUrl: string,
-  parent_id: number,
-}
 
-interface GeneralImageLevel {
-  id: number,
-  format: string,
-  url: string,
-  name: string,
-  level_id: number
-}
-
-interface Image {
+interface Image{
   index: number,
   src: string,
 };
 
-//URL del ENDPOINT API
-const url = "https://relengapiv1-test.relengcorp.com/api";
-
-//NIVEL GENERAL
-const level = "7";
-
-/**
- * @filesData Arreglo de información general de los Files que son hijos del nivel GENERAL
- * @levelChild Arreglo de información de los niveles hijos del Nivel GENERAL
- * @generalImgLevel Arreglo de las imagenes ligadas al nivel General
- */
-const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel } : any ) => {
-
-  const [numImage, setNumImage] = useState<number>(0);
-
+const Main:React.FunctionComponent = () => {
   const Router = useRouter();
   const changePagePrevious = () => {
     Router.back();
   };
-  const changePage = (ruta: string) => {
+  const changePage = (ruta:string) => {
     Router.push(ruta);
   };
   const changePageVideo = () => {
@@ -69,25 +43,25 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
   const changePageGeneral = () => {
     Router.push('/especifico');
   };
-
+  const [numImage, setNumImage] = useState<number>(0);
 
   const changeImage = (move: number) => {
     setNumImage(move);
   }
   const changeImageRight = () => {
-    if (numImage + 1 > generalImgLevel.length - 1) {
+    if(numImage+1>dataIMG.length-1){
       setNumImage(0);
     }
-    else {
-      setNumImage(numImage + 1);
+    else{
+      setNumImage(numImage+1);
     }
   }
   const changeImageLeft = () => {
-    if (numImage - 1 < 0) {
-      setNumImage(generalImgLevel.length - 1);
+    if(numImage-1<0){
+      setNumImage(dataIMG.length-1);
     }
-    else {
-      setNumImage(numImage - 1);
+    else{
+      setNumImage(numImage-1);
     }
   }
 
@@ -99,23 +73,23 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <main> <div className="static">
-        {
-          generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
-            if (index == numImage) {
-              return (
-                <div className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
-                  <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
+          {
+            dataIMG.map((elem: Image) => {
+              if(elem.index==numImage){
+                return(
+                  <div className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
+                    <Image src={elem.src} alt="Logo" layout="fill" objectFit="cover" />
+                  </div>
+                );
+              }
+              return(
+                <div className="absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
+                  <Image src={elem.src} alt="Logo" layout="fill" objectFit="cover" />
                 </div>
               );
-            }
-            return (
-              <div className="absolute inset-0 flex w-0 h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
-                <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
-              </div>
-            );
-          })
-        }
-      </div>
+            })
+          }
+        </div>
         {/* body */}
         <div className="absolute flex flex-col-reverse order-1 w-auto min-w-full lg:flex-row lg:min-h-screen">
           {/* Primera Columna  */}
@@ -126,21 +100,30 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                 <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
               </div>
               <div className="flex items-center justify-end h-full mr-20 font-semibold tracking-tighter text-blue-900">
-                {
-                  levelChild.map((level: GeneralLevel) => {
-                    return (
-                      <Link href={{
-                        pathname: '/especifico',
-                        query: { id: level.id }
-                        }}>
-                        <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
-                          <p>{level.name}</p>
-                          <ChevronDownIcon className="w-5 h-5" />
-                        </div>
-                      </Link>
-                    )
-                  })
-                }
+                <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10" onClick={changePageGeneral}>  
+                  <p>
+                    Area 1
+                  </p>
+                  <ChevronDownIcon className="w-5 h-5"/>
+                </div>  
+                <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10" onClick={changePageGeneral}>  
+                  <p>
+                    Area 2
+                  </p>
+                  <ChevronDownIcon className="w-5 h-5"/>
+                </div>  
+                <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10" onClick={changePageGeneral}>  
+                  <p>
+                    Area 3
+                  </p>
+                  <ChevronDownIcon className="w-5 h-5"/>
+                </div>  
+                <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10" onClick={changePageGeneral}>  
+                  <p>
+                    Area 4
+                  </p>
+                  <ChevronDownIcon className="w-5 h-5"/>
+                </div>  
               </div>
             </div>
             {/* Seccion Intemedia */}
@@ -153,33 +136,33 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                 <div className="flex-1 w-full h-full lg:h-0 ">
                   <div className="flex flex-wrap justify-center h-full px-4 pt-12 overflow-y-auto border border-gray-200 rounded-lg shadow-xl">
                     {
-                      filesData.map((file: GeneralFile) => {
-                        if (file.documentType == 1 || file.documentType == 0)
-                          return (
-                            <Link href={'/document/' + file.id}>
-                              <button
-                                key={file.id}
-                                className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
-                                <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                                  <Image src={file.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />
+                      data.map(
+                        (elem:General, index:number)=>{
+                          return(
+                            <button 
+                              key={index}
+                              className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100"
+                              onClick={() => changePage(elem.route)}
+                            >
+                              <div className="relative flex items-center justify-center flex-1 w-full h-full ">
+                                <Image src={elem.icon} alt="Logo" layout="fill" objectFit="contain" className=""/>
+                              </div>
+                              <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                                <div className="flex items-center justify-center pb-6 h-1/5">
+                                  <p className="text-xl font-semibold text-center text-white">
+                                    {elem.nombre}
+                                  </p>
                                 </div>
-                                <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                                  <div className="flex items-center justify-center pb-6 h-1/5">
-                                    <p className="text-xl font-semibold text-center text-white">
-                                      {file.name}
-                                    </p>
-                                  </div>
-                                  <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
-                                    <p className="items-center text-xs text-center text-white align-middle">
-                                      {file.description}
-                                    </p>
-                                  </div>
+                                <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                                  <p className="items-center text-xs text-center text-white align-middle">
+                                    {elem.descripcion}
+                                  </p>
                                 </div>
-                              </button>
-                            </Link>
+                              </div>
+                            </button>
                           )
-                      }
-                                   )
+                        }
+                      )
                     }
                   </div>
                 </div>
@@ -195,10 +178,10 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                   <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
                 </div>
                 <div className="flex flex-col justify-center px-2 ">
-                  <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Información</p>
+                  <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Informacion</p>
                   <div className="flex flex-row items-center justify-center md:justify-start">
                     <LocationMarkerIcon className="w-5 h-5 mx-3 "/>
-                    <p className="text-xs text-justify">Ed. República, Pasaje Los Delfines 159, Urb. Las Gardenias, Surco, Lima</p>
+                    <p className="text-xs text-justify">Ed. República, Pasaje Los Delfines 159, Urb. Las Gardenias, Surco, Lima </p>
                   </div>
                   <div className="flex flex-row items-center justify-center md:justify-start">
                     <PhoneIcon className="w-5 h-5 mx-3 "/>
@@ -222,7 +205,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
               <div className="flex items-center justify-center sm:justify-end">
                 <div className="flex items-center">
                   <LightningBoltIcon className="h-5"/>
-                  <p className="text-sm font-semibold">Cerrar sesion</p>
+                  <p className="text-sm font-semibold">Cerrar Sesion</p>
                 </div>
               </div>
             </div>
@@ -233,7 +216,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
               <div>
                 <div className="flex flex-col h-auto max-w-full py-2 pl-5 text-white bg-gray-500 md:py-5 pr-14 space-y-2 md:space-y-6 bg-opacity-50">
                   <p className="flex justify-end text-xl font-bold md:text-5xl ">
-                    ANTAPACAY
+                    PROYECTO INCO.
                   </p>
                   <p className="flex justify-end text-lg font-normal md:text-4xl ">
                     Infraestuctura Complementaria.
@@ -257,19 +240,19 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
             <div className="flex flex-col justify-end min-w-full ">
               <div className="flex flex-row items-center justify-between px-20 py-8">
                 <button className="flex items-center justify-start bg-yellow-500 rounded-full h-14 w-14 bg-opacity-60" onClick={changeImageLeft}>
-                  <ChevronLeftIcon className="w-full h-full text-white" />
+                  <ChevronLeftIcon className="w-full h-full text-white"/>
                 </button>
                 <div className="space-x-4">
                   {
-                    generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
-                      if (index == numImage) {
-                        return (
-                          <button className="w-4 h-4 bg-yellow-500 border-2 border-yellow-500 rounded-full" onClick={() => changeImage(index)}>
+                    dataIMG.map((elem: Image) => {
+                      if(elem.index==numImage){
+                        return(
+                          <button className="w-4 h-4 bg-yellow-500 border-2 border-yellow-500 rounded-full" onClick={()=>changeImage(elem.index)}>
                           </button>
                         );
                       }
-                      return (
-                        <button className="w-4 h-4 border-2 border-yellow-500 rounded-full bg-yellow-0" onClick={() => changeImage(index)}>
+                      return(
+                        <button className="w-4 h-4 border-2 border-yellow-500 rounded-full bg-yellow-0" onClick={()=>changeImage(elem.index)}>
                         </button>
                       );
                     })
@@ -282,22 +265,36 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
             </div>
           </div>
           <div className="flex items-center justify-between h-20 bg-white shadow-2xl lg:hidden">
+            <div className="h-12 mx-3 my-2 ml-8 bg-gray-200 w-44">
+              Icon
+            </div>
             <div className="flex items-center justify-end mr-20 font-semibold tracking-tighter text-blue-900 space-x-12">
-
-              {
-                levelChild.map((level: GeneralLevel) => {
-                  return (
-                    <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10" onClick={changePageGeneral}>
-                      <p>{level.name}</p>
-                      <ChevronDownIcon className="w-5 h-5" />
-                    </div>
-
-                  )
-                })
-              }
+              <div className="flex items-center justify-start">  
+                <p>
+                  EPC1
+                </p>
+                <ChevronDownIcon className="w-5 "/>
+              </div>  
+              <div className="flex items-center justify-start">  
+                <p>
+                  EPC2
+                </p>
+                <ChevronDownIcon className="w-5 h-5"/>
+              </div>  
+              <div className="flex items-center justify-start">  
+                <p>
+                  EPC2 SAID
+                </p>
+                <ChevronDownIcon className="w-5 h-5"/>
+              </div>  
+              <div className="flex items-center justify-start">  
+                <p>
+                  EPC2 RAR
+                </p>
+                <ChevronDownIcon className="w-5 h-5"/>
+              </div>  
             </div>
           </div>
-
         </div>
       </main>
     </div>
@@ -306,20 +303,4 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
 
 (Main as PageWithLayoutType).layout = MainLayout;
 
-
-//Consulta de información del nivel General
-export async function getServerSideProps() {
-  const res = await axios.get(url + "/levelEspecific/" + level);
-  const levelData = await res.data;
-  const filesData = levelData.data[0].files;
-  const levelChild = levelData.data[0].levels;
-  const generalImgLevel = levelData.data[0].images;
-  return {
-    props: {
-      filesData, levelChild, generalImgLevel
-    }
-  }
-}
-
 export default Main;
-

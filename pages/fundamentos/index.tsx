@@ -28,30 +28,30 @@ const Detail:React.FunctionComponent = () => {
           <div className="flex items-center justify-between hidden h-20 bg-white shadow-2xl lg:flex">
             <div className="flex justify-between w-1/2 mx-3 my-2 ml-8 ">
               <div className="relative h-12 w-44">
-                <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
+                <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
               </div>
               <div className="flex items-center justify-end mr-20 font-semibold tracking-tighter text-blue-900 space-x-12">
                 <div className="flex items-center justify-start">  
                   <p>
-                    EPC1
+                    Area 1
                   </p>
                   <ChevronDownIcon className="w-5 "/>
                 </div>  
                 <div className="flex items-center justify-start">  
                   <p>
-                    EPC2
+                    Area 2
                   </p>
                   <ChevronDownIcon className="w-5 h-5"/>
                 </div>  
                 <div className="flex items-center justify-start">  
                   <p>
-                    EPC2 SAID
+                    Area 3
                   </p>
                   <ChevronDownIcon className="w-5 h-5"/>
                 </div>  
                 <div className="flex items-center justify-start">  
                   <p>
-                    EPC2 RAR
+                    Area 4
                   </p>
                   <ChevronDownIcon className="w-5 h-5"/>
                 </div>  
@@ -108,10 +108,10 @@ const Detail:React.FunctionComponent = () => {
             <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1 md:space-x-10">
               <div className="flex flex-col justify-center w-56 space-y-4">
                 <div className="relative w-56 mx-auto h-14">
-                  <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
+                  <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
                 </div>
                 <p className="w-56 text-xs text-justify">
-                  jflksjf lsfjlkfj lfjlds kfjlkfjsldkfj sadlkfj lsdkfj dslfkjsd lkfj alskdj 
+                 
                 </p>
               </div>
               <div className="flex flex-col justify-center px-2 ">
@@ -135,11 +135,11 @@ const Detail:React.FunctionComponent = () => {
                 <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Informacion</p>
                 <div className="flex flex-row items-center justify-center md:justify-start">
                   <LocationMarkerIcon className="w-5 h-5 mx-3 "/>
-                  <p className="text-xs text-justify">Av. Apoquindo 4001, Piso 18. Los Condes, Santiago, Chile </p>
+                  <p className="text-xs text-justify"> </p>
                 </div>
                 <div className="flex flex-row items-center justify-center md:justify-start">
                   <PhoneIcon className="w-5 h-5 mx-3 "/>
-                  <p className="text-xs text-justify">(56-2) 2798 7000</p>
+                  <p className="text-xs text-justify"></p>
                 </div>
               </div>
             </div>
