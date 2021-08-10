@@ -2,6 +2,9 @@ module.exports = {
   purge: ['./pages/**/*.{js,ts,jsx,tsx}', './components/**/*.{js,ts,jsx,tsx}'],
   darkMode: false, // or 'media' or 'class'
   theme: {
+    fontFamily: {
+      'nunito': ['Helvetica'],
+    },
     backgroundColor: theme => ({
       ...theme('colors'),
       'bluelogin': '#428b91',
@@ -16,7 +19,7 @@ module.exports = {
       backgroundImage: theme => ({
         'fondo-login': "url('../public/img/login/minaLogin.jpg')",
         'login-pattern':
-          "linear-gradient(to top, rgba(67, 124, 144, 0.9), rgba(190, 227, 219, 0.7))",
+        "linear-gradient(to top, rgba(67, 124, 144, 0.9), rgba(190, 227, 219, 0.7))",
         'fondo-main': "url('../public/fondo.png')",
       }),
       spacing: {
