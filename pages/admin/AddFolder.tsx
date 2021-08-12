@@ -19,6 +19,20 @@ interface Nivel{
     ClickLeft?:()=>void
   ];
   levels: Nivel[];
+}
+interface File{
+  id: number;
+  name: string;
+  description: null;
+  tag: null;
+  icon_url: string;
+  cover_url: null;
+  documentType: number;
+  file_url: null;
+  parent_id: null;
+  level_id: number;
+  status: boolean;
+  files: [];
 };
 interface ArrayNivel{
   [index: number]:Nivel;
@@ -97,10 +111,30 @@ const ButtonLevel:React.FC<Nivel> = ({name, parent_id, functions, levels}: Nivel
     </button>
   );
 };
+const ButtonFile:React.FC<Nivel> = ({name, parent_id, functions, levels}: Nivel) => {
+  return (
+    <button 
+      onClick={(event) => EventClick(event, ...functions)}
+      onContextMenu={(event) => EventClick(event, ...functions)} 
+      className="flex flex-col items-center justify-center w-48 h-48 mb-4 mr-4 bg-gray-100 rounded-lg ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group"
+    >
+      <div className="py-8 h-4/5">
+        <BriefcaseIcon className="h-full mx-auto text-yellow-500 " />
+      </div>
+      <div className="relative flex items-center justify-center w-full h-1/5">
+        <p className="text-lg font-medium text-center text-gray-600 ">
+          {name}
+        </p>
+        <DotsHorizontalIcon className="absolute invisible w-6 text-gray-500 group-hover:visible right-4" />
+      </div>
+    </button>
+  );
+};
 
 interface EnlaceHistory{
   name: string;
   id: number|null;
+  type: "level"|"file"
 };
 
 export const getServerSideProps: GetServerSideProps<{
@@ -137,14 +171,15 @@ const endpointsLevel = {
   post: 'https://relengapiv1.relengcorp.com/api/createLevel'
 };
 const endpointsFile = {
-  init: 'https://relengapiv1.relengcorp.com/api/levels',
-  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
+  init: 'https://relengapiv1.relengcorp.com/api/files',
+  others: 'https://relengapiv1.relengcorp.com/api/fileEspecific/',
   post: 'https://relengapiv1.relengcorp.com/api/createLevel'
 };
 
 interface Response{
   status: string;
   message: string;
+  files: File[];
   data: Nivel[];
 }
 async function postLevel(name:string, parentId:number|null){
@@ -184,15 +219,24 @@ async function fetcher(url:string, level?:number):Promise<Response>{
   if(level === undefined){
     const levelsData = await fetch(url, settings);
     const respuesta= await levelsData.json();
-    return respuesta;
+    const files:File[] = [];
+    const response:Response = {
+      status: respuesta.status,
+      message: respuesta.message,
+      files: files,
+      data: respuesta.data,
+    };
+    return response;
   }
   else if(typeof level === 'number'){
     const levelsData = await fetch(url+level, settings);
     const respuesta= await levelsData.json();
+    const files:File[] = respuesta.data[0].files;
     const levels:Nivel[] = respuesta.data[0].levels;
     const response:Response = {
       status: respuesta.status,
       message: respuesta.message,
+      files: files,
       data: levels,
     }
     return response;
@@ -201,6 +245,79 @@ async function fetcher(url:string, level?:number):Promise<Response>{
     return {
       status: "errorr",
       message: "error",
+      files: [],
+      data: [],
+    };
+  }
+}
+async function fetcherFile(url:string, idFile:number):Promise<Response>{
+  const settings = {
+    method: 'GET',
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+    },
+  };
+  try{
+    const levelsData = await fetch(url+idFile, settings);
+    const respuesta= await levelsData.json();
+    const files:File[] = respuesta.data[0].files;
+    const levels:Nivel[] = [];
+    const response:Response = {
+      status: respuesta.status,
+      message: respuesta.message,
+      files: files,
+      data: levels,
+    }
+    return response;
+  }
+  catch(error){
+    return {
+      status: "errorr",
+      message: "error",
+      files: [],
+      data: [],
+    };
+  }
+}
+async function fetcherLevel(url:string, idFile:number|null, type:"level"|"file"):Promise<Response>{
+  console.log("fetch");
+  const settings = {
+    method: 'GET',
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+    },
+  };
+  try{
+    if(typeof idFile === 'number'){
+      url = url + idFile;
+    }
+    const levelsData = await fetch(url, settings);
+    const respuesta= await levelsData.json();
+    let files:File[] = respuesta.data[0].files;
+    let levels:Nivel[] = [];
+    if(type === "level"){
+      levels = respuesta.data[0].levels
+    }
+    if(idFile === null){
+      levels = respuesta.data;
+      files = [];
+    }
+    const response:Response = {
+      status: respuesta.status,
+      message: respuesta.message,
+      files: files,
+      data: levels,
+    }
+    console.log(response);
+    return response;
+  }
+  catch(error){
+    return {
+      status: "errorr",
+      message: "error",
+      files: [],
       data: [],
     };
   }
@@ -210,60 +327,104 @@ interface DataError{
   data: Nivel[]|undefined;
 }
 
+interface Level{
+  id:number|null;
+  functionA:(name:string, id:number|null, type:"level"|"file")=>void;
+  type: "level"|"file";
+}
+
+const Levels:React.FC<Level> = ({id, functionA, type}:Level) => {
+  console.log("reacualizaciond ");
+  let endpoint:string = endpointsLevel.init;
+  if(typeof id === "number"){
+    endpoint = endpointsLevel.others;
+  }
+  const {data: dataFetchLevel, mutate:mutateFetchLevel} = useSWR<Response>(
+    endpoint,
+    url =>(fetcherLevel(url, id, type)),
+    {revalidateOnFocus: false}
+  );
+  mutateFetchLevel(fetcherLevel(endpoint,id,type),false);
+  if(!dataFetchLevel) return <p>Loading...</p>
+  return (
+    <>
+      {
+        dataFetchLevel?
+        dataFetchLevel.data.map((nivel:Nivel, index:number)=>(
+          <ButtonLevel 
+            key={index} 
+            id={nivel.id}
+            name={nivel.name} 
+            parent_id={nivel.parent_id} 
+            functions={[()=>{},()=>functionA(nivel.name, nivel.id, "level")]}
+            levels={nivel.levels}
+          />
+        ))
+        :
+          null
+      }
+      {
+        dataFetchLevel?
+        dataFetchLevel.files.map((file:File, index:number)=>(
+          <ButtonLevel 
+            key={index} 
+            id={file.id}
+            name={file.name} 
+            parent_id={file.parent_id} 
+            functions={[()=>{},()=>functionA(file.name, file.id, "file")]}
+            levels={file.files}
+          />
+        ))
+        :
+          null
+      }
+    </>
+  );
+  //dataFetchLevel?return (<></>):return (<></>);
+  //(
+  //dataFetchLevel.data.map((nivel:Nivel, index:number) => {
+  //return(
+  //);
+  //}
+  //);
+};
+
 function  AddFolder() {
 
-  const {data: dataFetchLevel, error: errorFetchLevel, mutate: mutateFetchLevel} = useSWR(endpointsLevel.init, fetcher);
+  //const {data: dataFetchLevel, error: errorFetchLevel, mutate: mutateFetchLevel} = useSWR(endpointsLevel.init, fetcher);
 
   /**Funcion de Historial de Navegación*/
-  const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:null}]);
-  /**Funcion de Abrir Dialog*/
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:null, type:"level"}]);
+  /**Funcion de Abrir Dialog*/ const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isOpenFile, setIsOpenFile] = useState<boolean>(false);
   /**Funcion de Nuevo Nivel*/
   const [newLevel, setNewLevel] = useState<string>("");
 
+  const [idLevel, setIdLevel] = useState<{id:number|null, type:"level"|"file"}>({id:null, type:"level"});
+
   React.useEffect(() => {
-    if(enlaceHistory.length==1){
-      changeLevel(endpointsLevel.init,null);
-    }
-    else{
-      changeLevel(endpointsLevel.others, enlaceHistory[enlaceHistory.length-1].id);
-    }
+    setIdLevel({id:enlaceHistory[enlaceHistory.length-1].id, type:enlaceHistory[enlaceHistory.length-1].type});
+    console.log(enlaceHistory);
   }, [enlaceHistory]);
 
   const changeReturnLevel = (index:number) => {
     setEnlaceHistory(enlaceHistory.slice(0,index+1));
   }
-  const changeAddLevel= async(name: string, id: number|null)=> {
-    setEnlaceHistory([...enlaceHistory, {name:name,id:id}]);
-  }
-  const changeLevel= async(name: string, id: number|null)=> {
-    let fetchTemp:Response;
-    if(typeof id === 'number'){
-      fetchTemp = await fetcher(endpointsLevel.others, id) ;
-    }
-    else if(id === null){
-      fetchTemp = await fetcher(endpointsLevel.init) ;
-    }
-    else {
-      fetchTemp = await fetcher(endpointsLevel.init) ;
-    }
-    mutateFetchLevel(fetchTemp,false);
-  }
-
-  const Refresh = () => {
-    if(enlaceHistory.length==1){
-      changeLevel(endpointsLevel.init,null);
-    }
-    else{
-      changeLevel(endpointsLevel.others, enlaceHistory[enlaceHistory.length-1].id);
-    }
+  const changeAddLevel= async(name: string, id: number|null, type: "level"|"file")=> {
+    setEnlaceHistory([...enlaceHistory, {name:name,id:id, type:type}]);
   }
 
   const closeModal = () => {
     setIsOpen(false);
   }
+  const closeModalFile = () => {
+    setIsOpenFile(false);
+  }
   const openModal = () => {
     setIsOpen(true);
+  }
+  const openModalFile = () => {
+    setIsOpenFile(true);
   }
   const inputHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
     const inputLevel = event.target.value;
@@ -299,7 +460,7 @@ function  AddFolder() {
             <div className="flex flex-row items-center space-x-2">
               <button 
                 className="px-4 py-2 text-white bg-indigo-500 rounded-lg"
-                onClick={Refresh}
+                onClick={()=>{}}
               >
                 Refresh
               </button>
@@ -307,32 +468,106 @@ function  AddFolder() {
                 className="px-4 py-2 text-white bg-indigo-500 rounded-lg"
                 onClick={openModal}
               >
-                Añadir nuevo
+                Añadir Nivel
+              </button>
+              <button 
+                className="px-5 py-2 text-white bg-indigo-500 rounded-lg"
+                onClick={openModalFile}
+              >
+                Añadir File
               </button>
             </div>
           </div>
           <div className="flex flex-row flex-wrap items-start justify-start w-full h-auto p-8 border-2 rounded-lg ">
-            {
-              dataFetchLevel ?
-                (dataFetchLevel.data.map((nivel:Nivel, index:number) => 
-                <ButtonLevel 
-                  key={index} 
-                  id={nivel.id}
-                  name={nivel.name} 
-                  parent_id={nivel.parent_id} 
-                  functions={[()=>{},()=>changeAddLevel(nivel.name, nivel.id)]}
-                  levels={nivel.levels}
-                />
-                                   )
-                )
-                :
-                  console.log("levelTemp:")
-            }
-            <button >
-            </button>
+            <Levels id={idLevel.id} functionA={changeAddLevel} type={idLevel.type}/>
+            <>
+            </>
           </div>
         </div>
       </div>
+      <Transition appear show={isOpenFile} as={Fragment}>
+        <Dialog
+          as="div"
+          className="fixed inset-0 z-10 mx-auto overflow-y-auto"
+          onClose={closeModalFile}
+        >
+          <div className="min-h-screen px-4 text-center">
+            <Transition.Child
+              as={Fragment}
+              enter="ease-out duration-300"
+              enterFrom="opacity-0"
+              enterTo="opacity-100"
+              leave="ease-in duration-200"
+              leaveFrom="opacity-100"
+              leaveTo="opacity-0"
+            >
+              <Dialog.Overlay className="fixed inset-0" />
+            </Transition.Child>
+
+            {/* This element is to trick the browser into centering the modal contents. */}
+            <span
+              className="inline-block h-screen align-middle"
+              aria-hidden="true"
+            >
+              &#8203;
+            </span>
+            <Transition.Child
+              as={Fragment}
+              enter="ease-out duration-300"
+              enterFrom="opacity-0 scale-95"
+              enterTo="opacity-100 scale-100"
+              leave="ease-in duration-200"
+              leaveFrom="opacity-100 scale-100"
+              leaveTo="opacity-0 scale-95"
+            >
+              <div className="inline-block w-full max-w-2xl p-6 my-8 overflow-hidden text-left align-middle bg-white shadow-xl transition-all transform rounded-2xl">
+                <Dialog.Title
+                  as="h3"
+                  className="text-lg font-medium text-gray-900 leading-6"
+                >
+                  Añadir File
+                </Dialog.Title>
+                <div className="mt-2">
+                  <div className="flex items-center w-full ">
+                    <div className="w-2/6">
+                      <p className="w-full">Nombre</p>
+                    </div>
+                    <div className="w-4/6">
+                      <input 
+                        className="w-full px-4 py-2 placeholder-gray-400 border-2 border-gray-500 rounded-md" 
+                        type="text" 
+                        placeholder="" 
+                        onChange={(event)=>inputHandler(event)}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-row items-center justify-end mt-4 space-x-4">
+                  <button
+                    type="button"
+                    className="inline-flex justify-center px-8 py-2 text-sm font-medium text-blue-900 bg-blue-100 border border-transparent rounded-md hover:bg-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
+                    onClick={()=>{
+                      postLevel(newLevel, enlaceHistory[enlaceHistory.length-1].id);
+                      Refresh();
+                      closeModal();
+                    }}
+                  >
+                    Añadir
+                  </button>
+                  <button
+                    type="button"
+                    className="inline-flex justify-center px-8 py-2 text-sm font-medium text-red-900 bg-red-100 border border-transparent rounded-md hover:bg-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
+                    onClick={closeModalFile}
+                  >
+                    Cerrar
+                  </button>
+                </div>
+              </div>
+            </Transition.Child>
+          </div>
+        </Dialog>
+      </Transition>
       <Transition appear show={isOpen} as={Fragment}>
         <Dialog
           as="div"
@@ -397,7 +632,7 @@ function  AddFolder() {
                     className="inline-flex justify-center px-8 py-2 text-sm font-medium text-blue-900 bg-blue-100 border border-transparent rounded-md hover:bg-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
                     onClick={()=>{
                       postLevel(newLevel, enlaceHistory[enlaceHistory.length-1].id);
-                      Refresh();
+                      //Refresh();
                       closeModal();
                     }}
                   >
