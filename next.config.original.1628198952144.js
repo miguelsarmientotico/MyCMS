@@ -6,4 +6,7 @@ module.exports = {
     images: {
         domains: ['relengapiv1.relengcorp.com'],
     },
+    env: {
+        apiURL: 'https://relengapiv1.relengcorp.com/api',
+    }
 };

@@ -8,11 +8,13 @@ import { useRouter } from 'next/router';
 import { ChevronLeftIcon, PhoneIcon, LocationMarkerIcon, ChevronDownIcon, LightningBoltIcon } from '@heroicons/react/solid';
 import PDFViewer from "../../components/PDFViewer";
 import DocumentRow from "../../components/DocumentRow";
+import TopBanner from 'components/TopBanner';
+import Link from 'next/link';
+import Footer from 'components/Footer';
 
 
-const url = "https://relengapiv1.relengcorp.com/api";
 export const getStaticPaths = async () => {
-  const res = await axios.get(url + '/files');
+  const res = await axios.get(process.env.apiURL + '/files');
   const data = await res.data.data;
   const paths = data.map((files: any) => {
     if (files.documentType == 1 || files.documentType == 0) {
@@ -29,7 +31,7 @@ export const getStaticPaths = async () => {
 
 export const getStaticProps = async (context: any) => {
   const id = context.params.id;
-  const res = await axios.get(url + '/fileEspecific/' + id);
+  const res = await axios.get(process.env.apiURL + '/fileEspecific/' + id);
   const data = await res.data.data[0];
 
   if (!data) {
@@ -71,42 +73,14 @@ const DocumentView: React.FunctionComponent = ({ fileFolder }: any) => {
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
           {/* Header Menu */}
           <div className="flex items-center justify-between hidden h-20 bg-white shadow-2xl lg:flex">
-            <div className="flex justify-between w-1/2 mx-3 my-2 ml-8 ">
-              <div className="relative h-12 w-44">
-                <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
-              </div>
-              <div className="flex items-center justify-end mr-20 font-semibold tracking-tighter text-blue-900 space-x-12">
-                <div className="flex items-center justify-start">
-                  <p>
-                    EPC1
-                  </p>
-                  <ChevronDownIcon className="w-5 " />
-                </div>
-                <div className="flex items-center justify-start">
-                  <p>
-                    EPC2
-                  </p>
-                  <ChevronDownIcon className="w-5 h-5" />
-                </div>
-                <div className="flex items-center justify-start">
-                  <p>
-                    EPC2 SAID
-                  </p>
-                  <ChevronDownIcon className="w-5 h-5" />
-                </div>
-                <div className="flex items-center justify-start">
-                  <p>
-                    EPC2 RAR
-                  </p>
-                  <ChevronDownIcon className="w-5 h-5" />
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center justify-end mr-20 font-semibold tracking-tighter text-yellow-400 ">
-              <div className="flex items-center justify-start">
-                <p>
-                  Menu Principal
-                </p>
+            <TopBanner />
+            <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-yellow-400 ">
+              <div className="flex h-full items-center justify-start">
+                <Link href="/main">
+                  <button className="block h-full bg-none hover:bg-gray-500 hover:bg-opacity-25 px-6 font-semibold">
+                    Menu Principal
+                  </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -178,52 +152,7 @@ const DocumentView: React.FunctionComponent = ({ fileFolder }: any) => {
 
           }
           {/* Seccion Final */}
-          <div className="flex flex-col justify-center px-6 py-5 text-white bg-white shadow-2xl bg-colorbottom1 md:justify-between md:flex-row space-y-2">
-            <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1 md:space-x-10">
-              <div className="flex flex-col justify-center w-56 space-y-4">
-                <div className="relative w-56 mx-auto h-14">
-                  <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
-                </div>
-                <p className="w-56 text-xs text-justify">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-                </p>
-              </div>
-              <div className="flex flex-col justify-center px-2 ">
-                <div className="flex flex-row items-center justify-center md:justify-start">
-                  <p className="text-xs font-bold text-justify">Areas</p>
-                </div>
-                <div className="flex flex-row items-center justify-center md:justify-start">
-                  <p className="text-xs text-justify">EPC1</p>
-                </div>
-                <div className="flex flex-row items-center justify-center md:justify-start">
-                  <p className="text-xs text-justify">EPC1</p>
-                </div>
-                <div className="flex flex-row items-center justify-center md:justify-start">
-                  <p className="text-xs text-justify">EPC1</p>
-                </div>
-                <div className="flex flex-row items-center justify-center md:justify-start">
-                  <p className="text-xs text-justify">EPC1</p>
-                </div>
-              </div>
-              <div className="flex flex-col justify-center px-2 ">
-                <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Informacion</p>
-                <div className="flex flex-row items-center justify-center md:justify-start">
-                  <LocationMarkerIcon className="w-5 h-5 mx-3 " />
-                  <p className="text-xs text-justify">Av. Apoquindo 4001, Piso 18. Los Condes, Santiago, Chile </p>
-                </div>
-                <div className="flex flex-row items-center justify-center md:justify-start">
-                  <PhoneIcon className="w-5 h-5 mx-3 " />
-                  <p className="text-xs text-justify">(56-2) 2798 7000</p>
-                </div>
-              </div>
-            </div>
-            <div className="flex items-center justify-center sm:justify-end">
-              <div className="flex items-center">
-                <LightningBoltIcon className="h-5" />
-                <p className="text-sm font-semibold">Cerrar Sesion</p>
-              </div>
-            </div>
-          </div>
+          <Footer></Footer>
         </div>
       </main>
     </div>
