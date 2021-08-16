@@ -143,7 +143,10 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                       filesData.map((file: GeneralFile) => {
                         if (file.documentType == 1 || file.documentType == 0)
                           return (
-                            <Link href={'/document/' + file.id}>
+                            <Link href={{
+                              pathname: "/document",
+                              query: {id: file.id}
+                            }}>
                               <button
                                 key={file.id}
                                 className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">

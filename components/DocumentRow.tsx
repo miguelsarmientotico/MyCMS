@@ -3,24 +3,24 @@ import { useEffect, useState } from "react";
 import Image from 'next/image';
 import Link from 'next/link';
 
-const DocumentRow = ({ unitFileDataID, setModal, fileInfo } :any) => {
+const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
 
   const [myData, setMyData] = useState<any>([]);
   const [myFiles, setMyFiles] = useState<any>([]);
   const fetchData = () => {
     axios.get(process.env.apiURL + '/fileEspecific/' + unitFileDataID)
-    .then((res) => {
-      console.log(res.data.data[0])
-      setMyData(res.data.data[0]);
-      setMyFiles(res.data.data[0].files)
-    })
-    .catch((err) => {
-      console.log(err);
-    })
-    .finally(() => {
-      console.log(myData);
-      console.log(myFiles);
-    })
+      .then((res) => {
+        console.log(res.data.data[0])
+        setMyData(res.data.data[0]);
+        setMyFiles(res.data.data[0].files)
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+      .finally(() => {
+        console.log(myData);
+        console.log(myFiles);
+      })
   }
 
   useEffect(() => {
@@ -35,7 +35,7 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo } :any) => {
       <div className="flex-1 h-0 overflow-y-auto border border-gray-200 rounded-lg shadow-xl">
         <div className="flex flex-wrap justify-start flex-1 px-4 pt-4">
           {
-            myFiles.map((unitFile :any) => {
+            myFiles.map((unitFile: any) => {
               if (unitFile.documentType == 2) {
                 return (
                   <button className="transform hover:scale-110 duration-500"
@@ -69,10 +69,13 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo } :any) => {
         </div>
         <div className="flex flex-wrap px-4 pt-4 pb-4">
           {
-            myFiles.map((section :any) => {
+            myFiles.map((section: any) => {
               if (section.documentType == 1) {
                 return (
-                  <Link href={'/document/' + section.id}>
+                  <Link href={{
+                    pathname: "/document",
+                    query: { id: section.id }
+                  }}>
                     <button className="flex flex-col items-center justify-center h-auto transform hover:scale-110 duration-500 w-44">
                       <div className="relative w-32 h-32 mx-px my-4 ">
                         <Image src={section.icon_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-full bg-colorbottom1" />

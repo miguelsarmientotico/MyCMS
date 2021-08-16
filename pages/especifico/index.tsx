@@ -15,13 +15,13 @@ import Footer from 'components/Footer';
 const Especifico: React.FunctionComponent = () => {
 
   const Router = useRouter();
+  let reqId = Router.query.id
   const [filesData, setFilesData] = useState<any[]>([]);
   const [levelChild, setLevelChild] = useState<any[]>([]);
   const [generalImgLevel, setGeneralImgLevel] = useState<any[]>([]);
   const [levelName, setLevelName] = useState<any>();
   const [levelDesc, setLevelDesc] = useState<any>();
-  let reqId = Router.query.id
-
+  
   const reqData = async () => {
     const res = await axios.get(process.env.apiURL + "/levelEspecific/" + reqId);
     const levelData = await res.data;
@@ -139,7 +139,10 @@ const Especifico: React.FunctionComponent = () => {
                   filesData.map(
                     (elem: any) => {
                       return (
-                        <Link href={'/document/' + elem.id}>
+                        <Link href={{
+                          pathname: "/document",
+                          query: {id: elem.id}
+                        }}>
                           <button className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
                             <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                               {

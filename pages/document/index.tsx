@@ -3,61 +3,43 @@ import MainLayout from '../../layouts/mainLayout';
 import axios from 'axios';
 import Head from 'next/head';
 import Image from 'next/image';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/router';
-import { ChevronLeftIcon, PhoneIcon, LocationMarkerIcon, ChevronDownIcon, LightningBoltIcon } from '@heroicons/react/solid';
+import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PDFViewer from "../../components/PDFViewer";
 import DocumentRow from "../../components/DocumentRow";
 import TopBanner from 'components/TopBanner';
 import Link from 'next/link';
 import Footer from 'components/Footer';
+import { useEffect } from 'react';
 
+const DocumentView: React.FunctionComponent = () => {
+  const Router = useRouter();
+  let reqId = Router.query.id
+  const [openModal, setOpenModal] = useState(false);
+  const [myFile, setMyFile] = useState([]);
+  const [fileFolder, setFileFolder] = useState<any>([]);
+  const [folderName, setFolderName] = useState<any>([]);
 
-export const getStaticPaths = async () => {
-  const res = await axios.get(process.env.apiURL + '/files');
-  const data = await res.data.data;
-  const paths = data.map((files: any) => {
-    if (files.documentType == 1 || files.documentType == 0) {
-      return {
-        params: { id: files.id.toString() }
+  useEffect(() => {
+    const reqData = async () => {
+      const res = await axios.get(process.env.apiURL + '/fileEspecific/' + reqId);
+      const data = await res.data;
+      try {
+
+        setFileFolder(data.data[0].files);
+        setFolderName(data.data[0].name);
+      } catch (err) {
+        console.log(err);
       }
     }
-  })
-  return {
-    paths,
-    fallback: true
-  }
-}
+    reqData();
+  }, [reqId])
 
-export const getStaticProps = async (context: any) => {
-  const id = context.params.id;
-  const res = await axios.get(process.env.apiURL + '/fileEspecific/' + id);
-  const data = await res.data.data[0];
 
-  if (!data) {
-    return {
-      redirect: {
-        destination: '/main',
-        permanent: false,
-      },
-    }
-  }
-
-  return {
-    props: {
-      fileFolder: data,
-    }
-  }
-}
-const DocumentView: React.FunctionComponent = ({ fileFolder }: any) => {
-  if (!fileFolder)
-    return <h1>Redirigiendo...</h1>;
-  const Router = useRouter();
   const changePagePrevious = () => {
     Router.back();
   };
-  const [openModal, setOpenModal] = useState(false);
-  const [myFile, setMyFile] = useState([]);
 
   return (
     <div>
@@ -99,12 +81,12 @@ const DocumentView: React.FunctionComponent = ({ fileFolder }: any) => {
 
                 <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
                   <p className="px-3 text-base font-semibold text-green-500">Manual Interactivo</p>
-                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
+                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{folderName} </p>
                 </div>
                 <div className="flex-1 h-0 overflow-y-auto ">
                   <div className="flex flex-wrap justify-start flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
                     {
-                      fileFolder.files.map((file: any) => {
+                      fileFolder.map((file: any) => {
                         if (file.documentType == 2) {
                           return (
                             <button className="transform hover:scale-110 duration-500"
@@ -132,14 +114,13 @@ const DocumentView: React.FunctionComponent = ({ fileFolder }: any) => {
                             </button>
                           )
                         }
-
                       })
                     }
                   </div>
                 </div>
 
                 {
-                  fileFolder.files.map((section: any) => {
+                  fileFolder.map((section: any) => {
                     if (section.documentType == 1) {
                       return (
                         <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={setMyFile} />
