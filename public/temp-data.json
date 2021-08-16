@@ -1,511 +1,428 @@
 {
-  "generales": 
-  [
-    {
-      "nombre": "Detalles Generales",
-      "icon": "/icon-temp/det_gen.png",
-      "descripcion": "",
-      "route": "/detallesgenerales"
-    },
-    {
-      "nombre": "Seguridad General",
-      "icon": "/icon-temp/seg_gen.png",
-      "descripcion": "",
-      "route": "/seguridadgeneral"
-    },
-    {
-      "nombre": "Criterios y Visión",
-      "icon": "/icon-temp/crit_vis_gen.png",
-      "descripcion": "",
-      "route": "/criteriosyvision"
-    },
-    {
-      "nombre": "Fundamentos de Control de Procesos",
-      "icon": "/icon-temp/fund_control.png",
-      "descripcion": "",
-      "route": "/fundamentos"
-    },
-    {
-      "nombre": "Glosario de Terminos",
-      "icon": "/icon-temp/glo_term.png",
-      "descripcion": "",
-      "route": "/glosario"
-    },
-    {
-      "nombre": "Paseo Virtual",
-      "icon": "/icon-temp/pas_virtual.png",
-      "descripcion": "",
-      "route": "/paseovirtual"
-    }
-  ],
-  "areas": 
-  [
-    {
-      "nombre": "Concentradora",
-      "sigla": "EPC1",
-      "subarea": 
-      [
-        {
-          "nombre": "Transporte, Acopio y Recuperación de Mineral Grueso",
-          "img": "/img/login/fondo4.jpg",
-          "seccion": 
-          [
-            {
-              "nombre": "Seguridad",
-              "icon": "/icon-temp/seguridad.png",
-              "descripcion": "",
-              "href" : "#"
-            },
-            {
-              "nombre": "Fundamentos del Proceso",
-              "icon": "/icon-temp/fund_proc.png",
-              "descripcion": "",
-              "href" : "#"
-            },
-            {
-              "nombre": "Descripción del Proceso",
-              "icon": "/icon-temp/desc_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Procedimientos de Operación",
-              "icon": "/icon-temp/proc_ope.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Descripción de Equipos",
-              "icon": "/icon-temp/desc_equi.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Control de Procesos",
-              "icon": "/icon-temp/cont_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Procedimientos de Mantenimiento",
-              "icon": "/icon-temp/proc_mant.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Paseo Virtual",
-              "icon": "/icon-temp/pas_vir.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Interactivos PFD's",
-              "icon": "/icon-temp/inter_pfd.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Interactivos P&IDs",
-              "icon": "/icon-temp/inter_pids.png",
-              "descripcion": "",
-              "href": "https://manualincomlp.relengcorp.com/daes_nuevo/alarmas1-1.php"
-            },
-            {
-              "nombre": "Equipos Interactivos",
-              "icon": "/icon-temp/equi_inter.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Plantas Interactivas",
-              "icon": "/icon-temp/plant_inter.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Sistema de Evaluación",
-              "icon": "/icon-temp/sis_eval.png",
-              "descripcion": "",
-              "href": "#"
-            }
-          ]
+    "generales": [{
+            "nombre": "Detalles Generales",
+            "icon": "/icon-temp/det_gen.png",
+            "descripcion": "#",
+            "route": "/detallesgenerales"
         },
         {
-          "nombre": "Molienda",
-          "img": "/img/login/fondo1.jpg",
-          "seccion": 
-          [
-            {
-              "nombre": "Seguridad",
-              "icon": "/icon-temp/seguridad.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Fundamentos del Proceso",
-              "icon": "/icon-temp/fund_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Descripción del Proceso",
-              "icon": "/icon-temp/desc_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Procedimientos de Operación",
-              "icon": "/icon-temp/proc_ope.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Descripción de Equipos",
-              "icon": "/icon-temp/desc_equi.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Control de Procesos",
-              "icon": "/icon-temp/cont_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Procedimientos de Mantenimiento",
-              "icon": "/icon-temp/proc_mant.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Paseo Virtual",
-              "icon": "/icon-temp/pas_vir.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Interactivos PFD's",
-              "icon": "/icon-temp/inter_pfd.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Interactivos P&IDs",
-              "icon": "/icon-temp/inter_pids.png",
-              "descripcion": "",
-              "href": "https://manualincomlp.relengcorp.com/daes_nuevo/alarmas1-1.php"
-            },
-            {
-              "nombre": "Equipos Interactivos",
-              "icon": "/icon-temp/equi_inter.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Plantas Interactivas",
-              "icon": "/icon-temp/plant_inter.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Sistema de Evaluación",
-              "icon": "/icon-temp/sis_eval.png",
-              "descripcion": "",
-              "href": "#"
-            }
-          ]
+            "nombre": "Seguridad General",
+            "icon": "/icon-temp/seg_gen.png",
+            "descripcion": "#",
+            "route": "/seguridadgeneral"
         },
         {
-          "nombre": "Transferencia de Pebbles",
-          "img": "/img/login/fondo2.jpg",
-          "seccion": 
-          [
-            {
-              "nombre": "Seguridad",
-              "icon": "/icon-temp/seguridad.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Fundamentos del Proceso",
-              "icon": "/icon-temp/fund_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Descripción del Proceso",
-              "icon": "/icon-temp/desc_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Procedimientos de Operación",
-              "icon": "/icon-temp/proc_ope.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Descripción de Equipos",
-              "icon": "/icon-temp/desc_equi.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Control de Procesos",
-              "icon": "/icon-temp/cont_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Procedimientos de Mantenimiento",
-              "icon": "/icon-temp/proc_mant.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Paseo Virtual",
-              "icon": "/icon-temp/pas_vir.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Interactivos PFD's",
-              "icon": "/icon-temp/inter_pfd.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Interactivos P&IDs",
-              "icon": "/icon-temp/inter_pids.png",
-              "descripcion": "",
-              "href": "https://manualincomlp.relengcorp.com/daes_nuevo/alarmas1-1.php"
-            },
-            {
-              "nombre": "Equipos Interactivos",
-              "icon": "/icon-temp/equi_inter.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Plantas Interactivas",
-              "icon": "/icon-temp/plant_inter.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Sistema de Evaluación",
-              "icon": "/icon-temp/sis_eval.png",
-              "descripcion": "",
-              "href": "#"
-            }
-          ]
+            "nombre": "Criterios y Visión",
+            "icon": "/icon-temp/crit_vis_gen.png",
+            "descripcion": "#",
+            "route": "/criteriosyvision"
         },
         {
-          "nombre": "Flotación Colectiva",
-          "img": "/img/login/fondo3.jpg",
-          "seccion": 
-          [
-            {
-              "nombre": "Seguridad",
-              "icon": "/icon-temp/seguridad.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Fundamentos del Proceso",
-              "icon": "/icon-temp/fund_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Descripción del Proceso",
-              "icon": "/icon-temp/desc_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Procedimientos de Operación",
-              "icon": "/icon-temp/proc_ope.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Descripción de Equipos",
-              "icon": "/icon-temp/desc_equi.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Control de Procesos",
-              "icon": "/icon-temp/cont_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Procedimientos de Mantenimiento",
-              "icon": "/icon-temp/proc_mant.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Paseo Virtual",
-              "icon": "/icon-temp/pas_vir.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Interactivos PFD's",
-              "icon": "/icon-temp/inter_pfd.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Interactivos P&IDs",
-              "icon": "/icon-temp/inter_pids.png",
-              "descripcion": "",
-              "href": "https://manualincomlp.relengcorp.com/daes_nuevo/alarmas1-1.php"
-            },
-            {
-              "nombre": "Equipos Interactivos",
-              "icon": "/icon-temp/equi_inter.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Plantas Interactivas",
-              "icon": "/icon-temp/plant_inter.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Sistema de Evaluación",
-              "icon": "/icon-temp/sis_eval.png",
-              "descripcion": "",
-              "href": "#"
-            }
-          ]
+            "nombre": "Fundamentos de Control de Procesos",
+            "icon": "/icon-temp/fund_control.png",
+            "descripcion": "#",
+            "route": "/fundamentos"
         },
         {
-          "nombre": "Reactivos",
-          "img": "/img/login/fondo4.jpg",
-          "seccion": 
-          [
-            {
-              "nombre": "Seguridad",
-              "icon": "/icon-temp/seguridad.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Fundamentos del Proceso",
-              "icon": "/icon-temp/fund_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Descripción del Proceso",
-              "icon": "/icon-temp/desc_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Procedimientos de Operación",
-              "icon": "/icon-temp/proc_ope.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Descripción de Equipos",
-              "icon": "/icon-temp/desc_equi.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Control de Procesos",
-              "icon": "/icon-temp/cont_proc.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Procedimientos de Mantenimiento",
-              "icon": "/icon-temp/proc_mant.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Paseo Virtual",
-              "icon": "/icon-temp/pas_vir.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Interactivos PFD's",
-              "icon": "/icon-temp/inter_pfd.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Interactivos P&IDs",
-              "icon": "/icon-temp/inter_pids.png",
-              "descripcion": "",
-              "href": "https://manualincomlp.relengcorp.com/daes_nuevo/alarmas1-1.php"
-            },
-            {
-              "nombre": "Equipos Interactivos",
-              "icon": "/icon-temp/equi_inter.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Plantas Interactivas",
-              "icon": "/icon-temp/plant_inter.png",
-              "descripcion": "",
-              "href": "#"
-            },
-            {
-              "nombre": "Sistema de Evaluación",
-              "icon": "/icon-temp/sis_eval.png",
-              "descripcion": "",
-              "href": "#"
-            }
-          ]
+            "nombre": "Glosario de Terminos",
+            "icon": "/icon-temp/glo_term.png",
+            "descripcion": "#",
+            "route": "/glosario"
+        },
+        {
+            "nombre": "Paseo Virtual",
+            "icon": "/icon-temp/pas_virtual.png",
+            "descripcion": "#",
+            "route": "/paseovirtual"
         }
-      ],
-      "secciones": 
-      [
-        {
-          "nombre": "Seguridad General",
-          "icon": "/icon-temp/seg_gen.png",
-          "descripcion": ""
+    ],
+    "areas": [{
+            "nombre": "Concentradora",
+            "sigla": "EPC1",
+            "subarea": [{
+                    "nombre": "Transporte, Acopio y Recuperación de Mineral Grueso",
+                    "img": "/img/login/fondo4.jpg",
+                    "seccion": [{
+                            "nombre": "Seguridad",
+                            "icon": "/icon-temp/seguridad.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Fundamentos del Proceso",
+                            "icon": "/icon-temp/fund_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Descripción del Proceso",
+                            "icon": "/icon-temp/desc_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Procedimientos de Operación",
+                            "icon": "/icon-temp/proc_ope.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Descripción de Equipos",
+                            "icon": "/icon-temp/desc_equi.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Control de Procesos",
+                            "icon": "/icon-temp/cont_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Procedimientos de Mantenimiento",
+                            "icon": "/icon-temp/proc_mant.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Paseo Virtual",
+                            "icon": "/icon-temp/pas_vir.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Interactivos PFD's",
+                            "icon": "/icon-temp/inter_pfd.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Interactivos P&IDs",
+                            "icon": "/icon-temp/inter_pids.png",
+                            "descripcion": "https://manualincomlp.relengcorp.com/daes_nuevo/alarmas1-1.php"
+                        },
+                        {
+                            "nombre": "Equipos Interactivos",
+                            "icon": "/icon-temp/equi_inter.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Plantas Interactivas",
+                            "icon": "/icon-temp/plant_inter.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Sistema de Evaluación",
+                            "icon": "/icon-temp/sis_eval.png",
+                            "descripcion": "#"
+                        }
+                    ]
+                },
+                {
+                    "nombre": "Molienda",
+                    "img": "/img/login/fondo1.jpg",
+                    "seccion": [{
+                            "nombre": "Seguridad",
+                            "icon": "/icon-temp/seguridad.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Fundamentos del Proceso",
+                            "icon": "/icon-temp/fund_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Descripción del Proceso",
+                            "icon": "/icon-temp/desc_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Procedimientos de Operación",
+                            "icon": "/icon-temp/proc_ope.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Descripción de Equipos",
+                            "icon": "/icon-temp/desc_equi.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Control de Procesos",
+                            "icon": "/icon-temp/cont_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Procedimientos de Mantenimiento",
+                            "icon": "/icon-temp/proc_mant.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Paseo Virtual",
+                            "icon": "/icon-temp/pas_vir.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Interactivos PFD's",
+                            "icon": "/icon-temp/inter_pfd.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Interactivos P&IDs",
+                            "icon": "/icon-temp/inter_pids.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Equipos Interactivos",
+                            "icon": "/icon-temp/equi_inter.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Plantas Interactivas",
+                            "icon": "/icon-temp/plant_inter.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Sistema de Evaluación",
+                            "icon": "/icon-temp/sis_eval.png",
+                            "descripcion": "#"
+                        }
+                    ]
+                },
+                {
+                    "nombre": "Transferencia de Pebbles",
+                    "img": "/img/login/fondo2.jpg",
+                    "seccion": [{
+                            "nombre": "Seguridad",
+                            "icon": "/icon-temp/seguridad.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Fundamentos del Proceso",
+                            "icon": "/icon-temp/fund_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Descripción del Proceso",
+                            "icon": "/icon-temp/desc_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Procedimientos de Operación",
+                            "icon": "/icon-temp/proc_ope.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Descripción de Equipos",
+                            "icon": "/icon-temp/desc_equi.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Control de Procesos",
+                            "icon": "/icon-temp/cont_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Procedimientos de Mantenimiento",
+                            "icon": "/icon-temp/proc_mant.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Paseo Virtual",
+                            "icon": "/icon-temp/pas_vir.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Interactivos PFD's",
+                            "icon": "/icon-temp/inter_pfd.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Interactivos P&IDs",
+                            "icon": "/icon-temp/inter_pids.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Equipos Interactivos",
+                            "icon": "/icon-temp/equi_inter.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Plantas Interactivas",
+                            "icon": "/icon-temp/plant_inter.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Sistema de Evaluación",
+                            "icon": "/icon-temp/sis_eval.png",
+                            "descripcion": "#"
+                        }
+                    ]
+                },
+                {
+                    "nombre": "Flotación Colectiva",
+                    "img": "/img/login/fondo3.jpg",
+                    "seccion": [{
+                            "nombre": "Seguridad",
+                            "icon": "/icon-temp/seguridad.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Fundamentos del Proceso",
+                            "icon": "/icon-temp/fund_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Descripción del Proceso",
+                            "icon": "/icon-temp/desc_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Procedimientos de Operación",
+                            "icon": "/icon-temp/proc_ope.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Descripción de Equipos",
+                            "icon": "/icon-temp/desc_equi.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Control de Procesos",
+                            "icon": "/icon-temp/cont_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Procedimientos de Mantenimiento",
+                            "icon": "/icon-temp/proc_mant.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Paseo Virtual",
+                            "icon": "/icon-temp/pas_vir.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Interactivos PFD's",
+                            "icon": "/icon-temp/inter_pfd.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Interactivos P&IDs",
+                            "icon": "/icon-temp/inter_pids.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Equipos Interactivos",
+                            "icon": "/icon-temp/equi_inter.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Plantas Interactivas",
+                            "icon": "/icon-temp/plant_inter.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Sistema de Evaluación",
+                            "icon": "/icon-temp/sis_eval.png",
+                            "descripcion": "#"
+                        }
+                    ]
+                },
+                {
+                    "nombre": "Reactivos",
+                    "img": "/img/login/fondo4.jpg",
+                    "seccion": [{
+                            "nombre": "Seguridad",
+                            "icon": "/icon-temp/seguridad.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Fundamentos del Proceso",
+                            "icon": "/icon-temp/fund_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Descripción del Proceso",
+                            "icon": "/icon-temp/desc_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Procedimientos de Operación",
+                            "icon": "/icon-temp/proc_ope.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Descripción de Equipos",
+                            "icon": "/icon-temp/desc_equi.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Control de Procesos",
+                            "icon": "/icon-temp/cont_proc.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Procedimientos de Mantenimiento",
+                            "icon": "/icon-temp/proc_mant.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Paseo Virtual",
+                            "icon": "/icon-temp/pas_vir.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Interactivos PFD's",
+                            "icon": "/icon-temp/inter_pfd.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Interactivos P&IDs",
+                            "icon": "/icon-temp/inter_pids.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Equipos Interactivos",
+                            "icon": "/icon-temp/equi_inter.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Plantas Interactivas",
+                            "icon": "/icon-temp/plant_inter.png",
+                            "descripcion": "#"
+                        },
+                        {
+                            "nombre": "Sistema de Evaluación",
+                            "icon": "/icon-temp/sis_eval.png",
+                            "descripcion": "#"
+                        }
+                    ]
+                }
+            ],
+            "secciones": [{
+                    "nombre": "Seguridad General",
+                    "icon": "/icon-temp/seg_gen.png",
+                    "descripcion": "#"
+                },
+                {
+                    "nombre": "Criterios y Visión",
+                    "icon": "/icon-temp/crit_vis_gen.png",
+                    "descripcion": "#"
+                },
+                {
+                    "nombre": "Fundamentos de Control de Procesos",
+                    "icon": "/icon-temp/fund_control.png",
+                    "descripcion": "#"
+                },
+                {
+                    "nombre": "Glosario de Terminos",
+                    "icon": "/icon-temp/glo_term.png",
+                    "descripcion": "#"
+                }
+            ]
         },
         {
-          "nombre": "Criterios y Visión",
-          "icon": "/icon-temp/crit_vis_gen.png",
-          "descripcion": ""
+            "nombre": "RAR",
+            "sigla": "EPC1"
         },
         {
-          "nombre": "Fundamentos de Control de Procesos",
-          "icon": "/icon-temp/fund_control.png",
-          "descripcion": ""
+            "nombre": "SIAD",
+            "sigla": "EPC1"
         },
         {
-          "nombre": "Glosario de Terminos",
-          "icon": "/icon-temp/glo_term.png",
-          "descripcion": ""
+            "nombre": "Planta Desalinizadora",
+            "sigla": "EPC1"
         }
-      ]
-    },
-    {
-      "nombre": "RAR",
-      "sigla": "EPC1"
-    },
-    {
-      "nombre": "SIAD",
-      "sigla": "EPC1"
-    },
-    {
-      "nombre": "Planta Desalinizadora",
-      "sigla": "EPC1"
-    }
-  ]
+    ]
 }

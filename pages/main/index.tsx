@@ -52,24 +52,11 @@ const level = "6";
  * @levelChild Arreglo de información de los niveles hijos del Nivel GENERAL
  * @generalImgLevel Arreglo de las imagenes ligadas al nivel General
  */
-const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel } : any ) => {
+const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel }: any) => {
 
   const [numImage, setNumImage] = useState<number>(0);
 
   const Router = useRouter();
-  const changePagePrevious = () => {
-    Router.back();
-  };
-  const changePage = (ruta: string) => {
-    Router.push(ruta);
-  };
-  const changePageVideo = () => {
-    Router.push('/video');
-  };
-  const changePageGeneral = () => {
-    Router.push('/especifico');
-  };
-
 
   const changeImage = (move: number) => {
     setNumImage(move);
@@ -132,7 +119,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                       <Link href={{
                         pathname: '/especifico',
                         query: { id: level.id }
-                        }}>
+                      }}>
                         <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
                           <p>{level.name}</p>
                           <ChevronDownIcon className="w-5 h-5" />
@@ -156,7 +143,10 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                       filesData.map((file: GeneralFile) => {
                         if (file.documentType == 1 || file.documentType == 0)
                           return (
-                            <Link href={'/document/' + file.id}>
+                            <Link href={{
+                              pathname: "/document",
+                              query: {id: file.id}
+                            }}>
                               <button
                                 key={file.id}
                                 className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
@@ -179,7 +169,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                             </Link>
                           )
                       }
-                                   )
+                      )
                     }
                   </div>
                 </div>
@@ -282,16 +272,22 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
             </div>
           </div>
           <div className="flex items-center justify-between h-20 bg-white shadow-2xl lg:hidden">
-            <div className="flex items-center justify-end mr-20 font-semibold tracking-tighter text-blue-900 space-x-12">
+            <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-blue-900 space-x-12">
 
               {
                 levelChild.map((level: GeneralLevel) => {
                   return (
-                    <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10" onClick={changePageGeneral}>
-                      <p>{level.name}</p>
-                      <ChevronDownIcon className="w-5 h-5" />
-                    </div>
-
+                    <Link href={{
+                      pathname: '/especifico',
+                      query: { id: level.id }
+                    }}>
+                      <button className="h-full">
+                        <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
+                          <p>{level.name}</p>
+                          <ChevronDownIcon className="w-5 h-5" />
+                        </div>
+                      </button>
+                    </Link>
                   )
                 })
               }
@@ -309,7 +305,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
 
 //Consulta de información del nivel General
 export async function getServerSideProps() {
-  const res = await axios.get(url + "/levelEspecific/" + level);
+  const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level);
   const levelData = await res.data;
   const filesData = levelData.data[0].files;
   const levelChild = levelData.data[0].levels;
