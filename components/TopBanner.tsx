@@ -32,7 +32,7 @@ export const TopBanner = () => {
         <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
       </div>
       {
-        Router.route == "/document" ?
+        Router.route == "/document" ||  Router.route == "/video"?
           (
             <div className="flex h-full items-center justify-end mr-20 tracking-tighter text-blue-900">
               {
