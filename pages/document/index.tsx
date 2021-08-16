@@ -112,6 +112,33 @@ const DocumentView: React.FunctionComponent = () => {
                                 </div>
                               </div>
                             </button>
+                          );
+                        } else if (file.documentType == 3) {
+                          return (
+                            <button className="transform hover:scale-110 duration-500">
+                              <Link href={{
+                                pathname: "/video",
+                                query: { id: file.id }
+                              }}>
+                                <div className="grid grid-rows-3 mx-px my-4 shadow-2xl shadow-inner bg-colorbottom1 w-60 h-60">
+                                  <div className="relative row-span-2 flex items-center justify-center w-full h-full ">
+                                    <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" />
+                                  </div>
+                                  <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                                    <div className="flex items-center justify-center h-1/5 ">
+                                      <p className="text-base font-semibold text-center text-white">
+                                        {file.tag}
+                                      </p>
+                                    </div>
+                                    <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                                      <p className="items-center text-xs text-center text-white align-middle">
+                                        {file.tag}
+                                      </p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </Link>
+                            </button>
                           )
                         }
                       })
