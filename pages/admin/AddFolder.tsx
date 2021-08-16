@@ -1,13 +1,21 @@
 import React, {useState, Fragment} from 'react';
 import useSWR from 'swr';
-import {GetServerSideProps} from 'next';
-import Image from 'next/image';
 import {Dialog} from '@headlessui/react';
-import { Listbox, Transition } from '@headlessui/react'
-import { CheckIcon, SelectorIcon, BriefcaseIcon, DotsHorizontalIcon} from '@heroicons/react/solid'
-import { PuzzleIcon } from '@heroicons/react/outline'
-// layout for page
+import {Transition } from '@headlessui/react'
+import {BriefcaseIcon, DotsHorizontalIcon} from '@heroicons/react/solid'
 import adminLayout from '../../layouts/adminLayout';
+
+const endpointsLevel = {
+  init: 'https://relengapiv1.relengcorp.com/api/levels',
+  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
+  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
+};
+
+const endpointsFile = {
+  init: 'https://relengapiv1.relengcorp.com/api/files',
+  others: 'https://relengapiv1.relengcorp.com/api/fileEspecific/',
+  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
+};
 
 interface Nivel{
   id: number|null;
@@ -20,6 +28,14 @@ interface Nivel{
   ];
   levels: Nivel[];
 }
+
+interface Response{
+  status: string;
+  message: string;
+  files: File[];
+  data: Nivel[];
+}
+
 interface File{
   id: number;
   name: string;
@@ -33,27 +49,41 @@ interface File{
   level_id: number;
   status: boolean;
   files: [];
+  functions: [
+    ClickRight:()=>void, 
+    DoubleClickRight?:()=>void, 
+    ClickLeft?:()=>void
+  ];
 };
-interface ArrayNivel{
-  [index: number]:Nivel;
-}
-interface Image{
-  base64: string;
-  format: string;
-  url: string;
+
+interface EnlaceHistory{
   name: string;
-  level_id: string;
-  status: string;
+  id: string;
+  type: "level"|"file"
 };
-interface LevelProps{
-  name: string
+
+interface Response{
+  status: string;
+  message: string;
+  files: File[];
+  data: Nivel[];
+}
+interface Level{
+  response: Response|null;
+  functionA:(name:string, id:string, type:"level"|"file")=>void;
+}
+
+interface Enlace{
+  endpoint: string;
+  id: string;
+  type: "level"|"file";
 };
 
 let timer:NodeJS.Timeout;
-function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void):void ;
-function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void, DoubleClickRight?:()=>void):void ;
-function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void, DoubleClickRight?:()=>void, ClickLeft?:()=>void):void ;
-function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void, DoubleClickRight?:()=>void, ClickLeft?:()=>void):void {
+export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void):void ;
+export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void, DoubleClickRight?:()=>void):void ;
+export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void, DoubleClickRight?:()=>void, ClickLeft?:()=>void):void ;
+export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void, DoubleClickRight?:()=>void, ClickLeft?:()=>void):void {
   event.preventDefault();
   if(ClickLeft!==undefined){
     if(event.button===2){ 
@@ -77,41 +107,8 @@ function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>v
   }
 }
 
-const foo = () => {
-  console.log("un click");
-}
 
-const foo2 = () => {
-  console.log("dos click");
-}
-const fooi = () => {
-  console.log("un click der");
-}
-
-interface Props{
-  data: Nivel[],
-};
-
-const ButtonLevel:React.FC<Nivel> = ({name, parent_id, functions, levels}: Nivel) => {
-  return (
-    <button 
-      onClick={(event) => EventClick(event, ...functions)}
-      onContextMenu={(event) => EventClick(event, ...functions)} 
-      className="flex flex-col items-center justify-center w-48 h-48 mb-4 mr-4 bg-gray-100 rounded-lg ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group"
-    >
-      <div className="py-8 h-4/5">
-        <BriefcaseIcon className="h-full mx-auto text-yellow-500 " />
-      </div>
-      <div className="relative flex items-center justify-center w-full h-1/5">
-        <p className="text-lg font-medium text-center text-gray-600 ">
-          {name}
-        </p>
-        <DotsHorizontalIcon className="absolute invisible w-6 text-gray-500 group-hover:visible right-4" />
-      </div>
-    </button>
-  );
-};
-const ButtonFile:React.FC<Nivel> = ({name, parent_id, functions, levels}: Nivel) => {
+const ButtonLevel:React.FC<Nivel> = ({name, functions}: Nivel) => {
   return (
     <button 
       onClick={(event) => EventClick(event, ...functions)}
@@ -131,57 +128,26 @@ const ButtonFile:React.FC<Nivel> = ({name, parent_id, functions, levels}: Nivel)
   );
 };
 
-interface EnlaceHistory{
-  name: string;
-  id: number|null;
-  type: "level"|"file"
+const ButtonFile:React.FC<Nivel> = ({name, functions}: Nivel) => {
+  return (
+    <button 
+      onClick={(event) => EventClick(event, ...functions)}
+      onContextMenu={(event) => EventClick(event, ...functions)} 
+      className="flex flex-col items-center justify-center w-48 h-48 mb-4 mr-4 bg-gray-100 rounded-lg ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group"
+    >
+      <div className="py-8 h-4/5">
+        <BriefcaseIcon className="h-full mx-auto text-blue-500 " />
+      </div>
+      <div className="relative flex items-center justify-center w-full h-1/5">
+        <p className="text-lg font-medium text-center text-gray-600 ">
+          {name}
+        </p>
+        <DotsHorizontalIcon className="absolute invisible w-6 text-gray-500 group-hover:visible right-4" />
+      </div>
+    </button>
+  );
 };
 
-export const getServerSideProps: GetServerSideProps<{
-  data: Nivel[] | null
-}> = async({res})=> {
-  const settings = {
-    method: 'GET',
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-    },
-  };
-  try{
-    const levelsData = await fetch('https://relengapiv1.relengcorp.com/api/levels', settings);
-    const respuesta= await levelsData.json();
-    return {
-      props:{
-        data: respuesta.data,
-      },
-    };
-  }
-  catch(error){
-    return {
-      props:{
-        data: null,
-      },
-    };
-  }
-};
-
-const endpointsLevel = {
-  init: 'https://relengapiv1.relengcorp.com/api/levels',
-  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
-};
-const endpointsFile = {
-  init: 'https://relengapiv1.relengcorp.com/api/files',
-  others: 'https://relengapiv1.relengcorp.com/api/fileEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
-};
-
-interface Response{
-  status: string;
-  message: string;
-  files: File[];
-  data: Nivel[];
-}
 async function postLevel(name:string, parentId:number|null){
   const settings = {
     method: 'POST',
@@ -205,52 +171,8 @@ async function postLevel(name:string, parentId:number|null){
     console.log("error");
   }
 }
-//const fetcher = (url:string) => fetch(url).then((res)=> res.json());
-async function fetcher(url:string):Promise<Response>;
-async function fetcher(url:string, level?:number):Promise<Response>;
-async function fetcher(url:string, level?:number):Promise<Response>{
-  const settings = {
-    method: 'GET',
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-    },
-  };
-  if(level === undefined){
-    const levelsData = await fetch(url, settings);
-    const respuesta= await levelsData.json();
-    const files:File[] = [];
-    const response:Response = {
-      status: respuesta.status,
-      message: respuesta.message,
-      files: files,
-      data: respuesta.data,
-    };
-    return response;
-  }
-  else if(typeof level === 'number'){
-    const levelsData = await fetch(url+level, settings);
-    const respuesta= await levelsData.json();
-    const files:File[] = respuesta.data[0].files;
-    const levels:Nivel[] = respuesta.data[0].levels;
-    const response:Response = {
-      status: respuesta.status,
-      message: respuesta.message,
-      files: files,
-      data: levels,
-    }
-    return response;
-  }
-  else{
-    return {
-      status: "errorr",
-      message: "error",
-      files: [],
-      data: [],
-    };
-  }
-}
-async function fetcherFile(url:string, idFile:number):Promise<Response>{
+
+async function fetcher(url:string, idFile:string, type:"level"|"file"):Promise<Response>{
   const settings = {
     method: 'GET',
     headers: {
@@ -259,40 +181,7 @@ async function fetcherFile(url:string, idFile:number):Promise<Response>{
     },
   };
   try{
-    const levelsData = await fetch(url+idFile, settings);
-    const respuesta= await levelsData.json();
-    const files:File[] = respuesta.data[0].files;
-    const levels:Nivel[] = [];
-    const response:Response = {
-      status: respuesta.status,
-      message: respuesta.message,
-      files: files,
-      data: levels,
-    }
-    return response;
-  }
-  catch(error){
-    return {
-      status: "errorr",
-      message: "error",
-      files: [],
-      data: [],
-    };
-  }
-}
-async function fetcherLevel(url:string, idFile:number|null, type:"level"|"file"):Promise<Response>{
-  console.log("fetch");
-  const settings = {
-    method: 'GET',
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-    },
-  };
-  try{
-    if(typeof idFile === 'number'){
-      url = url + idFile;
-    }
+    url = url + idFile;
     const levelsData = await fetch(url, settings);
     const respuesta= await levelsData.json();
     let files:File[] = respuesta.data[0].files;
@@ -300,7 +189,7 @@ async function fetcherLevel(url:string, idFile:number|null, type:"level"|"file")
     if(type === "level"){
       levels = respuesta.data[0].levels
     }
-    if(idFile === null){
+    if(idFile === ""){
       levels = respuesta.data;
       files = [];
     }
@@ -323,40 +212,20 @@ async function fetcherLevel(url:string, idFile:number|null, type:"level"|"file")
   }
 }
 
-interface DataError{
-  data: Nivel[]|undefined;
-}
 
-interface Level{
-  id:number|null;
-  functionA:(name:string, id:number|null, type:"level"|"file")=>void;
-  type: "level"|"file";
-}
-
-const Levels:React.FC<Level> = ({id, functionA, type}:Level) => {
-  console.log("reacualizaciond ");
-  let endpoint:string = endpointsLevel.init;
-  if(typeof id === "number"){
-    endpoint = endpointsLevel.others;
-  }
-  const {data: dataFetchLevel, mutate:mutateFetchLevel} = useSWR<Response>(
-    endpoint,
-    url =>(fetcherLevel(url, id, type)),
-    {revalidateOnFocus: false}
-  );
-  mutateFetchLevel(fetcherLevel(endpoint,id,type),false);
-  if(!dataFetchLevel) return <p>Loading...</p>
+const Levels:React.FC<Level> = ({response, functionA}:Level) => {
+  if(!response) return <p>Loading...</p>
   return (
     <>
       {
-        dataFetchLevel?
-        dataFetchLevel.data.map((nivel:Nivel, index:number)=>(
+        response?
+        response.data.map((nivel:Nivel, index:number)=>(
           <ButtonLevel 
             key={index} 
             id={nivel.id}
             name={nivel.name} 
             parent_id={nivel.parent_id} 
-            functions={[()=>{},()=>functionA(nivel.name, nivel.id, "level")]}
+            functions={[()=>{},()=>functionA(nivel.name, ""+nivel.id, "level")]}
             levels={nivel.levels}
           />
         ))
@@ -364,14 +233,14 @@ const Levels:React.FC<Level> = ({id, functionA, type}:Level) => {
           null
       }
       {
-        dataFetchLevel?
-        dataFetchLevel.files.map((file:File, index:number)=>(
-          <ButtonLevel 
+        response?
+        response.files.map((file:File, index:number)=>(
+          <ButtonFile 
             key={index} 
             id={file.id}
-            name={file.name} 
+            name={file.name}
             parent_id={file.parent_id} 
-            functions={[()=>{},()=>functionA(file.name, file.id, "file")]}
+            functions={[()=>{},()=>functionA(file.name, ""+file.id, "file")]}
             levels={file.files}
           />
         ))
@@ -380,40 +249,84 @@ const Levels:React.FC<Level> = ({id, functionA, type}:Level) => {
       }
     </>
   );
-  //dataFetchLevel?return (<></>):return (<></>);
-  //(
-  //dataFetchLevel.data.map((nivel:Nivel, index:number) => {
-  //return(
-  //);
-  //}
-  //);
 };
 
-function  AddFolder() {
+function  AddFolder() { const [endpoint, setEndpoint] = useState(endpointsLevel.init);
+  const [id, setId] = useState("");
+  const [type, setType] = useState<"level"|"file">("level");
+  const [enlace, setEnlace] = useState<Enlace>({
+    endpoint: endpoint,
+    id: id,
+    type: type
+  });
 
-  //const {data: dataFetchLevel, error: errorFetchLevel, mutate: mutateFetchLevel} = useSWR(endpointsLevel.init, fetcher);
+  const { data, error, mutate, isValidating } = useSWR([enlace.endpoint, enlace.id, enlace.type], fetcher);
 
+  /**
+   * issues: concatenacion de data */
+  const issues:Response|null = data ? data : null; 
+  /**
+   * isEmpty: 
+   * si data existe y [0] existe y si su tamaño es 0 return true
+   */
+  const isEmpty = data?.data?.length === 0;
+  /**
+   * isRefreshing: 
+   * isValidating === true y data:existe y data.length === size
+   */
+  const isRefreshing = isValidating && (typeof data !== 'undefined');
+
+  
   /**Funcion de Historial de Navegación*/
-  const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:null, type:"level"}]);
+  const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:'', type:"level"}]);
   /**Funcion de Abrir Dialog*/ const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isOpenFile, setIsOpenFile] = useState<boolean>(false);
-  /**Funcion de Nuevo Nivel*/
-  const [newLevel, setNewLevel] = useState<string>("");
-
-  const [idLevel, setIdLevel] = useState<{id:number|null, type:"level"|"file"}>({id:null, type:"level"});
 
   React.useEffect(() => {
-    setIdLevel({id:enlaceHistory[enlaceHistory.length-1].id, type:enlaceHistory[enlaceHistory.length-1].type});
-    console.log(enlaceHistory);
   }, [enlaceHistory]);
 
   const changeReturnLevel = (index:number) => {
     setEnlaceHistory(enlaceHistory.slice(0,index+1));
+    let endpoint:string = endpointsLevel.init;
+    let id:string = enlaceHistory[index].id;
+    let type:"level"|"file" = enlaceHistory[index].type;
+    if(id === ''){
+      endpoint = endpointsLevel.init;
+    }
+    if(id !== ''){
+      if(type === "level"){
+        endpoint = endpointsLevel.others;
+      }
+      if(type === "file"){
+        endpoint = endpointsFile.others;
+      }
+    }
+    setEnlace({
+      endpoint: endpoint,
+      id: id,
+      type: type
+    });
   }
-  const changeAddLevel= async(name: string, id: number|null, type: "level"|"file")=> {
+  const changeAddLevel= async(name: string, id: string, type: "level"|"file")=> {
+    let endpoint:string = endpointsLevel.init;
     setEnlaceHistory([...enlaceHistory, {name:name,id:id, type:type}]);
+    if(id === ''){
+      endpoint = endpointsLevel.init;
+    }
+    if(id !== ''){
+      if(type === "level"){
+        endpoint = endpointsLevel.others;
+      }
+      if(type === "file"){
+        endpoint = endpointsFile.others;
+      }
+    }
+    setEnlace({
+      endpoint: endpoint,
+      id: id,
+      type: type
+    });
   }
-
   const closeModal = () => {
     setIsOpen(false);
   }
@@ -425,10 +338,6 @@ function  AddFolder() {
   }
   const openModalFile = () => {
     setIsOpenFile(true);
-  }
-  const inputHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const inputLevel = event.target.value;
-    setNewLevel(inputLevel);
   }
 
   return (
@@ -460,7 +369,7 @@ function  AddFolder() {
             <div className="flex flex-row items-center space-x-2">
               <button 
                 className="px-4 py-2 text-white bg-indigo-500 rounded-lg"
-                onClick={()=>{}}
+                onClick={()=>{mutate()}}
               >
                 Refresh
               </button>
@@ -479,9 +388,7 @@ function  AddFolder() {
             </div>
           </div>
           <div className="flex flex-row flex-wrap items-start justify-start w-full h-auto p-8 border-2 rounded-lg ">
-            <Levels id={idLevel.id} functionA={changeAddLevel} type={idLevel.type}/>
-            <>
-            </>
+            <Levels response={issues} functionA={changeAddLevel} /> 
           </div>
         </div>
       </div>
@@ -549,7 +456,7 @@ function  AddFolder() {
                     className="inline-flex justify-center px-8 py-2 text-sm font-medium text-blue-900 bg-blue-100 border border-transparent rounded-md hover:bg-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
                     onClick={()=>{
                       postLevel(newLevel, enlaceHistory[enlaceHistory.length-1].id);
-                      Refresh();
+                      //Refresh();
                       closeModal();
                     }}
                   >
@@ -632,7 +539,6 @@ function  AddFolder() {
                     className="inline-flex justify-center px-8 py-2 text-sm font-medium text-blue-900 bg-blue-100 border border-transparent rounded-md hover:bg-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
                     onClick={()=>{
                       postLevel(newLevel, enlaceHistory[enlaceHistory.length-1].id);
-                      //Refresh();
                       closeModal();
                     }}
                   >
