@@ -1,5 +1,6 @@
 import React, {useState, Fragment} from 'react';
 import useSWR from 'swr';
+import Image from 'next/image';
 import {Dialog} from '@headlessui/react';
 import {Transition } from '@headlessui/react'
 import {BriefcaseIcon, DotsHorizontalIcon} from '@heroicons/react/solid'
@@ -115,8 +116,10 @@ const ButtonLevel:React.FC<Nivel> = ({name, functions}: Nivel) => {
       onContextMenu={(event) => EventClick(event, ...functions)} 
       className="flex flex-col items-center justify-center w-48 h-48 mb-4 mr-4 bg-gray-100 rounded-lg ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group"
     >
-      <div className="py-8 h-4/5">
-        <BriefcaseIcon className="h-full mx-auto text-yellow-500 " />
+      <div className="w-full py-5 h-4/5">
+        <div className="relative w-full h-full ">
+          <Image src="/folder/fYellow.svg" alt="Folder logo" layout="fill" objectFit="contain" />
+        </div>
       </div>
       <div className="relative flex items-center justify-center w-full h-1/5">
         <p className="text-lg font-medium text-center text-gray-600 ">
@@ -135,8 +138,10 @@ const ButtonFile:React.FC<Nivel> = ({name, functions}: Nivel) => {
       onContextMenu={(event) => EventClick(event, ...functions)} 
       className="flex flex-col items-center justify-center w-48 h-48 mb-4 mr-4 bg-gray-100 rounded-lg ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group"
     >
-      <div className="py-8 h-4/5">
-        <BriefcaseIcon className="h-full mx-auto text-blue-500 " />
+      <div className="w-full py-5 h-4/5">
+        <div className="relative w-full h-full ">
+          <Image src="/folder/fOrange.svg" alt="Folder logo" layout="fill" objectFit="contain" />
+        </div>
       </div>
       <div className="relative flex items-center justify-center w-full h-1/5">
         <p className="text-lg font-medium text-center text-gray-600 ">
@@ -148,7 +153,7 @@ const ButtonFile:React.FC<Nivel> = ({name, functions}: Nivel) => {
   );
 };
 
-async function postLevel(name:string, parentId:number|null){
+async function postLevel(name:string, parentId:string){
   const settings = {
     method: 'POST',
     headers: {
@@ -158,7 +163,6 @@ async function postLevel(name:string, parentId:number|null){
     body: JSON.stringify({name:name, parent_id:parentId})
   };
   try{
-    console.log(parentId);
     const levelsData = await fetch(endpointsLevel.post, settings);
     const respuesta= await levelsData.json();
     return {
@@ -199,7 +203,6 @@ async function fetcher(url:string, idFile:string, type:"level"|"file"):Promise<R
       files: files,
       data: levels,
     }
-    console.log(response);
     return response;
   }
   catch(error){
@@ -259,6 +262,7 @@ function  AddFolder() { const [endpoint, setEndpoint] = useState(endpointsLevel.
     id: id,
     type: type
   });
+  const [newLevel, setNewLevel] = useState<string>("");
 
   const { data, error, mutate, isValidating } = useSWR([enlace.endpoint, enlace.id, enlace.type], fetcher);
 
@@ -338,6 +342,11 @@ function  AddFolder() { const [endpoint, setEndpoint] = useState(endpointsLevel.
   }
   const openModalFile = () => {
     setIsOpenFile(true);
+  }
+
+  const inputHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const inputLevel = event.target.value;
+    setNewLevel(inputLevel);
   }
 
   return (
@@ -444,7 +453,11 @@ function  AddFolder() { const [endpoint, setEndpoint] = useState(endpointsLevel.
                         className="w-full px-4 py-2 placeholder-gray-400 border-2 border-gray-500 rounded-md" 
                         type="text" 
                         placeholder="" 
-                        onChange={(event)=>inputHandler(event)}
+                        onChange={
+                        (event)=>{
+                          inputHandler(event)
+                        }
+                        }
                       />
                     </div>
                   </div>
@@ -456,8 +469,9 @@ function  AddFolder() { const [endpoint, setEndpoint] = useState(endpointsLevel.
                     className="inline-flex justify-center px-8 py-2 text-sm font-medium text-blue-900 bg-blue-100 border border-transparent rounded-md hover:bg-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
                     onClick={()=>{
                       postLevel(newLevel, enlaceHistory[enlaceHistory.length-1].id);
-                      //Refresh();
+                      mutate();
                       closeModal();
+                      mutate();
                     }}
                   >
                     Añadir
@@ -527,7 +541,10 @@ function  AddFolder() { const [endpoint, setEndpoint] = useState(endpointsLevel.
                         className="w-full px-4 py-2 placeholder-gray-400 border-2 border-gray-500 rounded-md" 
                         type="text" 
                         placeholder="" 
-                        onChange={(event)=>inputHandler(event)}
+                        onChange={
+                        (event)=>{
+                          inputHandler(event)
+                        }}
                       />
                     </div>
                   </div>
@@ -539,7 +556,9 @@ function  AddFolder() { const [endpoint, setEndpoint] = useState(endpointsLevel.
                     className="inline-flex justify-center px-8 py-2 text-sm font-medium text-blue-900 bg-blue-100 border border-transparent rounded-md hover:bg-blue-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
                     onClick={()=>{
                       postLevel(newLevel, enlaceHistory[enlaceHistory.length-1].id);
+                      mutate();
                       closeModal();
+                      mutate();
                     }}
                   >
                     Añadir

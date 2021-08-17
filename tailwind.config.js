@@ -30,6 +30,9 @@ module.exports = {
   variants: {
     extend: {
       zIndex: ['hover', 'active'],
+      ringWidth: ['hover', 'active'],
+      ringColor: ['hover', 'active'],
+      visibility: ['hover', 'focus', 'group-hover'],
     },
   },
   plugins: [],
