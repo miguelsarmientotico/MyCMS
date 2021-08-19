@@ -11,14 +11,19 @@ module.exports = {
             'colorcardactivate1': '#eb9806',
             'colorbottom1': '#0f6b82',
             'colorbottom2': '#b7e0de',
+            'coloroff': '#f4f4f5'
         }),
         textColor: theme => ({
             ...theme('colors'),
             'mainfontcolor': '#0f6b82'
         }),
+        borderColor: theme => ({
+            ...theme('colors'),
+            'bordermaincolor': '#0f6b82'
+        }),
         extend: {
             backgroundImage: theme => ({
-                'fondo-login': "url('../public/img/login/minaLogin.jpg')",
+                'fondo-login': "url('../public/banner/banner-3.jpg')",
                 'login-pattern': "linear-gradient(to top, rgba(67, 124, 144, 0.9), rgba(190, 227, 219, 0.7))",
                 'fondo-main': "url('../public/fondo.png')",
             }),

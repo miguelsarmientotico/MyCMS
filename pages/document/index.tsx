@@ -96,7 +96,12 @@ const DocumentView: React.FunctionComponent = () => {
                               }}>
                               <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
                                 <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                                  <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />
+                                  {
+                                    file.cover_url ?
+                                      (<Image src={file.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :
+                                      (<Image src="/img/document.png" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />)
+                                  }
+
                                 </div>
                                 <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                                   <div className="flex items-center justify-center h-1/5 ">
@@ -122,7 +127,11 @@ const DocumentView: React.FunctionComponent = () => {
                               }}>
                                 <div className="grid grid-rows-3 mx-px my-4 shadow-2xl shadow-inner bg-colorbottom1 w-60 h-60">
                                   <div className="relative row-span-2 flex items-center justify-center w-full h-full ">
-                                    <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" />
+                                    {
+                                      file.cover_url ?
+                                        (<Image src={file.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :
+                                        (<Image src="/img/video.png" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />)
+                                    }
                                   </div>
                                   <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                                     <div className="flex items-center justify-center h-1/5 ">

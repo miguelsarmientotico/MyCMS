@@ -62,6 +62,37 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
                     </div>
                   </button>
                 )
+              }else if (unitFile.documentType == 3) {
+                return (
+                  <button className="transform hover:scale-110 duration-500">
+                    <Link href={{
+                      pathname: "/video",
+                      query: { id: unitFile.id }
+                    }}>
+                      <div className="grid grid-rows-3 mx-px my-4 shadow-2xl shadow-inner bg-colorbottom1 w-60 h-60">
+                        <div className="relative row-span-2 flex items-center justify-center w-full h-full ">
+                          {
+                            unitFile.cover_url ?
+                              (<Image src={unitFile.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :
+                              (<Image src="/img/video.png" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />)
+                          }
+                        </div>
+                        <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                          <div className="flex items-center justify-center h-1/5 ">
+                            <p className="text-base font-semibold text-center text-white">
+                              {unitFile.tag}
+                            </p>
+                          </div>
+                          <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                            <p className="items-center text-xs text-center text-white align-middle">
+                              {unitFile.tag}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  </button>
+                )
               }
 
             })
@@ -96,7 +127,6 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
                   </Link>
                 )
               }
-
             })
           }
         </div>
