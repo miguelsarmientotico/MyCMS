@@ -52,11 +52,22 @@ const level = "6";
  * @levelChild Arreglo de información de los niveles hijos del Nivel GENERAL
  * @generalImgLevel Arreglo de las imagenes ligadas al nivel General
  */
-const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel }: any) => {
+const Main: React.FunctionComponent = () => {
+  const [filesData, setFilesData] = useState([]);
+  const [levelChild, setLevelChild] = useState([]);
+  const [generalImgLevel, setGeneralImgLevel] = useState([]);
 
+  useEffect(() => {
+    const fetchData = async () => {
+      const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level);
+      const levelData = await res.data;
+      setFilesData(levelData.data[0].files);
+      setLevelChild(levelData.data[0].levels);
+      setGeneralImgLevel(levelData.data[0].images);
+    }
+    fetchData();
+  })
   const [numImage, setNumImage] = useState<number>(0);
-
-  const Router = useRouter();
 
   const changeImage = (move: number) => {
     setNumImage(move);
@@ -87,7 +98,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
       </Head>
       <main> <div className="static">
         {
-          generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
+          generalImgLevel.length>0 && generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
             if (index == numImage) {
               return (
                 <div className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
@@ -145,7 +156,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
                           return (
                             <Link href={{
                               pathname: "/document",
-                              query: {id: file.id}
+                              query: { id: file.id }
                             }}>
                               <button
                                 key={file.id}
@@ -305,16 +316,7 @@ const Main: React.FunctionComponent = ({ filesData, levelChild, generalImgLevel 
 
 //Consulta de información del nivel General
 export async function getServerSideProps() {
-  const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level);
-  const levelData = await res.data;
-  const filesData = levelData.data[0].files;
-  const levelChild = levelData.data[0].levels;
-  const generalImgLevel = levelData.data[0].images;
-  return {
-    props: {
-      filesData, levelChild, generalImgLevel
-    }
-  }
+
 }
 
 export default Main;
