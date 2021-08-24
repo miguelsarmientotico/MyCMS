@@ -1,6 +1,7 @@
 import React, {ReactNode} from 'react';
 import '../styles/globals.css'
 import PageWithLayoutType  from '../types/pageWithLayout';
+import {Provider} from "next-auth/client"
 
 interface AppLayoutProps{
   Component: PageWithLayoutType,
@@ -12,7 +13,11 @@ const MyApp:React.FunctionComponent<AppLayoutProps> = ({ Component, pageProps, c
 
   const Layout = Component.layout || children;
 
-  return <Layout><Component {...pageProps} /></Layout>
+  return (
+    <Provider session={pageProps.session}>
+      <Layout><Component {...pageProps} /></Layout>
+    </Provider>
+  )
   
 }
 

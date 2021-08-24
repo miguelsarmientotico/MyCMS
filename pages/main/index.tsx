@@ -1,12 +1,13 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
-import { useRouter } from 'next/router';
 import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon } from '@heroicons/react/solid';
 import axios from 'axios';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useSession } from "next-auth/client"
 
 
 interface GeneralFile {
@@ -53,20 +54,12 @@ const level = "6";
  * @generalImgLevel Arreglo de las imagenes ligadas al nivel General
  */
 const Main: React.FunctionComponent = () => {
+  const Router = useRouter();
+  const [session, loading] = useSession();
   const [filesData, setFilesData] = useState([]);
   const [levelChild, setLevelChild] = useState([]);
   const [generalImgLevel, setGeneralImgLevel] = useState([]);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level);
-      const levelData = await res.data;
-      setFilesData(levelData.data[0].files);
-      setLevelChild(levelData.data[0].levels);
-      setGeneralImgLevel(levelData.data[0].images);
-    }
-    fetchData();
-  })
   const [numImage, setNumImage] = useState<number>(0);
 
   const changeImage = (move: number) => {
@@ -89,6 +82,29 @@ const Main: React.FunctionComponent = () => {
     }
   }
 
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level);
+        const levelData = await res.data;
+        setFilesData(levelData.data[0].files);
+        setLevelChild(levelData.data[0].levels);
+        setGeneralImgLevel(levelData.data[0].images);
+      } catch (err) {
+        console.log(err);
+      }
+    }
+    if(!session && !loading){
+      Router.push('/login');
+    }
+    if(session){
+      fetchData();
+    }
+    console.log(session);
+    
+  }, [session, loading])
+
   return (
     <div>
       <Head>
@@ -98,7 +114,7 @@ const Main: React.FunctionComponent = () => {
       </Head>
       <main> <div className="static">
         {
-          generalImgLevel.length>0 && generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
+          generalImgLevel.length > 0 && generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
             if (index == numImage) {
               return (
                 <div className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
@@ -189,8 +205,8 @@ const Main: React.FunctionComponent = () => {
             {/* Seccion Final */}
             <div className="flex flex-col px-6 py-5 text-white shadow-2xl md:justify-center bg-colorbottom1 md:justify-between md:flex-row space-y-2">
               {/*
-                  <div className="flex flex-col w-auto bg-red-300 justify-items-center md:justify-start md:flex-row space-x-14 space-y-2">
-                */}
+                    <div className="flex flex-col w-auto bg-red-300 justify-items-center md:justify-start md:flex-row space-x-14 space-y-2">
+                  */}
               <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1">
                 <div className="relative w-56 mx-auto h-14">
                   <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
@@ -207,18 +223,18 @@ const Main: React.FunctionComponent = () => {
                   </div>
                 </div>
                 {/* 
-                    <div className="flex flex-col flex-1 w-full ml-0 bg-green-300 justify- md:w-52">
-                    <p className="text-xs font-semibold text-center text-white md:text-left">Informacion</p>
-                    <div className="flex flex-row w-full">
-                    <LocationMarkerIcon className="w-8 h-full m-1 mt-0"/>
-                    <p className="text-xs text-justify">Av. Apoquindo 4001, Piso 18. Los Condes, Santiago, Chile </p>
-                    </div>
-                    <div className="flex flex-row ">
-                    <PhoneIcon className="w-4 h-full m-1 mt-0 "/>
-                    <p className="text-xs ">(56-2) 2798 7000</p>
-                    </div>
-                    </div>
-                  */}
+                      <div className="flex flex-col flex-1 w-full ml-0 bg-green-300 justify- md:w-52">
+                      <p className="text-xs font-semibold text-center text-white md:text-left">Informacion</p>
+                      <div className="flex flex-row w-full">
+                      <LocationMarkerIcon className="w-8 h-full m-1 mt-0"/>
+                      <p className="text-xs text-justify">Av. Apoquindo 4001, Piso 18. Los Condes, Santiago, Chile </p>
+                      </div>
+                      <div className="flex flex-row ">
+                      <PhoneIcon className="w-4 h-full m-1 mt-0 "/>
+                      <p className="text-xs ">(56-2) 2798 7000</p>
+                      </div>
+                      </div>
+                    */}
               </div>
               <div className="flex items-center justify-center sm:justify-end">
                 <div className="flex items-center">
@@ -309,15 +325,13 @@ const Main: React.FunctionComponent = () => {
       </main>
     </div>
   )
+
+
+
+
 }
 
 (Main as PageWithLayoutType).layout = MainLayout;
-
-
-//Consulta de información del nivel General
-export async function getServerSideProps() {
-
-}
 
 export default Main;
 
