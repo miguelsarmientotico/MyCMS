@@ -8,6 +8,8 @@ import PageWithLayoutType from '../../types/pageWithLayout';
 
 import MainLayout from '../../layouts/mainLayout';
 
+import {SaveToken} from '../../services/auth-header';
+
 type State = {
   text: string,
 };
@@ -52,15 +54,21 @@ const Login:React.FunctionComponent = () => {
       body: JSON.stringify({email: username, password: password}),
     };
     try{
-      const login = await fetch('http://relengapiv1.relengcorp.com/api/login', settings);
+      const login = await fetch('https://relengapiv1.relengcorp.com/api/login', settings);
       const respuesta = await login.json();
-      const rtoken = respuesta.accessToken;
-      if(!rtoken)
+      const rtoken = respuesta.token;
+      console.log(username);
+      console.log(password);
+      console.log(respuesta);
+      if(!rtoken){
         throw new Error("desarrollo de la aplicacion");
-      router.push("/main");
+      }
+      const tokenManager= new SaveToken();
+      tokenManager.token = respuesta;
+      //router.push("/main");
     }
     catch (e){
-      router.push("/main");
+      //router.push("/main");
       setLoading(false);
     }
   };

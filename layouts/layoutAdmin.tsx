@@ -1,7 +1,12 @@
+import React, {useState, Fragment} from 'react';
+import useSWR from 'swr';
+import {Dialog} from '@headlessui/react';
+import {BriefcaseIcon, DotsHorizontalIcon} from '@heroicons/react/solid'
 import Link from 'next/link';
 import Head from 'next/head';
 import Image from 'next/image';
-import { Fragment } from 'react';
+import {SaveToken} from './../services/auth-header';
+import type {UserToken} from './../services/auth-header';
 import { Popover, Transition } from '@headlessui/react';
 import {
   BookmarkAltIcon,
@@ -34,243 +39,375 @@ import {
   HeartIcon,
 } from '@heroicons/react/solid';
 
-const options = [
-  {
-    name: 'Niveles',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    route: "#",
-    href: '#',
-    icon: null,
-  },
-  {
-    name: 'Añadir Nivel',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    route: "/admin/AddNivel",
-    href: '#',
-    icon: ChartBarIcon,
-  },
-  {
-    name: 'Ver Niveles',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    route: "/",
-    href: '#',
-    icon: ChartBarIcon,
-  },
-  {
-    name: 'Documentos',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    route: "/",
-    href: '#',
-    icon: null,
-  },
-  {
-    name: 'Subir Bloque',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    route: "/",
-    href: '#',
-    icon: ChartBarIcon,
-  },
-  {
-    name: 'Subir individual',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    route: "/",
-    href: '#',
-    icon: ChartBarIcon,
-  },
-  {
-    name: 'Interactivos',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    route: "/",
-    href: '#',
-    icon: null,
-  },
-  {
-    name: 'Ver Interactivos',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    route: "/",
-    href: '#',
-    icon: ChartBarIcon,
-  },
-  {
-    name: 'Añadir nuevo',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    route: "/",
-    href: '#',
-    icon: ChartBarIcon,
-  },
-  {
-    name: 'Añadir Bloque',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    route: "/",
-    href: '#',
-    icon: ChartBarIcon,
-  },
-  {
-    name: 'Videos',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    route: "/",
-    href: '#',
-    icon: null,
-  },
-  {
-    name: 'Ver Videos',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    route: "/",
-    href: '#',
-    icon: ChartBarIcon,
-  },
-  {
-    name: 'Añadir nuevo',
-    description: 'Speak directly to your customers in a more meaningful way.',
-    route: "/",
-    href: '#',
-    icon: CursorClickIcon,
-  },
-  {
-    name: 'Añadir bloque',
-    description: 'Speak directly to your customers in a more meaningful way.',
-    route: "/",
-    href: '#',
-    icon: CursorClickIcon,
-  },
-  {
-    name: 'Paseos Virtuales',
-    description: 'Speak directly to your customers in a more meaningful way.',
-    route: "/",
-    href: '#',
-    icon: null,
-  },
-  {
-    name: 'Ver Paseos Virtuales',
-    description: 'Speak directly to your customers in a more meaningful way.',
-    route: "/",
-    href: '#',
-    icon: CursorClickIcon,
-  },
-  {
-    name: 'Añadir nuevo',
-    description: 'Speak directly to your customers in a more meaningful way.',
-    route: "/",
-    href: '#',
-    icon: CursorClickIcon,
-  },
-  {
-    name: 'Añadir bloque',
-    description: 'Speak directly to your customers in a more meaningful way.',
-    route: "/",
-    href: '#',
-    icon: CursorClickIcon,
-  },
-  {
-    name: 'Evaluaciones',
-    description: 'Speak directly to your customers in a more meaningful way.',
-    route: "/",
-    href: '#',
-    icon: null,
-  },
-  {
-    name: 'Preguntas',
-    description: 'Speak directly to your customers in a more meaningful way.',
-    route: "/admin/Preguntas",
-    href: '#',
-    icon: CursorClickIcon,
-  },
-  { name: 'Examenes', 
-    description: "Your customers' data will be safe and secure.", 
-    route: "/admin/Examenes",
-    href: '#', 
-    icon: ShieldCheckIcon },
-    {
-      name: 'Resultados',
-      description: "Connect with third-party tools that you're already using.",
-      route: "/",
-      href: '#',
-      icon: ViewGridIcon,
-    },
-    {
-      name: 'Capsulas',
-      description: 'Build strategic funnels that will drive your customers to convert',
-      route: "/",
-      href: '#',
-      icon: RefreshIcon,
-    },
-    {
-      name: 'Usuarios',
-      description: 'Procesos de Evaluacion',
-      route: "/",
-      href: '#',
-      icon: RefreshIcon,
-    },
-]
-const solutions = [
-  {
-    name: 'Mi Perfil',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    href: '#',
-    icon: ChartBarIcon,
-  },
-  {
-    name: 'Historial',
-    description: 'Get a better understanding of where your traffic is coming from.',
-    href: '#',
-    icon: ChartBarIcon,
-  },
-  {
-    name: 'Configuracion',
-    description: 'Speak directly to your customers in a more meaningful way.',
-    href: '#',
-    icon: CursorClickIcon,
-  },
-  { name: 'Seguridad', description: "Your customers' data will be safe and secure.", href: '#', icon: ShieldCheckIcon },
-  {
-    name: 'Integracion',
-    description: "Connect with third-party tools that you're already using.",
-    href: '#',
-    icon: ViewGridIcon,
-  },
-  {
-    name: 'Automatizacion',
-    description: 'Build strategic funnels that will drive your customers to convert',
-    href: '#',
-    icon: RefreshIcon,
-  },
-]
-const callsToAction = [
-  { name: 'Watch Demo', href: '#', icon: PlayIcon },
-  { name: 'Contact Sales', href: '#', icon: PhoneIcon },
-]
-const resources = [
-  {
-    name: 'Help Center',
-    description: 'Get all of your questions answered in our forums or contact support.',
-    href: '#',
-    icon: SupportIcon,
-  },
-  {
-    name: 'Guides',
-    description: 'Learn how to maximize our platform to get the most out of it.',
-    href: '#',
-    icon: BookmarkAltIcon,
-  },
-  {
-    name: 'Events',
-    description: 'See what meet-ups and other events we might be planning near you.',
-    href: '#',
-    icon: CalendarIcon,
-  },
-  { name: 'Security', description: 'Understand how we take your privacy seriously.', href: '#', icon: ShieldCheckIcon },
-]
-const recentPosts = [
-  { id: 1, name: 'Boost your conversion rate', href: '#' },
-  { id: 2, name: 'How to use search engine optimization to drive traffic to your site', href: '#' },
-  { id: 3, name: 'Improve your customer experience', href: '#' },
-]
+const endpointsLevel = {
+  init: 'https://relengapiv1.relengcorp.com/api/levels',
+  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
+  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
+};
+
+const endpointsFile = {
+  init: 'https://relengapiv1.relengcorp.com/api/files',
+  others: 'https://relengapiv1.relengcorp.com/api/fileEspecific/',
+  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
+};
 
 interface LayoutProps{
   children: React.ReactNode
 }
 
+interface ImageLevel{
+  base64: string;
+  format: string;
+  url: string;
+  name: string;
+  level_id: string;
+  status: string;
+}
+
+interface Nivel{
+  id: number|null;
+  name: string;
+  parent_id : number | null;
+  functions: [
+    ClickRight:()=>void, 
+    DoubleClickRight?:()=>void, 
+    ClickLeft?:()=>void
+  ];
+  levels: Nivel[];
+}
+
+interface Response{
+  status: string;
+  message: string;
+  files: File[];
+  data: Nivel[];
+}
+
+interface File{
+  id: number;
+  name: string;
+  description: null;
+  tag: null;
+  icon_url: string;
+  cover_url: null;
+  documentType: number;
+  file_url: null;
+  parent_id: null;
+  level_id: number;
+  status: boolean;
+  files: [];
+  functions: [
+    ClickRight:()=>void, 
+    DoubleClickRight?:()=>void, 
+    ClickLeft?:()=>void
+  ];
+};
+
+interface EnlaceHistory{
+  name: string;
+  id: string;
+  type: "level"|"file"
+};
+
+interface Response{
+  status: string;
+  message: string;
+  files: File[];
+  data: Nivel[];
+}
+interface Level{
+  response: Response|null;
+  functionA:(name:string, id:string, type:"level"|"file")=>void;
+}
+
+interface Enlace{
+  endpoint: string;
+  id: string;
+  type: "level"|"file";
+};
+
+
+let timer:NodeJS.Timeout;
+export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void):void ;
+export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void, DoubleClickRight?:()=>void):void ;
+export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void, DoubleClickRight?:()=>void, ClickLeft?:()=>void):void ;
+export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void, DoubleClickRight?:()=>void, ClickLeft?:()=>void):void {
+  event.preventDefault();
+  if(ClickLeft!==undefined){
+    if(event.button===2){ 
+      ClickLeft();
+    }
+  }
+  if(DoubleClickRight!==undefined){
+    clearTimeout(timer);
+    if(event.detail===1){
+      timer = setTimeout(ClickRight, 100);
+    }
+    else if(event.detail===2){
+      DoubleClickRight();
+    }
+  }
+  else{
+    if(event.button===0){
+      ClickRight();
+    }
+  }
+}
+
+
+const ButtonLevel:React.FC<Nivel> = ({name, functions}: Nivel) => {
+  return (
+    <button 
+      onClick={(event) => EventClick(event, ...functions)}
+      onContextMenu={(event) => EventClick(event, ...functions)} 
+      className="flex flex-col items-center justify-center w-48 h-48 mt-6 ml-6 bg-gray-100 rounded-xl ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group"
+    >
+      <div className="w-full py-5 h-4/5">
+        <div className="relative w-full h-full ">
+          <Image src="/folder/fYellow.svg" alt="Folder logo" layout="fill" objectFit="contain" />
+        </div>
+      </div>
+      <div className="relative flex items-center justify-center w-full h-1/5">
+        <p className="text-lg font-medium text-center text-gray-600 ">
+          {name}
+        </p>
+        <DotsHorizontalIcon className="absolute invisible w-6 text-gray-500 group-hover:visible right-4" />
+      </div>
+    </button>
+  );
+};
+
+const ButtonFile:React.FC<Nivel> = ({name, functions}: Nivel) => {
+  return (
+    <button 
+      onClick={(event) => EventClick(event, ...functions)}
+      onContextMenu={(event) => EventClick(event, ...functions)} 
+      className="flex flex-col items-center justify-center w-48 h-48 mt-6 ml-6 bg-gray-100 rounded-xl ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group"
+    >
+      <div className="w-full py-5 h-4/5">
+        <div className="relative w-full h-full ">
+          <Image src="/folder/fOrange.svg" alt="Folder logo" layout="fill" objectFit="contain" />
+        </div>
+      </div>
+      <div className="relative flex items-center justify-center w-full h-1/5">
+        <p className="text-lg font-medium text-center text-gray-600 ">
+          {name}
+        </p>
+        <DotsHorizontalIcon className="absolute invisible w-6 text-gray-500 group-hover:visible right-4" />
+      </div>
+    </button>
+  );
+};
+
+async function postLevel(name:string, parentId:string){
+  const settings = {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({name:name, parent_id:parentId})
+  };
+  try{
+    const levelsData = await fetch(endpointsLevel.post, settings);
+    const respuesta= await levelsData.json();
+    return {
+      props:{
+        data: respuesta.data,
+      },
+    };
+  }
+  catch(error){
+    console.log("error");
+  }
+}
+
+async function fetcher(url:string, idFile:string, type:"level"|"file", token:UserToken):Promise<Response>{
+  console.log("imprime token");
+  console.log(token);
+  const settings = {
+    method: "GET",
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: "Bearer "+token.token,
+    },
+  };
+  console.log("imprime settings");
+  console.log(settings);
+  try{
+    url = url + idFile;
+    const levelsData = await fetch(url, settings);
+    console.log(levelsData);
+    const respuesta= await levelsData.json();
+    let files:File[] = respuesta.data[0].files;
+    let levels:Nivel[] = [];
+    if(type === "level"){
+      levels = respuesta.data[0].levels
+    }
+    if(idFile === ""){
+      levels = respuesta.data;
+      files = [];
+    }
+    const response:Response = {
+      status: respuesta.status,
+      message: respuesta.message,
+      files: files,
+      data: levels,
+    }
+    return response;
+  }
+  catch(error){
+    console.log(error);
+    return {
+      status: "errorr",
+      message: "error",
+      files: [],
+      data: [],
+    };
+  }
+}
+
+
+const Levels:React.FC<Level> = ({response, functionA}:Level) => {
+  if(!response) return <p>Loading...</p>
+  return (
+    <>
+      {
+        response?
+        response.data.map((nivel:Nivel, index:number)=>(
+          <ButtonLevel 
+            key={index} 
+            id={nivel.id}
+            name={nivel.name} 
+            parent_id={nivel.parent_id} 
+            functions={[()=>{},()=>functionA(nivel.name, ""+nivel.id, "level")]}
+            levels={nivel.levels}
+          />
+        ))
+        :
+          null
+      }
+      {
+        response?
+        response.files.map((file:File, index:number)=>(
+          <ButtonFile 
+            key={index} 
+            id={file.id}
+            name={file.name}
+            parent_id={file.parent_id} 
+            functions={[()=>{},()=>functionA(file.name, ""+file.id, "file")]}
+            levels={file.files}
+          />
+        ))
+        :
+          null
+      }
+    </>
+  );
+};
+
+
 const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
+  const [token, setToken] = useState<UserToken|null>(null);
+  const tokenSave = new SaveToken();
+  React.useEffect(() => {
+    console.log(token);
+    setToken(tokenSave.token);
+  }, []);
+  const [endpoint, setEndpoint] = useState(endpointsLevel.init);
+  const [id, setId] = useState("");
+  const [type, setType] = useState<"level"|"file">("level");
+  const [enlace, setEnlace] = useState<Enlace>({
+    endpoint: endpoint,
+    id: id,
+    type: type
+  });
+  const [newLevel, setNewLevel] = useState<string>("");
+
+  const { data, error, mutate, isValidating } = useSWR([enlace.endpoint, enlace.id, enlace.type, token], fetcher);
+
+  /**
+   * issues: concatenacion de data */
+  const issues:Response|null = data ? data : null; 
+  /**
+   * isEmpty: 
+   * si data existe y [0] existe y si su tamaño es 0 return true
+   */
+  const isEmpty = data?.data?.length === 0;
+  /**
+   * isRefreshing: 
+   * isValidating === true y data:existe y data.length === size
+   */
+  const isRefreshing = isValidating && (typeof data !== 'undefined');
+
+  
+  /**Funcion de Historial de Navegación*/
+  const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:'', type:"level"}]);
+  /**Funcion de Abrir Dialog*/ const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [isOpenFile, setIsOpenFile] = useState<boolean>(false);
+
+  React.useEffect(() => {
+  }, [enlaceHistory]);
+
+  const changeReturnLevel = (index:number) => {
+    setEnlaceHistory(enlaceHistory.slice(0,index+1));
+    let endpoint:string = endpointsLevel.init;
+    let id:string = enlaceHistory[index].id;
+    let type:"level"|"file" = enlaceHistory[index].type;
+    if(id === ''){
+      endpoint = endpointsLevel.init;
+    }
+    if(id !== ''){
+      if(type === "level"){
+        endpoint = endpointsLevel.others;
+      }
+      if(type === "file"){
+        endpoint = endpointsFile.others;
+      }
+    }
+    setEnlace({
+      endpoint: endpoint,
+      id: id,
+      type: type
+    });
+  }
+  const changeAddLevel= async(name: string, id: string, type: "level"|"file")=> {
+    let endpoint:string = endpointsLevel.init;
+    setEnlaceHistory([...enlaceHistory, {name:name,id:id, type:type}]);
+    if(id === ''){
+      endpoint = endpointsLevel.init;
+    }
+    if(id !== ''){
+      if(type === "level"){
+        endpoint = endpointsLevel.others;
+      }
+      if(type === "file"){
+        endpoint = endpointsFile.others;
+      }
+    }
+    setEnlace({
+      endpoint: endpoint,
+      id: id,
+      type: type
+    });
+  }
+  const closeModal = () => {
+    setIsOpen(false);
+  }
+  const closeModalFile = () => {
+    setIsOpenFile(false);
+  }
+  const openModal = () => {
+    setIsOpen(true);
+  }
+  const openModalFile = () => {
+    setIsOpenFile(true);
+  }
+
+  const inputHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const inputLevel = event.target.value;
+    setNewLevel(inputLevel);
+  }
   return (
     <>
       <Head>
@@ -279,30 +416,26 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <main className="relative ">
-        <div className="absolute w-full h-screen opacity-100">
-          <Image src="/MegaFonts.png" alt="fondo" layout="fill" objectFit="cover" />
-        </div>
         {/**Ventana Entera*/}
         <div className="flex flex-row max-h-screen min-w-full min-h-screen bg-blue-300 opacity-80">
           {/**Primera Columna
             * Aplicacion
             */}
-          <div className="flex flex-col flex-none w-16 min-h-full bg-gray-800">
+          <div className="flex flex-col flex-none w-16 min-h-full bg-gray-900">
             {/**Logo de la Aplicacion*/}
-            <div className="relative flex-none w-full bg-gray-500 h-14">
-              <Image src="/favicon.ico" alt="icon" layout="fill" objectFit="cover" />
+            <div className="flex-none w-full p-3 h-14">
+              <div className="relative w-full h-full">
+                <Image src="/logoTemp3.svg" alt="icon" layout="fill" objectFit="cover" />
+              </div>
             </div>
             {/**Secciones de la Aplicacion*/}
             <nav className="flex-grow w-full px-2 py-1 space-y-2">
               <button className="flex items-center justify-center w-full h-12 bg-black border-2 border-black rounded-md">
                 <FolderIcon className="w-full text-gray-500" />
               </button>
-              <button className="flex items-center justify-center w-full h-12 bg-black border-2 border-black rounded-md">
-                <FolderIcon className="w-full text-gray-500" />
-              </button>
             </nav>
             {/**Estado de la Aplicacion*/}
-            <div className="flex-none w-full h-16 bg-gray-400">
+            <div className="flex-none w-full h-16 ">
             </div>
           </div>
           {/**Segunda Columna
@@ -310,33 +443,33 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
             */}
           <div className="flex flex-col flex-none w-64 min-h-full bg-gray-200">
             {/**Nombre de la Seccion*/}
-            <div className="flex items-center flex-none w-full h-16 pl-3 placeholder-gray-400 bg-gray-500 bg-red-200">
-              <span className="text-lg antialiased font-semibold tracking-wider bg-blue-200 font-nunito">
+            <div className="flex items-center flex-none w-full h-16 pl-3 placeholder-gray-400 ">
+              <span className="text-lg antialiased font-semibold tracking-wider font-nunito">
                 My Files
               </span>
             </div>
             {/**Opciones de la Seccion*/}
             <div className="flex-grow w-full px-2 text-xs uppercase space-y-1">
               <div>
-                <span className="flex items-center w-full h-8 bg-indigo-300 text-nunito">
+                <span className="flex items-center w-full h-8 text-nunito">
                   File Manager
                 </span>
                 <nav className="w-full space-y-1">
-                  <button className="flex flex-row items-center w-full h-8 px-2 bg-green-300 rounded text-nunito space-x-1">
+                  <button className="flex flex-row items-center w-full h-8 px-2 rounded text-nunito space-x-1">
                     <ChevronRightIcon className="h-4" />
                     <CloudIcon className="h-6 " />
                     <span>
                       Cloud Drive
                     </span>
                   </button>
-                  <button className="flex flex-row items-center w-full h-8 px-2 bg-green-300 rounded text-nunito space-x-1">
+                  <button className="flex flex-row items-center w-full h-8 px-2 rounded text-nunito space-x-1">
                     <ChevronRightIcon className="invisible h-4" />
                     <ClockIcon className="h-6 " />
                     <span>
                       Recents
                     </span>
                   </button>
-                  <button className="flex flex-row items-center w-full h-8 px-2 bg-green-300 rounded text-nunito space-x-1">
+                  <button className="flex flex-row items-center w-full h-8 px-2 rounded text-nunito space-x-1">
                     <ChevronRightIcon className="invisible h-4" />
                     <TrashIcon className="h-6 " />
                     <span>
@@ -345,37 +478,9 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
                   </button>
                 </nav>
               </div>
-              <div>
-                <span className="flex items-center w-full h-8 bg-indigo-300 text-nunito">
-                  File Manager
-                </span>
-                <nav className="w-full space-y-1">
-                  <button className="flex flex-row items-center w-full h-8 px-2 bg-green-300 rounded text-nunito space-x-1">
-                    <ChevronRightIcon className="h-4" />
-                    <CloudIcon className="h-6 " />
-                    <span>
-                      Cloud Drive
-                    </span>
-                  </button>
-                  <button className="flex flex-row items-center w-full h-8 px-2 bg-green-300 rounded text-nunito space-x-1">
-                    <ChevronRightIcon className="h-4" />
-                    <CloudIcon className="h-6 " />
-                    <span>
-                      Cloud Drive
-                    </span>
-                  </button>
-                  <button className="flex flex-row items-center w-full h-8 px-2 bg-green-300 rounded text-nunito space-x-1">
-                    <ChevronRightIcon className="h-4" />
-                    <CloudIcon className="h-6 " />
-                    <span>
-                      Cloud Drive
-                    </span>
-                  </button>
-                </nav>
-              </div>
             </div>
             {/**Estado de la Seccion*/}
-            <div className="flex-none w-full h-20 bg-gray-400">
+            <div className="flex-none w-full h-20 ">
             </div>
           </div>
           {/**Tercera Columna
@@ -383,7 +488,7 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
             */}
           <div className="flex flex-col flex-grow min-h-full bg-white">
             {/**Herramienta General de la Opcion y Cabezera General*/}
-            <div className="flex flex-row items-end flex-none w-full h-12 bg-gray-500">
+            <div className="flex flex-row items-end flex-none w-full h-12 ">
               {/**Herramienta General*/}
               <div className="flex justify-center flex-grow">
                 {/**Search*/}
@@ -397,31 +502,54 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
                 </div>
               </div> {/**Cabezera General*/}
               <div className="flex flex-row flex-none h-8 pr-4 space-x-5">
-                <button className="flex items-center justify-center w-8 h-8 bg-red-300 bg-opacity-30">
-                  <BellIcon className="w-6 h-6 " />
+                <button className="flex items-center justify-center w-8 h-8 bg-opacity-30">
+                  <BellIcon className="w-6 h-6 text-yellow-400" />
                 </button>
-                <button className="flex items-center justify-center w-8 h-8 bg-red-300 bg-opacity-30">
+                <button className="flex items-center justify-center w-8 h-8 bg-opacity-30">
                   <DotsVerticalIcon className="w-6 h-6 " />
                 </button>
-                <button className="flex items-center justify-center w-8 h-8 bg-red-300 bg-opacity-30">
+                <button className="flex items-center justify-center w-8 h-8 bg-opacity-30">
                   <DotsVerticalIcon className="w-5 h-5 " />
                 </button>
               </div>
             </div>
             {/**Herramientas de la opcion*/}
-            <div className="flex flex-row items-center justify-between flex-none w-full h-12 bg-gray-200">
-              <span className="text-xs pl-7">
-                Cloud Drive
-              </span>
+            <div className="flex flex-row items-center justify-between flex-none w-full h-12 ">
+              <div className="flex flex-row items-center space-x-1">
+              {
+                enlaceHistory.map((enlace, index) => {
+                  return(
+                    <div key={index} className="flex flex-row items-center space-x-1">
+                      {
+                        index!==0?
+                          <span 
+                            className="text-xs"
+                          >
+                            <ChevronRightIcon className="w-4 h-4" />
+                          </span>
+                          :
+                            null
+                      }
+                      <span 
+                        className="pl-2 text-xs cursor-pointer"
+                        onClick={()=>changeReturnLevel(index)}
+                      >
+                        {enlace.name}
+                      </span>
+                    </div>
+                  );
+                })
+              }
+              </div>
               <div className="flex">
                 <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
-                  <button className="flex items-center justify-center h-8 bg-red-300 bg-opacity-30 space-x-1">
+                  <button className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
                     <PlusCircleIcon className="w-6 h-6 text-green-600" />
                     <p className="text-sm">
                       New Folder
                     </p>
                   </button>
-                  <button className="flex items-center justify-center h-8 bg-red-300 bg-opacity-30 space-x-1">
+                  <button className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
                     <ArrowCircleUpIcon className="w-6 h-6 text-blue-500" />
                     <p className="text-sm">
                       Upload...
@@ -430,10 +558,10 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
                   </button>
                 </div>
                 <div className="flex flex-row items-center flex-none h-8 px-4 space-x-3">
-                  <button className="flex items-center justify-center w-6 h-6 bg-red-300 bg-opacity-30">
+                  <button className="flex items-center justify-center w-6 h-6 bg-opacity-30">
                     <ViewListIcon className="w-6 h-6 " />
                   </button>
-                  <button className="flex items-center justify-center w-6 h-6 bg-red-300 bg-opacity-30">
+                  <button className="flex items-center justify-center w-6 h-6 bg-opacity-30">
                     <ViewGridIcon className="w-6 h-6 " />
                   </button>
                 </div>
@@ -450,12 +578,7 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
               </div>
               {/**thumbnail view*/}
               <div className="flex flex-row flex-wrap">
-                <button className="w-48 h-48 ml-6 bg-gray-200 mt-7 rounded-xl">
-                </button>
-                <button className="w-48 h-48 ml-6 bg-gray-200 mt-7 rounded-xl">
-                </button>
-                <button className="w-48 h-48 ml-6 bg-gray-200 mt-7 rounded-xl">
-                </button>
+                <Levels response={issues} functionA={changeAddLevel} /> 
               </div>
               {/**list view*/}
               <div className="flex flex-col hidden w-full">
@@ -601,13 +724,13 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
               </span>
               <div className="flex">
                 <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
-                  <button className="flex items-center justify-center h-8 bg-red-300 bg-opacity-30 space-x-1">
+                  <button className="flex items-center justify-center h-8 space-x-1">
                     <PlusCircleIcon className="w-6 h-6 text-green-600" />
                     <p className="text-sm">
                       New Folder
                     </p>
                   </button>
-                  <button className="flex items-center justify-center h-8 bg-red-300 bg-opacity-30 space-x-1">
+                  <button className="flex items-center justify-center h-8 space-x-1">
                     <ArrowCircleUpIcon className="w-6 h-6 text-blue-500" />
                     <p className="text-sm">
                       Upload...
@@ -616,10 +739,10 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
                   </button>
                 </div>
                 <div className="flex flex-row items-center flex-none h-8 px-4 space-x-3">
-                  <button className="flex items-center justify-center w-6 h-6 bg-red-300 bg-opacity-30">
+                  <button className="flex items-center justify-center w-6 h-6 ">
                     <ViewListIcon className="w-6 h-6 " />
                   </button>
-                  <button className="flex items-center justify-center w-6 h-6 bg-red-300 bg-opacity-30">
+                  <button className="flex items-center justify-center w-6 h-6 ">
                     <ViewGridIcon className="w-6 h-6 " />
                   </button>
                 </div>

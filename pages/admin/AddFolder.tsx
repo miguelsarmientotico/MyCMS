@@ -18,6 +18,15 @@ const endpointsFile = {
   post: 'https://relengapiv1.relengcorp.com/api/createLevel'
 };
 
+interface ImageLevel{
+  base64: string;
+  format: string;
+  url: string;
+  name: string;
+  level_id: string;
+  status: string;
+}
+
 interface Nivel{
   id: number|null;
   name: string;
@@ -254,7 +263,8 @@ const Levels:React.FC<Level> = ({response, functionA}:Level) => {
   );
 };
 
-function  AddFolder() { const [endpoint, setEndpoint] = useState(endpointsLevel.init);
+function  AddFolder() { 
+  const [endpoint, setEndpoint] = useState(endpointsLevel.init);
   const [id, setId] = useState("");
   const [type, setType] = useState<"level"|"file">("level");
   const [enlace, setEnlace] = useState<Enlace>({
