@@ -15,7 +15,6 @@ type State = {
 };
 
 const Login:React.FunctionComponent = () => {
-
   const useFormInput = (initialValue:any) => {
     const [value, setValue] = useState<any>('');
 
