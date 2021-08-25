@@ -8,7 +8,11 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo, token }: any) => {
   const [myData, setMyData] = useState<any>([]);
   const [myFiles, setMyFiles] = useState<any>([]);
   const fetchData = () => {
-    axios.get(process.env.apiURL + '/fileEspecific/' + unitFileDataID)
+    axios.get(process.env.apiURL + '/fileEspecific/' + unitFileDataID,{
+      headers: {
+        'Authorization': "Bearer " + token
+      }
+    })
       .then((res) => {
         console.log(res.data.data[0])
         setMyData(res.data.data[0]);
