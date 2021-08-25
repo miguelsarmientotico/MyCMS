@@ -1,27 +1,30 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
-import Image from 'next/image';
 import { useRouter } from 'next/router';
-import { ChevronLeftIcon, PhoneIcon, LocationMarkerIcon, ChevronDownIcon, LightningBoltIcon } from '@heroicons/react/solid';
-
+import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PageWithLayoutType from '../../types/pageWithLayout';
-
 import MainLayout from '../../layouts/mainLayout';
 import TopBanner from 'components/TopBanner';
 import Link from 'next/link';
 import axios from 'axios';
 import Footer from 'components/Footer';
 import ReactPlayer from 'react-player';
+import { useSession } from 'next-auth/client';
 
 const Detail: React.FunctionComponent = () => {
   const Router = useRouter();
+  const [session, loading] = useSession();
   const [filesData, setFilesData] = useState<any>([]);
   const [levelName, setLevelName] = useState<any>();
   const [levelDesc, setLevelDesc] = useState<any>();
   let reqId = Router.query.id
   useEffect(() => {
-    const reqData = async () => {
-      const res = await axios.get(process.env.apiURL + "/fileEspecific/" + reqId);
+    const reqData = async (token:any) => {
+      const res = await axios.get(process.env.apiURL + "/fileEspecific/" + reqId,{
+        headers: {
+          'Authorization': "Bearer " + token
+        }
+      });
       const levelData = await res.data;
       console.log(levelData);
       try {
@@ -32,8 +35,13 @@ const Detail: React.FunctionComponent = () => {
         console.log(err);
       }
     }
-    reqData();
-  }, [reqId])
+    if (!session && !loading) {
+      Router.push('/login');
+    }
+    if (session) {
+      reqData(session.accessToken);
+    }
+  }, [reqId, session, loading])
 
 
   const changePagePrevious = () => {
@@ -51,7 +59,7 @@ const Detail: React.FunctionComponent = () => {
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
           {/* Header Menu */}
           <div className="flex items-center justify-between hidden h-20 bg-white shadow-2xl lg:flex">
-            <TopBanner />
+            <TopBanner token={session && session.accessToken} />
             <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-yellow-400 ">
               <div className="flex h-full items-center justify-start">
                 <Link href="/main">
@@ -86,7 +94,7 @@ const Detail: React.FunctionComponent = () => {
             </div>
           </section>
           {/* Seccion Final */}
-          <Footer />
+          <Footer token={session && session.accessToken} />
         </div>
       </main>
     </div>

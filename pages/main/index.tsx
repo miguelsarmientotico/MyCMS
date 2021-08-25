@@ -7,7 +7,7 @@ import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useSession } from "next-auth/client"
+import { useSession, signOut } from "next-auth/client"
 
 
 interface GeneralFile {
@@ -84,9 +84,14 @@ const Main: React.FunctionComponent = () => {
 
 
   useEffect(() => {
-    const fetchData = async () => {
+    const fetchData = async (header: any) => {
       try {
-        const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level);
+
+        const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level, {
+          headers: {
+            'Authorization': "Bearer " + header
+          }
+        });
         const levelData = await res.data;
         setFilesData(levelData.data[0].files);
         setLevelChild(levelData.data[0].levels);
@@ -95,14 +100,13 @@ const Main: React.FunctionComponent = () => {
         console.log(err);
       }
     }
-    if(!session && !loading){
+    if (!session && !loading) {
       Router.push('/login');
     }
-    if(session){
-      fetchData();
+    if (session) {
+      fetchData(session.accessToken);
     }
-    console.log(session);
-    
+
   }, [session, loading])
 
   return (
@@ -237,10 +241,12 @@ const Main: React.FunctionComponent = () => {
                     */}
               </div>
               <div className="flex items-center justify-center sm:justify-end">
-                <div className="flex items-center">
-                  <LightningBoltIcon className="h-5" />
-                  <p className="text-sm font-semibold">Cerrar Sesion</p>
-                </div>
+                <button className="p-3 rounded hover:bg-green-700" onClick={() => signOut()}>
+                  <div className="flex items-center">
+                    <LightningBoltIcon className="h-5" />
+                    <p className="text-sm font-semibold">Cerrar Sesion</p>
+                  </div>
+                </button>
               </div>
             </div>
           </div>
@@ -325,10 +331,6 @@ const Main: React.FunctionComponent = () => {
       </main>
     </div>
   )
-
-
-
-
 }
 
 (Main as PageWithLayoutType).layout = MainLayout;

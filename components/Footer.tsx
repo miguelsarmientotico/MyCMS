@@ -8,13 +8,17 @@ import { PhoneIcon, LocationMarkerIcon, LightningBoltIcon } from '@heroicons/rea
 //NIVEL GENERAL
 const level = "6";
 
-export const Footer = () => {
+export const Footer = ({ token }: any) => {
     const Router = useRouter();
     console.log(Router.route)
     const [levels, setLevels] = useState<any>();
     const [description, setDescription] = useState<any>();
     const reqData = async () => {
-        const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level);
+        const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level, {
+            headers: {
+                'Authorization': "Bearer " + token
+            }
+        });
         const levelD = await res.data;
         console.log(levelD);
         try {

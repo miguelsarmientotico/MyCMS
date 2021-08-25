@@ -8,12 +8,16 @@ import { useRouter } from 'next/router';
 //NIVEL GENERAL
 const level = "6";
 
-export const TopBanner = () => {
+export const TopBanner = ({ token }: any) => {
   const Router = useRouter();
   console.log(Router.route)
   const [levels, setLevels] = useState<any>();
   const reqData = async () => {
-    const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level);
+    const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level, {
+      headers: {
+        'Authorization': "Bearer " + token
+      }
+    });
     const levelData = await res.data;
     console.log(levelData);
     try {
@@ -32,7 +36,7 @@ export const TopBanner = () => {
         <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
       </div>
       {
-        Router.route == "/document" ||  Router.route == "/video"?
+        Router.route == "/document" || Router.route == "/video" ?
           (
             <div className="flex h-full items-center justify-end mr-20 tracking-tighter text-blue-900">
               {

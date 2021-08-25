@@ -2,17 +2,18 @@ import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon } from '@heroicons/react/solid';
-
+import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import axios from 'axios';
 import Link from 'next/link';
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
+import { useSession } from 'next-auth/client';
 
 
 const General: React.FunctionComponent = () => {
+  const [session, loading] = useSession();
   const Router = useRouter();
   const [filesData, setFilesData] = useState<any[]>([]);
   const [generalImgLevel, setGeneralImgLevel] = useState<any[]>([]);
@@ -20,8 +21,12 @@ const General: React.FunctionComponent = () => {
   const [levelDesc, setLevelDesc] = useState<any>();
   let reqId = Router.query.id
   useEffect(() => {
-    const reqData = async () => {
-      const res = await axios.get(process.env.apiURL + "/levelEspecific/" + reqId);
+    const reqData = async (token:any) => {
+      const res = await axios.get(process.env.apiURL + "/levelEspecific/" + reqId,{
+        headers: {
+          'Authorization': "Bearer " + token
+        }
+      });
       const levelData = await res.data;
       console.log(levelData);
       try {
@@ -33,8 +38,13 @@ const General: React.FunctionComponent = () => {
         console.log(err);
       }
     }
-    reqData();
-  }, [reqId])
+    if (!session && !loading) {
+      Router.push('/login');
+    }
+    if (session) {
+      reqData(session.accessToken);
+    }
+  }, [reqId, session, loading])
 
   const changePagePrevious = () => {
     Router.back();
@@ -52,7 +62,7 @@ const General: React.FunctionComponent = () => {
           {/* Header Menu */}
           <div className="flex flex-col h-auto bg-center bg-no-repeat bg-cover" style={{ backgroundImage: `url(${generalImgLevel.length > 0 && generalImgLevel[0].url})` }}>
             <div className="flex items-center justify-between hidden h-20 bg-black shadow-2xl bg-opacity-20 lg:flex ">
-              <TopBanner></TopBanner>
+              <TopBanner token={session && session.accessToken}></TopBanner>
               <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-yellow-500 ">
                 <div className="flex h-full items-center justify-start uppercase space-x-6">
                   <Link href="/main">
@@ -126,7 +136,7 @@ const General: React.FunctionComponent = () => {
             </div>
           </section>
           {/* Seccion Final */}
-          <Footer></Footer>
+          <Footer token={session && session.accessToken}></Footer>
         </div>
       </main>
     </div>

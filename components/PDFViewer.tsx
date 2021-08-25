@@ -5,7 +5,7 @@ import '@react-pdf-viewer/default-layout/lib/styles/index.css';
 import { Worker } from '@react-pdf-viewer/core';
 
 //https://unpkg.com/pdfjs-dist@2.6.347/build/pdf.worker.min.js
-export const PDFViewer = ({ closeModal, fileInfo } : any) => {
+export const PDFViewer = ({ closeModal, fileInfo, token } : any) => {
   const renderToolbar = (Toolbar: (props: any ) => JSX.Element) => (
     <Toolbar>
       {(slots: any) => {

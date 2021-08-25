@@ -32,11 +32,9 @@ const providers = [
 
 const callbacks = {
     async jwt(token, user) {
-
         if (user) {
-            token.accessToken = user.data.token
+            token.accessToken = user.data.token;
         }
-
         return token
     },
 
@@ -54,7 +52,8 @@ const options = {
     callbacks,
     pages: {
         signIn: '/login', // Displays signin buttons
-        error: '/login'
+        error: '/login',
+        signOut: '/login',
     }
 }
 

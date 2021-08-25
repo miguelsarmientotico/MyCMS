@@ -12,9 +12,11 @@ import TopBanner from 'components/TopBanner';
 import Link from 'next/link';
 import Footer from 'components/Footer';
 import { useEffect } from 'react';
+import { useSession } from 'next-auth/client';
 
 const DocumentView: React.FunctionComponent = () => {
   const Router = useRouter();
+  const [session, loading] = useSession();
   let reqId = Router.query.id
   const [openModal, setOpenModal] = useState(false);
   const [myFile, setMyFile] = useState([]);
@@ -22,8 +24,12 @@ const DocumentView: React.FunctionComponent = () => {
   const [folderName, setFolderName] = useState<any>([]);
 
   useEffect(() => {
-    const reqData = async () => {
-      const res = await axios.get(process.env.apiURL + '/fileEspecific/' + reqId);
+    const reqData = async (token:any) => {
+      const res = await axios.get(process.env.apiURL + '/fileEspecific/' + reqId,{
+        headers: {
+          'Authorization': "Bearer " + token
+        }
+      });
       const data = await res.data;
       try {
 
@@ -33,8 +39,13 @@ const DocumentView: React.FunctionComponent = () => {
         console.log(err);
       }
     }
-    reqData();
-  }, [reqId])
+    if (!session && !loading) {
+      Router.push('/login');
+    }
+    if (session) {
+      reqData(session.accessToken);
+    }
+  }, [reqId, session, loading])
 
 
   const changePagePrevious = () => {
@@ -55,7 +66,7 @@ const DocumentView: React.FunctionComponent = () => {
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
           {/* Header Menu */}
           <div className="flex items-center justify-between hidden h-20 bg-white shadow-2xl lg:flex">
-            <TopBanner />
+            <TopBanner token={session && session.accessToken} />
             <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-yellow-400 ">
               <div className="flex h-full items-center justify-start">
                 <Link href="/main">
@@ -157,9 +168,9 @@ const DocumentView: React.FunctionComponent = () => {
 
                 {
                   fileFolder.map((section: any) => {
-                    if (section.documentType == 1) {
+                    if (section.documentType == 1 && session!=null) {
                       return (
-                        <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={setMyFile} />
+                        <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={setMyFile} token={session.accessToken}/>
                       )
                     }
                   })
@@ -169,7 +180,7 @@ const DocumentView: React.FunctionComponent = () => {
 
           }
           {/* Seccion Final */}
-          <Footer></Footer>
+          <Footer token={session && session.accessToken}></Footer>
         </div>
       </main>
     </div>

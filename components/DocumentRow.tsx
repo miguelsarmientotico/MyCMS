@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Image from 'next/image';
 import Link from 'next/link';
 
-const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
+const DocumentRow = ({ unitFileDataID, setModal, fileInfo, token }: any) => {
 
   const [myData, setMyData] = useState<any>([]);
   const [myFiles, setMyFiles] = useState<any>([]);

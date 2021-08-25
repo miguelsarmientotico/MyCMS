@@ -10,10 +10,11 @@ import axios from 'axios';
 import Link from 'next/link';
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
+import { useSession } from 'next-auth/client';
 
 
 const Especifico: React.FunctionComponent = () => {
-
+  const [session, loading] = useSession();
   const Router = useRouter();
   let reqId = Router.query.id
   const [filesData, setFilesData] = useState<any[]>([]);
@@ -22,8 +23,12 @@ const Especifico: React.FunctionComponent = () => {
   const [levelName, setLevelName] = useState<any>();
   const [levelDesc, setLevelDesc] = useState<any>();
   
-  const reqData = async () => {
-    const res = await axios.get(process.env.apiURL + "/levelEspecific/" + reqId);
+  const reqData = async (token:any) => {
+    const res = await axios.get(process.env.apiURL + "/levelEspecific/" + reqId,{
+      headers: {
+        'Authorization': "Bearer " + token
+      }
+    });
     const levelData = await res.data;
     try {
       setFilesData(levelData.data[0].files);
@@ -38,8 +43,13 @@ const Especifico: React.FunctionComponent = () => {
   }
 
   useEffect(() => {
-    reqData();
-  }, [reqId])
+    if (!session && !loading) {
+      Router.push('/login');
+    }
+    if (session) {
+      reqData(session.accessToken);
+    }
+  }, [reqId, session, loading])
 
   const changePagePrevious = () => {
     Router.back();
@@ -58,7 +68,7 @@ const Especifico: React.FunctionComponent = () => {
           <div className="flex flex-col bg-center bg-no-repeat bg-black bg-opacity-80 bg-cover" style={{ backgroundImage: `url(${generalImgLevel.length > 0 && generalImgLevel[0].url})` }}>
             <div className="flex items-center justify-between hidden h-20 bg-black shadow-2xl bg-opacity-30 lg:flex ">
 
-              <TopBanner></TopBanner>
+              <TopBanner token={session && session.accessToken}></TopBanner>
               <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-yellow-500 ">
                 <div className="flex h-full items-center justify-start uppercase space-x-6">
                   <Link href="/main">
@@ -173,7 +183,7 @@ const Especifico: React.FunctionComponent = () => {
             </div>
           </section>
           {/* Seccion Final */}
-          <Footer></Footer>
+          <Footer token={session && session.accessToken}></Footer>
         </div>
       </main>
     </div>
