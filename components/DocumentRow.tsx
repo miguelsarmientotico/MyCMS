@@ -2,12 +2,13 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import Image from 'next/image';
 import Link from 'next/link';
+import { useSession } from "next-auth/client";
 
-const DocumentRow = ({ unitFileDataID, setModal, fileInfo, token }: any) => {
-
+const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
+  const [session, loading] = useSession();
   const [myData, setMyData] = useState<any>([]);
   const [myFiles, setMyFiles] = useState<any>([]);
-  const fetchData = () => {
+  const fetchData = (token:any) => {
     axios.get(process.env.apiURL + '/fileEspecific/' + unitFileDataID,{
       headers: {
         'Authorization': "Bearer " + token
@@ -28,8 +29,10 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo, token }: any) => {
   }
 
   useEffect(() => {
-    fetchData();
-  }, [])
+    if (session) {
+      fetchData(session.accessToken);
+    }
+  }, [session, loading])
 
   return (
     <div className="flex flex-col flex-grow max-h-full min-h-full space-y-3">

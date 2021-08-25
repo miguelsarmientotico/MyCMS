@@ -22,9 +22,9 @@ const Especifico: React.FunctionComponent = () => {
   const [generalImgLevel, setGeneralImgLevel] = useState<any[]>([]);
   const [levelName, setLevelName] = useState<any>();
   const [levelDesc, setLevelDesc] = useState<any>();
-  
-  const reqData = async (token:any) => {
-    const res = await axios.get(process.env.apiURL + "/levelEspecific/" + reqId,{
+
+  const reqData = async (token: any) => {
+    const res = await axios.get(process.env.apiURL + "/levelEspecific/" + reqId, {
       headers: {
         'Authorization': "Bearer " + token
       }
@@ -68,7 +68,7 @@ const Especifico: React.FunctionComponent = () => {
           <div className="flex flex-col bg-center bg-no-repeat bg-black bg-opacity-80 bg-cover" style={{ backgroundImage: `url(${generalImgLevel.length > 0 && generalImgLevel[0].url})` }}>
             <div className="flex items-center justify-between hidden h-20 bg-black shadow-2xl bg-opacity-30 lg:flex ">
 
-              <TopBanner token={session && session.accessToken}></TopBanner>
+              <TopBanner ></TopBanner>
               <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-yellow-500 ">
                 <div className="flex h-full items-center justify-start uppercase space-x-6">
                   <Link href="/main">
@@ -151,7 +151,7 @@ const Especifico: React.FunctionComponent = () => {
                       return (
                         <Link href={{
                           pathname: "/document",
-                          query: {id: elem.id}
+                          query: { id: elem.id }
                         }}>
                           <button className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
                             <div className="relative flex items-center justify-center flex-1 w-full h-full ">
@@ -183,7 +183,7 @@ const Especifico: React.FunctionComponent = () => {
             </div>
           </section>
           {/* Seccion Final */}
-          <Footer token={session && session.accessToken}></Footer>
+          <Footer ></Footer>
         </div>
       </main>
     </div>

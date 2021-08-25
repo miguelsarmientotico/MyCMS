@@ -59,7 +59,7 @@ const Detail: React.FunctionComponent = () => {
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
           {/* Header Menu */}
           <div className="flex items-center justify-between hidden h-20 bg-white shadow-2xl lg:flex">
-            <TopBanner token={session && session.accessToken} />
+            <TopBanner  />
             <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-yellow-400 ">
               <div className="flex h-full items-center justify-start">
                 <Link href="/main">
@@ -94,7 +94,7 @@ const Detail: React.FunctionComponent = () => {
             </div>
           </section>
           {/* Seccion Final */}
-          <Footer token={session && session.accessToken} />
+          <Footer  />
         </div>
       </main>
     </div>

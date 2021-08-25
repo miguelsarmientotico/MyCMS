@@ -4,15 +4,16 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-
+import { useSession } from "next-auth/client"
 //NIVEL GENERAL
 const level = "6";
 
-export const TopBanner = ({ token }: any) => {
+export const TopBanner = () => {
+  const [session, loading] = useSession();
   const Router = useRouter();
   console.log(Router.route)
   const [levels, setLevels] = useState<any>();
-  const reqData = async () => {
+  const reqData = async (token: any) => {
     const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level, {
       headers: {
         'Authorization': "Bearer " + token
@@ -27,8 +28,10 @@ export const TopBanner = ({ token }: any) => {
     }
   }
   useEffect(() => {
-    reqData();
-  }, [level])
+    if (session) {
+      reqData(session.accessToken);
+    }
+  }, [level, session, loading]);
   return (
 
     <div className="flex h-full items-center justify-between w-1/2 mx-3 my-2 ml-8 ">

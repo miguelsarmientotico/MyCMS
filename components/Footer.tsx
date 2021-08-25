@@ -4,16 +4,19 @@ import axios from 'axios';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { PhoneIcon, LocationMarkerIcon, LightningBoltIcon } from '@heroicons/react/solid';
+import { signOut, useSession } from "next-auth/client"
 
 //NIVEL GENERAL
 const level = "6";
 
-export const Footer = ({ token }: any) => {
+export const Footer = () => {
+    const [session, loading] = useSession();
     const Router = useRouter();
     console.log(Router.route)
     const [levels, setLevels] = useState<any>();
     const [description, setDescription] = useState<any>();
-    const reqData = async () => {
+
+    const reqData = async (token: any) => {
         const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level, {
             headers: {
                 'Authorization': "Bearer " + token
@@ -29,8 +32,10 @@ export const Footer = ({ token }: any) => {
         }
     }
     useEffect(() => {
-        reqData();
-    }, [level]);
+        if (session) {
+            reqData(session.accessToken);
+        }
+    }, [level, session, loading]);
 
     return (
         <div className="flex flex-col justify-center px-6 py-5 text-white bg-white shadow-2xl bg-colorbottom1 md:justify-between md:flex-row space-y-2">
@@ -77,10 +82,12 @@ export const Footer = ({ token }: any) => {
                 </div>
             </div>
             <div className="flex items-center justify-center sm:justify-end">
-                <div className="flex items-center">
-                    <LightningBoltIcon className="h-5" />
-                    <p className="text-sm font-semibold">Cerrar Sesion</p>
-                </div>
+                <button className="p-3 rounded hover:bg-green-700" onClick={() => signOut()}>
+                    <div className="flex items-center">
+                        <LightningBoltIcon className="h-5" />
+                        <p className="text-sm font-semibold">Cerrar Sesion</p>
+                    </div>
+                </button>
             </div>
         </div >
     )

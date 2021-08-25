@@ -21,8 +21,8 @@ const General: React.FunctionComponent = () => {
   const [levelDesc, setLevelDesc] = useState<any>();
   let reqId = Router.query.id
   useEffect(() => {
-    const reqData = async (token:any) => {
-      const res = await axios.get(process.env.apiURL + "/levelEspecific/" + reqId,{
+    const reqData = async (token: any) => {
+      const res = await axios.get(process.env.apiURL + "/levelEspecific/" + reqId, {
         headers: {
           'Authorization': "Bearer " + token
         }
@@ -62,7 +62,7 @@ const General: React.FunctionComponent = () => {
           {/* Header Menu */}
           <div className="flex flex-col h-auto bg-center bg-no-repeat bg-cover" style={{ backgroundImage: `url(${generalImgLevel.length > 0 && generalImgLevel[0].url})` }}>
             <div className="flex items-center justify-between hidden h-20 bg-black shadow-2xl bg-opacity-20 lg:flex ">
-              <TopBanner token={session && session.accessToken}></TopBanner>
+              <TopBanner ></TopBanner>
               <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-yellow-500 ">
                 <div className="flex h-full items-center justify-start uppercase space-x-6">
                   <Link href="/main">
@@ -136,7 +136,7 @@ const General: React.FunctionComponent = () => {
             </div>
           </section>
           {/* Seccion Final */}
-          <Footer token={session && session.accessToken}></Footer>
+          <Footer ></Footer>
         </div>
       </main>
     </div>
