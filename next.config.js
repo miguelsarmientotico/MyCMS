@@ -4,7 +4,8 @@ module.exports = {
 
 const {
   PHASE_DEVELOPMENT_SERVER, 
-  PHASE_PRODUCTION_BUILD
+  PHASE_PRODUCTION_BUILD,
+  PHASE_PRODUCTION_SERVER
 } = require('next/constants');
 
 module.exports = (phase) => {
@@ -16,12 +17,15 @@ module.exports = (phase) => {
   const isStaging =
     phase === PHASE_PRODUCTION_BUILD && process.env.STAGING === '1'
 
-  console.log(`isDev:${isDev}  isProd:${isProd}   isStaging:${isStaging}`)
+  const isStart = phase === PHASE_PRODUCTION_SERVER
+
+  console.log(`isDev:${isDev}  isProd:${isProd}   isStaging:${isStaging}   isStart:${isStart}`)
 
   const env = {
     RELENG_API_HOST: (() => {
       if (isDev) return 'https://relengapiv1.relengcorp.com/api/'
       if (isProd) return 'https://relengapiv1.relengcorp.com/api/'
+      if (isStart) return 'https://relengapiv1.relengcorp.com/api/'
       if (isStaging) return 'http://localhost:11639'
       return 'RESTURL_SPEAKERS:not (isDev,isProd && !isStaging,isProd && isStaging)'
     })(),

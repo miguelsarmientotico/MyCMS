@@ -1,13 +1,13 @@
 {
   "name": "64hbae-td779j",
-  "hash": "6fKikeqBd8wyo/QCQ7P/odb6HixOPiHNbSSxVD5471M=",
+  "hash": "8q5GMEXKptPozLY9y8lC1Gos6xjSTcoXBDgGm00Kmck=",
   "description": "Default Lambda@Edge for Next CloudFront distribution",
   "memory": 512,
   "timeout": 10,
   "code": "/developments/Frontend/relengfrontend/.serverless_nextjs/default-lambda",
   "shims": [],
   "handler": "index.handler",
-  "runtime": "nodejs12.x",
+  "runtime": "nodejs14.x",
   "env": {},
   "role": {
     "arn": "arn:aws:iam::045818011515:role/64hbae-9pjwkq4"

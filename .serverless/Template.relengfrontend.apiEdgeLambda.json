@@ -1,13 +1,13 @@
 {
   "name": "64hbae-q35ddgl",
-  "hash": "QHxCK2kIu9FajG9GXhi1+YmJevFuXOUzVyImK3JzPgo=",
+  "hash": "nGrYzLJpKo96voGISKb5GZcDm6dTMninudPYLLvlyx0=",
   "description": "API Lambda@Edge for Next CloudFront distribution",
   "memory": 512,
   "timeout": 10,
   "code": "/developments/Frontend/relengfrontend/.serverless_nextjs/api-lambda",
   "shims": [],
   "handler": "index.handler",
-  "runtime": "nodejs12.x",
+  "runtime": "nodejs14.x",
   "env": {},
   "role": {
     "arn": "arn:aws:iam::045818011515:role/64hbae-3sp6zkw"

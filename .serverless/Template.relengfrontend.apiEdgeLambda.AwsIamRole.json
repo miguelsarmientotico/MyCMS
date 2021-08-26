@@ -2,8 +2,8 @@
   "name": "64hbae-3sp6zkw",
   "arn": "arn:aws:iam::045818011515:role/64hbae-3sp6zkw",
   "service": [
-    "lambda.amazonaws.com",
-    "edgelambda.amazonaws.com"
+    "edgelambda.amazonaws.com",
+    "lambda.amazonaws.com"
   ],
   "policy": {
     "Version": "2012-10-17",

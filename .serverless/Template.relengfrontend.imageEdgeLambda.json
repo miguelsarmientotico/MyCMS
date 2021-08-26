@@ -1,13 +1,13 @@
 {
   "name": "64hbae-tfzcc0i",
-  "hash": "mvul/K9P5nM8ZiuONfCKh0uWVd9kB3L27X+PCkuHO0A=",
+  "hash": "RqMVdtbiwTH6qvhVHeVxA96nAQKYqsh68MODOanDY1E=",
   "description": "Image Lambda@Edge for Next CloudFront distribution",
   "memory": 512,
   "timeout": 10,
   "code": "/developments/Frontend/relengfrontend/.serverless_nextjs/image-lambda",
   "shims": [],
   "handler": "index.handler",
-  "runtime": "nodejs12.x",
+  "runtime": "nodejs14.x",
   "env": {},
   "role": {
     "arn": "arn:aws:iam::045818011515:role/64hbae-cnz729k"
