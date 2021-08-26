@@ -1,5 +1,6 @@
 import React, {ReactNode} from 'react';
 import '../styles/globals.css'
+import '../styles/index.css'
 import PageWithLayoutType  from '../types/pageWithLayout';
 import {Provider} from "next-auth/client"
 
