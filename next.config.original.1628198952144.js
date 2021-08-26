@@ -2,7 +2,7 @@ module.exports = {
     future: {
         webpack5: true,
     },
-    target: 'serverless',
+    target: 'experimental-serverless-trace',
     images: {
         domains: ['relengapiv1.relengcorp.com'],
     },

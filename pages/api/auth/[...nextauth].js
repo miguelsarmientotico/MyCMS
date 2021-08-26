@@ -1,10 +1,10 @@
 import NextAuth from 'next-auth'
-import Providers from 'next-auth/providers'
+import Credentials from 'next-auth/providers/credentials'
 import axios from 'axios'
 import jwt from 'jsonwebtoken'
 
 const providers = [
-    Providers.Credentials({
+    Credentials({
         name: 'Credentials',
         async authorize(credentials) {
             try {
@@ -46,10 +46,21 @@ const callbacks = {
         return session;
     }
 }
+const session = {
+    // Use JSON Web Tokens for session instead of database sessions.
+    // This option can be used with or without a database for users/accounts.
+    // Note: `jwt` is automatically set to `true` if no database is specified.
+    jwt: true,
 
+    // Seconds - How long until an idle session expires and is no longer valid.
+    maxAge: 60 * 60, // 30 days
+}
+const database = process.env.DATABASE_URL;
 const options = {
     providers,
     callbacks,
+    session,
+    database,
     pages: {
         signIn: '/login', // Displays signin buttons
         error: '/login',
