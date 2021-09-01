@@ -119,24 +119,25 @@ const Main: React.FunctionComponent = () => {
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <main> <div className="static">
-        {
-          generalImgLevel.length > 0 && generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
-            if (index == numImage) {
+      <main> 
+        <div className="static">
+          {
+            generalImgLevel.length > 0 && generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
+              if (index == numImage) {
+                return (
+                  <div className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
+                    <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
+                  </div>
+                );
+              }
               return (
-                <div className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
+                <div className="absolute inset-0 flex w-0 h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
                   <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
                 </div>
               );
-            }
-            return (
-              <div className="absolute inset-0 flex w-0 h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
-                <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
-              </div>
-            );
-          })
-        }
-      </div>
+            })
+          }
+        </div>
         {/* body */}
         <div className="absolute flex flex-col-reverse order-1 w-auto min-w-full lg:flex-row lg:min-h-screen">
           {/* Primera Columna  */}

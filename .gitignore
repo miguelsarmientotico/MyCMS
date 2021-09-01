@@ -34,6 +34,6 @@ yarn-error.log*
 # vercel
 .vercel
 
-#serverless
-.serverless
-.serverless_nextjs
+# AWS
+/.serverless
+/.serverless_nextjs
