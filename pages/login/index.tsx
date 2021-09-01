@@ -5,7 +5,6 @@ import { useRouter } from 'next/router';
 import { UserIcon, LockClosedIcon } from '@heroicons/react/solid';
 import { signIn, useSession } from 'next-auth/client';
 import PageWithLayoutType from '../../types/pageWithLayout';
-
 import MainLayout from '../../layouts/mainLayout';
 
 const Login: React.FunctionComponent = () => {
@@ -49,6 +48,12 @@ const Login: React.FunctionComponent = () => {
     console.log(res);
 
   };
+
+  const handleLoginAzure = async () => {
+    const res: any = await signIn('azure-ad-b2c', {
+      callbackUrl: `${window.location.origin}/main`,
+    })
+  }
   return (
     <div>
       <Head>
@@ -116,6 +121,14 @@ const Login: React.FunctionComponent = () => {
                     <span className="text-xs text-red-600">{errMsj}</span>
                   </div>)
                 }
+                <div>
+                  <button
+                    className="px-3 py-2 text-center text-white bg-blueloginbutton rounded-md" onClick={()=>{
+                      handleLoginAzure()
+                    }}>
+                    Iniciar Sesión con Azure
+                  </button>
+                </div>
                 <div>
                   <input className="w-5 h-5 align-middle bg-gray-100 border-transparent rounded-sm opacity-50 appearance-none" type="checkbox" />
                   <span className="ml-2 text-sm text-white">
