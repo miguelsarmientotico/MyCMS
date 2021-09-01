@@ -6,8 +6,19 @@ import { useSession } from "next-auth/client";
 
 const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
   const [session, loading] = useSession();
+
+  /**
+   * myData : Object con la información general del File (carpeta)
+   * myFiles : Arreglo con los Files (carpeta/documentos) hijos del actual File (carpeta)
+   */
   const [myData, setMyData] = useState<any>([]);
   const [myFiles, setMyFiles] = useState<any>([]);
+
+
+  /**
+   * Consumo de la API con el ID recabado desde la query enviada.
+   * @param token Token requerido para el consumo de las API's del backend
+   */
   const fetchData = (token:any) => {
     axios.get(process.env.apiURL + '/fileEspecific/' + unitFileDataID,{
       headers: {

@@ -6,6 +6,10 @@ import jwt from 'jsonwebtoken'
 
 
 const providers = [
+    /**
+     * @Credentials Opción para la autenticación a travez de credenciales (email y contraseña)
+     * @Azure Opción para la autenticación a travez de OAuth, usando como proveedor Microsoft Azure
+     */
     Credentials({
         name: 'Credentials',
         async authorize(credentials) {
@@ -25,7 +29,6 @@ const providers = [
                 }
             } catch (e) {
                 const errorMessage = e.response.data.message
-
                 throw new Error(errorMessage)
             }
         }
@@ -40,19 +43,19 @@ const providers = [
 ]
 
 const callbacks = {
-    async jwt(token, user, account, profile, isNewUser) {
-        /*console.log("token----------------------------------------------------------------------------------------------------------------------------------");
-        console.log(token);
-        console.log("user----------------------------------------------------------------------------------------------------------------------------------");
-        console.log(user);
-        console.log("account----------------------------------------------------------------------------------------------------------------------------------");
-        console.log(account);
-        console.log("profile----------------------------------------------------------------------------------------------------------------------------------");
-        console.log(profile);
-        console.log("isNewUser----------------------------------------------------------------------------------------------------------------------------------");
-        console.log(isNewUser);
-        console.log("----------------------------------------------------------------------------------------------------------------------------------");*/
 
+    /**
+     * 
+     * @param {object} token Información del Token de Autorización del lado del Cliente, disponible para agregar nuevos atributos
+     * @param {object} user Información devuelta por la opción de autenticación (Azure o Credentials)
+     * @param {object} account Información de la cuenta para la autenticación (Azure o Credentials)
+     * La función identifica la opción de Autenticación elegida por el usuario
+     * Azure: Recibe el token de autenticación provisto por Azure y lo envia al sistema backend para recibir un token valido dentro del sistema y lo incluye en el token del lado del cliente.
+     * Credentials: Serializa el token recibido en la Autenticación y lo incluye en el token del lado del cliente.
+     * Mas información: https://next-auth.js.org/configuration/callbacks#redirect-callback
+     * @returns Token que sera serializado para la autenticación del usuario
+     */
+    async jwt(token, user, account) {
         if (user) {
             if (account.type == "credentials") {
                 token.accessToken = user.data.token;
@@ -68,13 +71,9 @@ const callbacks = {
                             'Content-Type': 'application/json'
                         }
                     });
-                    //console.log("resp----------------------------------------------------------------------------------------------------------------------------------");
-                    //console.log(resp);
                     if (resp) return resp.data;
                 }
                 const customSignIn = await signInCustom();
-                console.log("customSignIn----------------------------------------------------------------------------------------------------------------------------------");
-                console.log(customSignIn);
                 token.accessToken = customSignIn.token;
             }
         }
@@ -82,6 +81,13 @@ const callbacks = {
 
     },
 
+    /**
+     * 
+     * @param {object} session Sesion activa
+     * @param {object} token Token devuelto por la funcion "jwt"
+     * Mas Información: https://next-auth.js.org/configuration/callbacks#session-callback
+     * @returns Objeto sesión que sera usado del lado del cliente
+     */
     async session(session, token) {
         const dec = jwt.decode(token.accessToken, { complete: true });
         session.accessToken = token.accessToken;
@@ -98,13 +104,14 @@ const session = {
     // Seconds - How long until an idle session expires and is no longer valid.
     maxAge: 60 * 60,
 }
+
 const options = {
     providers,
     callbacks,
     session,
     pages: {
-        signIn: '/login', // Displays signin buttons
-        error: '/login',
+        signIn: '/login', //Dirección de la Page personalizada para el inicio de sesión
+        error: '/login', //Dirección de la Page personalizada para el envio de errores (sesion no autorizada, error de autenticación, demas)
     }
 }
 

@@ -27,6 +27,10 @@ const Login: React.FunctionComponent = () => {
     setPassword(e.currentTarget.value);
   };
 
+  /**
+   * Función para procesar la Autenticación mediante el uso de credenciales
+   * @param e Object
+   */
   const handleLogin = async (e: any) => {
     e.preventDefault();
     const res: any = await signIn('credentials',
@@ -49,6 +53,9 @@ const Login: React.FunctionComponent = () => {
 
   };
 
+  /**
+   * * Función para procesar la Autenticación mediante OAuth Azure Active Directory
+   */
   const handleLoginAzure = async () => {
     const res: any = await signIn('azure-ad-b2c', {
       callbackUrl: `${window.location.origin}/main`,

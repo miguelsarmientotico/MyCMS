@@ -16,13 +16,25 @@ import { useSession } from 'next-auth/client';
 const Especifico: React.FunctionComponent = () => {
   const [session, loading] = useSession();
   const Router = useRouter();
-  let reqId = Router.query.id
+  let reqId = Router.query.id;
+  /**
+   * filesData : Carpetas Contenedoras hijas
+   * levelChild : Niveles hijos
+   * generalImgLevel : Arreglo de las URL's de las Imagenes del Nivel actual
+   * levelName : Nombre del Nivel actual
+   * levelDesc : Descripción del Nivel actual
+   */
   const [filesData, setFilesData] = useState<any[]>([]);
   const [levelChild, setLevelChild] = useState<any[]>([]);
   const [generalImgLevel, setGeneralImgLevel] = useState<any[]>([]);
   const [levelName, setLevelName] = useState<any>();
   const [levelDesc, setLevelDesc] = useState<any>();
 
+
+  /**
+   * Consumo de la API con el ID recabado desde la query enviada.
+   * @param token Token requerido para el consumo de las API's del backend
+   */
   const reqData = async (token: any) => {
     const res = await axios.get(process.env.apiURL + "/levelEspecific/" + reqId, {
       headers: {
@@ -51,6 +63,9 @@ const Especifico: React.FunctionComponent = () => {
     }
   }, [reqId, session, loading])
 
+  /**
+   * Funcion para regresar a la PAGE previa
+   */
   const changePagePrevious = () => {
     Router.back();
   };

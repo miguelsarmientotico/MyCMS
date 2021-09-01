@@ -18,12 +18,25 @@ const DocumentView: React.FunctionComponent = () => {
   const Router = useRouter();
   const [session, loading] = useSession();
   let reqId = Router.query.id
+  /**
+   * openModal : Boolean para editar el estado del Modal
+   * myFile : Objeto con información del Documento seleccionado
+   * fileFolder : Arreglo del Files hijos (entre documentos y Folders)
+   * folderName : Nombre del folder relacionado al ID recabado en el query
+   */
   const [openModal, setOpenModal] = useState(false);
   const [myFile, setMyFile] = useState([]);
   const [fileFolder, setFileFolder] = useState<any>([]);
   const [folderName, setFolderName] = useState<any>([]);
 
+  /**
+   * Hook React useEffect
+   */
   useEffect(() => {
+    /**
+     * Consumo de la API con el ID recabado desde la query enviada.
+     * @param token Token requerido para el consumo de las API's del backend
+     */
     const reqData = async (token: any) => {
       const res = await axios.get(process.env.apiURL + '/fileEspecific/' + reqId, {
         headers: {
@@ -39,6 +52,7 @@ const DocumentView: React.FunctionComponent = () => {
         console.log(err);
       }
     }
+
     if (!session && !loading) {
       Router.push('/login');
     }
@@ -47,7 +61,9 @@ const DocumentView: React.FunctionComponent = () => {
     }
   }, [reqId, session, loading])
 
-
+  /**
+   * Funcion para regresar a la PAGE previa
+   */
   const changePagePrevious = () => {
     Router.back();
   };
@@ -170,7 +186,7 @@ const DocumentView: React.FunctionComponent = () => {
                   fileFolder.map((section: any) => {
                     if (section.documentType == 1) {
                       return (
-                        <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={setMyFile}/>
+                        <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={setMyFile} />
                       )
                     }
                   })

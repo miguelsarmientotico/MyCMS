@@ -43,10 +43,8 @@ interface Image {
   src: string,
 };
 
-//URL del ENDPOINT API
-const url = "https://relengapiv1.relengcorp.com/api";
 
-//NIVEL GENERAL
+//NIVEL GENERAL  - ID
 const level = "6";
 
 /**
@@ -85,9 +83,13 @@ const Main: React.FunctionComponent = () => {
 
 
   useEffect(() => {
+
+    /**
+    * Consumo de la API con el ID recabado desde la query enviada.
+    * @param token Token requerido para el consumo de las API's del backend
+    */
     const fetchData = async (header: any) => {
       try {
-
         const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level, {
           headers: {
             'Authorization': "Bearer " + header
