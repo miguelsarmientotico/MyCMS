@@ -5,6 +5,7 @@ import {BriefcaseIcon, DotsHorizontalIcon} from '@heroicons/react/solid'
 import Link from 'next/link';
 import Head from 'next/head';
 import Image from 'next/image';
+import { useSession } from "next-auth/client"
 import {SaveToken} from './../services/auth-header';
 import type {UserToken} from './../services/auth-header';
 import { Popover, Transition } from '@headlessui/react';
@@ -233,11 +234,11 @@ async function postLevel(name:string, parentId:string){
   }
 }
 
-async function fetcher(url:string, idFile:string, type:"level"|"file", token:UserToken):Promise<Response>{
+async function fetcher(url:string, idFile:string, type:"level"|"file", token:any):Promise<Response>{
   const settings = {
     method: "GET",
     headers: {
-      Authorization: "Bearer "+token.token,
+      Authorization: "Bearer "+token.accessToken,
     },
   };
   try{
@@ -327,9 +328,10 @@ const Datas:React.FC<Data> = ({response, functionLevel}:Data) => {
 
 const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
   const [token, setToken] = useState<UserToken|null>(null);
+  const [session, loading] = useSession();
   const tokenSave = new SaveToken();
   React.useEffect(() => {
-    setToken(tokenSave.token);
+    setToken(token);
   }, []);
   const [endpoint, setEndpoint] = useState(endpointsLevel.init);
   const [id, setId] = useState("");
@@ -341,7 +343,7 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
   });
   const [newLevel, setNewLevel] = useState<string>("");
 
-  const { data, error, mutate, isValidating } = useSWR([enlace.endpoint, enlace.id, enlace.type, token], fetcher);
+  const { data, error, mutate, isValidating } = useSWR([enlace.endpoint, enlace.id, enlace.type, session], fetcher);
 
   /**
    * issues: concatenacion de data */

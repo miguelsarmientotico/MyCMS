@@ -33,6 +33,9 @@ const Login: React.FunctionComponent = () => {
    */
   const handleLogin = async (e: any) => {
     e.preventDefault();
+    console.log("handleLogin");
+    console.log(password);
+    console.log(email);
     const res: any = await signIn('credentials',
       {
         password,
@@ -41,6 +44,7 @@ const Login: React.FunctionComponent = () => {
         redirect: false,
       }
     );
+    console.log(res);
 
     if (res.url == null || res?.error) {
       setErrMsj(res.error)
