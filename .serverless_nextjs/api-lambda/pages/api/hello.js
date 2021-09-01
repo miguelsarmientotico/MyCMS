@@ -1,13 +1,16 @@
-/******/ (function() { // webpackBootstrap
+/******/ (() => { // webpackBootstrap
 /******/ 	var __webpack_modules__ = ({
 
-/***/ 80078:
-/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+/***/ 60948:
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
-/* harmony default export */ __webpack_exports__["default"] = ((req, res) => {
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((req, res) => {
   res.status(200).json({
     name: 'John Doe'
   });
@@ -15,8 +18,8 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ 141:
-/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+/***/ 88574:
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
 // ESM COMPAT FLAG
@@ -24,16 +27,16 @@ __webpack_require__.r(__webpack_exports__);
 
 // EXPORTS
 __webpack_require__.d(__webpack_exports__, {
-  "default": function() { return /* binding */ next_serverless_loaderpage_2Fapi_2Fhello_absolutePagePath_private_next_pages_2Fapi_2Fhello_ts_absoluteAppPath_private_next_pages_2F_app_tsx_absoluteDocumentPath_next_2Fdist_2Fpages_2F_document_absoluteErrorPath_private_next_pages_2F_error_tsx_absolute404Path_distDir_private_dot_next_buildId_AEMlAfEALxnuhUMR66GE0_assetPrefix_generateEtags_true_poweredByHeader_true_canonicalBase_basePath_runtimeConfig_previewProps_7B_22previewModeId_22_3A_22ffef12212450bd71c54d6e975d4c56e8_22_2C_22previewModeSigningKey_22_3A_228f365934a98ad0f5cb5783a4ffb853714ce1816f5c89134193221b5b9d5b9023_22_2C_22previewModeEncryptionKey_22_3A_22a2471e41d842252d54c8bbae2c177739c344d4112f920d9702ad053d9b8e70fa_22_7D_loadedEnvFiles_W10_3D_i18n_; }
+  "default": () => (/* binding */ next_serverless_loaderpage_2Fapi_2Fhello_absolutePagePath_private_next_pages_2Fapi_2Fhello_ts_absoluteAppPath_private_next_pages_2F_app_tsx_absoluteDocumentPath_next_2Fdist_2Fpages_2F_document_absoluteErrorPath_private_next_pages_2F_error_tsx_absolute404Path_distDir_private_dot_next_buildId_Rdg5IE8XUI_dsg7yofdSB_assetPrefix_generateEtags_true_poweredByHeader_true_canonicalBase_basePath_runtimeConfig_previewProps_7B_22previewModeId_22_3A_229784175e45f9f270808838db7c821253_22_2C_22previewModeSigningKey_22_3A_22922759f73cba3a8183f0b2806b54c8b99fed49051996845a4a801abf724fb8ba_22_2C_22previewModeEncryptionKey_22_3A_2279f19854ae7edcf9789cd05331ddcf42ea35d9e2f614b5087cdc52f1606b72a1_22_7D_loadedEnvFiles_W10_3D_i18n_)
 });
 
-// EXTERNAL MODULE: ./node_modules/next/dist/next-server/server/node-polyfill-fetch.js
-var node_polyfill_fetch = __webpack_require__(3660);
+// EXTERNAL MODULE: ./node_modules/next/dist/server/node-polyfill-fetch.js
+var node_polyfill_fetch = __webpack_require__(70607);
 ;// CONCATENATED MODULE: ./.next/routes-manifest.json
-var routes_manifest_namespaceObject = {"Dg":[]};
+const routes_manifest_namespaceObject = {"Dg":[]};
 // EXTERNAL MODULE: ./node_modules/next/dist/build/webpack/loaders/next-serverless-loader/api-handler.js
 var api_handler = __webpack_require__(88277);
-;// CONCATENATED MODULE: ./node_modules/next/dist/build/webpack/loaders/next-serverless-loader/index.js?page=%2Fapi%2Fhello&absolutePagePath=private-next-pages%2Fapi%2Fhello.ts&absoluteAppPath=private-next-pages%2F_app.tsx&absoluteDocumentPath=next%2Fdist%2Fpages%2F_document&absoluteErrorPath=private-next-pages%2F_error.tsx&absolute404Path=&distDir=private-dot-next&buildId=AEMlAfEALxnuhUMR66GE0&assetPrefix=&generateEtags=true&poweredByHeader=true&canonicalBase=&basePath=&runtimeConfig=&previewProps=%7B%22previewModeId%22%3A%22ffef12212450bd71c54d6e975d4c56e8%22%2C%22previewModeSigningKey%22%3A%228f365934a98ad0f5cb5783a4ffb853714ce1816f5c89134193221b5b9d5b9023%22%2C%22previewModeEncryptionKey%22%3A%22a2471e41d842252d54c8bbae2c177739c344d4112f920d9702ad053d9b8e70fa%22%7D&loadedEnvFiles=W10%3D&i18n=!
+;// CONCATENATED MODULE: ./node_modules/next/dist/build/webpack/loaders/next-serverless-loader/index.js?page=%2Fapi%2Fhello&absolutePagePath=private-next-pages%2Fapi%2Fhello.ts&absoluteAppPath=private-next-pages%2F_app.tsx&absoluteDocumentPath=next%2Fdist%2Fpages%2F_document&absoluteErrorPath=private-next-pages%2F_error.tsx&absolute404Path=&distDir=private-dot-next&buildId=Rdg5IE8XUI_dsg7yofdSB&assetPrefix=&generateEtags=true&poweredByHeader=true&canonicalBase=&basePath=&runtimeConfig=&previewProps=%7B%22previewModeId%22%3A%229784175e45f9f270808838db7c821253%22%2C%22previewModeSigningKey%22%3A%22922759f73cba3a8183f0b2806b54c8b99fed49051996845a4a801abf724fb8ba%22%2C%22previewModeEncryptionKey%22%3A%2279f19854ae7edcf9789cd05331ddcf42ea35d9e2f614b5087cdc52f1606b72a1%22%7D&loadedEnvFiles=W10%3D&i18n=!
 
         
       const { processEnv } = __webpack_require__(72333)
@@ -57,135 +60,135 @@ var api_handler = __webpack_require__(88277);
         }
 
         const apiHandler = (0,api_handler/* getApiHandler */.Y)({
-          pageModule: __webpack_require__(80078),
+          pageModule: __webpack_require__(60948),
           rewrites: combinedRewrites,
           i18n: undefined,
           page: "/api/hello",
           basePath: "",
           pageIsDynamic: false,
-          encodedPreviewProps: {previewModeId:"ffef12212450bd71c54d6e975d4c56e8",previewModeSigningKey:"8f365934a98ad0f5cb5783a4ffb853714ce1816f5c89134193221b5b9d5b9023",previewModeEncryptionKey:"a2471e41d842252d54c8bbae2c177739c344d4112f920d9702ad053d9b8e70fa"}
+          encodedPreviewProps: {previewModeId:"9784175e45f9f270808838db7c821253",previewModeSigningKey:"922759f73cba3a8183f0b2806b54c8b99fed49051996845a4a801abf724fb8ba",previewModeEncryptionKey:"79f19854ae7edcf9789cd05331ddcf42ea35d9e2f614b5087cdc52f1606b72a1"}
         })
-        /* harmony default export */ var next_serverless_loaderpage_2Fapi_2Fhello_absolutePagePath_private_next_pages_2Fapi_2Fhello_ts_absoluteAppPath_private_next_pages_2F_app_tsx_absoluteDocumentPath_next_2Fdist_2Fpages_2F_document_absoluteErrorPath_private_next_pages_2F_error_tsx_absolute404Path_distDir_private_dot_next_buildId_AEMlAfEALxnuhUMR66GE0_assetPrefix_generateEtags_true_poweredByHeader_true_canonicalBase_basePath_runtimeConfig_previewProps_7B_22previewModeId_22_3A_22ffef12212450bd71c54d6e975d4c56e8_22_2C_22previewModeSigningKey_22_3A_228f365934a98ad0f5cb5783a4ffb853714ce1816f5c89134193221b5b9d5b9023_22_2C_22previewModeEncryptionKey_22_3A_22a2471e41d842252d54c8bbae2c177739c344d4112f920d9702ad053d9b8e70fa_22_7D_loadedEnvFiles_W10_3D_i18n_ = (apiHandler);
+        /* harmony default export */ const next_serverless_loaderpage_2Fapi_2Fhello_absolutePagePath_private_next_pages_2Fapi_2Fhello_ts_absoluteAppPath_private_next_pages_2F_app_tsx_absoluteDocumentPath_next_2Fdist_2Fpages_2F_document_absoluteErrorPath_private_next_pages_2F_error_tsx_absolute404Path_distDir_private_dot_next_buildId_Rdg5IE8XUI_dsg7yofdSB_assetPrefix_generateEtags_true_poweredByHeader_true_canonicalBase_basePath_runtimeConfig_previewProps_7B_22previewModeId_22_3A_229784175e45f9f270808838db7c821253_22_2C_22previewModeSigningKey_22_3A_22922759f73cba3a8183f0b2806b54c8b99fed49051996845a4a801abf724fb8ba_22_2C_22previewModeEncryptionKey_22_3A_2279f19854ae7edcf9789cd05331ddcf42ea35d9e2f614b5087cdc52f1606b72a1_22_7D_loadedEnvFiles_W10_3D_i18n_ = (apiHandler);
       
 
 /***/ }),
 
-/***/ 82308:
-/***/ (function(module) {
+/***/ 59521:
+/***/ ((module) => {
 
 function webpackEmptyContext(req) {
 	var e = new Error("Cannot find module '" + req + "'");
 	e.code = 'MODULE_NOT_FOUND';
 	throw e;
 }
-webpackEmptyContext.keys = function() { return []; };
+webpackEmptyContext.keys = () => ([]);
 webpackEmptyContext.resolve = webpackEmptyContext;
-webpackEmptyContext.id = 82308;
+webpackEmptyContext.id = 59521;
 module.exports = webpackEmptyContext;
 
 /***/ }),
 
 /***/ 64293:
-/***/ (function(module) {
+/***/ ((module) => {
 
 "use strict";
-module.exports = require("buffer");;
+module.exports = require("buffer");
 
 /***/ }),
 
 /***/ 76417:
-/***/ (function(module) {
+/***/ ((module) => {
 
 "use strict";
-module.exports = require("crypto");;
+module.exports = require("crypto");
 
 /***/ }),
 
 /***/ 28614:
-/***/ (function(module) {
+/***/ ((module) => {
 
 "use strict";
-module.exports = require("events");;
+module.exports = require("events");
 
 /***/ }),
 
 /***/ 35747:
-/***/ (function(module) {
+/***/ ((module) => {
 
 "use strict";
-module.exports = require("fs");;
+module.exports = require("fs");
 
 /***/ }),
 
 /***/ 98605:
-/***/ (function(module) {
+/***/ ((module) => {
 
 "use strict";
-module.exports = require("http");;
+module.exports = require("http");
 
 /***/ }),
 
 /***/ 57211:
-/***/ (function(module) {
+/***/ ((module) => {
 
 "use strict";
-module.exports = require("https");;
+module.exports = require("https");
 
 /***/ }),
 
 /***/ 85622:
-/***/ (function(module) {
+/***/ ((module) => {
 
 "use strict";
-module.exports = require("path");;
+module.exports = require("path");
 
 /***/ }),
 
 /***/ 71191:
-/***/ (function(module) {
+/***/ ((module) => {
 
 "use strict";
-module.exports = require("querystring");;
+module.exports = require("querystring");
 
 /***/ }),
 
 /***/ 92413:
-/***/ (function(module) {
+/***/ ((module) => {
 
 "use strict";
-module.exports = require("stream");;
+module.exports = require("stream");
 
 /***/ }),
 
 /***/ 24304:
-/***/ (function(module) {
+/***/ ((module) => {
 
 "use strict";
-module.exports = require("string_decoder");;
+module.exports = require("string_decoder");
 
 /***/ }),
 
 /***/ 78835:
-/***/ (function(module) {
+/***/ ((module) => {
 
 "use strict";
-module.exports = require("url");;
+module.exports = require("url");
 
 /***/ }),
 
 /***/ 31669:
-/***/ (function(module) {
+/***/ ((module) => {
 
 "use strict";
-module.exports = require("util");;
+module.exports = require("util");
 
 /***/ }),
 
 /***/ 78761:
-/***/ (function(module) {
+/***/ ((module) => {
 
 "use strict";
-module.exports = require("zlib");;
+module.exports = require("zlib");
 
 /***/ })
 
@@ -225,19 +228,19 @@ module.exports = require("zlib");;
 /******/ 	__webpack_require__.m = __webpack_modules__;
 /******/ 	
 /******/ 	// the startup function
-/******/ 	__webpack_require__.x = function() {
+/******/ 	__webpack_require__.x = () => {
 /******/ 		// Load entry module and return exports
 /******/ 		// This entry module depends on other loaded chunks and execution need to be delayed
-/******/ 		var __webpack_exports__ = __webpack_require__.O(undefined, [748,7947,7497], function() { return __webpack_require__(141); })
+/******/ 		var __webpack_exports__ = __webpack_require__.O(undefined, [9112,639,355], () => (__webpack_require__(88574)))
 /******/ 		__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
 /******/ 		return __webpack_exports__;
 /******/ 	};
 /******/ 	
 /************************************************************************/
 /******/ 	/* webpack/runtime/chunk loaded */
-/******/ 	!function() {
+/******/ 	(() => {
 /******/ 		var deferred = [];
-/******/ 		__webpack_require__.O = function(result, chunkIds, fn, priority) {
+/******/ 		__webpack_require__.O = (result, chunkIds, fn, priority) => {
 /******/ 			if(chunkIds) {
 /******/ 				priority = priority || 0;
 /******/ 				for(var i = deferred.length; i > 0 && deferred[i - 1][2] > priority; i--) deferred[i] = deferred[i - 1];
@@ -246,12 +249,10 @@ module.exports = require("zlib");;
 /******/ 			}
 /******/ 			var notFulfilled = Infinity;
 /******/ 			for (var i = 0; i < deferred.length; i++) {
-/******/ 				var chunkIds = deferred[i][0];
-/******/ 				var fn = deferred[i][1];
-/******/ 				var priority = deferred[i][2];
+/******/ 				var [chunkIds, fn, priority] = deferred[i];
 /******/ 				var fulfilled = true;
 /******/ 				for (var j = 0; j < chunkIds.length; j++) {
-/******/ 					if ((priority & 1 === 0 || notFulfilled >= priority) && Object.keys(__webpack_require__.O).every(function(key) { return __webpack_require__.O[key](chunkIds[j]); })) {
+/******/ 					if ((priority & 1 === 0 || notFulfilled >= priority) && Object.keys(__webpack_require__.O).every((key) => (__webpack_require__.O[key](chunkIds[j])))) {
 /******/ 						chunkIds.splice(j--, 1);
 /******/ 					} else {
 /******/ 						fulfilled = false;
@@ -260,70 +261,73 @@ module.exports = require("zlib");;
 /******/ 				}
 /******/ 				if(fulfilled) {
 /******/ 					deferred.splice(i--, 1)
-/******/ 					result = fn();
+/******/ 					var r = fn();
+/******/ 					if (r !== undefined) result = r;
 /******/ 				}
 /******/ 			}
 /******/ 			return result;
 /******/ 		};
-/******/ 	}();
+/******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/define property getters */
-/******/ 	!function() {
+/******/ 	(() => {
 /******/ 		// define getter functions for harmony exports
-/******/ 		__webpack_require__.d = function(exports, definition) {
+/******/ 		__webpack_require__.d = (exports, definition) => {
 /******/ 			for(var key in definition) {
 /******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
 /******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
 /******/ 				}
 /******/ 			}
 /******/ 		};
-/******/ 	}();
+/******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/ensure chunk */
-/******/ 	!function() {
+/******/ 	(() => {
 /******/ 		__webpack_require__.f = {};
 /******/ 		// This file contains only the entry chunk.
 /******/ 		// The chunk loading function for additional chunks
-/******/ 		__webpack_require__.e = function(chunkId) {
-/******/ 			return Promise.all(Object.keys(__webpack_require__.f).reduce(function(promises, key) {
+/******/ 		__webpack_require__.e = (chunkId) => {
+/******/ 			return Promise.all(Object.keys(__webpack_require__.f).reduce((promises, key) => {
 /******/ 				__webpack_require__.f[key](chunkId, promises);
 /******/ 				return promises;
 /******/ 			}, []));
 /******/ 		};
-/******/ 	}();
+/******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/get javascript chunk filename */
-/******/ 	!function() {
+/******/ 	(() => {
 /******/ 		// This function allow to reference async chunks and sibling chunks for the entrypoint
-/******/ 		__webpack_require__.u = function(chunkId) {
+/******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
 /******/ 			return "" + chunkId + ".js";
 /******/ 		};
-/******/ 	}();
+/******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	!function() {
-/******/ 		__webpack_require__.o = function(obj, prop) { return Object.prototype.hasOwnProperty.call(obj, prop); }
-/******/ 	}();
+/******/ 	(() => {
+/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
-/******/ 	!function() {
+/******/ 	(() => {
 /******/ 		// define __esModule on exports
-/******/ 		__webpack_require__.r = function(exports) {
+/******/ 		__webpack_require__.r = (exports) => {
 /******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
 /******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 /******/ 			}
 /******/ 			Object.defineProperty(exports, '__esModule', { value: true });
 /******/ 		};
-/******/ 	}();
+/******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/compat */
 /******/ 	
 /******/ 	                // Font manifest declaration
 /******/ 	                __webpack_require__.__NEXT_FONT_MANIFEST__ = [];
 /******/ 	            // Enable feature:
-/******/ 	            process.env.__NEXT_OPTIMIZE_FONTS = JSON.stringify(true);/* webpack/runtime/require chunk loading */
-/******/ 	!function() {
+/******/ 	            process.env.__NEXT_OPTIMIZE_FONTS = JSON.stringify(true);
+/******/ 	
+/******/ 	/* webpack/runtime/require chunk loading */
+/******/ 	(() => {
 /******/ 		// no baseURI
 /******/ 		
 /******/ 		// object to store loaded chunks
@@ -332,9 +336,9 @@ module.exports = require("zlib");;
 /******/ 			2453: 1
 /******/ 		};
 /******/ 		
-/******/ 		__webpack_require__.O.require = function(chunkId) { return installedChunks[chunkId]; };
+/******/ 		__webpack_require__.O.require = (chunkId) => (installedChunks[chunkId]);
 /******/ 		
-/******/ 		var installChunk = function(chunk) {
+/******/ 		var installChunk = (chunk) => {
 /******/ 			var moreModules = chunk.modules, chunkIds = chunk.ids, runtime = chunk.runtime;
 /******/ 			for(var moduleId in moreModules) {
 /******/ 				if(__webpack_require__.o(moreModules, moduleId)) {
@@ -348,7 +352,7 @@ module.exports = require("zlib");;
 /******/ 		};
 /******/ 		
 /******/ 		// require() chunk loading for javascript
-/******/ 		__webpack_require__.f.require = function(chunkId, promises) {
+/******/ 		__webpack_require__.f.require = (chunkId, promises) => {
 /******/ 			// "1" is the signal for "already loaded"
 /******/ 			if(!installedChunks[chunkId]) {
 /******/ 				if(true) { // all chunks have JS
@@ -362,18 +366,18 @@ module.exports = require("zlib");;
 /******/ 		// no HMR
 /******/ 		
 /******/ 		// no HMR manifest
-/******/ 	}();
+/******/ 	})();
 /******/ 	
 /******/ 	/* webpack/runtime/startup chunk dependencies */
-/******/ 	!function() {
+/******/ 	(() => {
 /******/ 		var next = __webpack_require__.x;
-/******/ 		__webpack_require__.x = function() {
-/******/ 			__webpack_require__.e(748);
-/******/ 			__webpack_require__.e(7947);
-/******/ 			__webpack_require__.e(7497);
+/******/ 		__webpack_require__.x = () => {
+/******/ 			__webpack_require__.e(9112);
+/******/ 			__webpack_require__.e(639);
+/******/ 			__webpack_require__.e(355);
 /******/ 			return next();
 /******/ 		};
-/******/ 	}();
+/******/ 	})();
 /******/ 	
 /************************************************************************/
 /******/ 	

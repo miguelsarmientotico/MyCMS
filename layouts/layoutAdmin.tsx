@@ -63,7 +63,6 @@ interface ImageLevel{
   level_id: string;
   status: string;
 }
-
 interface Nivel{
   id: number|null;
   name: string;
@@ -177,7 +176,12 @@ const ButtonLevel:React.FC<Nivel> = ({name, functions}: Nivel) => {
   );
 };
 
-const ButtonFile:React.FC<Nivel> = ({name, functions}: Nivel) => {
+const ButtonFile:React.FC<File> = ({name, documentType, functions}: File) => {
+  let srcImage = "/folder/fOrange.svg"; 
+  documentType === 1 ? srcImage="/file/doc.svg" : null;
+  documentType === 2 ? srcImage="/file/pdf.svg" : null;
+  documentType === 3 ? srcImage="/file/multimedia.svg" : null;
+  documentType === 4 ? srcImage="/file/audio.svg" : null;
   return (
     <button 
       onClick={(event) => EventClick(event, ...functions)}
@@ -186,7 +190,7 @@ const ButtonFile:React.FC<Nivel> = ({name, functions}: Nivel) => {
     >
       <div className="w-full py-5 h-4/5">
         <div className="relative w-full h-full ">
-          <Image src="/folder/fOrange.svg" alt="Folder logo" layout="fill" objectFit="contain" />
+          <Image src={srcImage} alt="Folder logo" layout="fill" objectFit="contain" />
         </div>
       </div>
       <div className="relative flex items-center justify-center w-full h-1/5">
@@ -223,21 +227,15 @@ async function postLevel(name:string, parentId:string){
 }
 
 async function fetcher(url:string, idFile:string, type:"level"|"file", token:UserToken):Promise<Response>{
-  console.log("imprime token");
-  console.log(token);
   const settings = {
     method: "GET",
     headers: {
-      'Content-Type': 'application/json',
       Authorization: "Bearer "+token.token,
     },
   };
-  console.log("imprime settings");
-  console.log(settings);
   try{
     url = url + idFile;
     const levelsData = await fetch(url, settings);
-    console.log(levelsData);
     const respuesta= await levelsData.json();
     let files:File[] = respuesta.data[0].files;
     let levels:Nivel[] = [];
@@ -254,6 +252,7 @@ async function fetcher(url:string, idFile:string, type:"level"|"file", token:Use
       files: files,
       data: levels,
     }
+    console.log(response);
     return response;
   }
   catch(error){
@@ -294,9 +293,17 @@ const Levels:React.FC<Level> = ({response, functionA}:Level) => {
             key={index} 
             id={file.id}
             name={file.name}
-            parent_id={file.parent_id} 
+            description={file.description}
+            tag={file.tag}
+            icon_url= {file.icon_url}
+            cover_url= {file.cover_url}
+            documentType= {file.documentType}
+            file_url= {file.file_url}
+            parent_id= {file.parent_id}
+            level_id= {file.level_id}
+            status= {file.status}
+            files= {file.files}
             functions={[()=>{},()=>functionA(file.name, ""+file.id, "file")]}
-            levels={file.files}
           />
         ))
         :
@@ -305,7 +312,6 @@ const Levels:React.FC<Level> = ({response, functionA}:Level) => {
     </>
   );
 };
-
 
 const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
   const [token, setToken] = useState<UserToken|null>(null);

@@ -1,6 +1,6 @@
 {
   "name": "64hbae-td779j",
-  "hash": "8q5GMEXKptPozLY9y8lC1Gos6xjSTcoXBDgGm00Kmck=",
+  "hash": "3vLRo+pPKLykynLLd7m0k5tYHcCl9Ob+9t4NoMBqpJ8=",
   "description": "Default Lambda@Edge for Next CloudFront distribution",
   "memory": 512,
   "timeout": 10,

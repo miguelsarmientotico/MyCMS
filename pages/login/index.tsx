@@ -64,10 +64,11 @@ const Login:React.FunctionComponent = () => {
       }
       const tokenManager= new SaveToken();
       tokenManager.token = respuesta;
-      //router.push("/main");
+      router.push("/main");
     }
     catch (e){
-      //router.push("/main");
+      setUsername("");
+      setPassword("");
       setLoading(false);
     }
   };
