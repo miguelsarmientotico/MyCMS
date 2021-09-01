@@ -51,35 +51,35 @@ const endpointsFile = {
   post: 'https://relengapiv1.relengcorp.com/api/createLevel'
 };
 
-interface LayoutProps{
-  children: React.ReactNode
+interface Level{
+  id: number|null;
+  name: string;
+  imgUrl: string|null;
+  description: string|null;
+  slug: string|null;
+  parent_id : number | null;
+  files: File[];
+  status: boolean;
+  images: ImageLevel[]|null;
+  levels: Level[];
+  functions: [
+    ClickRight:()=>void, 
+    DoubleClickRight?:()=>void, 
+    ClickLeft?:()=>void
+  ];
 }
-
 interface ImageLevel{
-  base64: string;
   format: string;
   url: string;
   name: string;
   level_id: string;
   status: string;
 }
-interface Nivel{
-  id: number|null;
-  name: string;
-  parent_id : number | null;
-  functions: [
-    ClickRight:()=>void, 
-    DoubleClickRight?:()=>void, 
-    ClickLeft?:()=>void
-  ];
-  levels: Nivel[];
+interface ImageLevelLoad extends ImageLevel{
+  id:number;
 }
-
-interface Response{
-  status: string;
-  message: string;
-  files: File[];
-  data: Nivel[];
+interface ImageLevelSave extends ImageLevel{
+  base64:string;
 }
 
 interface File{
@@ -102,29 +102,36 @@ interface File{
   ];
 };
 
+interface Data{
+  response: Response|null;
+  functionLevel:(name:string, id:string, type:"level"|"file")=>void;
+  functionFileTypeFolder:(name:string, id:string, type:"level"|"file")=>void;
+  functionFileTypePDF:(name:string, id:string, type:"level"|"file")=>void;
+  functionFileTypeDOC:(name:string, id:string, type:"level"|"file")=>void;
+  functionFileTypeVIDEO:(name:string, id:string, type:"level"|"file")=>void;
+  functionFileTypeAUDIO:(name:string, id:string, type:"level"|"file")=>void;
+}
+interface Response{
+  status: string;
+  message: string;
+  files: File[];
+  levels: Level[];
+}
+
 interface EnlaceHistory{
   name: string;
   id: string;
   type: "level"|"file"
 };
-
-interface Response{
-  status: string;
-  message: string;
-  files: File[];
-  data: Nivel[];
-}
-interface Level{
-  response: Response|null;
-  functionA:(name:string, id:string, type:"level"|"file")=>void;
-}
-
 interface Enlace{
   endpoint: string;
   id: string;
   type: "level"|"file";
 };
 
+interface LayoutProps{
+  children: React.ReactNode
+}
 
 let timer:NodeJS.Timeout;
 export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void):void ;
@@ -154,7 +161,7 @@ export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRigh
 }
 
 
-const ButtonLevel:React.FC<Nivel> = ({name, functions}: Nivel) => {
+const ButtonLevel:React.FC<Level> = ({name, functions}: Level) => {
   return (
     <button 
       onClick={(event) => EventClick(event, ...functions)}
@@ -167,7 +174,7 @@ const ButtonLevel:React.FC<Nivel> = ({name, functions}: Nivel) => {
         </div>
       </div>
       <div className="relative flex items-center justify-center w-full h-1/5">
-        <p className="text-lg font-medium text-center text-gray-600 ">
+        <p className="text-xs font-medium text-center text-gray-600 ">
           {name}
         </p>
         <DotsHorizontalIcon className="absolute invisible w-6 text-gray-500 group-hover:visible right-4" />
@@ -194,7 +201,7 @@ const ButtonFile:React.FC<File> = ({name, documentType, functions}: File) => {
         </div>
       </div>
       <div className="relative flex items-center justify-center w-full h-1/5">
-        <p className="text-lg font-medium text-center text-gray-600 ">
+        <p className="text-xs font-medium text-center text-gray-600 ">
           {name}
         </p>
         <DotsHorizontalIcon className="absolute invisible w-6 text-gray-500 group-hover:visible right-4" />
@@ -238,7 +245,7 @@ async function fetcher(url:string, idFile:string, type:"level"|"file", token:Use
     const levelsData = await fetch(url, settings);
     const respuesta= await levelsData.json();
     let files:File[] = respuesta.data[0].files;
-    let levels:Nivel[] = [];
+    let levels:Level[] = [];
     if(type === "level"){
       levels = respuesta.data[0].levels
     }
@@ -250,7 +257,7 @@ async function fetcher(url:string, idFile:string, type:"level"|"file", token:Use
       status: respuesta.status,
       message: respuesta.message,
       files: files,
-      data: levels,
+      levels: levels,
     }
     console.log(response);
     return response;
@@ -261,63 +268,67 @@ async function fetcher(url:string, idFile:string, type:"level"|"file", token:Use
       status: "errorr",
       message: "error",
       files: [],
-      data: [],
+      levels: [],
     };
   }
 }
 
-
-const Levels:React.FC<Level> = ({response, functionA}:Level) => {
+const Datas:React.FC<Data> = ({response, functionLevel}:Data) => {
   if(!response) return <p>Loading...</p>
-  return (
-    <>
-      {
-        response?
-        response.data.map((nivel:Nivel, index:number)=>(
-          <ButtonLevel 
-            key={index} 
-            id={nivel.id}
-            name={nivel.name} 
-            parent_id={nivel.parent_id} 
-            functions={[()=>{},()=>functionA(nivel.name, ""+nivel.id, "level")]}
-            levels={nivel.levels}
-          />
-        ))
-        :
-          null
-      }
-      {
-        response?
-        response.files.map((file:File, index:number)=>(
-          <ButtonFile 
-            key={index} 
-            id={file.id}
-            name={file.name}
-            description={file.description}
-            tag={file.tag}
-            icon_url= {file.icon_url}
-            cover_url= {file.cover_url}
-            documentType= {file.documentType}
-            file_url= {file.file_url}
-            parent_id= {file.parent_id}
-            level_id= {file.level_id}
-            status= {file.status}
-            files= {file.files}
-            functions={[()=>{},()=>functionA(file.name, ""+file.id, "file")]}
-          />
-        ))
-        :
-          null
-      }
-    </>
-  );
+    return (
+      <>
+        {
+          response?
+          response.levels.map((level:Level, index:number)=>(
+            <ButtonLevel 
+              key={index} 
+              id={level.id}
+              name={level.name} 
+              imgUrl={level.imgUrl}
+              description={level.description}
+              slug={level.slug}
+              parent_id={level.parent_id} 
+              files={level.files}
+              status={level.status}
+              images={level.images}
+              levels={level.levels}
+              functions={[()=>{},()=>functionLevel(level.name, ""+level.id, "level")]}
+            />
+          ))
+          :
+            null
+        }
+        {
+          response?
+          response.files.map((file:File, index:number)=>(
+            <ButtonFile 
+              key={index} 
+              id={file.id}
+              name={file.name}
+              description={file.description}
+              tag={file.tag}
+              icon_url= {file.icon_url}
+              cover_url= {file.cover_url}
+              documentType= {file.documentType}
+              file_url= {file.file_url}
+              parent_id= {file.parent_id}
+              level_id= {file.level_id}
+              status= {file.status}
+              files= {file.files}
+              functions={[()=>{},()=>functionLevel(file.name, ""+file.id, "file")]}
+            />
+          ))
+          :
+            null
+        }
+      </>
+    );
 };
 
 const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
   const [token, setToken] = useState<UserToken|null>(null);
   const tokenSave = new SaveToken();
   React.useEffect(() => {
-    console.log(token);
     setToken(tokenSave.token);
   }, []);
   const [endpoint, setEndpoint] = useState(endpointsLevel.init);
@@ -339,14 +350,14 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
    * isEmpty: 
    * si data existe y [0] existe y si su tamaño es 0 return true
    */
-  const isEmpty = data?.data?.length === 0;
+  const isEmpty = data?.levels?.length === 0;
   /**
    * isRefreshing: 
    * isValidating === true y data:existe y data.length === size
    */
   const isRefreshing = isValidating && (typeof data !== 'undefined');
 
-  
+
   /**Funcion de Historial de Navegación*/
   const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:'', type:"level"}]);
   /**Funcion de Abrir Dialog*/ const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -522,30 +533,30 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
             {/**Herramientas de la opcion*/}
             <div className="flex flex-row items-center justify-between flex-none w-full h-12 ">
               <div className="flex flex-row items-center space-x-1">
-              {
-                enlaceHistory.map((enlace, index) => {
-                  return(
-                    <div key={index} className="flex flex-row items-center space-x-1">
-                      {
-                        index!==0?
-                          <span 
-                            className="text-xs"
-                          >
-                            <ChevronRightIcon className="w-4 h-4" />
-                          </span>
-                          :
-                            null
-                      }
-                      <span 
-                        className="pl-2 text-xs cursor-pointer"
-                        onClick={()=>changeReturnLevel(index)}
-                      >
-                        {enlace.name}
-                      </span>
-                    </div>
-                  );
-                })
-              }
+                {
+                  enlaceHistory.map((enlace, index) => {
+                    return(
+                      <div key={index} className="flex flex-row items-center space-x-1">
+                        {
+                          index!==0?
+                            <span 
+                              className="text-xs"
+                            >
+                              <ChevronRightIcon className="w-4 h-4" />
+                            </span>
+                            :
+                              null
+                        }
+                        <span 
+                          className="pl-2 text-xs cursor-pointer"
+                          onClick={()=>changeReturnLevel(index)}
+                        >
+                          {enlace.name}
+                        </span>
+                      </div>
+                    );
+                  })
+                }
               </div>
               <div className="flex">
                 <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
@@ -584,7 +595,15 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
               </div>
               {/**thumbnail view*/}
               <div className="flex flex-row flex-wrap">
-                <Levels response={issues} functionA={changeAddLevel} /> 
+                <Datas 
+                  response={issues} 
+                  functionLevel={changeAddLevel} 
+                  functionFileTypeFolder={changeAddLevel} 
+                  functionFileTypePDF={changeAddLevel} 
+                  functionFileTypeDOC={changeAddLevel} 
+                  functionFileTypeVIDEO={changeAddLevel} 
+                  functionFileTypeAUDIO={changeAddLevel} 
+                /> 
               </div>
               {/**list view*/}
               <div className="flex flex-col hidden w-full">
