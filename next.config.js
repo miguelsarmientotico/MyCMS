@@ -43,6 +43,7 @@ module.exports = (phase) => {
     const isStart = phase === PHASE_PRODUCTION_SERVER
 
     console.log(`isDev:${isDev}  isProd:${isProd}   isStaging:${isStaging}   isStart:${isStart}`)
+
     const env = {
         RELENG_API_HOST: (() => {
             if (isDev) return 'https://relengapiv1.relengcorp.com/api/'
