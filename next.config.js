@@ -43,8 +43,6 @@ module.exports = (phase) => {
     const isStart = phase === PHASE_PRODUCTION_SERVER
 
     console.log(`isDev:${isDev}  isProd:${isProd}   isStaging:${isStaging}   isStart:${isStart}`)
-
-<<<<<<< HEAD
     const env = {
         RELENG_API_HOST: (() => {
             if (isDev) return 'https://relengapiv1.relengcorp.com/api/'
@@ -53,36 +51,19 @@ module.exports = (phase) => {
             if (isStaging) return 'http://localhost:11639'
             return 'RESTURL_SPEAKERS:not (isDev,isProd && !isStaging,isProd && isStaging)'
         })(),
+        apiURL: 'https://relengapiv1.relengcorp.com/api',
+        AZURE_CLIENT_ID: '49a17256-bac5-4b43-a01c-06a0bca83308',
+        AZURE_CLIENT_SECRET: '5C_ZT24gH.Q92kM5_P.E82.MPX7XFzIjmJ',
+        AZURE_TENANT_ID: '21175e95-3f42-4e48-925f-1a505fdfec20',
     }
+
+    const images = {
+        domains: ['relengapiv1.relengcorp.com'],
+    };
 
     // next.config.js object
     return {
         env,
+        images,
     }
 }
-=======
-  const env = {
-    RELENG_API_HOST: (() => {
-      if (isDev) return 'https://relengapiv1.relengcorp.com/api/'
-      if (isProd) return 'https://relengapiv1.relengcorp.com/api/'
-      if (isStart) return 'https://relengapiv1.relengcorp.com/api/'
-      if (isStaging) return 'http://localhost:11639'
-      return 'RESTURL_SPEAKERS:not (isDev,isProd && !isStaging,isProd && isStaging)'
-    })(),
-    apiURL: 'https://relengapiv1.relengcorp.com/api',
-    AZURE_CLIENT_ID: '49a17256-bac5-4b43-a01c-06a0bca83308',
-    AZURE_CLIENT_SECRET: '5C_ZT24gH.Q92kM5_P.E82.MPX7XFzIjmJ',
-    AZURE_TENANT_ID: '21175e95-3f42-4e48-925f-1a505fdfec20',
-  }
-
-  const images = {
-    domains: ['relengapiv1.relengcorp.com'],
-  };
-
-  // next.config.js object
-  return {
-    env,
-    images,
-  }
-}
->>>>>>> 27446e1c692c38f1b94afbc5c4dbf72ac7d2996e
