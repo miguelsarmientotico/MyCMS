@@ -105,13 +105,18 @@ interface File{
 
 interface Data{
   response: Response|null;
-  functionLevel:(name:string, id:string, type:"level"|"file")=>void;
-  functionFileTypeFolder:(name:string, id:string, type:"level"|"file")=>void;
-  functionFileTypePDF:(name:string, id:string, type:"level"|"file")=>void;
-  functionFileTypeDOC:(name:string, id:string, type:"level"|"file")=>void;
-  functionFileTypeVIDEO:(name:string, id:string, type:"level"|"file")=>void;
-  functionFileTypeAUDIO:(name:string, id:string, type:"level"|"file")=>void;
+  functionLevel: (name:string, id:string, type:"level"|"file")=>void;
+  functionsFile: FilesFunctions
 }
+interface FilesFunctions{
+  functionFileTypeFolder:     (name:string, id:string, type:"level"|"file")=>void;
+  functionFileTypeDocument:   (name:string, id:string, type:"level"|"file")=>void;
+  functionFileTypeVideo:      (name:string, id:string, type:"level"|"file")=>void;
+  functionFileTypeModelo3D:   (name:string, id:string, type:"level"|"file")=>void;
+  functionFileTypeImage:      (name:string, id:string, type:"level"|"file")=>void;
+  functionFileTypeFolderIcons:(name:string, id:string, type:"level"|"file")=>void;
+}
+
 interface Response{
   status: string;
   message: string;
@@ -274,7 +279,7 @@ async function fetcher(url:string, idFile:string, type:"level"|"file", token:any
   }
 }
 
-const Datas:React.FC<Data> = ({response, functionLevel}:Data) => {
+const Datas:React.FC<Data> = ({response, functionLevel, functionsFile}:Data) => {
   if(!response) return <p>Loading...</p>
     return (
       <>
@@ -427,6 +432,16 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
     const inputLevel = event.target.value;
     setNewLevel(inputLevel);
   }
+
+  const FilesFunctions:FilesFunctions = {
+    functionFileTypeFolder:     changeAddLevel,
+    functionFileTypeDocument:   changeAddLevel, 
+    functionFileTypeVideo:      changeAddLevel,
+    functionFileTypeModelo3D:   changeAddLevel,
+    functionFileTypeImage:      changeAddLevel,
+    functionFileTypeFolderIcons:changeAddLevel
+  }
+
   return (
     <>
       <Head>
@@ -600,11 +615,7 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
                 <Datas 
                   response={issues} 
                   functionLevel={changeAddLevel} 
-                  functionFileTypeFolder={changeAddLevel} 
-                  functionFileTypePDF={changeAddLevel} 
-                  functionFileTypeDOC={changeAddLevel} 
-                  functionFileTypeVIDEO={changeAddLevel} 
-                  functionFileTypeAUDIO={changeAddLevel} 
+                  functionsFile={FilesFunctions} 
                 /> 
               </div>
               {/**list view*/}
