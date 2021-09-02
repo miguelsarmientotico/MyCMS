@@ -44,23 +44,6 @@ module.exports = (phase) => {
 
     console.log(`isDev:${isDev}  isProd:${isProd}   isStaging:${isStaging}   isStart:${isStart}`)
 
-<<<<<<< HEAD
-    const env = {
-        RELENG_API_HOST: (() => {
-            if (isDev) return 'https://relengapiv1.relengcorp.com/api/'
-            if (isProd) return 'https://relengapiv1.relengcorp.com/api/'
-            if (isStart) return 'https://relengapiv1.relengcorp.com/api/'
-            if (isStaging) return 'http://localhost:11639'
-            return 'RESTURL_SPEAKERS:not (isDev,isProd && !isStaging,isProd && isStaging)'
-        })(),
-    }
-
-    // next.config.js object
-    return {
-        env,
-    }
-}
-=======
   const env = {
     RELENG_API_HOST: (() => {
       if (isDev) return 'https://relengapiv1.relengcorp.com/api/'
@@ -85,4 +68,3 @@ module.exports = (phase) => {
     images,
   }
 }
->>>>>>> 27446e1c692c38f1b94afbc5c4dbf72ac7d2996e
