@@ -59,7 +59,7 @@ const callbacks = {
      * @returns Token que sera serializado para la autenticación del usuario
      */
     async jwt(token, user, account) {
-        if (user) {
+        if (user && user) {
             if (account.type == "credentials") {
                 token.accessToken = user.data.token;
             }
@@ -80,6 +80,7 @@ const callbacks = {
                 token.accessToken = customSignIn.token;
             }
         }
+        console.log(token);
         return token;
 
     },
