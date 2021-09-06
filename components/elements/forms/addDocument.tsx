@@ -1,12 +1,12 @@
 import React from 'react';
 interface Props{
   parentId: string;
-  token: string;
+  token: any;
   onclose:() => void;
 }
 //application/pdf
 //image/png
-async function postFile(file:File, parentId:string, token: string){ 
+async function postFile(file:File, parentId:string, token: any){ 
   const formData = new FormData();
   console.log("tipo de documento: "+file.type);
   formData.append("file", file);
@@ -16,7 +16,7 @@ async function postFile(file:File, parentId:string, token: string){
   const settings = {
     method: 'POST',
     headers: {
-      Authorization: "Bearer "+token,
+      Authorization: "Bearer "+token.accessToken,
     },
     body: formData
   };
