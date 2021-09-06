@@ -67,7 +67,7 @@ export const Footer = () => {
                   */}
                 <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1">
                     <div className="relative w-56 mx-auto h-14">
-                        <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
+                        <Image src="/img/logo2.png" alt="Logo" layout="fill" objectFit="cover" />
                     </div>
                     <div className="flex flex-col justify-center px-2 ">
                         <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Informacion</p>
@@ -110,7 +110,7 @@ export const Footer = () => {
             <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1 md:space-x-10">
                 <div className="flex flex-col justify-center w-56 space-y-4">
                     <div className="relative w-56 mx-auto h-14">
-                        <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
+                        <Image src="/img/logo2.png" alt="Logo" layout="fill" objectFit="cover" />
                     </div>
                     <p className="w-56 text-xs text-justify">
                         {description}

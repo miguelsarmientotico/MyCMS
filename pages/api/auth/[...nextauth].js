@@ -25,9 +25,9 @@ const providers = [
                 });
 
                 if (user) {
-                    return { 
-                      status: 'success', 
-                      data: user.data 
+                    return {
+                        status: 'success',
+                        data: user.data
                     }
                 }
             } catch (e) {

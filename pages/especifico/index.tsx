@@ -81,19 +81,7 @@ const Especifico: React.FunctionComponent = () => {
         <div className="flex flex-col justify-start min-h-screen bg-white">
           {/* Header Menu */}
           <div className="flex flex-col bg-center bg-no-repeat bg-black bg-opacity-80 bg-cover" style={{ backgroundImage: `url(${generalImgLevel.length > 0 && generalImgLevel[0].url})` }}>
-            <div className="flex items-center justify-between hidden h-20 bg-black shadow-2xl bg-opacity-30 lg:flex ">
-
-              <TopBanner ></TopBanner>
-              <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-yellow-500 ">
-                <div className="flex h-full items-center justify-start uppercase space-x-6">
-                  <Link href="/main">
-                    <button className="block h-full bg-none hover:bg-gray-500 hover:bg-opacity-25 px-6 font-semibold">
-                      Menu Principal
-                    </button>
-                  </Link>
-                </div>
-              </div>
-            </div>
+            <TopBanner ></TopBanner>
             <div className="flex ml-8">
               <button className="w-auto px-3 border-2 border-white rounded-lg" onClick={changePagePrevious}>
                 <div className="flex items-center">

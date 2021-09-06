@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useSession } from "next-auth/client"
 import Footer from 'components/Footer';
+import AdminTopBanner from 'components/AdminTopBanner';
 
 
 interface GeneralFile {
@@ -142,6 +143,7 @@ const Main: React.FunctionComponent = () => {
         <div className="absolute flex flex-col-reverse order-1 w-auto min-w-full lg:flex-row lg:min-h-screen">
           {/* Primera Columna  */}
           <div className="flex flex-col justify-end flex-1 min-h-full bg-opacity-10">
+            <AdminTopBanner></AdminTopBanner>
             {/* Header Menu */}
             <div className="flex items-center justify-between hidden h-20 bg-white shadow-2xl lg:flex">
               <div className="relative h-12 mx-3 my-2 ml-8 w-44">
@@ -219,10 +221,10 @@ const Main: React.FunctionComponent = () => {
               <div>
                 <div className="flex flex-col h-auto max-w-full py-2 pl-5 text-white bg-gray-500 md:py-5 pr-14 space-y-2 md:space-y-6 bg-opacity-50">
                   <p className="flex justify-end text-xl font-bold md:text-5xl ">
-                    PROYECTO INCO.
+                    PROYECTO INCO
                   </p>
                   <p className="flex justify-end text-lg font-normal md:text-4xl ">
-                    Infraestuctura Complementaria.
+                    Infraestuctura Complementaria
                   </p>
                 </div>
               </div>
