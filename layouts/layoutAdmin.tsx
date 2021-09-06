@@ -1,6 +1,13 @@
 import React, {useState, Fragment} from 'react';
 import useSWR from 'swr';
 import {Dialog} from '@headlessui/react';
+import DialogLocal from '../components/elements/dialogs/Dialog';
+import VideoPlay from '../components/elements/videos/VideoPlay';
+import AllPages from '../components/elements/documents/pdf/all-pages';
+import AddLevel from '../components/elements/forms/addLevel';
+import AddFolder from '../components/elements/forms/addFolder';
+import AddDocument from '../components/elements/forms/addDocument';
+import AddVideo from '../components/elements/forms/addVideo';
 import {BriefcaseIcon, DotsHorizontalIcon} from '@heroicons/react/solid'
 import Link from 'next/link';
 import Head from 'next/head';
@@ -25,8 +32,7 @@ import {
   SearchIcon,
   PlusCircleIcon,
   ArrowCircleUpIcon,
-  ClockIcon,
-  TrashIcon,
+  ClockIcon, TrashIcon,
 } from '@heroicons/react/outline';
 import { 
   FolderIcon,
@@ -105,8 +111,15 @@ interface File{
 
 interface Data{
   response: Response|null;
-  functionLevel: (name:string, id:string, type:"level"|"file")=>void;
-  functionsFile: FilesFunctions
+  functionLevel:(name:string, id:string, type:"level"|"file")=>void;
+  functionFile:[
+    (file:File, id:string, type:"level"|"file")=>void,
+    (file:File, id:string, type:"level"|"file")=>void,
+    (file:File, id:string, type:"level"|"file")=>void,
+    (file:File, id:string, type:"level"|"file")=>void,
+    (file:File, id:string, type:"level"|"file")=>void,
+    (file:File, id:string, type:"level"|"file")=>void,
+  ]
 }
 interface FilesFunctions{
   functionFileTypeFolder:     (name:string, id:string, type:"level"|"file")=>void;
@@ -176,7 +189,7 @@ const ButtonLevel:React.FC<Level> = ({name, functions}: Level) => {
     >
       <div className="w-full py-5 h-4/5">
         <div className="relative w-full h-full ">
-          <Image src="/folder/fYellow.svg" alt="Folder logo" layout="fill" objectFit="contain" />
+          <Image src="/folder/fDarkGray.svg" alt="Folder logo" layout="fill" objectFit="contain" />
         </div>
       </div>
       <div className="relative flex items-center justify-center w-full h-1/5">
@@ -190,11 +203,19 @@ const ButtonLevel:React.FC<Level> = ({name, functions}: Level) => {
 };
 
 const ButtonFile:React.FC<File> = ({name, documentType, functions}: File) => {
-  let srcImage = "/folder/fOrange.svg"; 
-  documentType === 1 ? srcImage="/file/doc.svg" : null;
+  let srcImage = ""; 
+  //0: carpeta iconos
+  documentType === 0 ? srcImage="/folder/fYellow.svg" : null;
+  //1: carpeta contenedora
+  documentType === 1 ? srcImage="/folder/fDarkBlue.svg" : null;
+  //2: documento
   documentType === 2 ? srcImage="/file/pdf.svg" : null;
+  //3: video
   documentType === 3 ? srcImage="/file/multimedia.svg" : null;
-  documentType === 4 ? srcImage="/file/audio.svg" : null;
+  //4: modelo 3d
+  documentType === 4 ? srcImage="/file/modelado-3d.svg" : null;
+  //5: imagen
+  documentType === 5 ? srcImage="/file/imagen.svg" : null;
   return (
     <button 
       onClick={(event) => EventClick(event, ...functions)}
@@ -216,12 +237,40 @@ const ButtonFile:React.FC<File> = ({name, documentType, functions}: File) => {
   );
 };
 
-async function postLevel(name:string, parentId:string){
+async function postLevel(name:string, parentId:string,token: UserToken){
   const settings = {
     method: 'POST',
     headers: {
       'Accept': 'application/json',
       'Content-Type': 'application/json',
+      Authorization: "Bearer "+token.token,
+    },
+    body: JSON.stringify({name:name, parent_id:parentId})
+  };
+  try{
+    const levelsData = await fetch(endpointsLevel.post, settings);
+    const respuesta= await levelsData.json();
+    return {
+      props:{
+        data: respuesta.data,
+      },
+    };
+  }
+  catch(error){
+    console.log("error");
+  }
+}
+//file
+//parentid
+//documentType
+//levelid
+async function postFolder(name:string, parentId:string,token: UserToken){
+  const settings = {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+      Authorization: "Bearer "+token.token,
     },
     body: JSON.stringify({name:name, parent_id:parentId})
   };
@@ -279,7 +328,7 @@ async function fetcher(url:string, idFile:string, type:"level"|"file", token:any
   }
 }
 
-const Datas:React.FC<Data> = ({response, functionLevel, functionsFile}:Data) => {
+const Datas:React.FC<Data> = ({response, functionLevel, functionFile}:Data) => {
   if(!response) return <p>Loading...</p>
     return (
       <>
@@ -307,22 +356,22 @@ const Datas:React.FC<Data> = ({response, functionLevel, functionsFile}:Data) => 
         {
           response?
           response.files.map((file:File, index:number)=>(
-            <ButtonFile 
-              key={index} 
-              id={file.id}
-              name={file.name}
-              description={file.description}
-              tag={file.tag}
-              icon_url= {file.icon_url}
-              cover_url= {file.cover_url}
-              documentType= {file.documentType}
-              file_url= {file.file_url}
-              parent_id= {file.parent_id}
-              level_id= {file.level_id}
-              status= {file.status}
-              files= {file.files}
-              functions={[()=>{},()=>functionLevel(file.name, ""+file.id, "file")]}
-            />
+              <ButtonFile 
+                key={index} 
+                id={file.id}
+                name={file.name}
+                description={file.description}
+                tag={file.tag}
+                icon_url= {file.icon_url}
+                cover_url= {file.cover_url}
+                documentType= {file.documentType}
+                file_url= {file.file_url}
+                parent_id= {file.parent_id}
+                level_id= {file.level_id}
+                status= {file.status}
+                files= {file.files}
+                functions={[()=>{},()=>functionFile[file.documentType](file, ""+file.id, "file")]}
+              />
           ))
           :
             null
@@ -369,8 +418,14 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
   const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:'', type:"level"}]);
   /**Funcion de Abrir Dialog*/ const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isOpenFile, setIsOpenFile] = useState<boolean>(false);
+  const [isLevel, setIsLevel] = useState<boolean>(true);
+  const [isFolder, setIsFolder] = useState<boolean>(false);
+  const [isFile, setIsFile] = useState<boolean>(false);
 
   React.useEffect(() => {
+    setIsLevel(enlaceHistory[enlaceHistory.length-1].type==="level"||enlaceHistory.length===1)
+    setIsFolder(enlaceHistory.length!==1);
+    setIsFile(enlaceHistory[enlaceHistory.length-1].type==="file");
   }, [enlaceHistory]);
 
   const changeReturnLevel = (index:number) => {
@@ -415,6 +470,27 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
       type: type
     });
   }
+  const changeAddFile= async(file:File, id: string, type: "level"|"file")=> {
+    let endpoint:string = endpointsLevel.init;
+    setEnlaceHistory([...enlaceHistory, {name:file.name,id:id, type:type}]);
+    if(id === ''){
+      endpoint = endpointsLevel.init;
+    }
+    if(id !== ''){
+      if(type === "level"){
+        endpoint = endpointsLevel.others;
+      }
+      if(type === "file"){
+        endpoint = endpointsFile.others;
+      }
+    }
+    setEnlace({
+      endpoint: endpoint,
+      id: id,
+      type: type
+    });
+  }
+
   const closeModal = () => {
     setIsOpen(false);
   }
@@ -433,13 +509,56 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
     setNewLevel(inputLevel);
   }
 
-  const FilesFunctions:FilesFunctions = {
-    functionFileTypeFolder:     changeAddLevel,
-    functionFileTypeDocument:   changeAddLevel, 
-    functionFileTypeVideo:      changeAddLevel,
-    functionFileTypeModelo3D:   changeAddLevel,
-    functionFileTypeImage:      changeAddLevel,
-    functionFileTypeFolderIcons:changeAddLevel
+  const openVideo= (filedata:File) => {
+    setURLVideo(""+filedata.file_url);
+    setDialogState(true);
+  }
+  const [URLVideo, setURLVideo] = useState<string>("");
+  const [dialogState, setDialogState] = React.useState<boolean>(false);
+  const dialogClose = () => {
+    setDialogState(false);
+  }
+
+  const openPDF= (filedata:File) => {
+    setURLpdf(""+filedata.file_url);
+    setDialogStatePDF(true);
+  }
+  const [URLpdf, setURLpdf] = useState<string>("");
+  const [dialogStatePDF, setDialogStatePDF] = React.useState<boolean>(false);
+  const dialogClosePDF = () => {
+    setDialogStatePDF(false);
+  }
+
+  const openAddLevel= () => {
+    setDialogStateAddLevel(true);
+  }
+  const [dialogStateAddLevel, setDialogStateAddLevel] = React.useState<boolean>(false);
+  const dialogCloseAddLevel = () => {
+    setDialogStateAddLevel(false);
+  }
+
+  const openAddFolder= () => {
+    setDialogStateAddFolder(true);
+  }
+  const [dialogStateAddFolder, setDialogStateAddFolder] = React.useState<boolean>(false);
+  const dialogCloseAddFolder = () => {
+    setDialogStateAddFolder(false);
+  }
+
+  const openAddDocument= () => {
+    setDialogStateAddDocument(true);
+  }
+  const [dialogStateAddDocument, setDialogStateAddDocument] = React.useState<boolean>(false);
+  const dialogCloseAddDocument = () => {
+    setDialogStateAddDocument(false);
+  }
+
+  const openAddVideo= () => {
+    setDialogStateAddVideo(true);
+  }
+  const [dialogStateAddVideo, setDialogStateAddVideo] = React.useState<boolean>(false);
+  const dialogCloseAddVideo = () => {
+    setDialogStateAddVideo(false);
   }
 
   return (
@@ -452,6 +571,26 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
       <main className="relative ">
         {/**Ventana Entera*/}
         <div className="flex flex-row max-h-screen min-w-full min-h-screen bg-blue-300 opacity-80">
+          <DialogLocal open={dialogStatePDF} onClose={dialogClosePDF}>
+            <AllPages pdf={URLpdf}/>
+          </DialogLocal>
+          <DialogLocal open={dialogState} onClose={dialogClose}>
+            <VideoPlay src={URLVideo}/>
+          </DialogLocal>
+
+          <DialogLocal open={dialogStateAddLevel} onClose={dialogCloseAddLevel}>
+            <AddLevel onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
+          </DialogLocal>
+          <DialogLocal open={dialogStateAddFolder} onClose={dialogCloseAddFolder}>
+            <AddFolder />
+          </DialogLocal>
+          <DialogLocal open={dialogStateAddDocument} onClose={dialogCloseAddDocument}>
+            <AddDocument onclose={dialogCloseAddDocument} parentId={enlaceHistory[enlaceHistory.length-1].id}  token={session} />
+          </DialogLocal>
+          <DialogLocal open={dialogStateAddVideo} onClose={dialogCloseAddVideo}>
+            <AddVideo />
+          </DialogLocal>
+          
           {/**Primera Columna
             * Aplicacion
             */}
@@ -577,12 +716,29 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
               </div>
               <div className="flex">
                 <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
-                  <button className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
-                    <PlusCircleIcon className="w-6 h-6 text-green-600" />
+                  {isLevel && <button onClick={openAddLevel} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
+                    <PlusCircleIcon className="w-6 h-6 text-blue-600" />
+                    <p className="text-sm">
+                      New Level
+                    </p>
+                  </button>
+                  }
+                  {
+                    isFolder && <button onClick={openAddFolder} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
+                    <PlusCircleIcon className="w-6 h-6 text-green-800" />
                     <p className="text-sm">
                       New Folder
                     </p>
                   </button>
+                  }
+                  {
+                  isFile && <button onClick={openAddDocument} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
+                    <PlusCircleIcon className="w-6 h-6 text-green-600" />
+                    <p className="text-sm">
+                      New File
+                    </p>
+                  </button>
+                  }
                   <button className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
                     <ArrowCircleUpIcon className="w-6 h-6 text-blue-500" />
                     <p className="text-sm">
@@ -615,7 +771,7 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
                 <Datas 
                   response={issues} 
                   functionLevel={changeAddLevel} 
-                  functionsFile={FilesFunctions} 
+                  functionFile={[changeAddFile,changeAddFile,openPDF,openVideo,changeAddFile,changeAddFile]}
                 /> 
               </div>
               {/**list view*/}
