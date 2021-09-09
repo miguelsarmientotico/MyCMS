@@ -7,6 +7,7 @@ import AllPages from '../components/elements/documents/pdf/all-pages';
 import AddLevel from '../components/elements/forms/addLevel';
 import AddFolder from '../components/elements/forms/addFolder';
 import AddDocument from '../components/elements/forms/addDocument';
+import AddFile from '../components/elements/forms/addFile';
 import AddVideo from '../components/elements/forms/addVideo';
 import {BriefcaseIcon, DotsHorizontalIcon} from '@heroicons/react/solid'
 import Link from 'next/link';
@@ -237,56 +238,10 @@ const ButtonFile:React.FC<File> = ({name, documentType, functions}: File) => {
   );
 };
 
-async function postLevel(name:string, parentId:string,token: UserToken){
-  const settings = {
-    method: 'POST',
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-      Authorization: "Bearer "+token.token,
-    },
-    body: JSON.stringify({name:name, parent_id:parentId})
-  };
-  try{
-    const levelsData = await fetch(endpointsLevel.post, settings);
-    const respuesta= await levelsData.json();
-    return {
-      props:{
-        data: respuesta.data,
-      },
-    };
-  }
-  catch(error){
-    console.log("error");
-  }
-}
 //file
 //parentid
 //documentType
 //levelid
-async function postFolder(name:string, parentId:string,token: UserToken){
-  const settings = {
-    method: 'POST',
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-      Authorization: "Bearer "+token.token,
-    },
-    body: JSON.stringify({name:name, parent_id:parentId})
-  };
-  try{
-    const levelsData = await fetch(endpointsLevel.post, settings);
-    const respuesta= await levelsData.json();
-    return {
-      props:{
-        data: respuesta.data,
-      },
-    };
-  }
-  catch(error){
-    console.log("error");
-  }
-}
 
 async function fetcher(url:string, idFile:string, type:"level"|"file", token:any):Promise<Response>{
   const settings = {
@@ -361,8 +316,7 @@ const Datas:React.FC<Data> = ({response, functionLevel, functionFile}:Data) => {
                 id={file.id}
                 name={file.name}
                 description={file.description}
-                tag={file.tag}
-                icon_url= {file.icon_url}
+                tag={file.tag} icon_url= {file.icon_url}
                 cover_url= {file.cover_url}
                 documentType= {file.documentType}
                 file_url= {file.file_url}
@@ -412,7 +366,6 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
    * isValidating === true y data:existe y data.length === size
    */
   const isRefreshing = isValidating && (typeof data !== 'undefined');
-
 
   /**Funcion de Historial de Navegación*/
   const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:'', type:"level"}]);
@@ -491,24 +444,6 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
     });
   }
 
-  const closeModal = () => {
-    setIsOpen(false);
-  }
-  const closeModalFile = () => {
-    setIsOpenFile(false);
-  }
-  const openModal = () => {
-    setIsOpen(true);
-  }
-  const openModalFile = () => {
-    setIsOpenFile(true);
-  }
-
-  const inputHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const inputLevel = event.target.value;
-    setNewLevel(inputLevel);
-  }
-
   const openVideo= (filedata:File) => {
     setURLVideo(""+filedata.file_url);
     setDialogState(true);
@@ -585,7 +520,7 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
             <AddFolder />
           </DialogLocal>
           <DialogLocal open={dialogStateAddDocument} onClose={dialogCloseAddDocument}>
-            <AddDocument onclose={dialogCloseAddDocument} parentId={enlaceHistory[enlaceHistory.length-1].id}  token={session} />
+            <AddFile onclose={dialogCloseAddDocument} parentId={enlaceHistory[enlaceHistory.length-1].id}  token={session} />
           </DialogLocal>
           <DialogLocal open={dialogStateAddVideo} onClose={dialogCloseAddVideo}>
             <AddVideo />
