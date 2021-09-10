@@ -45,6 +45,36 @@ const providers = [
     })
 ]
 
+async function refreshAccessToken(token) {
+    try {
+        const request = await axios.post(process.env.apiURL + "/login/token/refresh", {
+
+        }, {
+            headers: {
+                'Authorization': "Bearer " + token.accessToken
+            }
+        })
+        const refreshedTokens = await request.data;
+        console.log("Respuesta------------------------------------------------------------------------------------------------------------------------");
+        console.log(refreshedTokens);
+        if (!request) {
+            throw refreshedTokens;
+        }
+        return {
+            ...token,
+            accessToken: refreshedTokens.token,
+            accessTokenExpires: Date.now() + 58 * 60 * 1000
+        };
+    } catch (error) {
+        console.log(error);
+
+        return {
+            ...token,
+            error: "RefreshAccessTokenError",
+        };
+    }
+}
+
 const callbacks = {
 
     /**
@@ -59,9 +89,16 @@ const callbacks = {
      * @returns Token que sera serializado para la autenticación del usuario
      */
     async jwt(token, user, account) {
-        if (user) {
+        if (user && account) {
             if (account.type == "credentials") {
-                token.accessToken = user.data.token;
+                const dec = jwt.decode(user.data.token, { complete: true });
+                const tok = {
+                    accessToken: user.data.token,
+                    accessTokenExpires: Date.now() + 58 * 60 * 1000
+                }
+                console.log("Primer Sign In Cred------------------------------------------------------------------------------------------------------------------------");
+                console.log(tok);
+                return tok;
             }
             if (account.type == "oauth") {
                 const signInCustom = async() => {
@@ -77,11 +114,24 @@ const callbacks = {
                     if (resp) return resp.data;
                 }
                 const customSignIn = await signInCustom();
-                token.accessToken = customSignIn.token;
+                const dec = jwt.decode(customSignIn.token, { complete: true });
+                const tok = {
+                    accessToken: customSignIn.token,
+                    accessTokenExpires: Date.now() + 58 * 60 * 1000
+                }
+                console.log("Primer Sign In Azure------------------------------------------------------------------------------------------------------------------------");
+                console.log(tok)
+                return tok;
             }
         }
-        return token;
-
+        if (Date.now() < token.accessTokenExpires) {
+            console.log("Devuelve old token------------------------------------------------------------------------------------------------------------------------");
+            console.log(token)
+            return token;
+        }
+        console.log("Refresh------------------------------------------------------------------------------------------------------------------------");
+        console.log(token);
+        return refreshAccessToken(token);
     },
 
     /**
