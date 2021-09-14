@@ -1,7 +1,6 @@
 import { Viewer, DocumentLoadEvent } from '@react-pdf-viewer/core';
 import { defaultLayoutPlugin, SidebarTab } from '@react-pdf-viewer/default-layout';
 import '@react-pdf-viewer/core/lib/styles/index.css';
-import '@react-pdf-viewer/default-layout/lib/styles/index.css';
 import { Worker } from '@react-pdf-viewer/core';
 
 //https://unpkg.com/pdfjs-dist@2.6.347/build/pdf.worker.min.js
@@ -18,8 +17,11 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
           EnterFullScreen,
         } = slots;
         return (
-          <div className="grid grid-cols-3 justify-items-stretch">
-            <div className="border-2 border-gray-500 rounded shadow-xl justify-self-center grid grid-cols-3">
+          <div className="grid grid-cols-4 justify-items-stretch mb-3">
+            <div className="border-2 border-gray-500 rounded shadow-xl justify-self-center grid grid-cols-3 invisible">
+              Space
+            </div>
+            <div className="flex rounded shadow-md bg-white justify-self-center grid grid-cols-3 place-items-center">
               <div style={{ padding: '0px 2px' }}>
                 <ZoomOut>
                   {(props :any) => (
@@ -48,7 +50,7 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
               </div>
             </div>
 
-            <div className="justify-self-center grid grid-cols-3">
+            <div className="flex rounded shadow-md bg-white justify-self-center grid grid-cols-2 place-items-center">
               <div style={{ padding: '0px px', width: '3rem' }}>
                 <CurrentPageInput />
               </div>
@@ -56,11 +58,11 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
                 / <NumberOfPages />
               </div>
             </div>
-            <div className="justify-self-center grid grid-cols-3">
+            <div className="flex rounded shadow-md bg-white justify-self-center grid place-items-center">
               <EnterFullScreen>
                 {(props :any) => (
-                  <button className="flex" onClick={props.onClick} >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#006c84">
+                  <button className="flex justify-center content-center" onClick={props.onClick} >
+                    <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="#006c84">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
                     </svg>
                   </button>
@@ -89,21 +91,21 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="z-50 w-11/12 bg-white h-5/6">
+      <div className="z-50 w-11/12 bg-coloroff h-5/6">
         {/*Titulo*/}
         <div className="grid grid-cols-12 gap-4 justify-items-stretch">
           <div className="flex mt-5 ml-4 col-span-10">
             <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="#006c84">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
-            <p className="text-2xl font-semibold text-colorbottom1">{fileInfo.tag}</p>
+            <p className="text-2xl ml-8 font-semibold text-mainfontcolor">{fileInfo.tag}</p>
           </div>
           <div className=" mt-7">
-            <a href={fileInfo.file_url} target="_blank" rel="noopener noreferrer" className="flex border-2 border-green-700 rounded">
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#006c84">
+            <a href={fileInfo.file_url} target="_blank" rel="noopener noreferrer" className="flex border-2 border-bordermaincolor rounded">
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#0f6b82">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
-              <span>Descargar</span>
+              <span className="text-mainfontcolor">Descargar</span>
 
             </a>
           </div>
@@ -121,7 +123,7 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
             <><Worker workerUrl="https://unpkg.com/pdfjs-dist@2.4.456/build/pdf.worker.min.js">
               <Viewer
                 fileUrl={fileInfo.file_url}
-                defaultScale={1}
+                defaultScale={1.3}
                 onDocumentLoad={handleDocumentLoad}
                 plugins={[
                   defaultLayoutPluginInstance

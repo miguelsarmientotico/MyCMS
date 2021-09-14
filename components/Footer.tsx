@@ -1,0 +1,165 @@
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { PhoneIcon, LocationMarkerIcon, LightningBoltIcon } from '@heroicons/react/solid';
+import { signOut, useSession } from "next-auth/client"
+
+//NIVEL GENERAL
+const level = "6";
+
+export const Footer = () => {
+    const [session, loading] = useSession();
+    const Router = useRouter();
+    const [levels, setLevels] = useState<any>();
+    const [description, setDescription] = useState<any>();
+
+    const reqData = async (token: any) => {
+        const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level, {
+            headers: {
+                'Authorization': "Bearer " + token
+            }
+        });
+        const levelD = await res.data;
+        console.log(levelD);
+        try {
+            setLevels(levelD.data[0].levels)
+            setDescription(levelD.data[0].description)
+        } catch (err) {
+            console.log(err);
+        }
+    }
+    useEffect(() => {
+        if (session) {
+            reqData(session.accessToken);
+        }
+    }, [level, session, loading]);
+
+    const handleSignOut = async (e: any) => {
+        try {
+            console.log(e.accessToken);
+            const logOut = await axios.post(process.env.apiURL + "/logout",{
+                
+            }, {
+                headers: {
+                    accept: '*/*',
+                    'Authorization': "Bearer " + e.accessToken
+                }
+            });
+            const resp = await logOut.data;
+            console.log(resp);
+            if (resp) {
+                const res: any = await signOut({
+                    callbackUrl: `${window.location.origin}/login`,
+                });
+            }
+        } catch (err) {
+            console.log(err);
+        }
+    }
+
+    if (Router.route == "/main") {
+        return (
+            <div className="flex flex-col px-6 py-5 text-white shadow-2xl md:justify-center bg-colorbottom1 md:justify-between md:flex-row space-y-2">
+                {/*
+                    <div className="flex flex-col w-auto bg-red-300 justify-items-center md:justify-start md:flex-row space-x-14 space-y-2">
+                  */}
+                <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1">
+                    <div className="relative w-56 mx-auto h-14">
+                        <Image src="/img/logo2.png" alt="Logo" layout="fill" objectFit="cover" />
+                    </div>
+                    <div className="flex flex-col justify-center px-2 ">
+                        <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Informacion</p>
+                        <div className="flex flex-row items-center justify-center md:justify-start">
+                            <LocationMarkerIcon className="w-5 h-5 mx-3 " />
+                            <p className="text-xs text-justify">Av. Apoquindo 4001, Piso 18. Los Condes, Santiago, Chile </p>
+                        </div>
+                        <div className="flex flex-row items-center justify-center md:justify-start">
+                            <PhoneIcon className="w-5 h-5 mx-3 " />
+                            <p className="text-xs text-justify">(56-2) 2798 7000</p>
+                        </div>
+                    </div>
+                    {/* 
+                      <div className="flex flex-col flex-1 w-full ml-0 bg-green-300 justify- md:w-52">
+                      <p className="text-xs font-semibold text-center text-white md:text-left">Informacion</p>
+                      <div className="flex flex-row w-full">
+                      <LocationMarkerIcon className="w-8 h-full m-1 mt-0"/>
+                      <p className="text-xs text-justify">Av. Apoquindo 4001, Piso 18. Los Condes, Santiago, Chile </p>
+                      </div>
+                      <div className="flex flex-row ">
+                      <PhoneIcon className="w-4 h-full m-1 mt-0 "/>
+                      <p className="text-xs ">(56-2) 2798 7000</p>
+                      </div>
+                      </div>
+                    */}
+                </div>
+                <div className="flex items-center justify-center sm:justify-end">
+                    <button className="p-3 rounded hover:bg-green-700" onClick={() => handleSignOut(session)}>
+                        <div className="flex items-center">
+                            <LightningBoltIcon className="h-5" />
+                            <p className="text-sm font-semibold">Cerrar Sesion</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        )
+    }
+    return (
+        <div className="flex flex-col justify-center px-6 py-5 text-white bg-white shadow-2xl bg-colorbottom1 md:justify-between md:flex-row space-y-2">
+            <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1 md:space-x-10">
+                <div className="flex flex-col justify-center w-56 space-y-4">
+                    <div className="relative w-56 mx-auto h-14">
+                        <Image src="/img/logo2.png" alt="Logo" layout="fill" objectFit="cover" />
+                    </div>
+                    <p className="w-56 text-xs text-justify">
+                        {description}
+                    </p>
+                </div>
+                <div className="flex flex-col justify-center px-2 ">
+                    <div className="flex flex-row items-center justify-center md:justify-start">
+                        <p className="text-xs font-bold text-justify">Areas</p>
+                    </div>
+                    {
+                        levels && levels.map((elem: any) => {
+                            return (
+                                <Link href={{
+                                    pathname: '/especifico',
+                                    query: { id: elem.id }
+                                }}>
+                                    <a>
+                                        <div className="flex flex-row items-center justify-center md:justify-start">
+                                            <p className="text-xs text-justify">{elem.name}</p>
+                                        </div>
+                                    </a>
+                                </Link>
+                            )
+                        })
+                    }
+                </div>
+                <div className="flex flex-col justify-center px-2 ">
+                    <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Informacion</p>
+                    <div className="flex flex-row items-center justify-center md:justify-start">
+                        <LocationMarkerIcon className="w-5 h-5 mx-3 " />
+                        <p className="text-xs text-justify">Av. Apoquindo 4001, Piso 18. Los Condes, Santiago, Chile </p>
+                    </div>
+                    <div className="flex flex-row items-center justify-center md:justify-start">
+                        <PhoneIcon className="w-5 h-5 mx-3 " />
+                        <p className="text-xs text-justify">(56-2) 2798 7000</p>
+                    </div>
+                </div>
+            </div>
+            <div className="flex items-center justify-center sm:justify-end">
+                <button className="p-3 rounded hover:bg-green-700" onClick={() => handleSignOut(session)}>
+                    <div className="flex items-center">
+                        <LightningBoltIcon className="h-5" />
+                        <p className="text-sm font-semibold">Cerrar Sesion</p>
+                    </div>
+                </button>
+            </div>
+        </div >
+    )
+
+}
+
+export default Footer;

@@ -1,50 +1,10 @@
 {
-  "generales": 
-  [
-    {
-      "nombre": "Detalles Generales",
-      "icon": "/icon-temp/det_gen.png",
-      "descripcion": "",
-      "route": "/detallesgenerales"
-    },
-    {
-      "nombre": "Seguridad General",
-      "icon": "/icon-temp/seg_gen.png",
-      "descripcion": "",
-      "route": "/seguridadgeneral"
-    },
-    {
-      "nombre": "Criterios y Visión",
-      "icon": "/icon-temp/crit_vis_gen.png",
-      "descripcion": "",
-      "route": "/criteriosyvision"
-    },
-    {
-      "nombre": "Fundamentos de Control de Procesos",
-      "icon": "/icon-temp/fund_control.png",
-      "descripcion": "",
-      "route": "/fundamentos"
-    },
-    {
-      "nombre": "Glosario de Terminos",
-      "icon": "/icon-temp/glo_term.png",
-      "descripcion": "",
-      "route": "/glosario"
-    },
-    {
-      "nombre": "Paseo Virtual",
-      "icon": "/icon-temp/pas_virtual.png",
-      "descripcion": "",
-      "route": "/paseovirtual"
-    }
-  ],
-  "areas": 
-  [
-    {
-      "nombre": "Concentradora",
-      "sigla": "EPC1",
-      "subarea": 
-      [
+    "generales": [{
+            "nombre": "Detalles Generales",
+            "icon": "/icon-temp/det_gen.png",
+            "descripcion": "#",
+            "route": "/detallesgenerales"
+        },
         {
           "nombre": "Chancado Primario",
           "img": "/img/login/fondo4.png",
@@ -465,19 +425,5 @@
           "icon": "/icon-temp/glo_term.png",
           "descripcion": ""
         }
-      ]
-    },
-    {
-      "nombre": "RAR",
-      "sigla": "EPC1"
-    },
-    {
-      "nombre": "SIAD",
-      "sigla": "EPC1"
-    },
-    {
-      "nombre": "Planta Desalinizadora",
-      "sigla": "EPC1"
-    }
-  ]
+    ]
 }

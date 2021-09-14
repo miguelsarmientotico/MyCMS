@@ -1,31 +1,9 @@
 import React, {useState, useEffect} from 'react';
 // layout for page
 import adminLayout from '../../layouts/adminLayout';
-import {FolderIcon} from '@heroicons/react/outline';
-
-import {InferGetStaticPropsType} from 'next';
-
-type Post = {
-  data: any
-}
 
 
-export const getStaticProps = async () =>{
-  const res = await fetch('http://relengapiv1.relengcorp.com/api/question/getAll');
-  const posts:any =await res.json();
-  return {
-    props:{
-      posts: posts.data,
-    }
-  }
-}
-
-function Examenes({posts}:InferGetStaticPropsType <typeof getStaticProps>) {
-  const [resultado,setResultado] = useState<Array<string>>([]);
-  useEffect(() => {
-    setResultado(posts);
-  }, [posts]);
-  console.log(resultado);
+function Examenes() {
   return (
     <>
       <div className="container w-full h-full ">

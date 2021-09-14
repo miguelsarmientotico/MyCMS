@@ -1,70 +1,70 @@
-import React, {useState} from 'react';
+import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
-import {useRouter} from 'next/router';
-import {UserIcon, LockClosedIcon} from '@heroicons/react/solid';
-
+import { useRouter } from 'next/router';
+import { UserIcon, LockClosedIcon } from '@heroicons/react/solid';
+import { signIn, useSession } from 'next-auth/client';
 import PageWithLayoutType from '../../types/pageWithLayout';
-
 import MainLayout from '../../layouts/mainLayout';
 
-type State = {
-  text: string,
-};
-
-const Login:React.FunctionComponent = () => {
-
-  const useFormInput = (initialValue:any) => {
-    const [value, setValue] = useState<any>('');
-
-    const handleChange = (e: React.FormEvent<HTMLInputElement>):void =>{
-      setValue(e.currentTarget.value);
-    }
-    return {
-      value,
-      onchange: handleChange,
-    };
-  }
-
-  const router = useRouter();
-  //const username = useFormInput('');
-  //const password = useFormInput('');
-  const [username, setUsername] = useState('');
+const Login: React.FunctionComponent = () => {
+  const [email, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [loading, setLoading] =useState<boolean>(false);
-  const [error, setError] =useState<string>('');
+  const [errMsj, setErrMsj] = useState("");
+  const router = useRouter()
+  const [session, loading] = useSession();
+
+  useEffect(() => {
+    if (session) {
+      router.push('/main');
+    }
+  }, [session, loading]);
 
   const onChangeUsername = (e: React.FormEvent<HTMLInputElement>): void => {
-    setUsername( e.currentTarget.value );
+    setUsername(e.currentTarget.value);
   };
   const onChangePassword = (e: React.FormEvent<HTMLInputElement>): void => {
-    setPassword( e.currentTarget.value );
+    setPassword(e.currentTarget.value);
   };
 
-  const handleLogin = async() => {
-    setLoading(true);
-    const settings = {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({email: username, password: password}),
-    };
-    try{
-      const login = await fetch('http://relengapiv1.relengcorp.com/api/login', settings);
-      const respuesta = await login.json();
-      const rtoken = respuesta.accessToken;
-      if(!rtoken)
-        throw new Error("desarrollo de la aplicacion");
-      router.push("/main");
+  /**
+   * Función para procesar la Autenticación mediante el uso de credenciales
+   * @param e Object
+   */
+  const handleLogin = async (e: any) => {
+    e.preventDefault();
+    console.log("handleLogin");
+    console.log(password);
+    console.log(email);
+    const res: any = await signIn('credentials',
+      {
+        password,
+        email,
+        callbackUrl: `${window.location.origin}/main`,
+        redirect: false,
+      }
+    );
+    console.log(res);
+
+    if (res.url == null || res?.error) {
+      setErrMsj(res.error)
+      console.log("on error");
     }
-    catch (e){
-      router.push("/main");
-      setLoading(false);
+    if (res.ok && res.url) {
+      router.push('/main');
     }
+    console.log(res);
+
   };
-  
+
+  /**
+   * * Función para procesar la Autenticación mediante OAuth Azure Active Directory
+   */
+  const handleLoginAzure = async () => {
+    const res: any = await signIn('azure-ad-b2c', {
+      callbackUrl: `${window.location.origin}/main`,
+    })
+  }
   return (
     <div>
       <Head>
@@ -81,28 +81,30 @@ const Login:React.FunctionComponent = () => {
               <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
             </div>
             <div className="flex items-center w-5/6 sm:w-1/2">
-              <form className="flex flex-col min-w-full space-y-4">
+              <form className="flex flex-col min-w-full space-y-4"
+                onSubmit={(e) => handleLogin(e)}>
                 <div className="my-10">
                   <p className="text-white">
                     Manual Interactivo
-                  </p> 
+                  </p>
                   <p className="font-sans text-3xl antialiased font-bold text-white ">
                     BIENVENIDOS DE VUELTA
-                  </p> 
-                </div> 
+                  </p>
+                </div>
                 <div>
                   <div className="flex flex-row">
                     <UserIcon className="w-5 h-5 mr-2 text-yellow-500" />
                     <p className="text-white">
                       Usuario
-                    </p> 
+                    </p>
                   </div>
-                  <input 
-                    className="min-w-full px-3 py-2 placeholder-white bg-gray-300 rounded-lg bg-opacity-50" 
-                    id="username" 
-                    type="text" 
+                  <input
+                    className="min-w-full px-3 py-2 placeholder-white bg-gray-300 rounded-lg bg-opacity-50"
+                    id="email"
+                    name='email'
+                    type="email"
                     placeholder="Ingresa tu usuario"
-                    value={username}
+                    value={email}
                     onChange={onChangeUsername}
                   >
                   </input>
@@ -112,17 +114,31 @@ const Login:React.FunctionComponent = () => {
                     <LockClosedIcon className="w-5 h-5 mr-2 text-yellow-500" />
                     <p className="text-white">
                       Contraseña
-                    </p> 
+                    </p>
                   </div>
-                  <input 
-                    className="min-w-full px-3 py-2 placeholder-white bg-gray-300 rounded-lg bg-opacity-50" 
-                    id="username" 
-                    type="password" 
+                  <input
+                    className="min-w-full px-3 py-2 placeholder-white bg-gray-300 rounded-lg bg-opacity-50"
+                    id="password"
+                    type="password"
+                    name='password'
                     placeholder="Ingresa tu contraseña"
                     value={password}
                     onChange={onChangePassword}
                   >
                   </input>
+                </div>
+                {
+                  (<div>
+                    <span className="text-xs text-red-600">{errMsj}</span>
+                  </div>)
+                }
+                <div>
+                  <button
+                    className="px-3 py-2 text-center text-white bg-blueloginbutton rounded-md" onClick={()=>{
+                      handleLoginAzure()
+                    }}>
+                    Iniciar Sesión con Azure
+                  </button>
                 </div>
                 <div>
                   <input className="w-5 h-5 align-middle bg-gray-100 border-transparent rounded-sm opacity-50 appearance-none" type="checkbox" />
@@ -131,11 +147,9 @@ const Login:React.FunctionComponent = () => {
                   </span>
                 </div>
                 <div>
-                  <button 
+                  <button
                     className="min-w-full px-3 py-2 text-center text-white bg-blueloginbutton rounded-md"
-                    value={loading ? 'Cargando':'Iniciar Sesion'}
-                    onClick={handleLogin}
-                    disabled={loading}
+                    type="submit"
                   >
                     Iniciar Sesión
                   </button>
@@ -150,5 +164,4 @@ const Login:React.FunctionComponent = () => {
 }
 
 (Login as PageWithLayoutType).layout = MainLayout;
-
 export default Login;
