@@ -1,11 +1,11 @@
 version: "3"
 
 services:
-  inco_frontend:
+  antapacay_frontend:
     build:
       context: ./
       dockerfile: Dockerfile
     ports:
       - 3000:3000
     volumes:
-      - .:/inco_frontend
+      - .:/antapacay_frontend
