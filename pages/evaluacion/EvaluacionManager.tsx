@@ -1,10 +1,12 @@
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import AdminTopBanner from 'components/AdminTopBanner';
-import { Disclosure, Menu, Transition } from '@headlessui/react';
-import { ChevronRightIcon, MenuIcon, XIcon } from '@heroicons/react/outline';
+import { Disclosure, Transition } from '@headlessui/react';
+import { MenuIcon, XIcon } from '@heroicons/react/outline';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { ExamenesUser } from 'components/evaluations/ExamenesUser';
+import { ResultadosUser } from 'components/evaluations/ResultadosUser';
 
 type CustomTab = {
   name: string,
@@ -13,8 +15,8 @@ type CustomTab = {
 }
 
 const navigation = [
-  { name: 'Examenes', index: 0, current: true },
-  { name: 'Resultados', index: 1, current: false },
+  { name: 'Examenes', index: 0 },
+  { name: 'Resultados', index: 1 }
 ]
 function classNames(...classes: any) {
   return classes.filter(Boolean).join(' ')
@@ -47,11 +49,11 @@ const EvaluacionManager: React.FunctionComponent = () => {
                     )}
                   </Disclosure.Button>
                 </div>
-                <div className="flex-1 flex items-center justify-center sm:items-stretch sm:justify-start ">
-                  <div className="flex-shrink-0 flex items-center">
+                <div className="flex-1 flex items-center justify-center sm:items-stretch sm:justify-start">
+                  <div className="flex-shrink-0 flex items-center w-36">
                     {/**Display Solo Logo de acuerdo al tamaño de la pantalla */}
                     <img
-                      className="block lg:hidden h-8 w-auto"
+                      className="block lg:hidden h-8 w-14"
                       src="/img/logo2.png"
                       alt="Workflow"
                     />
@@ -73,7 +75,7 @@ const EvaluacionManager: React.FunctionComponent = () => {
                               >
                                 {item.name}
                               </button>
-                              <div className="w-full h-0.5 bg-white"></div>
+                              <div className="w-full h-0.5 bg-gray-50"></div>
                             </div>
                           )
                         } else {
@@ -129,11 +131,20 @@ const EvaluacionManager: React.FunctionComponent = () => {
           </>
         )}
       </Disclosure>
-      <div className="mx-72 bg-red-800 bg-opacity-50 max-w-8xl">
-        <p>
-          Textos expositivos: Los textos expositivos tienen como característica principal que intentan transmitir conocimientos técnicos a un público que no está especializado en dicho ámbito. Por lo tanto, el emisor debe adecuar su mensaje para que sea comprensible. Además, los textos expositivos deben ser objetivos. Ejemplos de textos expositivos son los libros de divulgación científica.
-          Texto informativo: Es un tipo de texto que busca dar a conocer hechos o circunstancias concretas reales de forma rápida. Por ejemplo, una noticia en un periódico es un texto informativo.
-        </p>
+      <div className="mx-0 max-w-8xl sm:mx-6 xl:mx-72">
+        {
+          navigation.map((item) => {
+            if (tab == 0 && item.index == tab) {
+              return (
+                <ExamenesUser />
+              )
+            } else if (tab == 1 && item.index == tab) {
+              return (
+                <ResultadosUser />
+              )
+            }
+          })
+        }
       </div>
     </div>
   );

@@ -56,14 +56,15 @@ async function refreshAccessToken(token) {
         })
         const refreshedTokens = await request.data;
         console.log("Respuesta------------------------------------------------------------------------------------------------------------------------");
+        console.log(request);
         console.log(refreshedTokens);
-        if (!request) {
+        if (!refreshedTokens) {
             throw refreshedTokens;
         }
         return {
             ...token,
             accessToken: refreshedTokens.token,
-            accessTokenExpires: Date.now() + 58 * 60 * 1000
+            accessTokenExpires: Date.now() + (50 * 60 * 1000)
         };
     } catch (error) {
         console.log(error);
@@ -91,10 +92,9 @@ const callbacks = {
     async jwt(token, user, account) {
         if (user && account) {
             if (account.type == "credentials") {
-                const dec = jwt.decode(user.data.token, { complete: true });
                 const tok = {
                     accessToken: user.data.token,
-                    accessTokenExpires: Date.now() + 58 * 60 * 1000
+                    accessTokenExpires: Date.now() + (50 * 60 * 1000)
                 }
                 console.log("Primer Sign In Cred------------------------------------------------------------------------------------------------------------------------");
                 console.log(tok);
@@ -117,7 +117,7 @@ const callbacks = {
                 const dec = jwt.decode(customSignIn.token, { complete: true });
                 const tok = {
                     accessToken: customSignIn.token,
-                    accessTokenExpires: Date.now() + 58 * 60 * 1000
+                    accessTokenExpires: Date.now() + (50 * 60 * 1000)
                 }
                 console.log("Primer Sign In Azure------------------------------------------------------------------------------------------------------------------------");
                 console.log(tok)
@@ -146,6 +146,7 @@ const callbacks = {
         session.accessToken = token.accessToken;
         session.user = dec.payload.name;
         session.email = dec.payload.email;
+        session.id = dec.payload.id;
         return session;
     }
 }

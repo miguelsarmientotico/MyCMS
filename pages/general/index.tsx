@@ -40,7 +40,6 @@ const General: React.FunctionComponent = () => {
         }
       });
       const levelData = await res.data;
-      console.log(levelData);
       try {
         setFilesData(levelData.data[0].files);
         setGeneralImgLevel(levelData.data[0].images);
