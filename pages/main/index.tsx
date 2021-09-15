@@ -21,14 +21,34 @@ const dataIMG = [
   }
 ];
 
-interface General{
-  nombre: string,
-  icon: string,
-  descripcion: string,
-  route: string,
+interface GeneralFile {
+  id: number,
+  name: string,
+  icon_url: string,
+  description: string,
+  tag: string,
+  cover_url: string,
+  documentType: number,
+  file_url: string,
+  parent_id: number,
+  level_id: number,
 };
+interface GeneralLevel {
+  id: string,
+  name: string,
+  imgUrl: string,
+  parent_id: number,
+}
 
-interface Image{
+interface GeneralImageLevel {
+  id: number,
+  format: string,
+  url: string,
+  name: string,
+  level_id: number
+}
+
+interface Image {
   index: number,
   src: string,
 };
@@ -130,9 +150,11 @@ const Main: React.FunctionComponent = () => {
         </div>
         {/* body */}
         <div className="absolute flex flex-col-reverse order-1 w-auto min-w-full lg:flex-row lg:min-h-screen">
+        
           {/* Primera Columna  */}
           <div className="flex flex-col justify-end flex-1 min-h-full bg-opacity-10">
             <AdminTopBanner></AdminTopBanner>
+
             {/* Header Menu */}
             <div className="flex items-center justify-between hidden h-20 bg-white shadow-2xl lg:flex">
               <div className="relative h-12 mx-3 my-2 ml-8 w-44">
@@ -156,8 +178,8 @@ const Main: React.FunctionComponent = () => {
                 }
               </div>
             </div>
-            {/* Seccion Intemedia */}
-            <section className="container flex flex-1 h-full px-8 py-8 ml-auto bg-white bg-opacity-80">
+             {/* Seccion Intemedia */}
+             <section className="container flex flex-1 h-full px-8 py-8 ml-auto bg-white bg-opacity-80">
               <div className="flex flex-col flex-grow h-full">
                 <div className="w-full h-auto">
                   <p className="px-3 py-2 text-base font-semibold text-yellow-600">Menu Interactivo</p>
@@ -179,13 +201,20 @@ const Main: React.FunctionComponent = () => {
                                 <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                   <Image src={file.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />
                                 </div>
-                                <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
-                                  <p className="items-center text-xs text-center text-white align-middle">
-                                    {elem.descripcion}
-                                  </p>
+                                <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                                  <div className="flex items-center justify-center pb-6 h-1/5">
+                                    <p className="text-xl font-semibold text-center text-white">
+                                      {file.name}
+                                    </p>
+                                  </div>
+                                  <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                                    <p className="items-center text-xs text-center text-white align-middle">
+                                      {file.description}
+                                    </p>
+                                  </div>
                                 </div>
-                              </div>
-                            </button>
+                              </button>
+                            </Link>
                           )
                       }
                       )
@@ -196,6 +225,7 @@ const Main: React.FunctionComponent = () => {
             </section>
             {/* Seccion Final */}
             <Footer />
+            
           </div>
           {/* Segunda Columna */}
           <div className="flex flex-col justify-between flex-1">
