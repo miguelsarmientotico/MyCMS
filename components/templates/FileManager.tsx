@@ -132,14 +132,14 @@ export const getServerSideProps: GetServerSideProps<{
 };
 
 const endpointsLevel = {
-  init: 'https://relengapiv1.relengcorp.com/api/levels',
-  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
+  init: 'https://relengapiv1-test.relengcorp.com/api/levels',
+  others: 'https://relengapiv1-test.relengcorp.com/api/levelEspecific/',
+  post: 'https://relengapiv1-test.relengcorp.com/api/createLevel'
 };
 const endpointsFile = {
-  init: 'https://relengapiv1.relengcorp.com/api/levels',
-  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
+  init: 'https://relengapiv1-test.relengcorp.com/api/levels',
+  others: 'https://relengapiv1-test.relengcorp.com/api/levelEspecific/',
+  post: 'https://relengapiv1-test.relengcorp.com/api/createLevel'
 };
 
 interface Response{

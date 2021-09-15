@@ -47,15 +47,15 @@ import {
 } from '@heroicons/react/solid';
 
 const endpointsLevel = {
-  init: 'https://relengapiv1.relengcorp.com/api/levels',
-  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
+  init: 'https://relengapiv1-test.relengcorp.com/api/levels',
+  others: 'https://relengapiv1-test.relengcorp.com/api/levelEspecific/',
+  post: 'https://relengapiv1-test.relengcorp.com/api/createLevel'
 };
 
 const endpointsFile = {
-  init: 'https://relengapiv1.relengcorp.com/api/files',
-  others: 'https://relengapiv1.relengcorp.com/api/fileEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
+  init: 'https://relengapiv1-test.relengcorp.com/api/files',
+  others: 'https://relengapiv1-test.relengcorp.com/api/fileEspecific/',
+  post: 'https://relengapiv1-test.relengcorp.com/api/createLevel'
 };
 
 interface Level{
