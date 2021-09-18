@@ -57,13 +57,13 @@ async function refreshAccessToken(token) {
         const refreshedTokens = await request.data;
         console.log("Respuesta------------------------------------------------------------------------------------------------------------------------");
         console.log(refreshedTokens);
-        if (!request) {
+        if (!refreshedTokens) {
             throw refreshedTokens;
         }
         return {
             ...token,
             accessToken: refreshedTokens.token,
-            accessTokenExpires: Date.now() + 58 * 60 * 1000
+            accessTokenExpires: Date.now() + (50 * 60 * 1000)
         };
     } catch (error) {
         console.log(error);
@@ -91,10 +91,9 @@ const callbacks = {
     async jwt(token, user, account) {
         if (user && account) {
             if (account.type == "credentials") {
-                const dec = jwt.decode(user.data.token, { complete: true });
                 const tok = {
                     accessToken: user.data.token,
-                    accessTokenExpires: Date.now() + 58 * 60 * 1000
+                    accessTokenExpires: Date.now() + (50 * 60 * 1000)
                 }
                 console.log("Primer Sign In Cred------------------------------------------------------------------------------------------------------------------------");
                 console.log(tok);
@@ -117,7 +116,7 @@ const callbacks = {
                 const dec = jwt.decode(customSignIn.token, { complete: true });
                 const tok = {
                     accessToken: customSignIn.token,
-                    accessTokenExpires: Date.now() + 58 * 60 * 1000
+                    accessTokenExpires: Date.now() + (50 * 60 * 1000)
                 }
                 console.log("Primer Sign In Azure------------------------------------------------------------------------------------------------------------------------");
                 console.log(tok)
@@ -142,10 +141,12 @@ const callbacks = {
      * @returns Objeto sesión que sera usado del lado del cliente
      */
     async session(session, token) {
+        console.log("funcion session");
         const dec = jwt.decode(token.accessToken, { complete: true });
         session.accessToken = token.accessToken;
         session.user = dec.payload.name;
         session.email = dec.payload.email;
+        session.id = dec.payload.id;
         return session;
     }
 }
@@ -155,7 +156,7 @@ const session = {
     // Note: `jwt` is automatically set to `true` if no database is specified.
     jwt: true,
     // Seconds - How long until an idle session expires and is no longer valid.
-    maxAge: 60 * 60,
+    maxAge: 60 * 55,
 }
 
 const options = {
