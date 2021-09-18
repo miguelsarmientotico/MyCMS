@@ -19,8 +19,7 @@ type ExamDetails = {
 }
 type ExamType = {
   id: number,
-  title: string,
-  description: string
+  title: string
 }
 
 type Options = {
@@ -46,6 +45,18 @@ type Question = {
   result_user: ResultUser
 }
 
+const typeQuiz: ExamType[] =
+  [
+    {
+      id: 1,
+      title: "Área",
+    },
+    {
+      id: 2,
+      title: "General",
+    }
+  ]
+
 const TestWork: React.FunctionComponent = () => {
   const [session, loading] = useSession();
   const Router = useRouter();
@@ -53,62 +64,26 @@ const TestWork: React.FunctionComponent = () => {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [question, setQuestion] = useState<Question[]>([]);
   const [detailsExam, setDetailsExam] = useState<ExamDetails>();
-  const [typeQuiz, setTypeQuiz] = useState("");
   const [selectResp, setSelectResp] = useState("");
 
-  const requestSingleTest = async (token: any) => {
-    const resExamen = await axios.get(process.env.apiURL + "/exam/getEspecific/" + reqId, {
+  const requestSingleTestQuestion = async (token: any) => {
+    const resExamen = await axios.get(process.env.apiURL + "/exam/getQuestions/" + reqId, {
       headers: {
         'Authorization': "Bearer " + token
       }
     });
     const dataPayloadExamen = await resExamen.data;
-
+    console.log(dataPayloadExamen);
     try {
       setDetailsExam({
-        id: dataPayloadExamen.data.id,
-        title: dataPayloadExamen.data.title,
-        begind_date: dataPayloadExamen.data.begind_date,
-        end_date: dataPayloadExamen.data.end_date,
-        state: dataPayloadExamen.data.state,
-        exam_type_id: dataPayloadExamen.data.exam_type_id
+        id: dataPayloadExamen.data[0].id,
+        title: dataPayloadExamen.data[0].title,
+        begind_date: dataPayloadExamen.data[0].begind_date,
+        end_date: dataPayloadExamen.data[0].end_date,
+        state: dataPayloadExamen.data[0].state,
+        exam_type_id: dataPayloadExamen.data[0].exam_type_id
       });
-    } catch (err) {
-      console.log(err);
-    }
-  }
-
-  const requestQuestions = async (token: any) => {
-    const resQuestions = await axios.get(process.env.apiURL + "/exam/getQuestions/" + reqId, {
-      headers: {
-        'Authorization': "Bearer " + token
-      }
-    });
-    const dataPayloadQuestions = await resQuestions.data;
-    try {
-      setQuestion(dataPayloadQuestions.data);
-    } catch (err) {
-      console.log(err);
-    }
-  }
-
-  const requestTypeQuiz = async (token: any) => {
-    const res = await axios.get(process.env.apiURL + "/typeExam/getAll", {
-      headers: {
-        'Authorization': "Bearer " + token
-      }
-    });
-    const resPayload = await res.data;
-    try {
-      const arrayQuizType = resPayload.data;
-      if (arrayQuizType) {
-        arrayQuizType.map((item: any) => {
-          if (item.id == detailsExam?.exam_type_id) {
-            setTypeQuiz(item.title);
-            return;
-          }
-        })
-      }
+      setQuestion(dataPayloadExamen.data[0].questions);
     } catch (err) {
       console.log(err);
     }
@@ -116,26 +91,45 @@ const TestWork: React.FunctionComponent = () => {
 
   useEffect(() => {
     if (session) {
-      requestSingleTest(session.accessToken);
-      requestTypeQuiz(session.accessToken);
-      requestQuestions(session.accessToken);
+      requestSingleTestQuestion(session.accessToken);
     }
-  }, [session,loading])
+  }, [session, loading]);
+  useEffect(() => {
+    try {
+      if (question) {
+        let current=0;
+        question.map((item: Question) => {
+          console.log(item.result_user);
+          if (item.result_user) {
+            current = current +1;
+          }
+        })
+        setCurrentQuestion(current);
+      }
+    } catch (err) {
+      console.log(currentQuestion);
+      console.log(err);
+    }
+  }, [question]);
 
   const answerQuestionHandler = async (e: any) => {
     e.preventDefault();
-    const res = await axios.post(process.env.apiURL + "/examResult/save", {
-      exam_id: detailsExam?.id,
-      user_id: session?.id,
-      question_id: question[currentQuestion]?.id,
-      option_id: selectResp
-    }, {
-      headers: {
-        'Authorization': "Bearer " + session?.accessToken
+    try {
+      const res = await axios.post(process.env.apiURL + "/examResult/save", {
+        exam_id: detailsExam?.id,
+        user_id: session?.id,
+        question_id: question[currentQuestion]?.id,
+        option_id: selectResp
+      }, {
+        headers: {
+          'Authorization': "Bearer " + session?.accessToken
+        }
+      });
+      if (res) {
+        setCurrentQuestion(currentQuestion + 1);
       }
-    });
-    if (res) {
-      setCurrentQuestion(currentQuestion + 1);
+    } catch (err) {
+      console.log(err);
     }
   }
 
@@ -203,7 +197,13 @@ const TestWork: React.FunctionComponent = () => {
                     { /** Informacion de la Pregunta Actual */}
                     <div className="border-2 shadow-lg">
                       <div>
-                        <h2 className="text-xl tracking-wider font-semibold border-b-2 p-3 m-3">Examen {typeQuiz}</h2>
+                        <h2 className="text-xl tracking-wider font-semibold border-b-2 p-3 m-3">Examen {
+                          typeQuiz.map((tipos: ExamType) => {
+                            if (tipos.id == detailsExam?.exam_type_id) {
+                              return tipos.title;
+                            }
+                          })
+                        }</h2>
                       </div>
                       <div>
                         <h2 className="text-lg tracking-wider font-medium p-3 m-3 text-gray-400">Preguntas:</h2>
@@ -222,7 +222,11 @@ const TestWork: React.FunctionComponent = () => {
                           PREGUNTA N° {currentQuestion + 1}
                         </span>
                         <span className="ml-6 font-semibold text-gray-500">
-                          {typeQuiz}:
+                          {typeQuiz.map((tipos: ExamType) => {
+                            if (tipos.id == detailsExam?.exam_type_id) {
+                              return tipos.title;
+                            }
+                          })}:
                         </span>
                         <span className="ml-6 font-medium text-gray-500">
                           {"Descripcion de Equipos"}

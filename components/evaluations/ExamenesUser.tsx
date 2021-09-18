@@ -3,12 +3,16 @@ import { useSession } from 'next-auth/client'
 import axios from 'axios';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
+
+
+
 export const ExamenesUser = () => {
+
   const [session, loading] = useSession();
   const [quiz, setQuiz] = useState<any[]>([]);
   const [typeQuiz, setTypeQuiz] = useState<any[]>([]);
   const Router = useRouter();
-
+  
   const requestExamen = async (token: any) => {
     const res = await axios.get(process.env.apiURL + "/exam/getAll", {
       headers: {
@@ -98,9 +102,9 @@ export const ExamenesUser = () => {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         {
-                          typeQuiz && typeQuiz.map((typeQuizItem) =>{
-                            if(typeQuizItem.id == quizItem.exam_type_id){
-                              return(<>{typeQuizItem.title}</>)
+                          typeQuiz && typeQuiz.map((typeQuizItem) => {
+                            if (typeQuizItem.id == quizItem.exam_type_id) {
+                              return (<>{typeQuizItem.title}</>)
                             }
                           })
                         }
@@ -108,11 +112,23 @@ export const ExamenesUser = () => {
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                         <Link href={{
                           pathname: '/evaluacion/TestWork',
-                          query: {idExam: quizItem.id}
+                          query: { idExam: quizItem.id }
                         }}>
-                          <button className="text-indigo-600 hover:text-indigo-900">
-                            Resolver
-                          </button>
+                          {
+
+                            (Date.now() > Date.parse(quizItem.begind_date) && Date.now() <  Date.parse(quizItem.end_date)) ?
+                              (
+                                <button className="text-indigo-600 hover:text-indigo-900">
+                                  Resolver
+                                </button>
+                              )
+                              :
+                              (
+                                <button className="disabled:text-gray-300 disabled:opacity-50 " disabled>
+                                  Resolver
+                                </button>
+                              )
+                          }
                         </Link>
                       </td>
                     </tr>

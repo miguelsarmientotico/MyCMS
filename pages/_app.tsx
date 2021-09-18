@@ -15,7 +15,9 @@ const MyApp:React.FunctionComponent<AppLayoutProps> = ({ Component, pageProps, c
   const Layout = Component.layout || children;
 
   return (
-    <Provider session={pageProps.session}>
+    <Provider session={pageProps.session} options={
+      {clientMaxAge:60*55}
+    }>
       <Layout><Component {...pageProps} /></Layout>
     </Provider>
   )

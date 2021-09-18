@@ -56,7 +56,6 @@ async function refreshAccessToken(token) {
         })
         const refreshedTokens = await request.data;
         console.log("Respuesta------------------------------------------------------------------------------------------------------------------------");
-        console.log(request);
         console.log(refreshedTokens);
         if (!refreshedTokens) {
             throw refreshedTokens;
@@ -142,6 +141,7 @@ const callbacks = {
      * @returns Objeto sesión que sera usado del lado del cliente
      */
     async session(session, token) {
+        console.log("funcion session");
         const dec = jwt.decode(token.accessToken, { complete: true });
         session.accessToken = token.accessToken;
         session.user = dec.payload.name;
@@ -156,7 +156,7 @@ const session = {
     // Note: `jwt` is automatically set to `true` if no database is specified.
     jwt: true,
     // Seconds - How long until an idle session expires and is no longer valid.
-    maxAge: 60 * 60,
+    maxAge: 60 * 55,
 }
 
 const options = {
