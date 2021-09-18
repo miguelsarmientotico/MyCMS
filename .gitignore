@@ -37,3 +37,6 @@ yarn-error.log*
 # AWS
 /.serverless
 /.serverless_nextjs
+
+# SonarQube
+/.scannerwork
