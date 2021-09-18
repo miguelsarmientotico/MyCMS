@@ -41,6 +41,7 @@ export default function AdminTopBanner() {
       if (resp) {
         const res: any = await signOut({
           callbackUrl: `${window.location.origin}/login`,
+          redirect:false
         });
       }
     } catch (err) {
