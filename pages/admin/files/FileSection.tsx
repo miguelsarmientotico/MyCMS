@@ -5,13 +5,10 @@ import SectionMenu from '../../../components/layouts/menus/sectionMenu';
 import OptionMenu from '../../../components/layouts/menus/optionMenu';
 
 function FileSection() {
-
   return (
-    <>
-      <SectionMenu>
-        <OptionMenu/>
-      </SectionMenu>
-    </>
+    <SectionMenu>
+      <OptionMenu/>
+    </SectionMenu>
   );
 }
 
