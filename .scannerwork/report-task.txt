@@ -1,0 +1,6 @@
+projectKey=proyect3e4l89fj8ajk79ha78
+serverUrl=http://localhost:9000
+serverVersion=9.0.1.46107
+dashboardUrl=http://localhost:9000/dashboard?id=proyect3e4l89fj8ajk79ha78
+ceTaskId=AXv2IJTwqEsg3DIgtzSZ
+ceTaskUrl=http://localhost:9000/api/ce/task?id=AXv2IJTwqEsg3DIgtzSZ

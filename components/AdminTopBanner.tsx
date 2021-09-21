@@ -8,7 +8,7 @@ import axios from 'axios';
 
 const navigation = [
   { name: 'Dashboard', href: '#', current: false },
-  { name: 'Documentos', href: '/admin/FileManager', current: false },
+  { name: 'Documentos', href: '/admin/files/FileSection', current: false },
 ]
 function classNames(...classes: any) {
   return classes.filter(Boolean).join(' ')
@@ -41,6 +41,7 @@ export default function AdminTopBanner() {
       if (resp) {
         const res: any = await signOut({
           callbackUrl: `${window.location.origin}/login`,
+          redirect:false
         });
       }
     } catch (err) {
@@ -54,31 +55,41 @@ export default function AdminTopBanner() {
     <Disclosure as="nav" className="bg-colortop">
       {({ open }) => (
         <>
-          <div className="max-w-8xl mx-auto px-2 sm:px-6 lg:px-8">
+          <div className="px-2 mx-auto max-w-8xl sm:px-6 lg:px-8">
             <div className="relative flex items-center justify-between h-10">
               <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
                 {/* Mobile menu button*/}
-                <Disclosure.Button className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
+                <Disclosure.Button className="inline-flex items-center justify-center p-2 text-gray-400 rounded-md hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white">
                   <span className="sr-only">Open main menu</span>
                   {open ? (
-                    <XIcon className="block h-6 w-6" aria-hidden="true" />
+                    <XIcon className="block w-6 h-6" aria-hidden="true" />
                   ) : (
-                    <MenuIcon className="block h-6 w-6" aria-hidden="true" />
+                    <MenuIcon className="block w-6 h-6" aria-hidden="true" />
                   )}
                 </Disclosure.Button>
               </div>
-              <div className="flex-1 flex items-center justify-center sm:items-stretch sm:justify-start">
-                <div className="flex-shrink-0 flex items-center">
+              <div className="flex items-center justify-center flex-1 sm:items-stretch sm:justify-start">
+                <div className="flex items-center flex-shrink-0">
                   {/**Display Solo Logo de acuerdo al tamaño de la pantalla */}
                   <img
+<<<<<<< HEAD
                     className="block lg:hidden h-8 w-auto"
                     src="/img/logo.png"
+=======
+                    className="block w-auto h-8 lg:hidden"
+                    src="/img/logo2.png"
+>>>>>>> development
                     alt="Workflow"
                   />
                   {/**Display Logo y texto de acuerdo al tamaño de la pantalla */}
                   <img
+<<<<<<< HEAD
                     className="hidden lg:block h-8 w-auto"
                     src="/img/logo.png"
+=======
+                    className="hidden w-auto h-8 lg:block"
+                    src="/img/logo2.png"
+>>>>>>> development
                     alt="Workflow"
                   />
                 </div>
@@ -103,20 +114,20 @@ export default function AdminTopBanner() {
               </div>
               <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
                 {/* Profile dropdown */}
-                <Menu as="div" className="ml-3 relative">
+                <Menu as="div" className="relative ml-3">
                   <div>
-                    <Menu.Button className="bg-gray-800 flex text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                    <Menu.Button className="flex text-sm bg-gray-800 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
                       <span className="sr-only">Usuario</span>
                       {
                         session && session.image ?
                           (
                             <img
-                              className="h-8 w-8 rounded-full"
+                              className="w-8 h-8 rounded-full"
                               src={"" + session.image}
                               alt=""
                             />
                           ) : (
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 rounded-full" fill="none" viewBox="0 0 24 24" stroke="white">
+                            <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 rounded-full" fill="none" viewBox="0 0 24 24" stroke="white">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={0.5} d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
                           )
@@ -133,7 +144,7 @@ export default function AdminTopBanner() {
                     leaveFrom="transform opacity-100 scale-100"
                     leaveTo="transform opacity-0 scale-95"
                   >
-                    <Menu.Items className="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none">
+                    <Menu.Items className="absolute right-0 w-48 py-1 mt-2 bg-white shadow-lg origin-top-right rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
                       <Menu.Item>
                         {({ active }) => (
                           <a

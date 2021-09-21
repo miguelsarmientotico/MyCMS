@@ -15,7 +15,8 @@ module.exports = {
             'colorbottom1': '#0f6b82',
             'colorbottom2': '#b7e0de',
             'coloroff': '#f4f4f5',
-            'colortop': '#636568'
+            'var1-pantone-inco': '#8ccccd',
+            'var2-pantone-inco': '#00758c'
         }),
         
         extend: {
@@ -25,7 +26,9 @@ module.exports = {
             }),
             borderColor: theme => ({
                 ...theme('colors'),
-                'bordermaincolor': '#0f6b82'
+                'bordermaincolor': '#0f6b82',
+                'var1-pantone-inco': '#8ccccd',
+                'var2-pantone-inco': '#00758c'
             }),
             backgroundImage: theme => ({
                 'fondo-login': "url('../public/img/login/minaLogin.jpg')",
