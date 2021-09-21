@@ -72,24 +72,14 @@ export default function AdminTopBanner() {
                 <div className="flex items-center flex-shrink-0">
                   {/**Display Solo Logo de acuerdo al tamaño de la pantalla */}
                   <img
-<<<<<<< HEAD
                     className="block lg:hidden h-8 w-auto"
                     src="/img/logo.png"
-=======
-                    className="block w-auto h-8 lg:hidden"
-                    src="/img/logo2.png"
->>>>>>> development
                     alt="Workflow"
                   />
                   {/**Display Logo y texto de acuerdo al tamaño de la pantalla */}
                   <img
-<<<<<<< HEAD
                     className="hidden lg:block h-8 w-auto"
                     src="/img/logo.png"
-=======
-                    className="hidden w-auto h-8 lg:block"
-                    src="/img/logo2.png"
->>>>>>> development
                     alt="Workflow"
                   />
                 </div>

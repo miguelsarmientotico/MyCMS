@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 import { useSession } from "next-auth/client"
 import AdminTopBanner from './AdminTopBanner';
 //NIVEL GENERAL
-const level = "6";
+const level = "9";
 
 export const TopBanner = () => {
   const [session, loading] = useSession();

@@ -55,7 +55,7 @@ interface Image {
 
 
 //NIVEL GENERAL  - ID
-const level = "6";
+const level = "9";
 
 /**
  * @filesData Arreglo de información general de los Files que son hijos del nivel GENERAL
@@ -106,6 +106,8 @@ const Main: React.FunctionComponent = () => {
           }
         });
         const levelData = await res.data;
+        console.log(levelData);
+
         setFilesData(levelData.data[0].files);
         setLevelChild(levelData.data[0].levels);
         setGeneralImgLevel(levelData.data[0].images);

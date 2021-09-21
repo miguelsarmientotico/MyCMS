@@ -7,7 +7,7 @@ import { PhoneIcon, LocationMarkerIcon, LightningBoltIcon } from '@heroicons/rea
 import { signOut, useSession } from "next-auth/client"
 
 //NIVEL GENERAL
-const level = "6";
+const level = "9";
 
 export const Footer = () => {
     const [session, loading] = useSession();
