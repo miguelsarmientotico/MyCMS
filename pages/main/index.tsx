@@ -110,7 +110,7 @@ const Main: React.FunctionComponent = () => {
 
         setFilesData(levelData.data[0].files);
         setLevelChild(levelData.data[0].levels);
-        setGeneralImgLevel(levelData.data[0].images);
+       // setGeneralImgLevel(levelData.data[0].images);
       } catch (err) {
         console.log(err);
       }

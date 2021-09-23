@@ -76,7 +76,7 @@ const Login: React.FunctionComponent = () => {
         <div className="flex flex-row w-full h-screen bg-center bg-cover bg-fondo-login">
           <div className="flex-1 hidden md:block">
           </div>
-          <div className="relative flex flex-col items-center justify-center flex-1 h-full bg-ant-blue-500 bg-opacity-80">
+          <div className="relative flex flex-col items-center justify-center flex-1 h-full bg-ant-blue-300 bg-opacity-80">
             <div className="absolute top-4 right-4 h-14 w-52">
               <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
             </div>
@@ -133,14 +133,6 @@ const Login: React.FunctionComponent = () => {
                   </div>)
                 }
                 <div>
-                  <button
-                    className="px-3 py-2 text-center text-white bg-ant-orange-400 rounded-md" onClick={()=>{
-                      handleLoginAzure()
-                    }}>
-                    Iniciar Sesión con Azure
-                  </button>
-                </div>
-                <div>
                   <input className="w-5 h-5 align-middle bg-gray-100 border-transparent rounded-sm opacity-50 appearance-none" type="checkbox" />
                   <span className="ml-2 text-sm text-white">
                     Recuerdame
@@ -148,7 +140,7 @@ const Login: React.FunctionComponent = () => {
                 </div>
                 <div>
                   <button
-                    className="min-w-full px-3 py-2 text-center text-white bg-ant-orange-400 rounded-md"
+                    className="min-w-full px-3 py-2 text-center text-white bg-ant-orange-200 rounded-md"
                     type="submit"
                   >
                     Iniciar Sesión
