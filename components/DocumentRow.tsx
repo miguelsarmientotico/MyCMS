@@ -61,7 +61,7 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
                       setModal(true);
                       fileInfo(unitFile);
                     }}>
-                    <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
+                    <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-ant-blue-400 w-44 h-60">
                       <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                         <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />
                       </div>
@@ -87,7 +87,7 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
                       pathname: "/video",
                       query: { id: unitFile.id }
                     }}>
-                      <div className="grid grid-rows-3 mx-px my-4 shadow-2xl shadow-inner bg-colorbottom1 w-60 h-60">
+                      <div className="grid grid-rows-3 mx-px my-4 shadow-2xl shadow-inner bg-ant-blue-400 w-60 h-60">
                         <div className="relative row-span-2 flex items-center justify-center w-full h-full ">
                           {
                             unitFile.cover_url ?
@@ -127,7 +127,7 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
                   }}>
                     <button className="flex flex-col items-center justify-center h-auto transform hover:scale-110 duration-500 w-44">
                       <div className="relative w-32 h-32 mx-px my-4 ">
-                        <Image src={section.icon_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-full bg-colorbottom1" />
+                        <Image src={section.icon_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-full bg-ant-blue-400" />
                       </div>
                       <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                         <div className="flex items-center justify-center h-1/5 ">

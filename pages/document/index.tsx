@@ -110,7 +110,7 @@ const DocumentView: React.FunctionComponent = () => {
                                 setOpenModal(true);
                                 setMyFile(file);
                               }}>
-                              <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
+                              <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-ant-blue-400 w-44 h-60">
                                 <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                   {
                                     file.cover_url ?
@@ -141,7 +141,7 @@ const DocumentView: React.FunctionComponent = () => {
                                 pathname: "/video",
                                 query: { id: file.id }
                               }}>
-                                <div className="grid grid-rows-3 mx-px my-4 shadow-2xl shadow-inner bg-colorbottom1 w-60 h-60">
+                                <div className="grid grid-rows-3 mx-px my-4 shadow-2xl shadow-inner bg-ant-blue-400 w-60 h-60">
                                   <div className="relative row-span-2 flex items-center justify-center w-full h-full ">
                                     {
                                       file.cover_url ?

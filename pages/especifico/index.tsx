@@ -103,14 +103,14 @@ const Especifico: React.FunctionComponent = () => {
           <section className="container h-full px-0 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col justify-between max-h-full min-h-full">
               <div className="flex items-center justify-between py-4 -mt-44">
-                <div className="left-0 bg-colorbottom1 w-14 h-14 z-90">
+                <div className="left-0 bg-ant-blue-400 w-14 h-14 z-90">
                   <ChevronLeftIcon className="text-white" />
                 </div>
                 <div className="flex flex-row items-center justify-around flex-1 w-full h-full overflow-x-auto ">
                   {
                     levelChild.map((elem: any) => {
                       return (
-                        <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner w-72 bg-colorbottom1 h-96">
+                        <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner w-72 bg-ant-blue-400 h-96">
                           <div className="relative flex items-center justify-center flex-1 w-full h-full">
                             {
                               elem.images.length > 0 ?
@@ -140,7 +140,7 @@ const Especifico: React.FunctionComponent = () => {
                     })
                   }
                 </div>
-                <div className="right-0 bg-colorbottom1 w-14 h-14 z-90">
+                <div className="right-0 bg-ant-blue-400 w-14 h-14 z-90">
                   <ChevronRightIcon className="text-white" />
                 </div>
               </div>
@@ -156,7 +156,7 @@ const Especifico: React.FunctionComponent = () => {
                           pathname: "/document",
                           query: { id: elem.id }
                         }}>
-                          <button className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
+                          <button className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-ant-blue-300 hover:bg-ant-orange-200 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
                             <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                               {
                                 elem.icon_url ?

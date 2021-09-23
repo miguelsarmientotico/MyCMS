@@ -119,7 +119,7 @@ const General: React.FunctionComponent = () => {
                           query: { id: elem.id }
                         }}>
                           <button>
-                            <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorcard1 w-44 h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
+                            <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-ant-blue-300 w-44 h-60 hover:bg-ant-orange-200 transform hover:scale-105 duration-500 ">
                               <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                 {
                                   elem.icon_url ?

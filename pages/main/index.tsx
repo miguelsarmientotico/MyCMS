@@ -55,7 +55,7 @@ interface Image {
 
 
 //NIVEL GENERAL  - ID
-const level = "9";
+const level = "18";
 
 /**
  * @filesData Arreglo de información general de los Files que son hijos del nivel GENERAL
@@ -110,7 +110,7 @@ const Main: React.FunctionComponent = () => {
 
         setFilesData(levelData.data[0].files);
         setLevelChild(levelData.data[0].levels);
-       // setGeneralImgLevel(levelData.data[0].images);
+        setGeneralImgLevel(levelData.data[0].images);
       } catch (err) {
         console.log(err);
       }
@@ -170,7 +170,7 @@ const Main: React.FunctionComponent = () => {
                         pathname: '/especifico',
                         query: { id: level.id }
                       }}>
-                        <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
+                        <div className="flex items-center justify-start h-full px-6 hover:bg-ant-blue-400 hover:bg-opacity-10">
                           <p>{level.name}</p>
                           <ChevronDownIcon className="w-5 h-5" />
                         </div>
@@ -184,8 +184,8 @@ const Main: React.FunctionComponent = () => {
              <section className="container flex flex-1 h-full px-8 py-8 ml-auto bg-white bg-opacity-80">
               <div className="flex flex-col flex-grow h-full">
                 <div className="w-full h-auto">
-                  <p className="px-3 py-2 text-base font-semibold text-yellow-600">Menu Interactivo</p>
-                  <p className="px-3 py-1 font-sans text-4xl font-bold text-green-600">Menu Principal</p>
+                  <p className="px-3 py-2 text-base font-semibold text-ant-orange-400">Menu Interactivo</p>
+                  <p className="px-3 py-1 font-sans text-4xl font-bold text-ant-blue-400">Menu Principal</p>
                 </div>
                 <div className="flex-1 w-full h-full lg:h-0 ">
                   <div className="flex flex-wrap justify-center h-full px-4 pt-12 overflow-y-auto border border-gray-200 rounded-lg shadow-xl">
@@ -199,7 +199,7 @@ const Main: React.FunctionComponent = () => {
                             }}>
                               <button
                                 key={file.id}
-                                className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
+                                className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-ant-blue-300 hover:bg-ant-orange-200 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
                                 <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                   <Image src={file.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />
                                 </div>
@@ -294,7 +294,7 @@ const Main: React.FunctionComponent = () => {
                       query: { id: level.id }
                     }}>
                       <button className="h-full">
-                        <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
+                        <div className="flex items-center justify-start h-full px-6 hover:bg-ant-blue-400 hover:bg-opacity-10">
                           <p>{level.name}</p>
                           <ChevronDownIcon className="w-5 h-5" />
                         </div>
