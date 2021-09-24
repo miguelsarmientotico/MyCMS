@@ -73,11 +73,10 @@ const DocumentView: React.FunctionComponent = () => {
       {openModal && <PDFViewer closeModal={setOpenModal} fileInfo={myFile} />}
 
       <Head>
-        <title>Main</title>
+        <title>Documentos</title>
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
         {/* body */}
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
           {/* Header Menu */}
@@ -95,8 +94,8 @@ const DocumentView: React.FunctionComponent = () => {
                   </button>
                 </div>
 
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                  <p className="px-3 text-base font-semibold text-green-500">Manual Interactivo</p>
+                <div className="w-full h-auto p-3 rounded-lg bg-ant-blue-400 bg-opacity-40 space-y-2">
+                  <p className="px-3 text-base font-semibold text-white">Manual Interactivo</p>
                   <p className="px-3 font-sans text-3xl font-bold text-green-600">{folderName} </p>
                 </div>
                 <div className="flex-1 h-0 overflow-y-auto ">
@@ -187,7 +186,6 @@ const DocumentView: React.FunctionComponent = () => {
           {/* Seccion Final */}
           <Footer ></Footer>
         </div>
-      </main>
     </div>
   )
 

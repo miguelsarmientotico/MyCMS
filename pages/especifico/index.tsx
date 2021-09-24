@@ -69,6 +69,7 @@ const Especifico: React.FunctionComponent = () => {
   const changePagePrevious = () => {
     Router.back();
   };
+  
   return (
     <div>
       <Head>
@@ -80,7 +81,7 @@ const Especifico: React.FunctionComponent = () => {
         {/* body */}
         <div className="flex flex-col justify-start min-h-screen bg-white">
           {/* Header Menu */}
-          <div className="flex flex-col bg-center bg-no-repeat bg-black bg-opacity-90 bg-cover" style={{ backgroundImage: `url(${generalImgLevel.length > 0 && generalImgLevel[0].url})` }}>
+          <div className="flex flex-col bg-center bg-no-repeat bg-black bg-opacity-80 bg-cover" style={{ backgroundImage: `url(${generalImgLevel.length > 0 && generalImgLevel[0].url})` }}>
             <TopBanner ></TopBanner>
             <div className="flex ml-8">
               <button className="w-auto px-3 border-2 border-white rounded-lg" onClick={changePagePrevious}>

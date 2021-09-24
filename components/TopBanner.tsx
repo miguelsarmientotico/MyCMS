@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 import { useSession } from "next-auth/client"
 import AdminTopBanner from './AdminTopBanner';
 //NIVEL GENERAL
-const level = "9";
+const level = "18";
 
 export const TopBanner = () => {
   const [session, loading] = useSession();
@@ -86,9 +86,9 @@ export const TopBanner = () => {
         </div>
         <div className="flex items-center justify-between hidden h-20 bg-ant-orange-200 shadow-2xl bg-opacity-90 lg:flex ">
           <div className="flex h-full items-center justify-between w-1/2 mx-3 my-2 ml-8 ">
-            <div className="relative h-12 w-44">
+            {/*<div className="relative h-12 w-44">
               <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
-            </div>
+            </div>*/}
             <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-white">
               {
                 levels && levels.map((elem: any) => {

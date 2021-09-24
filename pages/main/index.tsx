@@ -235,7 +235,7 @@ const Main: React.FunctionComponent = () => {
               <div>
                 <div className="flex flex-col h-auto max-w-full py-2 pl-5 text-white bg-gray-500 md:py-5 pr-14 space-y-2 md:space-y-6 bg-opacity-50">
                   <p className="flex justify-end text-xl font-bold md:text-5xl ">
-                    ANTAPACAY
+                    ANTAPACCAY
                   </p>
                   <p className="flex justify-end text-lg font-normal md:text-4xl ">
                     Infraestuctura Complementaria
