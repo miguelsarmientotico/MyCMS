@@ -55,7 +55,7 @@ export default function AdminTopBanner() {
     <Disclosure as="nav" className="bg-colortop">
       {({ open }) => (
         <>
-          <div className="px-2 mx-auto max-w-8xl sm:px-6 lg:px-8">
+          <div className="px-2 mx-auto max-w-8xl sm:px-6 lg:px-8 bg-gray-600">
             <div className="relative flex items-center justify-between h-10">
               <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
                 {/* Mobile menu button*/}
@@ -73,13 +73,13 @@ export default function AdminTopBanner() {
                   {/**Display Solo Logo de acuerdo al tamaño de la pantalla */}
                   <img
                     className="block lg:hidden h-8 w-auto"
-                    src="/img/logo.png"
+                    src="/img/logo_antapacay_blanco.png"
                     alt="Workflow"
                   />
                   {/**Display Logo y texto de acuerdo al tamaño de la pantalla */}
                   <img
                     className="hidden lg:block h-8 w-auto"
-                    src="/img/logo.png"
+                    src="/img/logo_antapacay_blanco.png"
                     alt="Workflow"
                   />
                 </div>

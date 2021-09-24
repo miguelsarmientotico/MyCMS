@@ -84,7 +84,7 @@ export const TopBanner = () => {
         <div>
           <AdminTopBanner></AdminTopBanner>
         </div>
-        <div className="flex items-center justify-between hidden h-20 bg-black shadow-2xl bg-opacity-30 lg:flex ">
+        <div className="flex items-center justify-between hidden h-20 bg-ant-orange-200 shadow-2xl bg-opacity-90 lg:flex ">
           <div className="flex h-full items-center justify-between w-1/2 mx-3 my-2 ml-8 ">
             <div className="relative h-12 w-44">
               <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
@@ -97,7 +97,7 @@ export const TopBanner = () => {
                       pathname: '/especifico',
                       query: { id: elem.id }
                     }}>
-                      <button className="block h-full bg-none hover:bg-gray-500 hover:bg-opacity-25 px-6">
+                      <button className="block h-full bg-none hover:bg-gray-700 hover:bg-opacity-25 px-6">
                         <div className="flex items-center justify-start">
                           <p>
                             {elem.name}
@@ -111,10 +111,10 @@ export const TopBanner = () => {
               }
             </div>
           </div>
-          <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-yellow-500 ">
+          <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-ant-yellow-400 ">
             <div className="flex h-full items-center justify-start uppercase space-x-6">
               <Link href="/main">
-                <button className="block h-full bg-none hover:bg-gray-500 hover:bg-opacity-25 px-6 font-semibold">
+                <button className="block h-full bg-none hover:bg-gray-700 hover:bg-opacity-25 px-6 font-semibold">
                   Menu Principal
                 </button>
               </Link>
