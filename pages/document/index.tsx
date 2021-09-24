@@ -94,9 +94,9 @@ const DocumentView: React.FunctionComponent = () => {
                   </button>
                 </div>
 
-                <div className="w-full h-auto p-3 rounded-lg bg-ant-blue-400 bg-opacity-40 space-y-2">
+                <div className="w-full h-auto p-3 rounded-lg bg-ant-blue-200 bg-opacity-40 space-y-2">
                   <p className="px-3 text-base font-semibold text-white">Manual Interactivo</p>
-                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{folderName} </p>
+                  <p className="px-3 font-sans text-3xl font-bold text-ant-blue-900">{folderName} </p>
                 </div>
                 <div className="flex-1 h-0 overflow-y-auto ">
                   <div className="flex flex-wrap justify-start flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">

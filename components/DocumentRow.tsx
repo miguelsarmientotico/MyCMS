@@ -48,7 +48,7 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
   return (
     <div className="flex flex-col flex-grow max-h-full min-h-full space-y-3">
       <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-        <p className="px-3 font-sans text-3xl font-bold text-green-600">{myData.name} </p>
+        <p className="px-3 font-sans text-3xl font-bold text-ant-blue-900">{myData.name} </p>
       </div>
       <div className="flex-1 h-0 overflow-y-auto border border-gray-200 rounded-lg shadow-xl">
         <div className="flex flex-wrap justify-start flex-1 px-4 pt-4">

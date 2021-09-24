@@ -27,7 +27,7 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
                   {(props :any) => (
                     <button onClick={props.onClick}>
 
-                      <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#006c84">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#002c9a">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM13 10H7" />
                       </svg>
                     </button>
@@ -41,7 +41,7 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
                 <ZoomIn>
                   {(props:any) => (
                     <button onClick={props.onClick} >
-                      <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#006c84">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#002c9a">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
                       </svg>
                     </button>
@@ -62,7 +62,7 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
               <EnterFullScreen>
                 {(props :any) => (
                   <button className="flex justify-center content-center" onClick={props.onClick} >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="#006c84">
+                    <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="#002c9a">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
                     </svg>
                   </button>
@@ -95,17 +95,17 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
         {/*Titulo*/}
         <div className="grid grid-cols-12 gap-4 justify-items-stretch">
           <div className="flex mt-5 ml-4 col-span-10">
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="#006c84">
+            <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="#002c9a">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
-            <p className="text-2xl ml-8 font-semibold text-mainfontcolor">{fileInfo.tag}</p>
+            <p className="text-2xl ml-8 font-semibold text-ant-blue-800">{fileInfo.tag}</p>
           </div>
           <div className=" mt-7">
-            <a href={fileInfo.file_url} target="_blank" rel="noopener noreferrer" className="flex border-2 border-bordermaincolor rounded">
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#0f6b82">
+            <a href={fileInfo.file_url} target="_blank" rel="noopener noreferrer" className="flex border-2 border-ant-blue-400 rounded">
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#002c9a">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
-              <span className="text-mainfontcolor">Descargar</span>
+              <span className="text-ant-blue-800">Descargar</span>
 
             </a>
           </div>
@@ -123,7 +123,7 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
             <><Worker workerUrl="https://unpkg.com/pdfjs-dist@2.4.456/build/pdf.worker.min.js">
               <Viewer
                 fileUrl={fileInfo.file_url}
-                defaultScale={1.3}
+                defaultScale={1}
                 onDocumentLoad={handleDocumentLoad}
                 plugins={[
                   defaultLayoutPluginInstance
