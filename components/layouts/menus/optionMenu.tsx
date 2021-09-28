@@ -7,8 +7,7 @@ import AllPages from '../../elements/documents/pdf/all-pages';
 import AddLevel from '../../elements/forms/addLevel';
 import AddFolder from '../../elements/forms/addFolder';
 import AddFile from '../../elements/forms/addFile'; 
-import AddVideo from '../../elements/forms/addVideo';
-import HeaderAdmin from '../../elements/headers/headerAdmin';
+import AddVideo from '../../elements/forms/addVideo'; import HeaderAdmin from '../../elements/headers/headerAdmin';
 import {DotsHorizontalIcon} from '@heroicons/react/solid'
 import Image from 'next/image';
 import { useSession } from "next-auth/client"
@@ -39,7 +38,7 @@ const endpointsLevel = {
 const endpointsFile = {
   init: 'https://relengapiv1.relengcorp.com/api/files',
   others: 'https://relengapiv1.relengcorp.com/api/fileEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
+  post: 'https://relengapiv1.relengcorp.com/api/createFiles'
 };
 
 interface Level{
@@ -159,8 +158,8 @@ const ButtonLevel:React.FC<Level> = ({name, functions}: Level) => {
           <Image src="/folder/fDarkGray.svg" alt="Folder logo" layout="fill" objectFit="contain" />
         </div>
       </div>
-      <div className="relative flex items-center justify-center w-full h-1/5">
-        <p className="text-xs font-medium text-center text-gray-600 ">
+      <div className="relative flex items-center justify-center w-11/12 rounded-xl h-1/5">
+        <p className="text-xs font-medium text-center text-gray-600 truncate">
           {name}
         </p>
         <ButtonOptionIcon/>
@@ -490,7 +489,7 @@ const optionMenu = () => {
         <AddLevel onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
       </DialogLocal>
       <DialogLocal open={dialogStateAddFolder} onClose={dialogCloseAddFolder}>
-        <AddFolder />
+        <AddFolder onclose={dialogCloseAddFolder} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsFile.post} token={session}/>
       </DialogLocal>
       <DialogLocal open={dialogStateAddDocument} onClose={dialogCloseAddDocument}>
         <AddFile onclose={dialogCloseAddDocument} parentId={enlaceHistory[enlaceHistory.length-1].id}  token={session} />
