@@ -1,0 +1,75 @@
+
+export type LevelEstructure ={
+  id: number,
+  name: string,
+  imgUrl: string,
+  description: string,
+  parent_id: number,
+  slug: string,
+  images: ImagesEstructure[]
+}
+
+export type ImagesEstructure={
+  id: number,
+  format: string,
+  url: string,
+  level_id: number,
+  status: boolean
+}
+
+export type FilesStructure = {
+  id: number,
+  name: string,
+  description: string,
+  tag: string,
+  icon_url: string,
+  cover_url: string,
+  documentType: number,
+  file_url: string,
+  slug: string,
+  parent_id: number,
+  level_id: number,
+  have_questions: boolean,
+  is_pdf: boolean,
+  is_video: boolean,
+  status: boolean
+}
+
+export type QuestionLiteStructure = {
+  id: number,
+  title: string,
+  file_id: number,
+  question_level_id: number,
+  question_level: QuestionLevelStructure
+}
+
+export type QuestionStructure = {
+  id: number,
+  title: string,
+  file_id: number,
+  options: OptionsStructure[],
+  result_user: ResultUserStructure
+  question_level: QuestionLevelStructure
+}
+
+export type OptionsStructure = {
+  id: number,
+  title: string,
+  answer: number
+}
+export type ResultUserStructure = {
+  id: number,
+  answer: string,
+  question: string,
+  option: string,
+  exam_result_id: number,
+  question_id: number,
+  option_id: number
+}
+
+export type QuestionLevelStructure = {
+  id: number,
+  title: string,
+  description: string,
+  value: number
+}

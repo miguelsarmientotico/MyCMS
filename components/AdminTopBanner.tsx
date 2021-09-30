@@ -9,6 +9,7 @@ import axios from 'axios';
 const navigation = [
   { name: 'Dashboard', href: '#', current: false },
   { name: 'Documentos', href: '/admin/FileManager', current: false },
+  { name: 'Evaluaciones', href: '/admin/test/TestManager', current: false },
 ]
 function classNames(...classes: any) {
   return classes.filter(Boolean).join(' ')
