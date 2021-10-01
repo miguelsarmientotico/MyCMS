@@ -489,7 +489,13 @@ const optionMenu = () => {
         <AddLevel onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
       </DialogLocal>
       <DialogLocal open={dialogStateAddFolder} onClose={dialogCloseAddFolder}>
-        <AddFolder onclose={dialogCloseAddFolder} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsFile.post} token={session}/>
+        <AddFolder 
+          onclose={dialogCloseAddFolder} 
+          levelId={enlaceHistory[enlaceHistory.length-1].type === "level"?enlaceHistory[enlaceHistory.length-1].id:null} 
+          parentId={enlaceHistory[enlaceHistory.length-1].type === "file"?enlaceHistory[enlaceHistory.length-1].id:null} 
+          endpoint={endpointsFile.post} 
+          token={session}
+        />
       </DialogLocal>
       <DialogLocal open={dialogStateAddDocument} onClose={dialogCloseAddDocument}>
         <AddFile onclose={dialogCloseAddDocument} parentId={enlaceHistory[enlaceHistory.length-1].id}  token={session} />

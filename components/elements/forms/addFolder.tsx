@@ -1,22 +1,30 @@
 import React from 'react';
 interface Props{
-  parentId: string;
+  levelId: string|null;
+  parentId: string|null;
   endpoint: string;
   token: any;
   onclose:() => void;
 }
-async function postFolder(name:string, parentId:string, endpoint:string, token: any){ const settings = {
+async function postFolder(name:string, levelId:string|null, parentId:string|null, endpoint:string, token: any){ const settings = {
     method: 'POST',
     headers: {
       'Accept': 'application/json',
       'Content-Type': 'application/json',
       Authorization: "Bearer "+token.accessToken,
     },
-    body: JSON.stringify({name:name, parent_id:parentId})
+    body: JSON.stringify({
+      name:name, 
+      level_id: levelId,
+      documentType: 1,
+      parent_id: parentId,
+    })
   };
   try{
     const levelsData = await fetch(endpoint, settings);
     const respuesta= await levelsData.json();
+    console.log(levelsData);
+    console.log(respuesta);
     return {
       props:{
         data: respuesta.data,
@@ -53,7 +61,7 @@ function addFolder (props:Props){
       <div className="flex flex-row justify-end space-x-4">
         <button 
           onClick={() => {
-            postFolder(newFolder, props.parentId, props.endpoint, props.token);
+            postFolder(newFolder, props.levelId, props.parentId, props.endpoint, props.token);
           }} 
           className="px-3 py-1 text-white bg-indigo-500 rounded-2xl"
         >
