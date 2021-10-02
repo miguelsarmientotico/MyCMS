@@ -19,7 +19,7 @@ const SignUp:React.FC = ()=> {
         <div className="flex flex-col w-1/3 h-full mx-auto bg-gray-100 shadow-2xl rounded-3xl drop-shadow-2xl">
           <div className="flex items-end justify-center w-full h-20 ">
             <p className="text-3xl font-bold">
-              Sign Up
+              Registro
             </p>
           </div>
           <div className="w-full h-5 ">
@@ -33,10 +33,10 @@ const SignUp:React.FC = ()=> {
           <div className="flex flex-col items-center justify-center w-full h-20 ">
             <div className="flex flex-row items-end justify-between w-9/12">
               <p className="flex justify-start text-sm antialiased font-semibold">
-                New Password
+                Nueva Contrasena 
               </p>
               <p className="flex justify-start text-xs antialiased font-normal text-green-500">
-                Show 
+                Mostrar 
               </p>
             </div>
             <input type="password" className="w-9/12 px-3 py-2 text-base font-normal border-2 border-gray-200 rounded-sm focus:outline-none"/>
@@ -44,10 +44,10 @@ const SignUp:React.FC = ()=> {
           <div className="flex flex-col items-center justify-center w-full h-20 ">
             <div className="flex flex-row items-end justify-between w-9/12">
               <p className="flex justify-start text-sm antialiased font-semibold">
-                Confirm New Password
+                Confirmar Nueva Contrasena
               </p>
               <p className="flex justify-start text-xs antialiased font-normal text-green-500">
-                Show 
+                Mostrar 
               </p>
             </div>
             <input type="password"  className="w-9/12 px-3 py-2 text-base font-normal border-2 border-gray-200 rounded-sm focus:outline-none"/>
@@ -56,37 +56,37 @@ const SignUp:React.FC = ()=> {
             <div className="flex flex-row items-center justify-start w-7/12 space-x-4">
               <CheckCircleIcon className="w-5 h-5 text-green-400"/>
               <p>
-                One lowercase character
+                Un caracter en minuscula
+              </p>
+            </div>
+            <div className="flex flex-row items-center justify-start w-7/12 space-x-4">
+              <XCircleIcon className="w-5 h-5 text-red-400"/>
+              <p>
+                Un caracter en mayuscula
               </p>
             </div>
             <div className="flex flex-row items-center justify-start w-7/12 space-x-4">
               <CheckCircleIcon className="w-5 h-5 text-green-400"/>
               <p>
-                One uppercase character
+                Un numero 
               </p>
             </div>
             <div className="flex flex-row items-center justify-start w-7/12 space-x-4">
-              <CheckCircleIcon className="w-5 h-5 text-green-400"/>
+              <XCircleIcon className="w-5 h-5 text-red-400"/>
               <p>
-                One number
+                Un caracter especial 
               </p>
             </div>
             <div className="flex flex-row items-center justify-start w-7/12 space-x-4">
-              <CheckCircleIcon className="w-5 h-5 text-green-400"/>
+              <XCircleIcon className="w-5 h-5 text-red-400"/>
               <p>
-                One special character 
-              </p>
-            </div>
-            <div className="flex flex-row items-center justify-start w-7/12 space-x-4">
-              <CheckCircleIcon className="w-5 h-5 text-green-400"/>
-              <p>
-                8 characters minimum
+                Minimo 8 caracteres
               </p>
             </div>
           </div>
           <div className="flex items-center justify-center w-full h-20 ">
-            <button className="w-7/12 py-2 text-xl font-bold text-white bg-green-500 border-2 rounded-3xl">
-              Get Started
+            <button className="w-7/12 py-2 text-xl font-bold text-gray-400 border-2 bg-gray-50 rounded-3xl" disabled>
+              Actualizacion
             </button>
           </div>
         </div>
