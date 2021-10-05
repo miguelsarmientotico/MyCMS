@@ -8,10 +8,10 @@ import RowItemQuestion from "./utilities/RowItemQuestion";
 import RowItemNavigationFile from "./utilities/RowItemNavigationFile";
 import RowItemNavigationLevel from "./utilities/RowItemNavigationLevel";
 import ModalCreateQuestion from "./utilities/ModalCreateQuestion";
+import AlertModalInfo from "./utilities/AlertModalInfo";
 
 const QuestionsManager = () => {
   const [session, loading] = useSession();
-
   const [dataLevel, setDataLevel] = useState<LevelEstructure[]>([]);
   const [filesDataLevel, setFilesDataLevel] = useState<FilesStructure[]>([]);
   const [questionStructure, setQuestionStructure] = useState<QuestionLiteStructure[]>([]);
@@ -112,25 +112,26 @@ const QuestionsManager = () => {
     setIsOpen(true);
   }
 
+
   return (
     <div className="mt-10">
+      {
+        //MODAL COMPONENT
+      }
+      <ModalCreateQuestion
+        isOpen={isOpen}
+        closeModal={closeModal}
+        typeOfModal={typeModal}
+        idFileCurrent={currentFile}
+        idQuestionCurrent={idQuestionCurrent}
+        update={updateList}
+        setUpdateList={update}
+      />
       <div className="font-bold text-2xl text-mainfontcolor">
         Gestor de Preguntas
       </div>
       <BreadCrum tipo={viewQuestions ? 2 : 1} id={viewQuestions ? currentFile : currentLevel} current={current} handleSetLevel={handleSetLevel} />
       <div className="border-2 rounded-lg shadow-lg bg-white mb-5">
-        {
-          //MODAL COMPONENT
-          <ModalCreateQuestion
-            isOpen={isOpen}
-            closeModal={closeModal}
-            typeOfModal={typeModal}
-            idFileCurrent={currentFile}
-            idQuestionCurrent = {idQuestionCurrent}
-            update={updateList}
-            setUpdateList={update}
-          />
-        }
         <div className="grid grid-flow-col justify-items-end m-4">
           <div className="justify-self-start">
             {

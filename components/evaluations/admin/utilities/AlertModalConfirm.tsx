@@ -13,17 +13,17 @@ const AlertModal = ({ titulo, mensaje, tipo, closeModalAlert, alertOpen, actionF
     setModalInfo(false);
     update();
   }
-  
-  const setSucess = (info:any) => {
+
+  const setSucess = (info: any) => {
     setInfo(info);
-    openModalInfo();  
+    openModalInfo();
   }
-  
-  
+
+
 
   return (
     <div>
-      <AlertModalInfo stateModal={modalInfo} closeModalInfo={closeModalInfo} info={info} update={update}/>
+      <AlertModalInfo stateModal={modalInfo} closeModalInfo={closeModalInfo} info={info} />
       <Transition appear show={alertOpen} as={Fragment}>
         <Dialog
           as="div"
@@ -62,76 +62,43 @@ const AlertModal = ({ titulo, mensaje, tipo, closeModalAlert, alertOpen, actionF
               leaveTo="opacity-0 scale-95"
             >
               <div className="inline-block w-full max-w-md p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-xl rounded-2xl">
-                {
-                  tipo == 1 ? (
-                    <Dialog.Title
-                      as="h3"
-                      className="text-lg font-medium leading-6 text-white flex bg-red-500 p-2 rounded-md"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="white">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                      <span className="text-white">{titulo}</span>
-                    </Dialog.Title>
-                  ) : (
-                    <Dialog.Title
-                      as="h3"
-                      className="text-lg font-medium leading-6 text-white flex bg-green-500 p-2 rounded-md"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="white">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                      <span className="text-white">{titulo}</span>
-                    </Dialog.Title>
-                  )
-                }
+                <Dialog.Title
+                  as="h3"
+                  className="text-lg font-medium leading-6 text-white flex bg-red-500 p-2 rounded-md"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="white">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span className="text-white">{titulo}</span>
+                </Dialog.Title>
                 <div className="mt-2">
                   <div className="text-sm text-gray-500 flex flex-col">
                     <div>La siguiente pregunta sera eliminada: </div>
                     <div dangerouslySetInnerHTML={{ __html: mensaje }} />
                   </div>
                 </div>
+                <div className="mt-4 flex flex-row-reverse">
+                  <button
+                    type="button"
+                    className="inline-flex mx-1 justify-center px-4 py-2 text-sm font-medium text-white bg-green-200 border border-transparent rounded-md hover:bg-green-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
+                    onClick={() => {
+                      closeModalAlert();
+                    }}
+                  >
+                    Cancelar
+                  </button>
 
-
-                {
-                  tipo == 1 ? (
-                    <div className="mt-4 flex flex-row-reverse">
-                      <button
-                        type="button"
-                        className="inline-flex mx-1 justify-center px-4 py-2 text-sm font-medium text-white bg-green-200 border border-transparent rounded-md hover:bg-green-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
-                        onClick={() => {
-                          closeModalAlert();
-                        }}
-                      >
-                        Cancelar
-                      </button>
-
-                      <button
-                        type="button"
-                        className="inline-flex mx-1 justify-center px-4 py-2 text-sm font-medium text-white bg-red-400 border border-transparent rounded-md hover:bg-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
-                        onClick={() => {
-                          actionFunction(setSucess);
-                          closeModalAlert();
-                        }}
-                      >
-                        Confirmar
-                      </button>
-                    </div>
-                  ) :
-                    (
-                      <div className="mt-4 flex flex-row-reverse">
-                        <button
-                          type="button"
-                          className="inline-flex mx-1 justify-center px-4 py-2 text-sm font-medium text-white bg-green-300 border border-transparent rounded-md hover:bg-green-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
-                          onClick={() => {
-                            closeModalAlert();
-                          }}
-                        >
-                          Cancelar
-                        </button>
-                      </div>
-                    )
-                }
+                  <button
+                    type="button"
+                    className="inline-flex mx-1 justify-center px-4 py-2 text-sm font-medium text-white bg-red-400 border border-transparent rounded-md hover:bg-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500"
+                    onClick={() => {
+                      actionFunction(setSucess);
+                      closeModalAlert();
+                    }}
+                  >
+                    Confirmar
+                  </button>
+                </div>
               </div>
             </Transition.Child>
           </div>
