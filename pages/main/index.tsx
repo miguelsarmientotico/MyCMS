@@ -126,15 +126,15 @@ const Main: React.FunctionComponent = () => {
             generalImgLevel.length > 0 && generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
               if (index == numImage) {
                 return (
-                  <div className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
+                  <div key={index} className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
                     <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
                   </div>
                 );
               }
               return (
-                <div className="absolute inset-0 flex w-0 h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
-                  <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
-                </div>
+                  <div key={index} className="absolute inset-0 flex w-0 h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
+                    <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
+                  </div>
               );
             })
           }
@@ -143,20 +143,23 @@ const Main: React.FunctionComponent = () => {
         <div className="absolute flex flex-col-reverse order-1 w-auto min-w-full lg:flex-row lg:min-h-screen">
           {/* Primera Columna  */}
           <div className="flex flex-col justify-end flex-1 min-h-full bg-opacity-10">
-            <AdminTopBanner></AdminTopBanner>
+            <AdminTopBanner />
             {/* Header Menu */}
             <div className="flex items-center justify-between hidden h-20 bg-white shadow-2xl lg:flex">
               <div className="relative h-12 mx-3 my-2 ml-8 w-44">
-                <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
+                <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
               </div>
               <div className="flex items-center justify-end h-full mr-20 font-semibold tracking-tighter text-blue-900">
                 {
-                  levelChild.map((level: GeneralLevel) => {
+                  levelChild.map((level: GeneralLevel, index:number) => {
                     return (
-                      <Link href={{
-                        pathname: '/especifico',
-                        query: { id: level.id }
-                      }}>
+                      <Link 
+                        key={index}
+                        href={{
+                          pathname: '/especifico',
+                          query: { id: level.id }
+                        }}
+                      >
                         <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
                           <p>{level.name}</p>
                           <ChevronDownIcon className="w-5 h-5" />
@@ -270,7 +273,7 @@ const Main: React.FunctionComponent = () => {
             </div>
           </div>
           <div className="flex items-center justify-between h-20 bg-white shadow-2xl lg:hidden">
-            <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-blue-900 space-x-12">
+            <div className="flex items-center justify-end h-full mr-20 font-semibold tracking-tighter text-blue-900 space-x-12">
 
               {
                 levelChild.map((level: GeneralLevel) => {
