@@ -7,7 +7,8 @@ import AllPages from '../../elements/documents/pdf/all-pages';
 import AddLevel from '../../elements/forms/addLevel';
 import AddFolder from '../../elements/forms/addFolder';
 import AddFile from '../../elements/forms/addFile'; 
-import AddVideo from '../../elements/forms/addVideo'; import HeaderAdmin from '../../elements/headers/headerAdmin';
+import AddVideo from '../../elements/forms/addVideo'; 
+import HeaderAdmin from '../../elements/headers/headerAdmin';
 import {DotsHorizontalIcon} from '@heroicons/react/solid'
 import Image from 'next/image';
 import { useSession } from "next-auth/client"
