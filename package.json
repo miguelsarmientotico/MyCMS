@@ -10,6 +10,7 @@
   "dependencies": {
     "@headlessui/react": "^1.2.0",
     "@heroicons/react": "^1.0.1",
+    "@react-icons/all-files": "^4.1.0",
     "@react-pdf-viewer/core": "^2.7.1",
     "@react-pdf-viewer/default-layout": "^2.7.1",
     "@types/node": "^15.12.4",

@@ -69,21 +69,7 @@ export default function AdminTopBanner() {
                 </Disclosure.Button>
               </div>
               <div className="flex items-center justify-center flex-1 sm:items-stretch sm:justify-start">
-                <div className="flex items-center flex-shrink-0">
-                  {/**Display Solo Logo de acuerdo al tamaño de la pantalla */}
-                  <img
-                    className="block w-auto h-8 lg:hidden"
-                    src="/img/logo2.png"
-                    alt="Workflow"
-                  />
-                  {/**Display Logo y texto de acuerdo al tamaño de la pantalla */}
-                  <img
-                    className="hidden w-auto h-8 lg:block"
-                    src="/img/logo2.png"
-                    alt="Workflow"
-                  />
-                </div>
-                <div className="hidden sm:block sm:ml-6">
+                <div className="hidden sm:block sm:ml-1">
                   <div className="flex space-x-4">
                     {navigation.map((item) => (
                       <Link href={item.href}>
