@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
-import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon } from '@heroicons/react/solid';
+import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon, MenuIcon } from '@heroicons/react/solid';
 import axios from 'axios';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
@@ -10,6 +10,8 @@ import { useRouter } from 'next/router';
 import { useSession } from "next-auth/client"
 import Footer from 'components/Footer';
 import AdminTopBanner from 'components/AdminTopBanner';
+import {Menu} from '@headlessui/react';
+
 
 
 interface GeneralFile {
@@ -48,6 +50,15 @@ interface Image {
 //NIVEL GENERAL  - ID
 const level = "6";
 
+function MyLink(props:any) {
+  let { href, children, ...rest } = props
+  return (
+    <Link href={href}>
+      <a {...rest}>{children}</a>
+    </Link>
+  )
+}
+
 /**
  * @filesData Arreglo de información general de los Files que son hijos del nivel GENERAL
  * @levelChild Arreglo de información de los niveles hijos del Nivel GENERAL
@@ -61,6 +72,8 @@ const Main: React.FunctionComponent = () => {
   const [generalImgLevel, setGeneralImgLevel] = useState([]);
 
   const [numImage, setNumImage] = useState<number>(0);
+
+  const [active, setActive] =useState<boolean>(true);
 
   const changeImage = (move: number) => {
     setNumImage(move);
@@ -113,8 +126,7 @@ const Main: React.FunctionComponent = () => {
 
   }, [session, loading])
 
-  return (
-    <div>
+  return ( <div>
       <Head>
         <title>Main</title>
         <meta name="description" content="Login de la aplicacion" />
@@ -151,7 +163,7 @@ const Main: React.FunctionComponent = () => {
               <div className="relative h-12 mx-3 my-2 ml-8 w-44">
                 <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
               </div>
-              <div className="flex items-center justify-end h-full mr-10 font-semibold tracking-tighter text-blue-900">
+              <div className="flex items-center justify-end hidden h-full mr-10 font-semibold tracking-tighter text-blue-900">
                 {
                   levelChild.map((level: GeneralLevel, index:number) => {
                     return (
@@ -170,6 +182,39 @@ const Main: React.FunctionComponent = () => {
                     )
                   })
                 }
+              </div>
+              <div className='relative pr-8'>
+                <Menu as="div" className="relative inline-block text-left">
+                  <div>
+                    <Menu.Button className="inline-flex justify-center w-full px-4 py-2 text-sm font-medium rounded-md hover:bg-opacity-30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75">
+                      <MenuIcon className='w-8 h-8'/>
+                    </Menu.Button>
+                  </div>
+                  <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
+                    <div className="px-1 py-1">
+                      <Menu.Item>
+                        <MyLink className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" href="#">
+                          Planta Concentradora
+                        </MyLink>
+                      </Menu.Item>
+                      <Menu.Item>
+                        <MyLink className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" href="#">
+                          Sistema de Impulsion Agua Desanilizada
+                        </MyLink>
+                      </Menu.Item>
+                      <Menu.Item>
+                        <MyLink className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" href="#">
+                          Repotenciamiento de Agua Recuperada
+                        </MyLink>
+                      </Menu.Item>
+                      <Menu.Item>
+                        <MyLink className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" href="#">
+                          Planta Desalinizadora
+                        </MyLink>
+                      </Menu.Item>
+                    </div>
+                  </Menu.Items>
+                </Menu>
               </div>
             </div>
             {/* Seccion Intemedia */}
@@ -235,15 +280,18 @@ const Main: React.FunctionComponent = () => {
               </div>
             </div>
             <div className="flex flex-row items-center justify-end flex-1 min-w-full py-2">
-              <div className="flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6">
+              <div className={`${active?'md:w-2/3':'md:w-full'} flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
                 <p className="pb-4 text-xl font-semibold border-b-4 md:text-4xl">EPC2</p>
                 <div className="flex-1">
-                  <div className="h-full max-h-full overflow-hidden text-lg line-clamp">
+                  <div className={`${active?'line-clamp':''} h-full max-h-full overflow-hidden text-lg`}>
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
                   </div>
                 </div>
                 <div className="flex justify-center">
-                  <button className="px-6 py-2 text-base text-white border-4 border-solid border-colorcard2 md:text-lg rounded-3xl">
+                  <button 
+                    onMouseDown={()=>setActive(!active)}
+                    className="px-6 py-2 text-base text-white border-4 border-solid border-colorcard2 md:text-lg rounded-3xl"
+                  >
                     Ver mas
                   </button>
                 </div>
