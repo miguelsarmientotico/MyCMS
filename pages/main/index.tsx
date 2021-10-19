@@ -195,39 +195,21 @@ const Main: React.FunctionComponent = () => {
                       {
                         levelChild.map((level: GeneralLevel, index:number) => {
                           return (
-                            <MyLink 
-                              key={index}
-                              className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" 
-                              href={{
-                                pathname: '/especifico',
-                                query: { id: level.id }
-                              }}
-                            >
+                            <Menu.Item>
+                              <MyLink 
+                                key={index}
+                                className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" 
+                                href={{
+                                  pathname: '/especifico',
+                                  query: { id: level.id }
+                                }}
+                              >
                                 {level.name}
-                            </MyLink>
+                              </MyLink>
+                            </Menu.Item>
                           )
                         })
                       }
-                      <Menu.Item>
-                        <MyLink className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" href="#">
-                          Planta Concentradora
-                        </MyLink>
-                      </Menu.Item>
-                      <Menu.Item>
-                        <MyLink className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" href="#">
-                          Sistema de Impulsion Agua Desanilizada
-                        </MyLink>
-                      </Menu.Item>
-                      <Menu.Item>
-                        <MyLink className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" href="#">
-                          Repotenciamiento de Agua Recuperada
-                        </MyLink>
-                      </Menu.Item>
-                      <Menu.Item>
-                        <MyLink className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" href="#">
-                          Planta Desalinizadora
-                        </MyLink>
-                      </Menu.Item>
                     </div>
                   </Menu.Items>
                 </Menu>
