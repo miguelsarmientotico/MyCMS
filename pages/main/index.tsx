@@ -156,7 +156,7 @@ const Main: React.FunctionComponent = () => {
           {/* Primera Columna  */}
           <div className="flex flex-col justify-end flex-1 min-h-full bg-opacity-10">
             {
-            //<AdminTopBanner />
+            <AdminTopBanner />
             }
             {/* Header Menu */}
             <div className="flex items-center justify-between hidden h-20 bg-white shadow-2xl lg:flex">
@@ -192,6 +192,22 @@ const Main: React.FunctionComponent = () => {
                   </div>
                   <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
                     <div className="px-1 py-1">
+                      {
+                        levelChild.map((level: GeneralLevel, index:number) => {
+                          return (
+                            <MyLink 
+                              key={index}
+                              className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" 
+                              href={{
+                                pathname: '/especifico',
+                                query: { id: level.id }
+                              }}
+                            >
+                                {level.name}
+                            </MyLink>
+                          )
+                        })
+                      }
                       <Menu.Item>
                         <MyLink className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" href="#">
                           Planta Concentradora
@@ -280,10 +296,12 @@ const Main: React.FunctionComponent = () => {
               </div>
             </div>
             <div className="flex flex-row items-center justify-end flex-1 min-w-full py-2">
-              <div className={`${active?'md:w-2/3':'md:w-full'} flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
+              <div className={`${active?'md:w-2/3':'md:w-full mx-8'} flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
                 <p className="pb-4 text-xl font-semibold border-b-4 md:text-4xl">EPC2</p>
                 <div className="flex-1">
-                  <div className={`${active?'line-clamp':''} h-full max-h-full overflow-hidden text-lg`}>
+                  <div 
+                    className={`${active?'line-clamp':''} h-full max-h-full overflow-hidden text-lg`}
+                  >
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
                   </div>
                 </div>
@@ -292,7 +310,7 @@ const Main: React.FunctionComponent = () => {
                     onMouseDown={()=>setActive(!active)}
                     className="px-6 py-2 text-base text-white border-4 border-solid border-colorcard2 md:text-lg rounded-3xl"
                   >
-                    Ver mas
+                    {active?'Ver mas':'Ver menos'}
                   </button>
                 </div>
               </div>
