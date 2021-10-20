@@ -279,12 +279,12 @@ const Main: React.FunctionComponent = () => {
             </div>
             <div className="flex flex-row items-center justify-end flex-1 min-w-full py-2">
               <div className={`${active?'md:w-2/3':'md:w-full mx-8'} flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
-                <p className="pb-4 text-xl font-semibold border-b-4 md:text-4xl">EPC2</p>
+                <p className="pb-4 text-xl font-semibold border-b-4 md:text-2xl">Planta Concentradora</p>
                 <div className="flex-1">
                   <div 
                     className={`${active?'line-clamp':''} h-full max-h-full overflow-hidden text-lg`}
                   >
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+                    El Proyecto consiste en reforzar la capacidad de procesamiento de mineral mediante la instalacion de una nueva línea de molienda y una nueva línea de flotación, para alcanzar la tasa de procesamiento de mineral máxima ambientalmente aprobada. Además, contempla la instalación de una planta desalinizadora de osmosis inversa, obras marinas de captación de agua de mar y descarga de salmuera, y un sistema de impulsión-conducción del agua desalinizada entre la estación de bombeo ubicada en las instalaciones industriales de Minera Los Pelambres en Puerto Punta Chungo y la estación de recirculación existente en el área industrial El Mauro. La planta desalinizadora tendrá una capacidad de producción de 400 1/s de agua desalada de calidad industrial, proyectándose su uso como respaldo en períodos de escasez hídrica.
                   </div>
                 </div>
                 <div className="flex justify-center">
