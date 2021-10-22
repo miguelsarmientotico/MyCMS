@@ -16,7 +16,8 @@ module.exports = {
             'colorbottom2': '#b7e0de',
             'coloroff': '#f4f4f5',
             'var1-pantone-inco': '#8ccccd',
-            'var2-pantone-inco': '#00758c'
+            'var2-pantone-inco': '#00758c',
+            'onColor': '#a0c1d1'
         }),
         
         extend: {

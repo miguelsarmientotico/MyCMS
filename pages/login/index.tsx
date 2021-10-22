@@ -60,11 +60,21 @@ const Login: React.FunctionComponent = () => {
   /**
    * * Función para procesar la Autenticación mediante OAuth Azure Active Directory
    */
-  const handleLoginAzure = async () => {
+  const handleLoginAzure = async (e:any) => {
+    e.preventDefault();
     const res: any = await signIn('azure-ad-b2c', {
       callbackUrl: `${window.location.origin}/main`,
     })
   }
+
+  const handleKeypress = (e:React.KeyboardEvent<HTMLInputElement>) =>{
+    console.log(e.key);
+    if(e.key === "Enter") {
+      console.log("hola");
+      handleLogin(e);
+    }
+  }
+
   return (
     <div>
       <Head>
@@ -124,6 +134,7 @@ const Login: React.FunctionComponent = () => {
                     placeholder="Ingresa tu contraseña"
                     value={password}
                     onChange={onChangePassword}
+                    onKeyDown={(e)=>handleKeypress(e)}
                   >
                   </input>
                 </div>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
-import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon } from '@heroicons/react/solid';
+import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon, MenuIcon } from '@heroicons/react/solid';
 import axios from 'axios';
 import PageWithLayoutType from '../../types/pageWithLayout';
 
@@ -11,6 +11,8 @@ import { useRouter } from 'next/router';
 import { useSession } from "next-auth/client"
 import Footer from 'components/Footer';
 import AdminTopBanner from 'components/AdminTopBanner';
+import {Menu} from '@headlessui/react';
+
 
 const data = require('./../../public/temp-data.json').generales;
 
@@ -57,6 +59,15 @@ interface Image {
 //NIVEL GENERAL  - ID
 const level = "18";
 
+function MyLink(props:any) {
+  let { href, children, ...rest } = props
+  return (
+    <Link href={href}>
+      <a {...rest}>{children}</a>
+    </Link>
+  )
+}
+
 /**
  * @filesData Arreglo de información general de los Files que son hijos del nivel GENERAL
  * @levelChild Arreglo de información de los niveles hijos del Nivel GENERAL
@@ -70,6 +81,8 @@ const Main: React.FunctionComponent = () => {
   const [generalImgLevel, setGeneralImgLevel] = useState([]);
 
   const [numImage, setNumImage] = useState<number>(0);
+
+  const [active, setActive] =useState<boolean>(true);
 
   const changeImage = (move: number) => {
     setNumImage(move);
@@ -116,7 +129,7 @@ const Main: React.FunctionComponent = () => {
       }
     }
     if (!session && !loading) {
-      Router.push('/login');
+      //Router.push('/login');
     }
     if (session) {
       fetchData(session.accessToken);
@@ -124,8 +137,7 @@ const Main: React.FunctionComponent = () => {
 
   }, [session, loading])
 
-  return (
-    <div>
+  return ( <div>
       <Head>
         <title>Main</title>
         <meta name="description" content="Login de la aplicacion" />
@@ -137,15 +149,15 @@ const Main: React.FunctionComponent = () => {
             generalImgLevel.length > 0 && generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
               if (index == numImage) {
                 return (
-                  <div className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
+                  <div key={index} className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
                     <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
                   </div>
                 );
               }
               return (
-                <div className="absolute inset-0 flex w-0 h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
-                  <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
-                </div>
+                  <div key={index} className="absolute inset-0 flex w-0 h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
+                    <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
+                  </div>
               );
             })
           }
@@ -162,9 +174,9 @@ const Main: React.FunctionComponent = () => {
               <div className="relative h-12 mx-3 my-2 ml-8 w-44">
                 <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
               </div>
-              <div className="flex items-center justify-end h-full mr-20 font-semibold tracking-tighter text-blue-900">
+              <div className="flex items-center justify-end hidden h-full mr-10 font-semibold tracking-tighter text-blue-900">
                 {
-                  levelChild.map((level: GeneralLevel) => {
+                  levelChild.map((level: GeneralLevel, index:number) => {
                     return (
                       <Link href={{
                         pathname: '/especifico',
@@ -178,6 +190,37 @@ const Main: React.FunctionComponent = () => {
                     )
                   })
                 }
+              </div>
+              <div className='relative pr-8'>
+                <Menu as="div" className="relative inline-block text-left">
+                  <div>
+                    <Menu.Button className="inline-flex justify-center w-full px-4 py-2 text-sm font-medium rounded-md hover:bg-opacity-30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75">
+                      <MenuIcon className='w-8 h-8'/>
+                    </Menu.Button>
+                  </div>
+                  <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
+                    <div className="px-1 py-1">
+                      {
+                        levelChild.map((level: GeneralLevel, index:number) => {
+                          return (
+                            <Menu.Item>
+                              <MyLink 
+                                key={index}
+                                className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" 
+                                href={{
+                                  pathname: '/especifico',
+                                  query: { id: level.id }
+                                }}
+                              >
+                                {level.name}
+                              </MyLink>
+                            </Menu.Item>
+                          )
+                        })
+                      }
+                    </div>
+                  </Menu.Items>
+                </Menu>
               </div>
             </div>
              {/* Seccion Intemedia */}
@@ -284,7 +327,7 @@ const Main: React.FunctionComponent = () => {
             </div>
           </div>
           <div className="flex items-center justify-between h-20 bg-white shadow-2xl lg:hidden">
-            <div className="flex h-full items-center justify-end mr-20 font-semibold tracking-tighter text-blue-900 space-x-12">
+            <div className="flex items-center justify-end h-full mr-20 font-semibold tracking-tighter text-blue-900 space-x-12">
 
               {
                 levelChild.map((level: GeneralLevel) => {

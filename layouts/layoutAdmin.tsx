@@ -536,7 +536,6 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
             <AddLevel onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
           </DialogLocal>
           <DialogLocal open={dialogStateAddFolder} onClose={dialogCloseAddFolder}>
-            <AddFolder />
           </DialogLocal>
           <DialogLocal open={dialogStateAddDocument} onClose={dialogCloseAddDocument}>
             <AddFile onclose={dialogCloseAddDocument} parentId={enlaceHistory[enlaceHistory.length-1].id}  token={session} />
@@ -944,3 +943,4 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
 
 
 export default Layout;
+
