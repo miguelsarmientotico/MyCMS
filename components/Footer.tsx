@@ -97,12 +97,12 @@ export const Footer = () => {
                     */}
                 </div>
                 <div className="flex items-center justify-center sm:justify-end">
-                    <button className="p-3 group rounded-3xl hover:bg-onColor" onClick={() => handleSignOut(session)}>
+                    <button className="p-3 group rounded-3xl hover:bg-ant-blue-50" onClick={() => handleSignOut(session)}>
                         <div className="flex items-center space-x-1">
-                          <div className="w-6 h-6 p-1 bg-white group-hover:bg-colorbottom1 rounded-xl">
-                            <FaPowerOff className="m-auto text-mainfontcolor group-hover:text-white"/>
+                          <div className="w-6 h-6 p-1 bg-white group-hover:bg-ant-blue-50 rounded-xl">
+                            <FaPowerOff className="m-auto text-ant-blue-200 group-hover:text-white"/>
                           </div>
-                          <p className="text-sm font-semibold group-hover:text-mainfontcolor">Cerrar Sesion</p>
+                          <p className="text-sm font-semibold group-hover:text-white">Cerrar Sesion</p>
                         </div>
                     </button>
                 </div>

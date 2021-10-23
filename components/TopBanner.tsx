@@ -84,7 +84,7 @@ export const TopBanner = () => {
         <div>
           <AdminTopBanner></AdminTopBanner>
         </div>
-        <div className="flex items-center justify-between hidden h-20 bg-ant-orange-200 shadow-2xl bg-opacity-90 lg:flex ">
+        <div className="flex items-center justify-between hidden h-20 bg-ant-orange-200 shadow-2xl bg-opacity-90 lg:flex">
           <div className="flex h-full items-center justify-between w-1/2 mx-3 my-2 ml-8 ">
             {/*<div className="relative h-12 w-44">
               <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />

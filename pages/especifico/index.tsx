@@ -91,8 +91,8 @@ const Especifico: React.FunctionComponent = () => {
                 </div>
               </button>
             </div>
-            <div className="flex items-center justify-center h-full py-56">
-              <p className="text-5xl font-semibold text-center text-white bg-black bg-opacity-40">
+            <div className="flex items-center justify-center h-full py-44">
+              <p className="text-5xl font-semibold text-center text-white bg-black bg-opacity-40 p-3 rounded-md">
                 {levelName}<br></br>
                 {levelDesc}
               </p>
