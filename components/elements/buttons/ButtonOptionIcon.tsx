@@ -1,4 +1,5 @@
-import { Popover, Transition } from '@headlessui/react'
+import React from 'react';
+import { Popover, Menu, Transition } from '@headlessui/react'
 import { Fragment } from 'react'
 import {DotsHorizontalIcon} from '@heroicons/react/solid'
 
@@ -28,9 +29,94 @@ const options = [
     href: '##',
   },
 ]
+interface PropsButton {
+  RefButton: React.RefObject<HTMLButtonElement>;
+  functionOpen:(()=>void)|undefined;
+}
 
-const ButtonOptionIcon = () => {
+interface OptionsButton {
+  name: string;
+  functionName: (()=>void)|undefined
+}
+
+const ButtonOptionIcon = (props: PropsButton) => {
+  const options:OptionsButton[] = [
+    {
+      name: 'Open',
+      functionName: props.functionOpen
+    },
+    {
+      name: 'Download',
+      functionName: props.functionOpen
+    },
+    {
+      name: 'Rename',
+      functionName: props.functionOpen
+    },
+    {
+      name: 'Remove',
+      functionName: props.functionOpen
+    },
+  ]
   return (
+    <Menu 
+      as="div" 
+      className="absolute right-0 h-6 group-focus:visible" 
+    >
+      <div>
+        <Menu.Button 
+          className={`${props.RefButton.current?.focus===null?'opacity-100':'opacity-50'}
+          text-black group bg-orange-700 p-0.5 rounded-md inline-flex items-center text-base font-medium hover:text-opacity-100 bg-gray-300 rounded-xl opacity-50 hover:opacity-100 focus:outline-none `}
+        >
+          <DotsHorizontalIcon 
+            className="w-5 h-5 mx-auto my-auto text-gray-500 rounded-xl" 
+          />
+        </Menu.Button>
+      </div>
+      <Menu.Items 
+        className="absolute bottom-0 z-10 w-56 mt-2 bg-white shadow-2xl origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none"
+        onFocus={()=>{
+          props.RefButton.current?.focus()
+        }}
+      >
+        <div className="px-1 py-1 bg-white shadow-2xl ">
+          {
+            options.map((item: OptionsButton, index:number) => {
+              return (
+                <Menu.Item>
+                  <button
+                    key={item.name}
+                    onClick={()=>{
+                      item.functionName!();
+                      console.log("abrir")
+                    }}
+                    className="w-full pt-0.5 pb-1 pl-3 text-sm text-left hover:bg-gray-100"
+                  >
+                    {item.name}
+                  </button>
+                </Menu.Item>
+              )
+            })
+          }
+        </div>
+      </Menu.Items>
+    </Menu>
+  )
+}
+
+export default ButtonOptionIcon;
+/*
+   const ButtonOptionIcon = () => {
+     return (
+       <Popover>
+         <button className="absolute invisible w-6 h-6 bg-gray-200 rounded-xl group-hover:visible right-4 hover:border-gray-600">
+           <DotsHorizontalIcon className="w-6 mx-auto my-auto text-gray-500 " />
+         </button>
+       </Popover>
+     )
+   }
+   export default ButtonOptionIcon;
+ */
     <Popover className="absolute right-0 invisible h-6 group-hover:visible">
       {({ open }) => (
         <>
@@ -68,19 +154,3 @@ const ButtonOptionIcon = () => {
         </>
       )}
     </Popover>
-  )
-}
-
-export default ButtonOptionIcon;
-/*
-   const ButtonOptionIcon = () => {
-     return (
-       <Popover>
-         <button className="absolute invisible w-6 h-6 bg-gray-200 rounded-xl group-hover:visible right-4 hover:border-gray-600">
-           <DotsHorizontalIcon className="w-6 mx-auto my-auto text-gray-500 " />
-         </button>
-       </Popover>
-     )
-   }
-   export default ButtonOptionIcon;
- */

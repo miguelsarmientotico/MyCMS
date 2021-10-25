@@ -8,6 +8,8 @@ import AddLevel from '../../elements/forms/addLevel';
 import AddFolder from '../../elements/forms/addFolder';
 import AddFile from '../../elements/forms/addFile'; 
 import AddVideo from '../../elements/forms/addVideo'; 
+import UpdateName from '../../elements/forms/updateName'; 
+import DeleteLevel from '../../elements/forms/deleteLevel'; 
 import HeaderAdmin from '../../elements/headers/headerAdmin';
 import {DotsHorizontalIcon} from '@heroicons/react/solid'
 import Image from 'next/image';
@@ -148,11 +150,13 @@ export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRigh
 
 
 const ButtonLevel:React.FC<Level> = ({name, functions}: Level) => {
+  const buttonRef = React.useRef<HTMLButtonElement>(null);
   return (
     <button 
       onClick={(event) => EventClick(event, ...functions)}
       onContextMenu={(event) => EventClick(event, ...functions)} 
-      className="relative flex flex-col items-center justify-center w-48 h-48 mt-6 ml-6 bg-gray-100 rounded-xl ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group"
+      className="relative flex flex-col items-center justify-center w-48 h-48 mt-6 ml-6 bg-gray-100 group rounded-xl ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none"
+      ref={buttonRef}
     >
       <div className="w-full py-5 h-4/5">
         <div className="relative w-full h-full ">
@@ -163,7 +167,10 @@ const ButtonLevel:React.FC<Level> = ({name, functions}: Level) => {
         <p className="text-xs font-medium text-center text-gray-600 truncate">
           {name}
         </p>
-        <ButtonOptionIcon/>
+        <ButtonOptionIcon 
+          RefButton={buttonRef} 
+          functionOpen={functions[1]}
+        />
       </div>
     </button>
   );
@@ -469,6 +476,24 @@ const optionMenu = () => {
     setDialogStateAddDocument(false);
   }
 
+
+  const openUpdateName= () => {
+    setDialogStateAddDocument(true);
+  }
+  const [dialogStateUpdateName, setDialogStateUpdateName] = useState<boolean>(false);
+  const dialogCloseUpdateName= () => {
+    setDialogStateUpdateName(false);
+  }
+
+  const deleteLevel = () => {
+    setDialogStateAddDocument(true);
+  }
+  const [dialogStateDeleteLevel, setDialogStateDeleteLevel] = useState<boolean>(false);
+  const dialogCloseDeleteLevel= () => {
+    setDialogStateDeleteLevel(false);
+  }
+
+
   const openAddVideo= () => {
     setDialogStateAddVideo(true);
   }
@@ -503,6 +528,12 @@ const optionMenu = () => {
       </DialogLocal>
       <DialogLocal open={dialogStateAddVideo} onClose={dialogCloseAddVideo}>
         <AddVideo />
+      </DialogLocal>
+      <DialogLocal open={dialogStateUpdateName} onClose={dialogCloseUpdateName}>
+        <UpdateName onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
+      <DialogLocal open={dialogStateDeleteLevel} onClose={dialogCloseDeleteLevel}>
+        <DeleteLevel onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
+      </DialogLocal>
       </DialogLocal>
       {/**Tercera Columna
         * Opcion
@@ -606,8 +637,12 @@ const optionMenu = () => {
             </div>
           </div>
           {/**thumbnail view*/}
-          <div className="flex flex-row justify-between w-full min-w-full ">
-            <div className="flex flex-row flex-wrap w-10/12 overflow-y-auto border-t-2">
+          <div 
+            className="flex flex-row justify-between w-full min-w-full "
+          >
+            <div 
+              className="flex flex-row flex-wrap w-10/12 pb-8 overflow-y-auto border-t-2"
+            >
               <Datas 
                 response={issues} 
                 functionLevel={changeAddLevel} 
@@ -789,7 +824,7 @@ const optionMenu = () => {
           </div>
         </div>
         {/**Opciones de Heramienta General*/}
-        <div className="flex flex-row items-center justify-between flex-none w-full h-16 bg-gray-200">
+        <div className="z-10 flex flex-row items-center justify-between flex-none w-full h-16 bg-gray-200">
           <span className="text-xs pl-7">
             Cloud Drive
           </span>

@@ -48,7 +48,7 @@ module.exports = {
             zIndex: ['hover', 'active'],
             ringWidth: ['hover', 'active'],
             ringColor: ['hover', 'active'],
-            visibility: ['hover', 'focus', 'group-hover'],
+            visibility: ['hover', 'focus', 'group-hover', 'group-focus'],
         },
         plugins: [],
     }
