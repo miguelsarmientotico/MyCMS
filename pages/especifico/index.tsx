@@ -11,7 +11,7 @@ import Link from 'next/link';
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
 import { useSession } from 'next-auth/client';
-
+import Slider from 'react-slick';
 
 const Especifico: React.FunctionComponent = () => {
   const [session, loading] = useSession();
@@ -30,7 +30,7 @@ const Especifico: React.FunctionComponent = () => {
   const [levelName, setLevelName] = useState<any>();
   const [levelDesc, setLevelDesc] = useState<any>();
 
-
+  
   /**
    * Consumo de la API con el ID recabado desde la query enviada.
    * @param token Token requerido para el consumo de las API's del backend
@@ -69,11 +69,19 @@ const Especifico: React.FunctionComponent = () => {
   const changePagePrevious = () => {
     Router.back();
   };
+
+  const settings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 3,
+    slidesToScroll: 3
+  };
   
   return (
     <div>
       <Head>
-        <title>Main</title>
+        <title>Antapaccay - {levelName}</title>
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
