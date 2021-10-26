@@ -60,6 +60,9 @@ interface Level{
     DoubleClickRight?:()=>void, 
     ClickLeft?:()=>void
   ];
+  functionOther:{
+    DeleteLevel: (()=>void)
+  }
 }
 
 interface ImageLevel{
@@ -93,6 +96,22 @@ interface File{
 interface Data{
   response: Response|null;
   functionLevel:(name:string, id:string, type:"level"|"file")=>void;
+  /**
+   * funcion view Agregar
+   * funcion view Actualizar
+   * funcion de  abrir
+   * funcion de descargar
+   * funcion view info
+   * funcion favorito
+   * funcion send to chat
+   * function view get link
+   * function view compartir
+   * function view Renombrar
+   * function view Mover
+   * function view Copy
+   * function view remove
+   */
+
   functionFile:[
     (file:File, id:string, type:"level"|"file")=>void,
     (file:File, id:string, type:"level"|"file")=>void,
@@ -101,6 +120,10 @@ interface Data{
     (file:File, id:string, type:"level"|"file")=>void,
     (file:File, id:string, type:"level"|"file")=>void,
   ]
+  functionOthers: {
+    functionViewDelete: (()=>void);
+    functionDelete: (()=>void);
+  }
 }
 
 interface Response{
@@ -149,7 +172,7 @@ export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRigh
 }
 
 
-const ButtonLevel:React.FC<Level> = ({name, functions}: Level) => {
+const ButtonLevel:React.FC<Level> = ({name, functions, functionOther}: Level) => {
   const buttonRef = React.useRef<HTMLButtonElement>(null);
   return (
     <button 
@@ -169,7 +192,7 @@ const ButtonLevel:React.FC<Level> = ({name, functions}: Level) => {
         </p>
         <ButtonOptionIcon 
           RefButton={buttonRef} 
-          functionOpen={functions[1]}
+          functionOpen={functionOther.DeleteLevel}
         />
       </div>
     </button>
@@ -274,7 +297,7 @@ async function fetcher(url:string, idFile:string, type:"level"|"file", token:any
   }
 }
 
-const Datas:React.FC<Data> = ({response, functionLevel, functionFile}:Data) => {
+const Datas:React.FC<Data> = ({response, functionLevel, functionFile, functionOthers}:Data) => {
   if(!response) return <p>Loading...</p>
     return (
       <>
@@ -294,6 +317,7 @@ const Datas:React.FC<Data> = ({response, functionLevel, functionFile}:Data) => {
               images={level.images}
               levels={level.levels}
               functions={[()=>{},()=>functionLevel(level.name, ""+level.id, "level")]}
+              functionOther={{DeleteLevel: functionOthers.functionDelete}}
             />
           ))
           :
@@ -531,9 +555,9 @@ const optionMenu = () => {
       </DialogLocal>
       <DialogLocal open={dialogStateUpdateName} onClose={dialogCloseUpdateName}>
         <UpdateName onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
+      </DialogLocal>
       <DialogLocal open={dialogStateDeleteLevel} onClose={dialogCloseDeleteLevel}>
         <DeleteLevel onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
-      </DialogLocal>
       </DialogLocal>
       {/**Tercera Columna
         * Opcion
@@ -643,11 +667,14 @@ const optionMenu = () => {
             <div 
               className="flex flex-row flex-wrap w-10/12 pb-8 overflow-y-auto border-t-2"
             >
+
               <Datas 
                 response={issues} 
                 functionLevel={changeAddLevel} 
                 functionFile={[changeAddFile,changeAddFile,openPDF,openVideo,changeAddFile,changeAddFile]}
+                functionOthers={{functionViewDelete:(()=>console.log("hkhjkhkhkjl")),functionDelete: (()=>console.log("laksjdflkaqsjdflkaj1"))}}
               /> 
+
             </div>
             <div className="relative w-2/12 content">
               <div className="fixed flex flex-col min-h-full px-10 pt-5 border-2 space-y-4">
