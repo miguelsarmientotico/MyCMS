@@ -1,5 +1,6 @@
 import React, {useState, Fragment} from 'react';
 import useSWR from 'swr';
+import SearchAdmin from '../../elements/searchs/searchAdmin';
 import ButtonOptionIcon from '../../elements/buttons/ButtonOptionIcon';
 import DialogLocal from '../../elements/dialogs/Dialog';
 import VideoPlay from '../../elements/videos/VideoPlay';
@@ -35,7 +36,8 @@ import {
 const endpointsLevel = {
   init: 'https://relengapiv1.relengcorp.com/api/levels',
   others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
+  post: 'https://relengapiv1.relengcorp.com/api/createLevel',
+  delete: 'https://relengapiv1.relengcorp.com/api/deleteLevel'
 };
 
 const endpointsFile = {
@@ -55,6 +57,16 @@ interface Level{
   status: boolean;
   images: ImageLevel[]|null;
   levels: Level[];
+  functionsLevelMouse: {
+    ClickRight: ((id:string, name:string, parent_id:string, slug:string)=>void);
+    DoubleClickRight?:((name:string, id:string, type:"level"|"file")=>void); 
+    ClickLeft?:(()=>void)
+  }
+  functionsLevelOptions: {
+    OpenLevel: ((name:string, id:string, type:"level"|"file")=>void);
+    UpdateLevel: ((name:string, id:string, type:"level"|"file")=>void);
+    DeleteLevel: (()=>void);
+  }
   functions: [
     ClickRight:()=>void, 
     DoubleClickRight?:()=>void, 
@@ -86,6 +98,20 @@ interface File{
   level_id: number;
   status: boolean;
   files: [];
+  functionsFileMouse: {
+    ClickRight:((name:string, id:string, type:"level"|"file")=>void); 
+    DoubleClickRight?:((file:File, id:string, type:"level"|"file")=>void); 
+    ClickLeft?:((name:string, id:string, type:"level"|"file")=>void)
+  }
+  functionsFileOptions: {
+    OpenFile:any,
+    OpenPDF: any,
+    OpenVideo: any,
+    UpdateFile: any,
+    DeleteFile: any,
+    DownloadFile: any,
+    ViewInfoFile: any
+  }
   functions: [
     ClickRight:()=>void, 
     DoubleClickRight?:()=>void, 
@@ -93,8 +119,31 @@ interface File{
   ];
 };
 
+interface SelectLevelTemp{
+  id: string;
+  name: string;
+  parent_id: string;
+  slug: string
+}
+
+interface SelectFileTemp{
+  id: string;
+  name: string;
+  parent_id: string;
+  slug: string
+}
+
 interface Data{
   response: Response|null;
+  functionsLevel2:{
+    SelectLevel: any;
+    OpenLevel: ((name:string, id:string, type:"level"|"file")=>void);
+    AddLevel: ((name:string, id:string, type:"level"|"file")=>void);
+    AddFolder: ((name:string, id:string, type:"level"|"file")=>void);
+    UpdateLevel: (()=>void);
+    DeleteLevel: (()=>void);
+  }
+
   functionLevel:(name:string, id:string, type:"level"|"file")=>void;
   /**
    * funcion view Agregar
@@ -111,6 +160,17 @@ interface Data{
    * function view Copy
    * function view remove
    */
+  functionsFile2:{
+    SelectFile: ((name:string, id:string, type:"level"|"file")=>void);
+    OpenFile:((file:File, id:string, type:"level"|"file")=>void);
+    OpenPDF: ((filedata:File)=>void);
+    OpenVideo: ((filedata:File)=>void);
+    AddFile: (()=>void);
+    UpdateFile: (()=>void);
+    DeleteFile: (()=>void);
+    DownloadFile: (()=>void);
+    ViewInfoFile: (()=>void);
+  }
 
   functionFile:[
     (file:File, id:string, type:"level"|"file")=>void,
@@ -172,7 +232,7 @@ export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRigh
 }
 
 
-const ButtonLevel:React.FC<Level> = ({name, functions, functionOther}: Level) => {
+const ButtonLevel:React.FC<Level> = ({name, functions, functionsLevelOptions, functionOther}: Level) => {
   const buttonRef = React.useRef<HTMLButtonElement>(null);
   return (
     <button 
@@ -192,7 +252,7 @@ const ButtonLevel:React.FC<Level> = ({name, functions, functionOther}: Level) =>
         </p>
         <ButtonOptionIcon 
           RefButton={buttonRef} 
-          functionOpen={functionOther.DeleteLevel}
+          functionsLevelOptions={functionsLevelOptions}
         />
       </div>
     </button>
@@ -297,7 +357,7 @@ async function fetcher(url:string, idFile:string, type:"level"|"file", token:any
   }
 }
 
-const Datas:React.FC<Data> = ({response, functionLevel, functionFile, functionOthers}:Data) => {
+const Datas:React.FC<Data> = ({response, functionsLevel2, functionLevel, functionsFile2, functionFile, functionOthers}:Data) => {
   if(!response) return <p>Loading...</p>
     return (
       <>
@@ -316,7 +376,17 @@ const Datas:React.FC<Data> = ({response, functionLevel, functionFile, functionOt
               status={level.status}
               images={level.images}
               levels={level.levels}
-              functions={[()=>{},()=>functionLevel(level.name, ""+level.id, "level")]}
+              functionsLevelMouse={{
+                ClickRight:functionsLevel2.SelectLevel,
+                DoubleClickRight:functionsLevel2.OpenLevel, 
+                ClickLeft:functionsLevel2.UpdateLevel, 
+              }}
+              functionsLevelOptions={{
+                OpenLevel: functionsLevel2.OpenLevel,
+                UpdateLevel:functionsLevel2.UpdateLevel, 
+                DeleteLevel:functionsLevel2.DeleteLevel 
+              }}
+              functions={[()=>functionsLevel2.SelectLevel(level.id, level.name, level.parent_id,level.slug),()=>functionLevel(level.name, ""+level.id, "level")]}
               functionOther={{DeleteLevel: functionOthers.functionDelete}}
             />
           ))
@@ -338,6 +408,20 @@ const Datas:React.FC<Data> = ({response, functionLevel, functionFile, functionOt
               parent_id= {file.parent_id}
               level_id= {file.level_id}
               status= {file.status} files= {file.files}
+              functionsFileMouse={{
+                ClickRight:functionsFile2.SelectFile,
+                DoubleClickRight:functionsFile2.OpenFile, 
+                ClickLeft:functionsFile2.SelectFile, 
+              }}
+              functionsFileOptions={{
+                OpenFile:functionsFile2.OpenFile,
+                OpenPDF: functionsFile2.OpenPDF,
+                OpenVideo: functionsFile2.OpenVideo,
+                UpdateFile: functionsFile2.UpdateFile,
+                DeleteFile: functionsFile2.DeleteFile,
+                DownloadFile: functionsFile2.DownloadFile,
+                ViewInfoFile: functionsFile2.ViewInfoFile
+              }}
               functions={[()=>{},()=>functionFile[file.documentType](file, ""+file.id, "file")]}
             />
           )) :
@@ -415,6 +499,26 @@ const optionMenu = () => {
       type: type
     });
   }
+
+  const [levelCurrentSelected, setLevelCurrentSelected] = useState<SelectLevelTemp>({id: "", name: "", parent_id:"", slug:""});
+  const [fileCurrentSelected, setFileCurrentSelected] = useState<SelectFileTemp>({id: "", name: "", parent_id:"", slug:""});
+  /**
+   * Selecciona los datos del Objeto seleccionado
+   */
+  const SelectCurrentLevel = (id: string,name: string, parent_id:string, slug:string) => {
+    console.log("seleccionado");
+    setLevelCurrentSelected({id:id, name:name,parent_id:parent_id, slug:""})
+
+  }
+
+  const SelectCurrentFile = (id: string,name: string, parent_id:string) => {
+    setFileCurrentSelected({id:id, name:name,parent_id:parent_id, slug:""})
+  }
+
+  /**
+   * Doble click a level seleccionado
+   */
+
   const changeAddLevel= async(name: string, id: string, type: "level"|"file")=> {
     let endpoint:string = endpointsLevel.init;
     setEnlaceHistory([...enlaceHistory, {name:name,id:id, type:type}]);
@@ -435,6 +539,10 @@ const optionMenu = () => {
       type: type
     });
   }
+
+  /**
+   * Doble click a folder seleccionado
+   */
   const changeAddFile= async(file:File, id: string, type: "level"|"file")=> {
     let endpoint:string = endpointsLevel.init;
     setEnlaceHistory([...enlaceHistory, {name:file.name,id:id, type:type}]);
@@ -500,21 +608,52 @@ const optionMenu = () => {
     setDialogStateAddDocument(false);
   }
 
+  /**
+   * UpdateLevel
+   */
 
-  const openUpdateName= () => {
-    setDialogStateAddDocument(true);
+  const openUpdateNameLevel= () => {
+    setDialogStateUpdateNameLevel(true);
   }
-  const [dialogStateUpdateName, setDialogStateUpdateName] = useState<boolean>(false);
-  const dialogCloseUpdateName= () => {
-    setDialogStateUpdateName(false);
+  const [dialogStateUpdateNameLevel, setDialogStateUpdateNameLevel] = useState<boolean>(false);
+  const dialogCloseUpdateNameLevel= () => {
+    setDialogStateUpdateNameLevel(false);
   }
 
-  const deleteLevel = () => {
-    setDialogStateAddDocument(true);
+  /**
+   * DeleteLevel
+   */
+
+  const openDeleteLevel = () => {
+    setDialogStateDeleteLevel(true);
   }
   const [dialogStateDeleteLevel, setDialogStateDeleteLevel] = useState<boolean>(false);
   const dialogCloseDeleteLevel= () => {
     setDialogStateDeleteLevel(false);
+  }
+
+  /**
+   * UpdateFile
+   */
+
+  const openUpdateNameFile= () => {
+    setDialogStateUpdateNameFile(true);
+  }
+  const [dialogStateUpdateNameFile, setDialogStateUpdateNameFile] = useState<boolean>(false);
+  const dialogCloseUpdateNameFile= () => {
+    setDialogStateUpdateNameFile(false);
+  }
+
+  /**
+   * DeleteLevel
+   */
+
+  const openDeleteFile = () => {
+    setDialogStateDeleteFile(true);
+  }
+  const [dialogStateDeleteFile, setDialogStateDeleteFile] = useState<boolean>(false);
+  const dialogCloseDeleteFile= () => {
+    setDialogStateDeleteFile(false);
   }
 
 
@@ -528,16 +667,27 @@ const optionMenu = () => {
 
   return (
     <>
+      {/**
+        * Dialog View Pdf
+        */}
       <DialogLocal open={dialogStatePDF} onClose={dialogClosePDF}>
         <AllPages pdf={URLpdf}/>
       </DialogLocal>
+      {/**
+        * Dialog View Video
+        */}
       <DialogLocal open={dialogState} onClose={dialogClose}>
         <VideoPlay src={URLVideo}/>
       </DialogLocal>
-
+      {/**
+        * Dialog View AddLevel
+        */}
       <DialogLocal open={dialogStateAddLevel} onClose={dialogCloseAddLevel}>
         <AddLevel onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
       </DialogLocal>
+      {/**
+        * Dialog View AddFolder
+        */}
       <DialogLocal open={dialogStateAddFolder} onClose={dialogCloseAddFolder}>
         <AddFolder 
           onclose={dialogCloseAddFolder} 
@@ -547,17 +697,29 @@ const optionMenu = () => {
           token={session}
         />
       </DialogLocal>
+      {/**
+        * Dialog View AddFile
+        */}
       <DialogLocal open={dialogStateAddDocument} onClose={dialogCloseAddDocument}>
         <AddFile onclose={dialogCloseAddDocument} parentId={enlaceHistory[enlaceHistory.length-1].id}  token={session} />
+      {/**
+        * Dialog View AddVideo
+        */}
       </DialogLocal>
       <DialogLocal open={dialogStateAddVideo} onClose={dialogCloseAddVideo}>
         <AddVideo />
       </DialogLocal>
-      <DialogLocal open={dialogStateUpdateName} onClose={dialogCloseUpdateName}>
+      {/**
+        * Dialog View UpdateNameLevel
+        */}
+      <DialogLocal open={dialogStateUpdateNameLevel} onClose={dialogCloseUpdateNameLevel}>
         <UpdateName onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
       </DialogLocal>
+      {/**
+        * Dialog View AddLevel
+        */}
       <DialogLocal open={dialogStateDeleteLevel} onClose={dialogCloseDeleteLevel}>
-        <DeleteLevel onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
+        <DeleteLevel onclose={dialogCloseAddLevel} id={levelCurrentSelected.id} name={levelCurrentSelected.name} endpoint={endpointsLevel.delete} token={session}/>
       </DialogLocal>
       {/**Tercera Columna
         * Opcion
@@ -566,17 +728,8 @@ const optionMenu = () => {
         {/**Herramienta General de la Opcion y Cabezera General*/}
         <div className="flex flex-row items-end flex-none w-full h-12 ">
           {/**Herramienta General*/}
-          <div className="flex justify-center flex-grow">
-            {/**Search*/}
-            <div className="flex items-center w-2/6 h-8 bg-gray-200 rounded-3xl">
-              <SearchIcon className="h-5 px-4 text-gray-400" />
-              <input
-                className="flex-grow h-full text-xs bg-gray-200 rounded-l-none rounded-r-3xl focus:outline-none"
-                type="text"
-                placeholder="Search"
-              />
-            </div>
-          </div> {/**Cabezera General*/}
+          <SearchAdmin/>
+          {/**Cabezera General*/}
           <HeaderAdmin />
         </div>
         {/**Herramientas de la opcion*/}
@@ -670,6 +823,25 @@ const optionMenu = () => {
 
               <Datas 
                 response={issues} 
+                functionsLevel2={{
+                  SelectLevel: (SelectCurrentLevel),
+                  OpenLevel: (changeAddLevel),
+                  AddLevel: (openAddLevel),
+                  AddFolder: (openAddFolder),
+                  UpdateLevel: (openUpdateNameLevel),
+                  DeleteLevel: (openDeleteLevel)
+                }}
+                functionsFile2={{
+                  SelectFile: (()=>console.log),
+                  OpenFile: (changeAddFile),
+                  OpenPDF: (openPDF),
+                  OpenVideo: (openVideo),
+                  AddFile: (openAddDocument),
+                  UpdateFile: (openUpdateNameFile),
+                  DeleteFile: (openDeleteFile),
+                  DownloadFile: (()=>console.log),
+                  ViewInfoFile: (()=>console.log)
+                }}
                 functionLevel={changeAddLevel} 
                 functionFile={[changeAddFile,changeAddFile,openPDF,openVideo,changeAddFile,changeAddFile]}
                 functionOthers={{functionViewDelete:(()=>console.log("hkhjkhkhkjl")),functionDelete: (()=>console.log("laksjdflkaqsjdflkaj1"))}}

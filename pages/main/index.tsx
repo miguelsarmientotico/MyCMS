@@ -67,7 +67,7 @@ function MyLink(props:any) {
 const Main: React.FunctionComponent = () => {
   const Router = useRouter();
   const [session, loading] = useSession();
-  const [filesData, setFilesData] = useState([]);
+  const [filesData, setFilesData] = useState<GeneralFile[]>();
   const [levelChild, setLevelChild] = useState([]);
   const [generalImgLevel, setGeneralImgLevel] = useState([]);
 
@@ -109,8 +109,10 @@ const Main: React.FunctionComponent = () => {
             'Authorization': "Bearer " + header
           }
         });
+
         const levelData = await res.data;
-        setFilesData(levelData.data[0].files);
+          setFilesData(levelData.data[0].files);
+        //setFilesData(levelData.data[0].files);
         setLevelChild(levelData.data[0].levels);
         setGeneralImgLevel(levelData.data[0].images);
       } catch (err) {
@@ -225,7 +227,7 @@ const Main: React.FunctionComponent = () => {
                 <div className="flex-1 w-full h-full lg:h-0 ">
                   <div className="flex flex-wrap justify-center h-full px-4 pt-12 overflow-y-auto border border-gray-200 rounded-lg shadow-xl">
                     {
-                      filesData.map((file: GeneralFile) => {
+                      filesData?.map((file: GeneralFile) => {
                         if (file.documentType == 1 || file.documentType == 0)
                           return (
                             <Link href={{

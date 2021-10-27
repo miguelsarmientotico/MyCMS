@@ -31,31 +31,23 @@ const options = [
 ]
 interface PropsButton {
   RefButton: React.RefObject<HTMLButtonElement>;
-  functionOpen:(()=>void)|undefined;
+  functionsLevelOptions:{
+    OpenLevel:((name:string, id:string, type:"level"|"file")=>void),
+    UpdateLevel: ((name:string, id:string, type:"level"|"file")=>void);
+    DeleteLevel: (()=>void);
+  };
 }
 
 interface OptionsButton {
   name: string;
-  functionName: (()=>void)|undefined
+  functionName: (()=>void)
 }
 
 const ButtonOptionIcon = (props: PropsButton) => {
   const options:OptionsButton[] = [
     {
-      name: 'Open',
-      functionName: props.functionOpen
-    },
-    {
       name: 'Download',
-      functionName: props.functionOpen
-    },
-    {
-      name: 'Rename',
-      functionName: props.functionOpen
-    },
-    {
-      name: 'Remove',
-      functionName: props.functionOpen
+      functionName: props.functionsLevelOptions.DeleteLevel
     },
   ]
   return (
@@ -85,10 +77,9 @@ const ButtonOptionIcon = (props: PropsButton) => {
               return (
                 <Menu.Item>
                   <button
-                    key={item.name}
+                    key={index}
                     onClick={()=>{
-                      item.functionName!();
-                      console.log("abrir")
+                      item.functionName()
                     }}
                     className="w-full pt-0.5 pb-1 pl-3 text-sm text-left hover:bg-gray-100"
                   >
