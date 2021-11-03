@@ -232,7 +232,7 @@ export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRigh
 }
 
 
-const ButtonLevel:React.FC<Level> = ({name, functions, functionsLevelOptions, functionOther}: Level) => {
+const ButtonLevel:React.FC<Level> = ({name, functions, functionsLevelOptions, functionsLevelMouse, functionOther}: Level) => {
   const buttonRef = React.useRef<HTMLButtonElement>(null);
   return (
     <button 
@@ -259,7 +259,7 @@ const ButtonLevel:React.FC<Level> = ({name, functions, functionsLevelOptions, fu
   );
 };
 
-const ButtonFile:React.FC<File> = ({name, documentType, functions}: File) => {
+const ButtonFile:React.FC<File> = ({name, documentType, functions, functionsFileOptions}: File) => {
   let srcImage = ""; 
   switch(documentType){
     //0: carpeta iconos
@@ -291,22 +291,27 @@ const ButtonFile:React.FC<File> = ({name, documentType, functions}: File) => {
       srcImage="/folder/fYellow.svg" ;
     break;
   }
+  const buttonRef = React.useRef<HTMLButtonElement>(null);
   return (
     <button 
       onClick={(event) => EventClick(event, ...functions)}
       onContextMenu={(event) => EventClick(event, ...functions)} 
       className="flex flex-col items-center justify-center w-48 h-48 mt-6 ml-6 bg-gray-100 rounded-xl ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group"
+      ref={buttonRef}
     >
       <div className="w-full py-5 h-4/5">
         <div className="relative w-full h-full ">
           <Image src={srcImage} alt="Folder logo" layout="fill" objectFit="contain" />
         </div>
       </div>
-      <div className="relative flex items-center justify-center w-full h-1/5">
-        <p className="text-xs font-medium text-center text-gray-600 ">
+      <div className="relative flex items-center justify-center w-11/12 rounded-xl h-1/5">
+        <p className="text-xs font-medium text-center text-gray-600 truncate">
           {name}
         </p>
-        <DotsHorizontalIcon className="absolute invisible w-6 text-gray-500 group-hover:visible right-4" />
+        <ButtonOptionIcon 
+          RefButton={buttonRef} 
+          functionsFileOptions={functionsFileOptions}
+        />
       </div>
     </button>
   );

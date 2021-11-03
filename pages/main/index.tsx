@@ -67,7 +67,18 @@ function MyLink(props:any) {
 const Main: React.FunctionComponent = () => {
   const Router = useRouter();
   const [session, loading] = useSession();
-  const [filesData, setFilesData] = useState<GeneralFile[]>();
+  const [filesData, setFilesData] = useState<GeneralFile[]>([{
+    id: 1,
+    name: "",
+    icon_url: "http://relengapiv1.relengcorp.com/api/storage?path=icons/icon_12221.png",
+    description: "",
+    tag: "",
+    cover_url: "",
+    documentType: 1,
+    file_url: "",
+    parent_id: 1,
+    level_id: 1,
+  }]);
   const [levelChild, setLevelChild] = useState([]);
   const [generalImgLevel, setGeneralImgLevel] = useState([]);
 
@@ -111,7 +122,11 @@ const Main: React.FunctionComponent = () => {
         });
 
         const levelData = await res.data;
-          setFilesData(levelData.data[0].files);
+        console.log(levelData.data[0].files);
+        const filesData: GeneralFile[] = levelData.data[0].files;        
+        console.log("filesData");
+        console.log(filesData);
+        setFilesData(filesData);
         //setFilesData(levelData.data[0].files);
         setLevelChild(levelData.data[0].levels);
         setGeneralImgLevel(levelData.data[0].images);
