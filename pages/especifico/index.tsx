@@ -11,6 +11,27 @@ import Link from 'next/link';
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
 import { useSession } from 'next-auth/client';
+import Carousel from 'react-multi-carousel'
+
+const responsive = {
+  superLargeDesktop: {
+    // the naming can be any, depends on you.
+    breakpoint: { max: 4000, min: 3000 },
+    items: 5,
+  },
+  desktop: {
+    breakpoint: { max: 3000, min: 1024 },
+    items: 3,
+  },
+  tablet: {
+    breakpoint: { max: 1024, min: 464 },
+    items: 2,
+  },
+  mobile: {
+    breakpoint: { max: 464, min: 0 },
+    items: 1,
+  },
+}
 
 
 const Especifico: React.FunctionComponent = () => {
@@ -70,6 +91,7 @@ const Especifico: React.FunctionComponent = () => {
     Router.back();
   };
   return (
+
     <div>
       <Head>
         <title>Main</title>
@@ -81,7 +103,7 @@ const Especifico: React.FunctionComponent = () => {
         <div className="flex flex-col justify-start min-h-screen bg-white">
           {/* Header Menu */}
           <div className="flex flex-col bg-black bg-center bg-no-repeat bg-cover bg-opacity-80" style={{ backgroundImage: `url(${generalImgLevel.length > 0 && generalImgLevel[0].url})` }}>
-            <TopBanner ></TopBanner>
+            <TopBanner/>
             <div className="flex ml-8">
               <button className="w-auto px-3 border-2 border-white rounded-lg" onClick={changePagePrevious}>
                 <div className="flex items-center">
@@ -91,7 +113,7 @@ const Especifico: React.FunctionComponent = () => {
               </button>
             </div>
             <div className="flex items-center justify-center h-full py-56">
-              <p className="text-5xl font-semibold text-center text-white bg-black bg-opacity-40">
+              <p className="px-2 py-4 text-5xl font-semibold text-center text-white bg-black rounded-lg bg-opacity-40">
                 {levelName}<br></br>
                 {levelDesc}
               </p>
@@ -103,45 +125,41 @@ const Especifico: React.FunctionComponent = () => {
           <section className="container h-full px-0 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col justify-between max-h-full min-h-full">
               <div className="flex items-center justify-between py-4 -mt-44">
-                <div className="left-0 bg-colorbottom1 w-14 h-14 z-90">
-                  <ChevronLeftIcon className="text-white" />
-                </div>
                 <div className="flex flex-row items-center justify-around flex-1 w-full h-full overflow-x-auto ">
-                  {
-                    levelChild.map((elem: any) => {
-                      return (
-                        <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner w-72 bg-colorbottom1 h-96">
-                          <div className="relative flex items-center justify-center flex-1 w-full h-full">
-                            {
-                              elem.images.length > 0 ?
-                                (<Image src={elem.images[0].url} alt="Logo" layout="fill" objectFit="cover" />) :
-                                (<Image src="/banner/banner-3.jpg" alt="Logo" layout="fill" objectFit="cover" />)
-                            }
-                          </div>
-                          <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                            <div className="flex items-center justify-center h-1/2 ">
-                              <p className="text-xl font-semibold text-center text-white uppercase">
-                                {elem.name}
-                              </p>
+                  <Carousel responsive={responsive} className="w-10/12 h-full px-8 py-2 bg-white border-2 shadow-2xl lg:p-4 border-gray-50 rounded-xl bg-opacity-90">
+                    {
+                      levelChild.map((elem: any) => {
+                        return (
+                          <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner lg:w-72 bg-colorbottom1 lg:h-96 w-44 h-72">
+                            <div className="relative flex items-center justify-center flex-1 w-full h-full">
+                              {
+                                elem.images.length > 0 ?
+                                  (<Image src={elem.images[0].url} alt="Logo" layout="fill" objectFit="cover" />) :
+                                  (<Image src="/banner/banner-3.jpg" alt="Logo" layout="fill" objectFit="cover" />)
+                              }
                             </div>
-                            <div className="flex items-center justify-center px-4 py-2 h-1/2">
-                              <Link href={{
-                                pathname: '/general',
-                                query: { id: elem.id }
-                              }}>
-                                <button className="px-8 py-4 text-sm font-medium text-black bg-white rounded-full">
-                                  Entrar
-                                </button>
-                              </Link>
+                            <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                              <div className="flex items-center justify-center h-1/2 ">
+                                <p className="text-xs font-semibold text-center text-white uppercase lg:text-xl">
+                                  {elem.name}
+                                </p>
+                              </div>
+                              <div className="flex items-center justify-center px-4 py-2 h-1/2">
+                                <Link href={{
+                                  pathname: '/general',
+                                  query: { id: elem.id }
+                                  }}>
+                                  <button className="px-2 py-1 text-sm font-medium text-black bg-white rounded-full lg:px-8 lg:py-4">
+                                    Entrar
+                                  </button>
+                                </Link>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      )
-                    })
-                  }
-                </div>
-                <div className="right-0 bg-colorbottom1 w-14 h-14 z-90">
-                  <ChevronRightIcon className="text-white" />
+                        )
+                      })
+                    }
+                  </Carousel>
                 </div>
               </div>
               <div className="w-full h-auto p-3 mt-32 rounded-lg bg-e-200 bg-opacity-40 space-y-2">
@@ -156,7 +174,7 @@ const Especifico: React.FunctionComponent = () => {
                           pathname: "/document",
                           query: { id: elem.id }
                         }}>
-                          <button className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
+                          <button className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 lg:w-44 lg:h-60 duration-500 hover:z-100 ">
                             <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                               {
                                 elem.icon_url ?
@@ -166,7 +184,7 @@ const Especifico: React.FunctionComponent = () => {
                             </div>
                             <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                               <div className="flex items-center justify-center pb-6 h-1/5">
-                                <p className="text-xl font-semibold text-center text-white">
+                                <p className="text-xl font-normal text-center text-white lg:font-semibold">
                                   {elem.name}
                                 </p>
                               </div>
@@ -185,6 +203,7 @@ const Especifico: React.FunctionComponent = () => {
               </div>
             </div>
           </section>
+fasdf
           {/* Seccion Final */}
           <Footer ></Footer>
         </div>

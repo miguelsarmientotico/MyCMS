@@ -61,13 +61,13 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
                       setModal(true);
                       fileInfo(unitFile);
                     }}>
-                    <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
+                    <div className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 lg:w-44 lg:h-60">
                       <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                         <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />
                       </div>
                       <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                         <div className="flex items-center justify-center h-1/5 ">
-                          <p className="text-base font-semibold text-center text-white">
+                          <p className="text-sm font-normal text-center text-white lg:font-semibold lg:text-base">
                             {unitFile.tag}
                           </p>
                         </div>
@@ -87,8 +87,8 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
                       pathname: "/video",
                       query: { id: unitFile.id }
                     }}>
-                      <div className="grid grid-rows-3 mx-px my-4 shadow-2xl shadow-inner bg-colorbottom1 w-60 h-60">
-                        <div className="relative row-span-2 flex items-center justify-center w-full h-full ">
+                      <div className="w-40 h-40 mx-px my-4 shadow-2xl shadow-inner grid grid-rows-3 bg-colorbottom1 lg:w-60 lg:h-60">
+                        <div className="relative flex items-center justify-center w-full h-full row-span-2 ">
                           {
                             unitFile.cover_url ?
                               (<Image src={unitFile.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :

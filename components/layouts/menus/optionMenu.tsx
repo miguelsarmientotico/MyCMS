@@ -58,22 +58,14 @@ interface Level{
   images: ImageLevel[]|null;
   levels: Level[];
   functionsLevelMouse: {
-    ClickRight: ((id:string, name:string, parent_id:string, slug:string)=>void);
-    DoubleClickRight?:((name:string, id:string, type:"level"|"file")=>void); 
+    ClickRight: (()=>void);
+    DoubleClickRight?:(()=>void); 
     ClickLeft?:(()=>void)
   }
   functionsLevelOptions: {
     OpenLevel: ((name:string, id:string, type:"level"|"file")=>void);
     UpdateLevel: ((name:string, id:string, type:"level"|"file")=>void);
     DeleteLevel: (()=>void);
-  }
-  functions: [
-    ClickRight:()=>void, 
-    DoubleClickRight?:()=>void, 
-    ClickLeft?:()=>void
-  ];
-  functionOther:{
-    DeleteLevel: (()=>void)
   }
 }
 
@@ -99,9 +91,9 @@ interface File{
   status: boolean;
   files: [];
   functionsFileMouse: {
-    ClickRight:((name:string, id:string, type:"level"|"file")=>void); 
-    DoubleClickRight?:((file:File, id:string, type:"level"|"file")=>void); 
-    ClickLeft?:((name:string, id:string, type:"level"|"file")=>void)
+    ClickRight:(()=>void); 
+    DoubleClickRight?:(()=>void); 
+    ClickLeft?:(()=>void)
   }
   functionsFileOptions: {
     OpenFile:any,
@@ -112,11 +104,6 @@ interface File{
     DownloadFile: any,
     ViewInfoFile: any
   }
-  functions: [
-    ClickRight:()=>void, 
-    DoubleClickRight?:()=>void, 
-    ClickLeft?:()=>void
-  ];
 };
 
 interface SelectLevelTemp{
@@ -135,7 +122,7 @@ interface SelectFileTemp{
 
 interface Data{
   response: Response|null;
-  functionsLevel2:{
+  functionsLevel:{
     SelectLevel: any;
     OpenLevel: ((name:string, id:string, type:"level"|"file")=>void);
     AddLevel: ((name:string, id:string, type:"level"|"file")=>void);
@@ -144,7 +131,6 @@ interface Data{
     DeleteLevel: (()=>void);
   }
 
-  functionLevel:(name:string, id:string, type:"level"|"file")=>void;
   /**
    * funcion view Agregar
    * funcion view Actualizar
@@ -160,7 +146,7 @@ interface Data{
    * function view Copy
    * function view remove
    */
-  functionsFile2:{
+  functionsFile:{
     SelectFile: ((name:string, id:string, type:"level"|"file")=>void);
     OpenFile:((file:File, id:string, type:"level"|"file")=>void);
     OpenPDF: ((filedata:File)=>void);
@@ -170,19 +156,6 @@ interface Data{
     DeleteFile: (()=>void);
     DownloadFile: (()=>void);
     ViewInfoFile: (()=>void);
-  }
-
-  functionFile:[
-    (file:File, id:string, type:"level"|"file")=>void,
-    (file:File, id:string, type:"level"|"file")=>void,
-    (file:File, id:string, type:"level"|"file")=>void,
-    (file:File, id:string, type:"level"|"file")=>void,
-    (file:File, id:string, type:"level"|"file")=>void,
-    (file:File, id:string, type:"level"|"file")=>void,
-  ]
-  functionOthers: {
-    functionViewDelete: (()=>void);
-    functionDelete: (()=>void);
   }
 }
 
@@ -221,6 +194,7 @@ export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRigh
       timer = setTimeout(ClickRight, 100);
     }
     else if(event.detail===2){
+      console.log("doble click")
       DoubleClickRight();
     }
   }
@@ -232,12 +206,12 @@ export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRigh
 }
 
 
-const ButtonLevel:React.FC<Level> = ({name, functions, functionsLevelOptions, functionsLevelMouse, functionOther}: Level) => {
+const ButtonLevel:React.FC<Level> = ({name, functionsLevelOptions, functionsLevelMouse }: Level) => {
   const buttonRef = React.useRef<HTMLButtonElement>(null);
   return (
     <button 
-      onClick={(event) => EventClick(event, ...functions)}
-      onContextMenu={(event) => EventClick(event, ...functions)} 
+      onClick={(event) => EventClick(event, functionsLevelMouse.ClickRight, functionsLevelMouse.DoubleClickRight, functionsLevelMouse.ClickLeft)}
+      onContextMenu={(event) => EventClick(event,functionsLevelMouse.ClickRight, functionsLevelMouse.DoubleClickRight, functionsLevelMouse.ClickLeft )} 
       className="relative flex flex-col items-center justify-center w-48 h-48 mt-6 ml-6 bg-gray-100 group rounded-xl ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none"
       ref={buttonRef}
     >
@@ -259,7 +233,8 @@ const ButtonLevel:React.FC<Level> = ({name, functions, functionsLevelOptions, fu
   );
 };
 
-const ButtonFile:React.FC<File> = ({name, documentType, functions, functionsFileOptions}: File) => {
+const ButtonFile:React.FC<File> = ({name, documentType,functionsFileMouse , functionsFileOptions}: File) => {
+
   let srcImage = ""; 
   switch(documentType){
     //0: carpeta iconos
@@ -294,8 +269,8 @@ const ButtonFile:React.FC<File> = ({name, documentType, functions, functionsFile
   const buttonRef = React.useRef<HTMLButtonElement>(null);
   return (
     <button 
-      onClick={(event) => EventClick(event, ...functions)}
-      onContextMenu={(event) => EventClick(event, ...functions)} 
+      onClick={(event) => EventClick(event, functionsFileMouse.ClickRight, functionsFileOptions.OpenFile, functionsFileMouse.ClickLeft)}
+      onContextMenu={(event) => EventClick(event, ()=>functionsFileMouse.ClickRight, ()=>functionsFileMouse.DoubleClickRight, ()=>functionsFileMouse.ClickLeft)} 
       className="flex flex-col items-center justify-center w-48 h-48 mt-6 ml-6 bg-gray-100 rounded-xl ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group"
       ref={buttonRef}
     >
@@ -362,7 +337,7 @@ async function fetcher(url:string, idFile:string, type:"level"|"file", token:any
   }
 }
 
-const Datas:React.FC<Data> = ({response, functionsLevel2, functionLevel, functionsFile2, functionFile, functionOthers}:Data) => {
+const Datas:React.FC<Data> = ({response, functionsLevel, functionsFile }:Data) => {
   if(!response) return <p>Loading...</p>
     return (
       <>
@@ -382,17 +357,15 @@ const Datas:React.FC<Data> = ({response, functionsLevel2, functionLevel, functio
               images={level.images}
               levels={level.levels}
               functionsLevelMouse={{
-                ClickRight:functionsLevel2.SelectLevel,
-                DoubleClickRight:functionsLevel2.OpenLevel, 
-                ClickLeft:functionsLevel2.UpdateLevel, 
+                ClickRight:functionsLevel.SelectLevel,
+                DoubleClickRight:()=>functionsLevel.OpenLevel(level.name,`${level.id}`, "level"), 
+                ClickLeft:functionsLevel.UpdateLevel, 
               }}
               functionsLevelOptions={{
-                OpenLevel: functionsLevel2.OpenLevel,
-                UpdateLevel:functionsLevel2.UpdateLevel, 
-                DeleteLevel:functionsLevel2.DeleteLevel 
+                OpenLevel: functionsLevel.OpenLevel,
+                UpdateLevel:functionsLevel.UpdateLevel, 
+                DeleteLevel:functionsLevel.DeleteLevel 
               }}
-              functions={[()=>functionsLevel2.SelectLevel(level.id, level.name, level.parent_id,level.slug),()=>functionLevel(level.name, ""+level.id, "level")]}
-              functionOther={{DeleteLevel: functionOthers.functionDelete}}
             />
           ))
           :
@@ -414,20 +387,19 @@ const Datas:React.FC<Data> = ({response, functionsLevel2, functionLevel, functio
               level_id= {file.level_id}
               status= {file.status} files= {file.files}
               functionsFileMouse={{
-                ClickRight:functionsFile2.SelectFile,
-                DoubleClickRight:functionsFile2.OpenFile, 
-                ClickLeft:functionsFile2.SelectFile, 
+                ClickRight:()=>functionsFile.SelectFile,
+                DoubleClickRight:()=>functionsFile.OpenFile, 
+                ClickLeft:()=>functionsFile.SelectFile, 
               }}
               functionsFileOptions={{
-                OpenFile:functionsFile2.OpenFile,
-                OpenPDF: functionsFile2.OpenPDF,
-                OpenVideo: functionsFile2.OpenVideo,
-                UpdateFile: functionsFile2.UpdateFile,
-                DeleteFile: functionsFile2.DeleteFile,
-                DownloadFile: functionsFile2.DownloadFile,
-                ViewInfoFile: functionsFile2.ViewInfoFile
+                OpenFile:()=>functionsFile.OpenFile(file,""+file.id, "file"),
+                OpenPDF: functionsFile.OpenPDF,
+                OpenVideo: functionsFile.OpenVideo,
+                UpdateFile: functionsFile.UpdateFile,
+                DeleteFile: functionsFile.DeleteFile,
+                DownloadFile: functionsFile.DownloadFile,
+                ViewInfoFile: functionsFile.ViewInfoFile
               }}
-              functions={[()=>{},()=>functionFile[file.documentType](file, ""+file.id, "file")]}
             />
           )) :
             null
@@ -828,7 +800,7 @@ const optionMenu = () => {
 
               <Datas 
                 response={issues} 
-                functionsLevel2={{
+                functionsLevel={{
                   SelectLevel: (SelectCurrentLevel),
                   OpenLevel: (changeAddLevel),
                   AddLevel: (openAddLevel),
@@ -836,7 +808,7 @@ const optionMenu = () => {
                   UpdateLevel: (openUpdateNameLevel),
                   DeleteLevel: (openDeleteLevel)
                 }}
-                functionsFile2={{
+                functionsFile={{
                   SelectFile: (()=>console.log),
                   OpenFile: (changeAddFile),
                   OpenPDF: (openPDF),
@@ -847,9 +819,6 @@ const optionMenu = () => {
                   DownloadFile: (()=>console.log),
                   ViewInfoFile: (()=>console.log)
                 }}
-                functionLevel={changeAddLevel} 
-                functionFile={[changeAddFile,changeAddFile,openPDF,openVideo,changeAddFile,changeAddFile]}
-                functionOthers={{functionViewDelete:(()=>console.log("hkhjkhkhkjl")),functionDelete: (()=>console.log("laksjdflkaqsjdflkaj1"))}}
               /> 
 
             </div>

@@ -52,7 +52,7 @@ export default function AdminTopBanner() {
 
 
   return (
-    <Disclosure as="nav" className="bg-colortop">
+    <Disclosure as="nav" className="bg-black">
       {({ open }) => (
         <>
           <div className="px-2 mx-auto max-w-8xl sm:px-6 lg:px-8">

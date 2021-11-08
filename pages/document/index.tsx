@@ -85,7 +85,7 @@ const DocumentView: React.FunctionComponent = () => {
           {/* Seccion Intemedia */}
           {
             <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
-              <div className="flex flex-col flex-grow max-h-full min-h-full space-y-3">
+              <div className="flex flex-col flex-grow min-h-full space-y-3">
                 <div className="flex ">
                   <button className="w-auto px-3 border-2 border-white rounded-lg" onClick={changePagePrevious}>
                     <div className="flex items-center">
@@ -110,7 +110,7 @@ const DocumentView: React.FunctionComponent = () => {
                                 setOpenModal(true);
                                 setMyFile(file);
                               }}>
-                              <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 w-44 h-60">
+                              <div className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 lg:w-44 lg:h-60">
                                 <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                   {
                                     file.cover_url ?
@@ -141,8 +141,8 @@ const DocumentView: React.FunctionComponent = () => {
                                 pathname: "/video",
                                 query: { id: file.id }
                               }}>
-                                <div className="grid grid-rows-3 mx-px my-4 shadow-2xl shadow-inner bg-colorbottom1 w-60 h-60">
-                                  <div className="relative row-span-2 flex items-center justify-center w-full h-full ">
+                                <div className="mx-px my-4 shadow-2xl shadow-inner grid grid-rows-3 bg-colorbottom1 w-60 h-60">
+                                  <div className="relative flex items-center justify-center w-full h-full row-span-2 ">
                                     {
                                       file.cover_url ?
                                         (<Image src={file.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :
