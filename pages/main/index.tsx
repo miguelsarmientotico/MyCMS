@@ -125,7 +125,7 @@ const Main: React.FunctionComponent = () => {
         const filesData: GeneralFile[] = levelData.data[0].files;        
         console.log("filesData");
         console.log(filesData);
-        //setFilesData(filesData);
+        setFilesData(filesData);
         //setFilesData(levelData.data[0].files);
         setLevelChild(levelData.data[0].levels);
         setGeneralImgLevel(levelData.data[0].images);
