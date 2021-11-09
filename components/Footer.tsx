@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { PhoneIcon, LocationMarkerIcon, LightningBoltIcon } from '@heroicons/react/solid';
 import { signOut, useSession } from "next-auth/client"
+import { FaPowerOff } from "@react-icons/all-files/fa/FaPowerOff";
 
 //NIVEL GENERAL
 const level = "6";
@@ -66,19 +67,8 @@ export const Footer = () => {
                     <div className="flex flex-col w-auto bg-red-300 justify-items-center md:justify-start md:flex-row space-x-14 space-y-2">
                   */}
                 <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1">
-                    <div className="relative w-56 mx-auto h-14">
+                  <div className="relative h-8 mx-auto w-36 lg:w-56 lg:h-14">
                         <Image src="/img/logo2.png" alt="Logo" layout="fill" objectFit="cover" />
-                    </div>
-                    <div className="flex flex-col justify-center px-2 ">
-                        <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Informacion</p>
-                        <div className="flex flex-row items-center justify-center md:justify-start">
-                            <LocationMarkerIcon className="w-5 h-5 mx-3 " />
-                            <p className="text-xs text-justify">Av. Apoquindo 4001, Piso 18. Los Condes, Santiago, Chile </p>
-                        </div>
-                        <div className="flex flex-row items-center justify-center md:justify-start">
-                            <PhoneIcon className="w-5 h-5 mx-3 " />
-                            <p className="text-xs text-justify">(56-2) 2798 7000</p>
-                        </div>
                     </div>
                     {/* 
                       <div className="flex flex-col flex-1 w-full ml-0 bg-green-300 justify- md:w-52">
@@ -95,10 +85,12 @@ export const Footer = () => {
                     */}
                 </div>
                 <div className="flex items-center justify-center sm:justify-end">
-                    <button className="p-3 rounded hover:bg-green-700" onClick={() => handleSignOut(session)}>
-                        <div className="flex items-center">
-                            <LightningBoltIcon className="h-5" />
-                            <p className="text-sm font-semibold">Cerrar Sesion</p>
+                    <button className="p-3 group rounded-3xl hover:bg-onColor" onClick={() => handleSignOut(session)}>
+                        <div className="flex items-center space-x-1">
+                          <div className="w-6 h-6 p-1 bg-white group-hover:bg-colorbottom1 rounded-xl">
+                            <FaPowerOff className="m-auto text-mainfontcolor group-hover:text-white"/>
+                          </div>
+                          <p className="text-sm font-semibold group-hover:text-mainfontcolor">Cerrar Sesion</p>
                         </div>
                     </button>
                 </div>
@@ -115,38 +107,6 @@ export const Footer = () => {
                     <p className="w-56 text-xs text-justify">
                         {description}
                     </p>
-                </div>
-                <div className="flex flex-col justify-center px-2 ">
-                    <div className="flex flex-row items-center justify-center md:justify-start">
-                        <p className="text-xs font-bold text-justify">Areas</p>
-                    </div>
-                    {
-                        levels && levels.map((elem: any) => {
-                            return (
-                                <Link href={{
-                                    pathname: '/especifico',
-                                    query: { id: elem.id }
-                                }}>
-                                    <a>
-                                        <div className="flex flex-row items-center justify-center md:justify-start">
-                                            <p className="text-xs text-justify">{elem.name}</p>
-                                        </div>
-                                    </a>
-                                </Link>
-                            )
-                        })
-                    }
-                </div>
-                <div className="flex flex-col justify-center px-2 ">
-                    <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Informacion</p>
-                    <div className="flex flex-row items-center justify-center md:justify-start">
-                        <LocationMarkerIcon className="w-5 h-5 mx-3 " />
-                        <p className="text-xs text-justify">Av. Apoquindo 4001, Piso 18. Los Condes, Santiago, Chile </p>
-                    </div>
-                    <div className="flex flex-row items-center justify-center md:justify-start">
-                        <PhoneIcon className="w-5 h-5 mx-3 " />
-                        <p className="text-xs text-justify">(56-2) 2798 7000</p>
-                    </div>
                 </div>
             </div>
             <div className="flex items-center justify-center sm:justify-end">

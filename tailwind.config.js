@@ -21,8 +21,12 @@ module.exports = {
             'bgmaincolor': '#0f6b82',
             'hover-skyblue': '#eef9fe',
             'gray-inco': '#5a5c61',
-            'yellow-inco': '#eaa200'
+            'yellow-inco': '#eaa200',
+            'onColor': '#a0c1d1'
         }),
+        textColor: {
+            'colorfont': '#0f6b82',
+        },
         extend: {
             textColor: theme => ({
                 ...theme('colors'),

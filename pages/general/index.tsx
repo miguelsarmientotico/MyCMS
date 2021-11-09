@@ -17,9 +17,7 @@ const General: React.FunctionComponent = () => {
   const Router = useRouter();
 
   /**
-   * filesData : Carpetas Contenedoras hijas
-   * generalImgLevel : Arreglo de las URL's de las Imagenes del Nivel actual
-   * levelName : Nombre del Nivel actual
+   * filesData : Carpetas Contenedoras hijas generalImgLevel : Arreglo de las URL's de las Imagenes del Nivel actual levelName : Nombre del Nivel actual
    * levelDesc : Descripción del Nivel actual
    */
   const [filesData, setFilesData] = useState<any[]>([]);
@@ -104,7 +102,7 @@ const General: React.FunctionComponent = () => {
                           query: { id: elem.id }
                         }}>
                           <button>
-                            <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorcard1 w-44 h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
+                            <div className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorcard1 lg:w-44 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
                               <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                 {
                                   elem.icon_url ?

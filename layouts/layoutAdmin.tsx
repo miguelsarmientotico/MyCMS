@@ -7,6 +7,7 @@ import AllPages from '../components/elements/documents/pdf/all-pages';
 import AddLevel from '../components/elements/forms/addLevel';
 import AddFolder from '../components/elements/forms/addFolder';
 import AddDocument from '../components/elements/forms/addDocument';
+import AddFile from '../components/elements/forms/addFile';
 import AddVideo from '../components/elements/forms/addVideo';
 import {BriefcaseIcon, DotsHorizontalIcon} from '@heroicons/react/solid'
 import Link from 'next/link';
@@ -204,18 +205,37 @@ const ButtonLevel:React.FC<Level> = ({name, functions}: Level) => {
 
 const ButtonFile:React.FC<File> = ({name, documentType, functions}: File) => {
   let srcImage = ""; 
-  //0: carpeta iconos
-  documentType === 0 ? srcImage="/folder/fYellow.svg" : null;
-  //1: carpeta contenedora
-  documentType === 1 ? srcImage="/folder/fDarkBlue.svg" : null;
-  //2: documento
-  documentType === 2 ? srcImage="/file/pdf.svg" : null;
-  //3: video
-  documentType === 3 ? srcImage="/file/multimedia.svg" : null;
-  //4: modelo 3d
-  documentType === 4 ? srcImage="/file/modelado-3d.svg" : null;
-  //5: imagen
-  documentType === 5 ? srcImage="/file/imagen.svg" : null;
+  switch(documentType){
+    //0: carpeta iconos
+    case 0:
+      srcImage="/folder/fYellow.svg" ;
+    break;
+    //1: carpeta contenedora
+    case 1:
+      srcImage="/folder/fDarkBlue.svg" ;
+    break;
+    //2: documento
+    case 2:
+      srcImage="/file/pdf.svg" ;
+    break;
+    //3: video
+    case 3:
+      srcImage="/file/multimedia.svg" ;
+    break;
+    //4: modelo 3d
+    case 4:
+      srcImage="/file/modelado-3d.svg" ;
+    break;
+    //5: imagen
+    case 5:
+      srcImage="/file/imagen.svg" ;
+    break;
+    //default: carpeta contenedora
+    default:
+      srcImage="/folder/fYellow.svg" ;
+    break;
+  }
+
   return (
     <button 
       onClick={(event) => EventClick(event, ...functions)}
@@ -237,56 +257,10 @@ const ButtonFile:React.FC<File> = ({name, documentType, functions}: File) => {
   );
 };
 
-async function postLevel(name:string, parentId:string,token: UserToken){
-  const settings = {
-    method: 'POST',
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-      Authorization: "Bearer "+token.token,
-    },
-    body: JSON.stringify({name:name, parent_id:parentId})
-  };
-  try{
-    const levelsData = await fetch(endpointsLevel.post, settings);
-    const respuesta= await levelsData.json();
-    return {
-      props:{
-        data: respuesta.data,
-      },
-    };
-  }
-  catch(error){
-    console.log("error");
-  }
-}
 //file
 //parentid
 //documentType
 //levelid
-async function postFolder(name:string, parentId:string,token: UserToken){
-  const settings = {
-    method: 'POST',
-    headers: {
-      'Accept': 'application/json',
-      'Content-Type': 'application/json',
-      Authorization: "Bearer "+token.token,
-    },
-    body: JSON.stringify({name:name, parent_id:parentId})
-  };
-  try{
-    const levelsData = await fetch(endpointsLevel.post, settings);
-    const respuesta= await levelsData.json();
-    return {
-      props:{
-        data: respuesta.data,
-      },
-    };
-  }
-  catch(error){
-    console.log("error");
-  }
-}
 
 async function fetcher(url:string, idFile:string, type:"level"|"file", token:any):Promise<Response>{
   const settings = {
@@ -361,8 +335,7 @@ const Datas:React.FC<Data> = ({response, functionLevel, functionFile}:Data) => {
                 id={file.id}
                 name={file.name}
                 description={file.description}
-                tag={file.tag}
-                icon_url= {file.icon_url}
+                tag={file.tag} icon_url= {file.icon_url}
                 cover_url= {file.cover_url}
                 documentType= {file.documentType}
                 file_url= {file.file_url}
@@ -412,7 +385,6 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
    * isValidating === true y data:existe y data.length === size
    */
   const isRefreshing = isValidating && (typeof data !== 'undefined');
-
 
   /**Funcion de Historial de Navegación*/
   const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:'', type:"level"}]);
@@ -491,24 +463,6 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
     });
   }
 
-  const closeModal = () => {
-    setIsOpen(false);
-  }
-  const closeModalFile = () => {
-    setIsOpenFile(false);
-  }
-  const openModal = () => {
-    setIsOpen(true);
-  }
-  const openModalFile = () => {
-    setIsOpenFile(true);
-  }
-
-  const inputHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const inputLevel = event.target.value;
-    setNewLevel(inputLevel);
-  }
-
   const openVideo= (filedata:File) => {
     setURLVideo(""+filedata.file_url);
     setDialogState(true);
@@ -582,10 +536,9 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
             <AddLevel onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
           </DialogLocal>
           <DialogLocal open={dialogStateAddFolder} onClose={dialogCloseAddFolder}>
-            <AddFolder />
           </DialogLocal>
           <DialogLocal open={dialogStateAddDocument} onClose={dialogCloseAddDocument}>
-            <AddDocument onclose={dialogCloseAddDocument} parentId={enlaceHistory[enlaceHistory.length-1].id}  token={session} />
+            <AddFile onclose={dialogCloseAddDocument} parentId={enlaceHistory[enlaceHistory.length-1].id}  token={session} />
           </DialogLocal>
           <DialogLocal open={dialogStateAddVideo} onClose={dialogCloseAddVideo}>
             <AddVideo />
@@ -739,7 +692,7 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
                     </p>
                   </button>
                   }
-                  <button className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
+                  <button className="flex items-center justify-center hidden h-8 bg-opacity-30 space-x-1">
                     <ArrowCircleUpIcon className="w-6 h-6 text-blue-500" />
                     <p className="text-sm">
                       Upload...
@@ -747,7 +700,7 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
                     <ChevronDownIcon className="w-4 h-4 text-green-600" />
                   </button>
                 </div>
-                <div className="flex flex-row items-center flex-none h-8 px-4 space-x-3">
+                <div className="flex flex-row items-center flex-none hidden h-8 px-4 space-x-3">
                   <button className="flex items-center justify-center w-6 h-6 bg-opacity-30">
                     <ViewListIcon className="w-6 h-6 " />
                   </button>
@@ -755,6 +708,7 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
                     <ViewGridIcon className="w-6 h-6 " />
                   </button>
                 </div>
+                <div className="w-4 h-8"/>
               </div>
             </div>
             {/**Estado de la Aplicacion*/}
@@ -767,12 +721,50 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
                 </div>
               </div>
               {/**thumbnail view*/}
-              <div className="flex flex-row flex-wrap">
-                <Datas 
-                  response={issues} 
-                  functionLevel={changeAddLevel} 
-                  functionFile={[changeAddFile,changeAddFile,openPDF,openVideo,changeAddFile,changeAddFile]}
-                /> 
+              <div className="flex flex-row justify-between w-full min-w-full ">
+                <div className="flex flex-row flex-wrap w-10/12 overflow-y-auto border-t-2">
+                  <Datas 
+                    response={issues} 
+                    functionLevel={changeAddLevel} 
+                    functionFile={[changeAddFile,changeAddFile,openPDF,openVideo,changeAddFile,changeAddFile]}
+                  /> 
+                </div>
+                <div className="relative w-2/12 content">
+                  <div className="fixed flex flex-col min-h-full px-10 pt-5 border-2 space-y-4">
+                    <div className="flex flex-row items-center justify-start w-full space-x-4">
+                      <div className="w-6 h-6 text-center align-middle border-2 border-black rounded-md"> 
+
+                      </div> 
+                      <div className="w-auto text-center align-middle "> 
+                        Documentos
+                      </div> 
+                    </div>
+                    <div className="flex flex-row items-center justify-start w-full space-x-4">
+                      <div className="w-6 h-6 text-center align-middle border-2 border-black rounded-md"> 
+
+                      </div> 
+                      <div className="w-auto text-center align-middle "> 
+                        Videos
+                      </div> 
+                    </div>
+                    <div className="flex flex-row items-center justify-start w-full space-x-4">
+                      <div className="w-6 h-6 text-center align-middle border-2 border-black rounded-md"> 
+
+                      </div> 
+                      <div className="w-auto text-center align-middle "> 
+                        Imagenes
+                      </div> 
+                    </div>
+                    <div className="flex flex-row items-center justify-start w-full space-x-4">
+                      <div className="w-6 h-6 text-center align-middle border-2 border-black rounded-md"> 
+
+                      </div> 
+                      <div className="w-auto text-center align-middle "> 
+                        Iconos
+                      </div> 
+                    </div>
+                  </div>
+                </div>
               </div>
               {/**list view*/}
               <div className="flex flex-col hidden w-full">
@@ -951,3 +943,4 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
 
 
 export default Layout;
+
