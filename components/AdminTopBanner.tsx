@@ -49,9 +49,6 @@ export default function AdminTopBanner() {
       console.log(err);
     }
   }
-
-
-
   return (
     <Disclosure as="nav" className="bg-black">
       {({ open }) => (

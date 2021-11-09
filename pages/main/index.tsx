@@ -9,47 +9,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/router'; import { useSession } from "next-auth/client"
 import Footer from 'components/Footer';
 import AdminTopBanner from 'components/AdminTopBanner';
-import {Menu} from '@headlessui/react';
-
-
-
-interface GeneralFile {
-  id: number,
-  name: string,
-  icon_url: string,
-  description: string,
-  tag: string,
-  cover_url: string,
-  documentType: number,
-  file_url: string,
-  parent_id: number,
-  level_id: number,
-};
-interface GeneralLevel {
-  id: string,
-  name: string,
-  imgUrl: string,
-  parent_id: number,
-}
-
-interface GeneralImageLevel {
-  id: number,
-  format: string,
-  url: string,
-  name: string,
-  level_id: number
-}
-
-interface Image {
-  index: number,
-  src: string,
-};
+import { Menu } from '@headlessui/react';
+import { LevelEstructure, FilesStructure, ImagesEstructure } from 'types/UsefullTypes'
 
 
 //NIVEL GENERAL  - ID
 const level = "6";
 
-function MyLink(props:any) {
+function MyLink(props: any) {
   let { href, children, ...rest } = props
   return (
     <Link href={href}>
@@ -66,24 +33,13 @@ function MyLink(props:any) {
 const Main: React.FunctionComponent = () => {
   const Router = useRouter();
   const [session, loading] = useSession();
-  const [filesData, setFilesData] = useState<GeneralFile[]>([{
-    id: 1,
-    name: "",
-    icon_url: "http://relengapiv1.relengcorp.com/api/storage?path=icons/icon_12221.png",
-    description: "",
-    tag: "",
-    cover_url: "",
-    documentType: 1,
-    file_url: "",
-    parent_id: 1,
-    level_id: 1,
-  }]);
+  const [filesData, setFilesData] = useState<FilesStructure[]>();
   const [levelChild, setLevelChild] = useState([]);
   const [generalImgLevel, setGeneralImgLevel] = useState([]);
 
   const [numImage, setNumImage] = useState<number>(0);
 
-  const [active, setActive] =useState<boolean>(true);
+  const [active, setActive] = useState<boolean>(true);
 
   const changeImage = (move: number) => {
     setNumImage(move);
@@ -122,7 +78,7 @@ const Main: React.FunctionComponent = () => {
 
         const levelData = await res.data;
         console.log(levelData.data[0].files);
-        const filesData: GeneralFile[] = levelData.data[0].files;        
+        const filesData: FilesStructure[] = levelData.data[0].files;
         console.log("filesData");
         console.log(filesData);
         setFilesData(filesData);
@@ -134,7 +90,7 @@ const Main: React.FunctionComponent = () => {
       }
     }
     if (!session && !loading) {
-      //Router.push('/login');
+      Router.push('/login');
     }
     if (session) {
       fetchData(session.accessToken);
@@ -142,17 +98,17 @@ const Main: React.FunctionComponent = () => {
 
   }, [session, loading])
 
-  return ( 
+  return (
     <div>
       <Head>
         <title>Main</title>
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <main> 
-        <div className="static">
+      <main>
+        <div className="fixed">
           {
-            generalImgLevel.length > 0 && generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
+            generalImgLevel.length > 0 && generalImgLevel.map((elem: ImagesEstructure, index: number) => {
               if (index == numImage) {
                 return (
                   <div key={index} className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
@@ -176,11 +132,11 @@ const Main: React.FunctionComponent = () => {
             <div className="relative h-10 mx-1 ml-3 w-36 lg:ml-8 lg:mx-3 lg:my-2 lg:h-12 lg:w-44">
               <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
             </div>
-            <div className="flex items-center justify-end hidden h-full py-2 mr-10 font-semibold tracking-tighter text-blue-900 lg:flex">
+            <div className="flex items-center justify-end h-full py-2 mr-10 font-semibold tracking-tighter text-blue-900 lg:flex">
               {
-                levelChild.map((level: GeneralLevel, index:number) => {
+                levelChild.map((level: LevelEstructure, index: number) => {
                   return (
-                    <Link 
+                    <Link
                       key={index}
                       href={{
                         pathname: '/especifico',
@@ -200,18 +156,18 @@ const Main: React.FunctionComponent = () => {
               <Menu as="div" className="relative inline-block text-left">
                 <div className="mr-2">
                   <Menu.Button className="inline-flex justify-center w-full px-1 py-1 text-sm font-medium lg:px-4 lg:py-2 rounded-md hover:bg-opacity-30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75">
-                    <MenuIcon className='w-8 h-8'/>
+                    <MenuIcon className='w-8 h-8' />
                   </Menu.Button>
                 </div>
                 <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
                   <div className="px-1 py-1">
                     {
-                      levelChild.map((level: GeneralLevel, index:number) => {
+                      levelChild.map((level: LevelEstructure, index: number) => {
                         return (
                           <Menu.Item>
-                            <MyLink 
+                            <MyLink
                               key={index}
-                              className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" 
+                              className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md"
                               href={{
                                 pathname: '/especifico',
                                 query: { id: level.id }
@@ -242,16 +198,16 @@ const Main: React.FunctionComponent = () => {
                   <div className="flex-1 w-full h-full lg:h-0 ">
                     <div className="flex flex-wrap justify-center h-full px-4 pt-2 overflow-y-auto border border-gray-200 rounded-lg shadow-xl lg:pt-12">
                       {
-                        filesData?.map((file: GeneralFile) => {
+                        filesData?.map((file: FilesStructure) => {
                           if (file.documentType == 1 || file.documentType == 0)
                             return (
                               <Link href={{
                                 pathname: "/document",
                                 query: { id: file.id }
-                                }}>
+                              }}>
                                 <button
                                   key={file.id}
-                                  className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 lg:w-44 lg:h-60 duration-500 hover:z-100">
+                                  className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 lg:w-44 lg:h-60 duration-500 hover:z-100">
                                   <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                     <Image src={file.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />
                                   </div>
@@ -261,7 +217,7 @@ const Main: React.FunctionComponent = () => {
                                         {file.name}
                                       </p>
                                     </div>
-                                    <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                                    <div className="items-center justify-center hidden px-4 py-2 h-4/5">
                                       <p className="items-center text-xs text-center text-white align-middle">
                                         {file.description}
                                       </p>
@@ -271,7 +227,7 @@ const Main: React.FunctionComponent = () => {
                               </Link>
                             )
                         }
-                                      )
+                        )
                       }
                     </div>
                   </div>
@@ -295,21 +251,21 @@ const Main: React.FunctionComponent = () => {
                 </div>
               </div>
               <div className="flex flex-row items-center justify-end flex-1 min-w-full py-2">
-                <div className={`${active?'md:w-2/3':'md:w-full mx-8'} flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
+                <div className={`${active ? 'md:w-2/3' : 'md:w-full mx-8'} flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
                   <p className="pb-4 text-lg font-semibold border-b-4 lg:text-2xl">Planta Concentradora</p>
                   <div className="flex-1">
-                    <div 
-                      className={`${active?'line-clamp':''} h-full max-h-full overflow-hidden text-sm lg:text-lg`}
+                    <div
+                      className={`${active ? 'line-clamp' : ''} h-full max-h-full overflow-hidden text-sm lg:text-lg`}
                     >
                       El Proyecto consiste en reforzar la capacidad de procesamiento de mineral mediante la instalacion de una nueva línea de molienda y una nueva línea de flotación, para alcanzar la tasa de procesamiento de mineral máxima ambientalmente aprobada. Además, contempla la instalación de una planta desalinizadora de osmosis inversa, obras marinas de captación de agua de mar y descarga de salmuera, y un sistema de impulsión-conducción del agua desalinizada entre la estación de bombeo ubicada en las instalaciones industriales de Minera Los Pelambres en Puerto Punta Chungo y la estación de recirculación existente en el área industrial El Mauro. La planta desalinizadora tendrá una capacidad de producción de 400 1/s de agua desalada de calidad industrial, proyectándose su uso como respaldo en períodos de escasez hídrica.
                     </div>
                   </div>
                   <div className="flex justify-center">
-                    <button 
-                      onMouseDown={()=>setActive(!active)}
-                      className="px-4 py-1 text-sm text-base text-white border-2 border-solid lg:border-4 border-colorcard2 lg:text-lg rounded-3xl lg:px-6 lg:py-2"
+                    <button
+                      onMouseDown={() => setActive(!active)}
+                      className="px-4 py-1 text-base text-white border-2 border-solid lg:border-4 border-colorcard2 lg:text-lg rounded-3xl lg:px-6 lg:py-2"
                     >
-                      {active?'Ver mas':'Ver menos'}
+                      {active ? 'Ver mas' : 'Ver menos'}
                     </button>
                   </div>
                 </div>
@@ -318,7 +274,7 @@ const Main: React.FunctionComponent = () => {
                 <div className="flex flex-row justify-center min-w-full pt-4 pb-1 lg:hidden">
                   <div className="space-x-4">
                     {
-                      generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
+                      generalImgLevel.map((elem: ImagesEstructure, index: number) => {
                         if (index == numImage) {
                           return (
                             <button className="w-3 h-3 bg-yellow-500 border-2 border-yellow-500 rounded-full" onClick={() => changeImage(index)}>
@@ -339,7 +295,7 @@ const Main: React.FunctionComponent = () => {
                   </button>
                   <div className="hidden space-x-4 lg:flex">
                     {
-                      generalImgLevel.map((elem: GeneralImageLevel, index: number) => {
+                      generalImgLevel.map((elem: ImagesEstructure, index: number) => {
                         if (index == numImage) {
                           return (
                             <button className="w-4 h-4 bg-yellow-500 border-2 border-yellow-500 rounded-full" onClick={() => changeImage(index)}>
@@ -363,7 +319,7 @@ const Main: React.FunctionComponent = () => {
         </div>
       </main>
     </div>
-         )
+  )
 }
 
 (Main as PageWithLayoutType).layout = MainLayout;
