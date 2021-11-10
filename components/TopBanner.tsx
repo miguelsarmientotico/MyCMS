@@ -59,7 +59,7 @@ export const TopBanner = () => {
                       pathname: '/especifico',
                       query: { id: elem.id }
                     }}>
-                      <button className="block h-full px-6 bg-none hover:bg-gray-500 hover:bg-opacity-25">
+                      <button className="block h-full px-6 py-4 bg-none hover:bg-gray-500 hover:bg-opacity-25">
                         <div className="flex items-center justify-start">
                           <p className="text-sm">
                             {elem.name}
@@ -136,7 +136,7 @@ export const TopBanner = () => {
                       pathname: '/especifico',
                       query: { id: elem.id }
                     }}>
-                      <button className="block h-full px-6 bg-none hover:bg-gray-500 hover:bg-opacity-25">
+                      <button className="block h-full px-6 py-4 bg-none hover:bg-gray-500 hover:bg-opacity-25">
                         <div className="flex items-center justify-start">
                           <p className="text-sm">
                             {elem.name}
