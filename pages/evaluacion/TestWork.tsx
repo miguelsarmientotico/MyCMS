@@ -180,7 +180,7 @@ const TestWork: React.FunctionComponent = () => {
                   <div className="text-xl font-bold">
                     Finalizaste el Examen
                   </div>
-                  <Link href="/evaluacion/EvaluacionManager">
+                  <Link href="/evaluacion/evaluacionView">
                     <button className="m-5 p-2 rounded-md bg-var2-pantone-inco text-white flex items-center">
                       Volver
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">

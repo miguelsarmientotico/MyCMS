@@ -17,6 +17,11 @@ module.exports = {
             'coloroff': '#f4f4f5',
             'var1-pantone-inco': '#8ccccd',
             'var2-pantone-inco': '#00758c',
+            'colortop': '#303030',
+            'bgmaincolor': '#0f6b82',
+            'hover-skyblue': '#eef9fe',
+            'gray-inco': '#5a5c61',
+            'yellow-inco': '#eaa200',
             'onColor': '#a0c1d1'
         }),
         textColor: {
@@ -31,7 +36,8 @@ module.exports = {
                 ...theme('colors'),
                 'bordermaincolor': '#0f6b82',
                 'var1-pantone-inco': '#8ccccd',
-                'var2-pantone-inco': '#00758c'
+                'var2-pantone-inco': '#00758c',
+                'yellow-inco': '#eaa200'
             }),
             backgroundImage: theme => ({
                 'fondo-login': "url('../public/img/login/minaLogin.jpg')",
@@ -48,8 +54,13 @@ module.exports = {
             zIndex: ['hover', 'active'],
             ringWidth: ['hover', 'active'],
             ringColor: ['hover', 'active'],
-            visibility: ['hover', 'focus', 'group-hover', 'group-focus'],
+            visibility: ['hover', 'focus', 'group-hover'],
+            backgroundColor: ['checked']
         },
-        plugins: [],
+        plugins: [
+            require('@tailwindcss/forms')({
+                strategy: 'class'
+            }),
+        ],
     }
 }

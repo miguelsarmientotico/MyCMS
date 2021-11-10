@@ -55,8 +55,8 @@ async function refreshAccessToken(token) {
             }
         })
         const refreshedTokens = await request.data;
-        console.log("Respuesta------------------------------------------------------------------------------------------------------------------------");
-        console.log(refreshedTokens);
+        //console.log("Respuesta------------------------------------------------------------------------------------------------------------------------");
+        //console.log(refreshedTokens);
         if (!refreshedTokens) {
             throw refreshedTokens;
         }
@@ -92,11 +92,11 @@ const callbacks = {
         if (user && account) {
             if (account.type == "credentials") {
                 const tok = {
-                    accessToken: user.data.token,
-                    accessTokenExpires: Date.now() + (50 * 60 * 1000)
-                }
-                console.log("Primer Sign In Cred------------------------------------------------------------------------------------------------------------------------");
-                console.log(tok);
+                        accessToken: user.data.token,
+                        accessTokenExpires: Date.now() + (50 * 60 * 1000)
+                    }
+                    //console.log("Primer Sign In Cred------------------------------------------------------------------------------------------------------------------------");
+                    //console.log(tok);
                 return tok;
             }
             if (account.type == "oauth") {
@@ -113,22 +113,23 @@ const callbacks = {
                     if (resp) return resp.data;
                 }
                 const customSignIn = await signInCustom();
-                const dec = jwt.decode(customSignIn.token, { complete: true });
+
                 const tok = {
-                    accessToken: customSignIn.token,
-                    accessTokenExpires: Date.now() + (50 * 60 * 1000)
-                }
-                console.log("Primer Sign In Azure------------------------------------------------------------------------------------------------------------------------");
+                        accessToken: customSignIn.token,
+                        accessTokenExpires: Date.now() + (50 * 60 * 1000),
+                        accessTokenAzure: account.accessToken
+                    }
+                    //console.log("Primer Sign In Azure------------------------------------------------------------------------------------------------------------------------");
                 console.log(tok)
                 return tok;
             }
         }
         if (Date.now() < token.accessTokenExpires) {
-            console.log("Devuelve old token------------------------------------------------------------------------------------------------------------------------");
+            //console.log("Devuelve old token------------------------------------------------------------------------------------------------------------------------");
             console.log(token)
             return token;
         }
-        console.log("Refresh------------------------------------------------------------------------------------------------------------------------");
+        //console.log("Refresh------------------------------------------------------------------------------------------------------------------------");
         console.log(token);
         return refreshAccessToken(token);
     },
@@ -141,9 +142,10 @@ const callbacks = {
      * @returns Objeto sesión que sera usado del lado del cliente
      */
     async session(session, token) {
-        console.log("funcion session");
+
         const dec = jwt.decode(token.accessToken, { complete: true });
         session.accessToken = token.accessToken;
+        session.accessTokenAzure = token.accessTokenAzure;
         session.user = dec.payload.name;
         session.email = dec.payload.email;
         session.id = dec.payload.id;
