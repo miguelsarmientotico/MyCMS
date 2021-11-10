@@ -41,6 +41,8 @@ const Main: React.FunctionComponent = () => {
 
   const [active, setActive] = useState<boolean>(true);
 
+  const refHeight = React.useRef<HTMLDivElement>(null);
+
   const changeImage = (move: number) => {
     setNumImage(move);
   }
@@ -110,13 +112,13 @@ const Main: React.FunctionComponent = () => {
             generalImgLevel.length > 0 && generalImgLevel.map((elem: ImagesEstructure, index: number) => {
               if (index == numImage) {
                 return (
-                  <div key={index} className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
+                  <div key={index} className={"absolute bottom-0 inset-x-0 flex  w-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"} style={{height: refHeight.current?.clientHeight}}>
                     <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
                   </div>
                 );
               }
               return (
-                <div key={index} className="absolute inset-0 flex w-0 h-screen transition-all ease-in-out duration-1000 transform translate-x-full slide">
+                <div key={index} className="absolute inset-x-0 bottom-0 flex w-0 transition-all ease-in-out duration-1000 transform translate-x-full slide" style={{height: refHeight.current?.clientHeight}}>
                   <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
                 </div>
               );
@@ -212,7 +214,7 @@ const Main: React.FunctionComponent = () => {
                                   </div>
                                   <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                                     <div className="flex items-center justify-center pb-6 h-1/5">
-                                      <p className="text-xl font-semibold text-center text-white">
+                                      <p className="text-sm font-normal text-center text-white lg:text-xl lg:font-semibold">
                                         {file.name}
                                       </p>
                                     </div>
@@ -236,7 +238,7 @@ const Main: React.FunctionComponent = () => {
               <Footer />
             </div>
             {/* Segunda Columna */}
-            <div className="flex flex-col justify-between flex-1">
+            <div className="flex flex-col justify-between flex-1" ref={refHeight}>
               <div className="flex flex-row justify-end min-w-full">
                 <div>
                   <div className="flex flex-col h-auto max-w-full py-2 pl-5 text-white bg-gray-500 md:py-5 pr-14 space-y-2 md:space-y-6 bg-opacity-50">
@@ -253,8 +255,8 @@ const Main: React.FunctionComponent = () => {
                 <div className={`${active ? 'md:w-2/3' : 'md:w-full mx-8'} flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
                   <p className="pb-4 text-lg font-semibold border-b-4 lg:text-2xl">Planta Concentradora</p>
                   <div className="flex-1">
-                    <div
-                      className={`${active ? 'line-clamp' : ''} h-full max-h-full overflow-hidden text-sm lg:text-lg`}
+                    <div 
+                      className={`${active?'line-clamp overflow-hidden':'max-h-36 lg:max-h-72 overflow-auto'}   text-sm lg:text-lg`}
                     >
                       El Proyecto consiste en reforzar la capacidad de procesamiento de mineral mediante la instalacion de una nueva línea de molienda y una nueva línea de flotación, para alcanzar la tasa de procesamiento de mineral máxima ambientalmente aprobada. Además, contempla la instalación de una planta desalinizadora de osmosis inversa, obras marinas de captación de agua de mar y descarga de salmuera, y un sistema de impulsión-conducción del agua desalinizada entre la estación de bombeo ubicada en las instalaciones industriales de Minera Los Pelambres en Puerto Punta Chungo y la estación de recirculación existente en el área industrial El Mauro. La planta desalinizadora tendrá una capacidad de producción de 400 1/s de agua desalada de calidad industrial, proyectándose su uso como respaldo en períodos de escasez hídrica.
                     </div>
