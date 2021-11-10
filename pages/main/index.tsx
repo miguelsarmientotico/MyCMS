@@ -79,7 +79,6 @@ const Main: React.FunctionComponent = () => {
         const levelData = await res.data;
         console.log(levelData.data[0].files);
         const filesData: FilesStructure[] = levelData.data[0].files;
-        console.log("filesData");
         console.log(filesData);
         setFilesData(filesData);
         //setFilesData(levelData.data[0].files);
