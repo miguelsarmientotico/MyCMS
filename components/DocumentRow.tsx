@@ -67,7 +67,7 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
                       </div>
                       <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                         <div className="flex items-center justify-center h-1/5 ">
-                          <p className="text-base font-semibold text-center text-white">
+                          <p className="text-sm font-normal text-center text-white lg:font-semibold lg:text-base">
                             {unitFile.tag}
                           </p>
                         </div>

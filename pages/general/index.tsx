@@ -17,9 +17,7 @@ const General: React.FunctionComponent = () => {
   const Router = useRouter();
 
   /**
-   * filesData : Carpetas Contenedoras hijas
-   * generalImgLevel : Arreglo de las URL's de las Imagenes del Nivel actual
-   * levelName : Nombre del Nivel actual
+   * filesData : Carpetas Contenedoras hijas generalImgLevel : Arreglo de las URL's de las Imagenes del Nivel actual levelName : Nombre del Nivel actual
    * levelDesc : Descripción del Nivel actual
    */
   const [filesData, setFilesData] = useState<any[]>([]);
@@ -80,8 +78,8 @@ const General: React.FunctionComponent = () => {
             <div className="flex ml-8">
               <button className="w-auto px-3 border-2 border-white rounded-lg" onClick={changePagePrevious}>
                 <div className="flex items-center">
-                  <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-white" />
-                  <p className="text-white">Atras</p>
+                  <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-black" />
+                  <p className="text-black">Atras</p>
                 </div>
               </button>
             </div>

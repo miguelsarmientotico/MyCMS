@@ -8,7 +8,8 @@ import axios from 'axios';
 
 const navigation = [
   { name: 'Dashboard', href: '#', current: false },
-  { name: 'Documentos', href: '/admin/files/FileSection', current: false },
+  { name: 'Documentos', href: '/admin/FileManager', current: false },
+  { name: 'Evaluaciones', href: '/admin/test/TestManager', current: false },
 ]
 function classNames(...classes: any) {
   return classes.filter(Boolean).join(' ')
@@ -52,7 +53,7 @@ export default function AdminTopBanner() {
 
 
   return (
-    <Disclosure as="nav" className="bg-colortop">
+    <Disclosure as="nav" className="bg-black">
       {({ open }) => (
         <>
           <div className="px-2 mx-auto max-w-8xl sm:px-6 lg:px-8 bg-gray-600">

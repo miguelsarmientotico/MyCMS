@@ -1,7 +1,9 @@
 import React, {ReactNode} from 'react';
 import '../styles/globals.css'
 import '../styles/index.css'
+import '../styles/customRadio.css'
 import '../styles/text.css'
+import 'react-multi-carousel/lib/styles.css'
 import PageWithLayoutType  from '../types/pageWithLayout';
 import {Provider} from "next-auth/client"
 

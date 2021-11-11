@@ -23,7 +23,6 @@ export const Footer = () => {
             }
         });
         const levelD = await res.data;
-        console.log(levelD);
         try {
             setLevels(levelD.data[0].levels)
             setDescription(levelD.data[0].description)
