@@ -2,23 +2,22 @@ import React from 'react';
 import { Popover, Menu, Transition } from '@headlessui/react'
 import { Fragment } from 'react'
 import {DotsHorizontalIcon} from '@heroicons/react/solid'
+import type { FunctionsLevel } from 'types/fileManager'
+import type { FunctionsFile } from 'types/fileManager'
+import type { Level } from 'types/fileManager'
+import type { ImageLevel } from 'types/fileManager'
+import type { File } from 'types/fileManager'
+import type { SelectLevelTemp } from 'types/fileManager'
+import type { SelectFileTemp } from 'types/fileManager'
+import type { Data } from 'types/fileManager'
+import type { Response } from 'types/fileManager'
+import type { EnlaceHistory } from 'types/fileManager'
+import type { Enlace } from 'types/fileManager'
 
 interface PropsButton {
   RefButton: React.RefObject<HTMLButtonElement>;
-  functionsLevelOptions?:{
-    OpenLevel:((name:string, id:string, type:"level"|"file")=>void),
-    UpdateLevel: ((name:string, id:string, type:"level"|"file")=>void);
-    DeleteLevel: (()=>void);
-  };
-  functionsFileOptions?: {
-    OpenFile:any,
-    OpenPDF: any,
-    OpenVideo: any,
-    UpdateFile: any,
-    DeleteFile: any,
-    DownloadFile: any,
-    ViewInfoFile: any
-  }
+  functionsLevelOptions?: Level;
+  functionsFileOptions?: File;
 }
 
 interface OptionsButton {
@@ -28,6 +27,7 @@ interface OptionsButton {
 
 const ButtonOptionIcon = (props: PropsButton) => {
   const options:OptionsButton[] = [
+    /**
     {
       name: 'Open',
       functionName: props.functionsLevelOptions!==undefined?props.functionsLevelOptions.DeleteLevel:props.functionsFileOptions!.DeleteFile
@@ -48,6 +48,7 @@ const ButtonOptionIcon = (props: PropsButton) => {
       name: 'Remove',
       functionName: props.functionsLevelOptions!==undefined?props.functionsLevelOptions.DeleteLevel:props.functionsFileOptions!.DeleteFile
     },
+     */
   ]
   return (
     <Menu 
