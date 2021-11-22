@@ -523,7 +523,7 @@ const ImageMenu = () => {
         </div>
         {/**Estado de la Aplicacion*/}
         <div 
-          className="z-10 flex-grow w-full overflow-y-auto bg-white bg-blue-200 card pb-7" 
+          className="z-10 flex-grow w-full overflow-y-auto bg-white card pb-7" 
         >
           {/**Aplicacion Vacia*/}
           <div 
@@ -538,10 +538,10 @@ const ImageMenu = () => {
           </div>
           {/**thumbnail view*/}
           <div 
-            className="flex flex-row justify-between w-full min-w-full bg-green-200"
+            className="flex flex-row justify-between w-full min-w-full "
           >
             <div 
-              className="flex flex-row flex-wrap w-10/12 pb-8 overflow-y-auto bg-gray-200 border-t-2"
+              className="flex flex-row flex-wrap w-10/12 pb-8 overflow-y-auto  border-t-2"
             >
 
 
