@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import useSWR from 'swr';
 import {Level} from 'types/fileManager'
 import {File} from 'types/fileManager'
 import {Dialog} from 'primereact/dialog';
@@ -54,7 +55,17 @@ interface AddFolder{
   updateHistory: any;
   actualizar: any
 }
-
+interface Icon{
+  id: number
+  name: string,
+  url: string,
+  tag: null|string,
+}
+interface ResponseIcon{
+  status: string;
+  message: string;
+  data: Icon[]
+}
 
 const renderFooter = (newFolder:any, addFolderParams: any) => {
   return (
@@ -74,6 +85,35 @@ const renderFooter = (newFolder:any, addFolderParams: any) => {
   );
 }
 
+export async function fetcher(url:string):Promise<ResponseIcon>{
+  const token = await GetToken();
+  const settings = {
+    method: "GET",
+    headers: {
+      Authorization: "Bearer "+token,
+    },
+  };
+  try{
+    const levelsData = await fetch(url, settings);
+    const respuesta= await levelsData.json();
+    let icons:Icon[] = respuesta.data
+    const response:ResponseIcon = {
+      status: respuesta.status,
+      message: respuesta.message,
+      data: icons,
+    }
+    console.log("response",response);
+    return response;
+  }
+  catch(error){
+    return {
+      status: "error",
+      message: "error",
+      data: [],
+    }
+  }
+}
+
 const DialogAddFolder = (addFolderParams: AddFolder) => {
 
   console.log(addFolderParams.history);
@@ -82,48 +122,94 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
     const inputLevel = event.target.value;
     setNewFolder(inputLevel);
   }
+  const [dialogIcons, setDialogIcons] = React.useState<boolean>(false)
+
+  const { data, error, mutate, isValidating } = useSWR(["https://relengapiv1.relengcorp.com/api/icons"], fetcher);
+  const isRefreshing = isValidating && (typeof data !== 'undefined');
+  const issues:ResponseIcon|null = data ? data : null; 
   return (
-    <Dialog 
-      header="Actualizar" 
-      visible={addFolderParams.estado} 
-      onHide={() => addFolderParams.cambioEstado(false)} 
-      breakpoints={{'960px': '75vw'}} 
-      style={{width: '50vw'}} 
-      footer={renderFooter(newFolder, addFolderParams)}
-    >
-      <div className="flex flex-col w-full space-y-8">
-        <div className="flex flex-row space-x-4">
-          <p>
-            Nombre de Folder:
-          </p>
-          <input 
-            type="text" 
-            placeholder="" 
-            onChange={(event)=>inputHandler(event)}
-            value={addFolderParams.fileParams.name}
-            className="px-2 border-2 rounded-lg" 
-          />
-        </div>
-        <div className="flex flex-row space-x-4">
-          <p>
-            Icono:
-          </p>
-          <div className="relative w-32 h-32">
-            <div className="absolute w-full h-full bg-black">
-            <Image
-              alt="Mountains"
-              src={addFolderParams.fileParams.icon_url}
-              layout="fill"
-              objectFit="contain"
-            />
-            </div>
+    <>
+      
+      <Dialog 
+        header="Selecciona un Icono" 
+        visible={dialogIcons} 
+        onHide={() => setDialogIcons(false)} 
+        breakpoints={{'960px': '75vw'}} 
+        style={{width: '50vw'}} 
+        //footer={renderFooter(newFolder, addFolderParams)}
+      >
+        <div className="flex flex-col w-full space-y-8">
+          <div className="flex flex-row space-x-4">
+            {data}
+            {
+              !data?<p>Loading...</p>:null
+            }
+            <>
+              </>
+            {
+              data?data.data.map((icon:Icon)=>{
+              <div className="relative w-32 h-32">
+                <div className="absolute w-full h-full bg-black">
+                  <Image
+                    alt="Mountains"
+                    src={icon.url}
+                    layout="fill"
+                    objectFit="contain"
+                  />
+                </div>
+                </div>
+            })
+            :
+              null
+            }
           </div>
-          <button className="h-10 p-1 text-white bg-gray-400 rounded-xl">
-            Cambiar Icono
-          </button>
         </div>
-      </div>
-    </Dialog>
+      </Dialog>
+      <Dialog 
+        header="Actualizar" 
+        visible={addFolderParams.estado} 
+        onHide={() => addFolderParams.cambioEstado(false)} 
+        breakpoints={{'960px': '75vw'}} 
+        style={{width: '50vw'}} 
+        footer={renderFooter(newFolder, addFolderParams)}
+      >
+        <div className="flex flex-col w-full space-y-8">
+          <div className="flex flex-row space-x-4">
+            <p>
+              Nombre de Folder:
+            </p>
+            <input 
+              type="text" 
+              placeholder="" 
+              onChange={(event)=>inputHandler(event)}
+              value={addFolderParams.fileParams.name}
+              className="px-2 border-2 rounded-lg" 
+            />
+          </div>
+          <div className="flex flex-row space-x-4">
+            <p>
+              Icono:
+            </p>
+            <div className="relative w-32 h-32">
+              <div className="absolute w-full h-full bg-black">
+                <Image
+                  alt="Mountains"
+                  src={addFolderParams.fileParams.icon_url}
+                  layout="fill"
+                  objectFit="contain"
+                />
+              </div>
+            </div>
+            <button 
+              className="h-10 p-1 text-white bg-gray-400 rounded-xl"
+              onClick={()=>setDialogIcons(true)}
+            >
+              Cambiar Icono
+            </button>
+          </div>
+        </div>
+      </Dialog>
+    </>
   );
 }
 export default DialogAddFolder;

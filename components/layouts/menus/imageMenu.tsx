@@ -541,7 +541,7 @@ const ImageMenu = () => {
             className="flex flex-row justify-between w-full min-w-full "
           >
             <div 
-              className="flex flex-row flex-wrap w-10/12 pb-8 overflow-y-auto  border-t-2"
+              className="flex flex-row flex-wrap w-10/12 pb-8 overflow-y-auto border-t-2"
             >
 
 

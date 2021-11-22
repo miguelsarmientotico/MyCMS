@@ -32,7 +32,7 @@ export const DatasImage:React.FC<DataImage> = (data:DataImage) => {
         }
         {
           data.response?
-          data.response.images.map((image:ImageLevel, index:number)=>(
+          data.response.images?.map((image:ImageLevel, index:number)=>(
             <ButtonImage
               key={index} 
               id={image.id}              

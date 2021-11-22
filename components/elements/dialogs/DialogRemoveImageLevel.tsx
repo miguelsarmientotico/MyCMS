@@ -7,6 +7,7 @@ import {GetToken} from 'api/RelengAPI/RelengAPI';
 import {EnlaceHistory} from 'types/fileManager';
 
 async function deleteFolder(addFolderParams:AddFolder){ 
+  let imageLevel:ImageLevel = addFolderParams.imageParams;
   let levelId: string|null = null;
   let parentId: string|null = null;
   let folderTemp: any = addFolderParams.history[addFolderParams.history.length-1];
@@ -15,15 +16,31 @@ async function deleteFolder(addFolderParams:AddFolder){
   console.log("folder", parentId);
   const token = await GetToken();
   console.log("token", token);
+  const images = {
+      images: [
+        {
+           id:imageLevel.id,
+           format:imageLevel.format,
+           url:imageLevel.url,
+           name:imageLevel.name,
+           level_id:imageLevel.level_id,
+           status:false
+        }
+      ]
+  }
+  console.log("images",JSON.stringify(images))
   const settings = {
-    method: 'DELETE',
+    method: 'POST',
     headers: {
+      'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
+    body: JSON.stringify(images)
   };
   try{
-    const url = addFolderParams.fileParams.documentType === 1 ?"https://relengapiv1.relengcorp.com/api/deleteFile/":"https://relengapiv1.relengcorp.com/api/deleteFileStorage/";
-    const levelsData = await fetch(`${url}${addFolderParams.fileParams.id}`, settings);
+    const url = "https://relengapiv1.relengcorp.com/api/updateImages";
+    console.log("url", url)
+    const levelsData = await fetch(`${url}`, settings);
     const respuesta= await levelsData.json();
     console.log(levelsData);
     console.log(respuesta);

@@ -47,16 +47,19 @@ const IdTypeDocument = (typefile:string):number => {
 
 async function postFile(file:any, fileParams:AddFile, config: any){ 
   const formData = new FormData();
+  const base64Image = await getBase64(file);
+  console.log(base64Image);
   const documentType:number = IdTypeDocument(file.type);
   const args = {
     images:[
       {
-        base64: btoa(file),
+        base64: base64Image,
         format: "",
         url: "",
         name: "",
         level_id: fileParams.history[fileParams.history.length-1].id,
-        status: ""
+        status: "",
+        id: 0
       }
     ]
   }
@@ -96,6 +99,20 @@ async function postFile(file:any, fileParams:AddFile, config: any){
     console.log("error", error);
   }
 }
+
+const getBase64 = (file:any) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    if (file) {
+      reader.readAsDataURL(file);
+    }
+    reader.onload = () => {
+      resolve(reader.result);
+    };
+    reader.onerror = error => {
+      reject(error);
+    };
+  });
 
 function uploadFile({files}:any,fileParams:AddFile){
   let sizeFiles = files.length;
