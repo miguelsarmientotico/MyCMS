@@ -5,15 +5,13 @@ import type { File } from 'types/fileManager'
 import { ButtonLevel } from '../../elements/buttons/ButtonLevel';
 import { ButtonFile } from '../../elements/buttons/ButtonFile';
 
-export const Datas:React.FC<Data> = ({response, functionsLevel, functionsFile }:Data) => {
-  console.log(functionsLevel);
-  console.log(functionsFile);
-  if(!response) return <p>Loading...</p>
+export const Datas:React.FC<Data> = (data:Data) => {
+  if(!data.response) return <p>Loading...</p>
     return (
       <>
         {
-          response?
-          response.levels.map((level:Level, index:number)=>(
+          data.response?
+          data.response.levels.map((level:Level, index:number)=>(
             <ButtonLevel 
               key={index} 
               id={level.id}
@@ -26,15 +24,15 @@ export const Datas:React.FC<Data> = ({response, functionsLevel, functionsFile }:
               status={level.status}
               images={level.images}
               levels={level.levels}
-              functionsLevel={functionsLevel}
+              functionsLevel={data.functionsLevel}
             />
           ))
           :
             null
         }
         {
-          response?
-          response.files.map((file:File, index:number)=>(
+          data.response?
+          data.response.files.map((file:File, index:number)=>(
             <ButtonFile 
               key={index} 
               id={file.id}
@@ -46,8 +44,9 @@ export const Datas:React.FC<Data> = ({response, functionsLevel, functionsFile }:
               file_url= {file.file_url}
               parent_id= {file.parent_id}
               level_id= {file.level_id}
-              status= {file.status} files= {file.files}
-              functionsFile={functionsFile}
+              status= {file.status} 
+              files= {file.files}
+              functionsFile={data.functionsFile}
             />
           )) :
             null

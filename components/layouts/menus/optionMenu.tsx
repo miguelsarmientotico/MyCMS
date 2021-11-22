@@ -1,19 +1,9 @@
-import React, {useState, Fragment} from 'react';
+import React, {useState, useRef} from 'react';
 import useSWR from 'swr';
 import SearchAdmin from '../../elements/searchs/searchAdmin';
-import DialogLocal from '../../elements/dialogs/Dialog';
-import VideoPlay from '../../elements/videos/VideoPlay';
-import AllPages from '../../elements/documents/pdf/all-pages';
-import AddLevel from '../../elements/forms/addLevel';
-import AddFolder from '../../elements/forms/addFolder';
-import AddFile from '../../elements/forms/addFile'; 
-import AddVideo from '../../elements/forms/addVideo'; 
-import UpdateName from '../../elements/forms/updateName'; 
-import DeleteLevel from '../../elements/forms/deleteLevel'; 
 import HeaderAdmin from '../../elements/headers/headerAdmin';
 import { Datas } from '../../elements/views/ViewLevelsAndFiles';
 import { useSession } from "next-auth/client"
-import {SaveToken} from '../../../services/auth-header';
 import type {UserToken} from '../../../services/auth-header';
 import {
   PlusCircleIcon,
@@ -29,19 +19,252 @@ import {
 } from '@heroicons/react/solid';
 import type { Level } from 'types/fileManager'
 import type { File } from 'types/fileManager'
-import type { SelectLevelTemp } from 'types/fileManager'
-import type { SelectFileTemp } from 'types/fileManager'
 import type { Response } from 'types/fileManager'
 import type { EnlaceHistory } from 'types/fileManager'
 import type { Enlace } from 'types/fileManager'
 import {fetcher} from 'api/RelengAPI/RelengAPI';
 
 declare module "primereact/dialog";
-import {Dialog} from 'primereact/dialog';
-import {Button} from 'primereact/button';
 import DialogAddLevel from 'components/elements/dialogs/DialogAddLevel';
 import DialogAddFolder from 'components/elements/dialogs/DialogAddFolder';
 import DialogAddFile from 'components/elements/dialogs/DialogAddFile';
+import DialogRemoveLevel from 'components/elements/dialogs/DialogRemoveLevel';
+import DialogRemoveFile from 'components/elements/dialogs/DialogRemoveFile';
+import DialogViewDocument from 'components/elements/dialogs/DialogViewDocument';
+import DialogViewVideo from 'components/elements/dialogs/DialogViewVideo';
+import DialogViewImage from 'components/elements/dialogs/DialogViewImage';
+import DialogUpdateFolder from 'components/elements/dialogs/DialogUpdateFolder';
+
+import { ContextMenu } from 'primereact/contextmenu';
+
+
+const items = [
+  {
+    label: 'File',
+    icon: 'pi pi-fw pi-file',
+    items: [
+      {
+        label: 'New',
+        icon: 'pi pi-fw pi-plus',
+        items: [
+          {
+            label: 'Bookmark',
+            icon: 'pi pi-fw pi-bookmark'
+          },
+          {
+            label: 'Video',
+            icon: 'pi pi-fw pi-video'
+          },
+
+        ]
+      },
+      {
+        label: 'Delete',
+        icon: 'pi pi-fw pi-trash'
+      },
+      {
+        separator: true
+      },
+      {
+        label: 'Export', icon: 'pi pi-fw pi-external-link' } ]
+  },
+  {
+    label: 'Edit',
+    icon: 'pi pi-fw pi-pencil',
+    items: [
+      {
+        label: 'Left',
+        icon: 'pi pi-fw pi-align-left'
+      },
+      {
+        label: 'Right',
+        icon: 'pi pi-fw pi-align-right'
+      },
+      {
+        label: 'Center',
+        icon: 'pi pi-fw pi-align-center'
+      },
+      {
+        label: 'Justify',
+        icon: 'pi pi-fw pi-align-justify'
+      },
+
+    ]
+  },
+  {
+    label: 'Users',
+    icon: 'pi pi-fw pi-user',
+    items: [
+      {
+        label: 'New',
+        icon: 'pi pi-fw pi-user-plus',
+
+      },
+      {
+        label: 'Delete',
+        icon: 'pi pi-fw pi-user-minus',
+
+      },
+      {
+        label: 'Search',
+        icon: 'pi pi-fw pi-users',
+        items: [
+          {
+            label: 'Filter',
+            icon: 'pi pi-fw pi-filter',
+            items: [
+              {
+                label: 'Print',
+                icon: 'pi pi-fw pi-print'
+              }
+            ]
+          },
+          {
+            icon: 'pi pi-fw pi-bars',
+            label: 'List'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    label: 'Events',
+    icon: 'pi pi-fw pi-calendar',
+    items: [
+      {
+        label: 'Edit',
+        icon: 'pi pi-fw pi-pencil',
+        items: [
+          {
+            label: 'Save',
+            icon: 'pi pi-fw pi-calendar-plus'
+          },
+          {
+            label: 'Delete',
+            icon: 'pi pi-fw pi-calendar-minus'
+          }
+        ]
+      },
+      {
+        label: 'Archieve',
+        icon: 'pi pi-fw pi-calendar-times',
+        items: [
+          {
+            label: 'Remove',
+            icon: 'pi pi-fw pi-calendar-minus'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    separator: true
+  },
+  {
+    label: 'Quit',
+    icon: 'pi pi-fw pi-power-off'
+  }
+];
+
+const items2 = [
+  {
+    label: 'Edit',
+    icon: 'pi pi-fw pi-pencil',
+    items: [
+      {
+        label: 'Left',
+        icon: 'pi pi-fw pi-align-left'
+      },
+      {
+        label: 'Right',
+        icon: 'pi pi-fw pi-align-right'
+      },
+      {
+        label: 'Center',
+        icon: 'pi pi-fw pi-align-center'
+      },
+      {
+        label: 'Justify',
+        icon: 'pi pi-fw pi-align-justify'
+      },
+
+    ]
+  },
+  {
+    label: 'Users',
+    icon: 'pi pi-fw pi-user',
+    items: [
+      {
+        label: 'New',
+        icon: 'pi pi-fw pi-user-plus',
+
+      },
+      {
+        label: 'Delete',
+        icon: 'pi pi-fw pi-user-minus',
+
+      },
+      {
+        label: 'Search',
+        icon: 'pi pi-fw pi-users',
+        items: [
+          {
+            label: 'Filter',
+            icon: 'pi pi-fw pi-filter',
+            items: [
+              {
+                label: 'Print',
+                icon: 'pi pi-fw pi-print'
+              }
+            ]
+          },
+          {
+            icon: 'pi pi-fw pi-bars',
+            label: 'List'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    label: 'Events',
+    icon: 'pi pi-fw pi-calendar',
+    items: [
+      {
+        label: 'Edit',
+        icon: 'pi pi-fw pi-pencil',
+        items: [
+          {
+            label: 'Save',
+            icon: 'pi pi-fw pi-calendar-plus'
+          },
+          {
+            label: 'Delete',
+            icon: 'pi pi-fw pi-calendar-minus'
+          }
+        ]
+      },
+      {
+        label: 'Archieve',
+        icon: 'pi pi-fw pi-calendar-times',
+        items: [
+          {
+            label: 'Remove',
+            icon: 'pi pi-fw pi-calendar-minus'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    separator: true
+  },
+  {
+    label: 'Quit',
+    icon: 'pi pi-fw pi-power-off'
+  }
+];
+
 
 const endpointsLevel = {
   init: 'https://relengapiv1.relengcorp.com/api/levels',
@@ -56,9 +279,8 @@ const endpointsFile = {
   post: 'https://relengapiv1.relengcorp.com/api/createFiles'
 };
 
-type DialogType = "AddLevel"|"AddFolder"|"AddFile"|"UpdateLevel"|"UpdateFile"|"OpenPDF"|"OpenVideo"|"ViewInfo"|"MoveFile"|"MoveLevel"|"";
+type DialogType = "AddLevel"|"AddFolder"|"AddFile"|"RemoveLevel"|"RemoveFolder"|"RemoveFile"|"UpdateLevel"|"UpdateFile"|"UpdateFolder"|"ViewDocument"|"ViewImage"|"ViewVideo"|"ViewInfo"|"MoveFile"|"MoveLevel"|"";
 
-type FuncionCambioEstado = ()=>void;
 interface DialogParams{
   level: Level|null;
   file?: File|null;
@@ -95,6 +317,7 @@ const DialogOpen = (dialogParams:DialogParams) => {
         cambioEstado = {dialogParams.cambioEstado}
         history = {dialogParams.history}
         updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
       />
     )
   }
@@ -107,18 +330,93 @@ const DialogOpen = (dialogParams:DialogParams) => {
         cambioEstado = {dialogParams.cambioEstado}
         history = {dialogParams.history}
         updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
       />
     )
   }
 
-  /**
-  if(dialogParams.type === "UpdateLevel"){
+  if(dialogParams.type === "RemoveLevel"){
     return(
-      <DialogUpdateLevel
+      <DialogRemoveLevel
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
       />
     )
   }
-  if(dialogParams.type === "UpdateFile"){
+  if(dialogParams.type === "RemoveFolder"){
+    return(
+      <DialogRemoveFile
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        //actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "ViewDocument"){
+    return(
+      <DialogViewDocument
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "ViewVideo"){
+    return(
+      <DialogViewVideo
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "ViewImage"){
+    return(
+      <DialogViewImage
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "UpdateFolder"){
+    return(
+      <DialogUpdateFolder
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  /**
+  if(dialogParams.type === "UpdateLevel"){
+    return(
+      <DialogUpdateLevel />) } if(dialogParams.type === "UpdateFile"){
     return(
       <DialogUpdateFile
       />
@@ -189,6 +487,9 @@ const DialogOpen = (dialogParams:DialogParams) => {
 
 
 const OptionMenu = () => {
+
+  const cm = useRef<any>(null);
+  const cm2 = useRef<any>(null);
 
   const [token, setToken] = useState<UserToken|null>(null);
   const [session, loading] = useSession();
@@ -438,41 +739,97 @@ const OptionMenu = () => {
           </div>
         </div>
         {/**Estado de la Aplicacion*/}
-        <div className="flex-grow w-full overflow-y-auto bg-white pb-7">
+        <div 
+          className="z-10 flex-grow w-full overflow-y-auto bg-white bg-blue-200 card pb-7" 
+        >
           {/**Aplicacion Vacia*/}
-          <div className="flex items-center justify-center hidden w-full h-full ">
-            <div className="flex flex-col items-center justify-center w-56 h-56 text-gray-200 space-y-4 rounded-xl">
+          <div 
+            className="flex items-center justify-center hidden w-full h-full "
+          >
+            <div 
+              className="z-20 flex flex-col items-center justify-center w-56 h-56 text-gray-200 space-y-4 rounded-xl"
+            >
               <CloudIcon className="w-28 h-28" />
               <p className="text-lg">Empty Cloud Drive</p>
             </div>
           </div>
           {/**thumbnail view*/}
           <div 
-            className="flex flex-row justify-between w-full min-w-full "
+            className="flex flex-row justify-between w-full min-w-full bg-green-200"
           >
             <div 
-              className="flex flex-row flex-wrap w-10/12 pb-8 overflow-y-auto border-t-2"
+              className="flex flex-row flex-wrap w-10/12 pb-8 overflow-y-auto bg-gray-200 border-t-2"
             >
 
 
               <Datas 
                 response={issues} 
                 functionsLevel={{
-                  SelectLevel: (SelectCurrentLevel),
-                  OpenLevel: (changeLevel),
-                  AddLevel: (()=>console.log("agregar nivel")),
-                  AddFolder: (() => console.log("agregar folder")),
-                  UpdateLevel: (()=>console.log("actualizar nivel")),
-                  DeleteLevel: (()=>console.log("eliminar nivel"))
+                  SelectLevel: {
+                    function: (SelectCurrentLevel),
+                    name: "seleccionar",
+                    args: null
+                  },
+                  OpenLevel: {
+                    function: (changeLevel),
+                    name: "seleccionar",
+                    args: null
+                  },
+                  AddLevel: {
+                    function: (SelectCurrentLevel),
+                    name: "seleccionar",
+                    args: null
+                  },
+                  AddFolder: {
+                    function: (SelectCurrentLevel),
+                    name: "seleccionar",
+                    args: null
+                  },
+                  UpdateLevel: {
+                    function: (openDialog),
+                    name: "Actualizar",
+                    args: null
+                  },
+                  DeleteLevel: {
+                    function: (openDialog),
+                    name: 'Eliminar',
+                    args: 'RemoveLevel'
+                  }
                 }}
                 functionsFile={{
                   SelectFile: (SelectCurrentFile),
-                  OpenFile: (changeFile),
-                  OpenPDF: (()=>{}),
-                  OpenVideo: (() => {}),
+                  OpenFile: {
+                    function: (changeFile) ,
+                    name: "seleccionar" ,
+                    args: null
+                  },
+                  OpenPDF: {
+                    function: (openDialog),
+                    name: "Eliminar",
+                    args: "ViewDocument"
+                  },
+                  OpenVideo: {
+                    function: (openDialog),
+                    name: "Eliminar",
+                    args: "ViewVideo"
+                  },
+                  OpenImage: {
+                    function: (openDialog),
+                    name: "Eliminar",
+                    args: "ViewImage"
+                  },
                   AddFile: (()=>{}),
                   UpdateFile: (()=>{}),
-                  DeleteFile: (()=>{}),
+                  UpdateFolder: {
+                    function: (openDialog),
+                    name: "Eliminar",
+                    args: "UpdateFolder"
+                  },
+                  DeleteFile: {
+                    function: (openDialog),
+                    name: "Eliminar",
+                    args: "RemoveFolder"
+                  },
                   DownloadFile: (()=>console.log),
                   ViewInfoFile: (()=>console.log)
                 }}

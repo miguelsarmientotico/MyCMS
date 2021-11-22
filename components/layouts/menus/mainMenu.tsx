@@ -32,7 +32,6 @@ const StateMain = () => {
 const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
   return (
     <div className="relative">
-      jflkadsjf;
       <div className="flex flex-row max-h-screen min-w-full min-h-screen bg-blue-300 opacity-80">
         {/**Primera Columna
           * Aplicacion

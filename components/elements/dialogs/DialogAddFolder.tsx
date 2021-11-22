@@ -50,7 +50,8 @@ interface AddFolder{
   estado: boolean;
   cambioEstado: any;
   history: any;
-  updateHistory: any
+  updateHistory: any;
+  actualizar: any
 }
 
 

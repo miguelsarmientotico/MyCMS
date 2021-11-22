@@ -19,7 +19,8 @@ interface AddFile{
   estado: boolean;
   cambioEstado: any;
   history: any;
-  updateHistory: any
+  updateHistory: any;
+  actualizar: any
 }
 
 const audio:string = "audio/basic,audio/aiff,audio/mpeg,application/ogg,audio/midi,audio/wave";
@@ -134,6 +135,8 @@ const DialogAddFile = (addFileParams: AddFile) => {
 
     const [value1, setValue1] = useState(0);
 
+    const refUpdate = React.useRef<HTMLDivElement>(null);
+
   return (
     <Dialog 
       header="Agregar Folder" 
@@ -142,12 +145,9 @@ const DialogAddFile = (addFileParams: AddFile) => {
       breakpoints={{'960px': '75vw'}} 
       style={{width: '50vw'}} 
     >
-      <div className="flex flex-col w-full space-y-8">
+      <div className="flex flex-col w-full space-y-8" ref={refUpdate}>
         <Toast ref={toast}></Toast>
 
-        <Tooltip target=".custom-choose-btn" content="Choose" position="bottom" />
-        <Tooltip target=".custom-upload-btn" content="Upload" position="bottom" />
-        <Tooltip target=".custom-cancel-btn" content="Clear" position="bottom" />
 
         <div className="card">
           <FileUpload 
@@ -165,16 +165,17 @@ const DialogAddFile = (addFileParams: AddFile) => {
               <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
             }
             progressBarTemplate={
-              <ProgressBar value={value1}></ProgressBar>
+                <ProgressBar mode="indeterminate" style={{ height: '6px' }}></ProgressBar>
             }
             itemTemplate={null}
             headerTemplate={null}
             uploadHandler={(e)=>uploadFile(e, addFileParams)}
-            disabled={true}
-            
              />
         </div>
       </div>
+      <button onClick={()=>{console.log(refUpdate)}}>
+        ggggg
+      </button>
     </Dialog>
   );
 }

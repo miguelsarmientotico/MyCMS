@@ -1,15 +1,3 @@
-//import type { FunctionsLevel } from 'types/fileManager'
-//import type { FunctionsFile } from 'types/fileManager'
-//import type { Level } from 'types/fileManager'
-//import type { ImageLevel } from 'types/fileManager'
-//import type { File } from 'types/fileManager'
-//import type { SelectLevelTemp } from 'types/fileManager'
-//import type { SelectFileTemp } from 'types/fileManager'
-//import type { Data } from 'types/fileManager'
-//import type { Response } from 'types/fileManager'
-//import type { EnlaceHistory } from 'types/fileManager'
-//import type { Enlace } from 'types/fileManager'
-
 /**
  * funcion view Agregar
  * funcion view Actualizar
@@ -27,24 +15,92 @@
  */
 
 export interface FunctionsLevel{
-  SelectLevel: ((level:Level)=>void);
-  OpenLevel: ((level:Level)=>void);
-  AddLevel: (()=>void);
-  AddFolder: (()=>void);
-  UpdateLevel: (()=>void);
-  DeleteLevel: (()=>void);
+  SelectLevel: {
+    function: ((level:Level)=>void),
+    name: string,
+    args: null|string
+  };
+  OpenLevel: {
+    function: ((level:Level)=>void),
+    name: string,
+    args: null|string
+  };
+  AddLevel: {
+    function: ((level:Level)=>void),
+    name: string,
+    args: null|string
+  };
+  AddFolder: {
+    function: ((level:Level)=>void),
+    name: string,
+    args: null|string
+  };
+  UpdateLevel: {
+    function: any,
+    name: string,
+    args: null|string
+  };
+  DeleteLevel: {
+    function: any,
+    name: string
+    args: null|string
+  };
 }
 
 export interface FunctionsFile{
   SelectFile: ((file:File)=>void);
-  OpenFile:((frle:File)=>void);
-  OpenPDF: ((name:string, id:number|null, type:"level"|"file")=>void);
-  OpenVideo: ((name:string, id:number|null, type:"level"|"file")=>void);
+  OpenFile: {
+    function: ((file:File)=>void),
+    name: string,
+    args: null|string
+  }
+  OpenPDF:{
+    function: any,
+    name: string,
+    args: null|string
+  }
+  OpenVideo:{
+    function: any,
+    name: string,
+    args: null|string
+  }
+  OpenImage:{
+    function: any,
+    name: string,
+    args: null|string
+  }
   AddFile: (()=>void);
   UpdateFile: (()=>void);
-  DeleteFile: (()=>void);
+  UpdateFolder: {
+    function: any,
+    name: string,
+    args: null|string
+  }
+  DeleteFile: {
+    function: any,
+    name: string,
+    args: null|string
+  }
+;
   DownloadFile: (()=>void);
   ViewInfoFile: (()=>void);
+}
+
+export interface FunctionsImage{
+  SelectImage: ((image:ImageLevel)=>void);
+  OpenImage:{
+    function: any,
+    name: string,
+    args: null|string
+  }
+  UpdateImage: (()=>void);
+  DeleteImage: {
+    function: any,
+    name: string,
+    args: null|string
+  };
+  DownloadImage: (()=>void);
+  ViewInfoImage: (()=>void);
 }
 
 export interface Level{
@@ -59,14 +115,6 @@ export interface Level{
   levels: Level[];
   files: File[];
   functionsLevel: FunctionsLevel|null
-}
-
-export interface ImageLevel{
-  format: string;
-  url: string;
-  name: string;
-  level_id: string;
-  status: string;
 }
 
 export interface File{
@@ -99,13 +147,33 @@ export interface SelectFileTemp{
   slug: string
 }
 
+export interface ImageLevel{
+  id: string;
+  format: string;
+  url: string;
+  name: string;
+  level_id: string;
+  status: boolean;
+  functionsImage: FunctionsImage
+}
+
 export interface Data{
   response: Response|null;
   functionsLevel: FunctionsLevel;
   functionsFile: FunctionsFile;
   params?: {
-    history: any,
-    changeHistory: any
+    history?: any,
+    changeHistory?: any,
+  }
+}
+
+export interface DataImage{
+  response: ResponseLevelImage|null;
+  functionsLevel: FunctionsLevel;
+  functionsImage: FunctionsImage;
+  params?: {
+    history?: any,
+    changeHistory?: any,
   }
 }
 
@@ -113,6 +181,13 @@ export interface Response{
   status: string;
   message: string;
   files: File[];
+  levels: Level[];
+}
+
+export interface ResponseLevelImage{
+  status: string;
+  message: string;
+  images: ImageLevel[];
   levels: Level[];
 }
 
