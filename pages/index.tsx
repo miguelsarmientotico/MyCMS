@@ -28,7 +28,9 @@ const Home:React.FunctionComponent = () => {
           <span>
             <Image src="/vercel.svg" alt="Vercel Logo" width={72} height={16} />
           </span>
+
         </a>
+        <a>Manual Tintaya</a>
       </footer>
     </div>
   )
