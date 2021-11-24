@@ -46,11 +46,11 @@ export const TopBanner = () => {
     Router.route == "/document" || Router.route == "/video" ? (
       <div className="flex flex-col min-w-full ">
         <AdminTopBanner/>
-        <div className="relative flex items-center justify-between h-20 h-auto px-4 py-2 bg-white shadow-2xl bg-opacity-70 ">
+        <div className="relative flex items-center justify-between h-20 px-4 py-2 bg-white shadow-2xl bg-opacity-70 ">
           <div className="relative h-12 w-60">
             <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
           </div>
-          <div className="flex items-center justify-between hidden w-full h-full mx-3 my-2 ml-8 lg:flex ">
+          <div className="flex items-center justify-between w-full h-full mx-3 my-2 ml-8 lg:flex ">
             <div className="flex items-center justify-end h-full mr-20 font-semibold tracking-tighter text-black">
               {
                 levels && levels.map((elem: any) => {
@@ -81,7 +81,7 @@ export const TopBanner = () => {
                     <MenuIcon className='w-8 h-8'/>
                   </Menu.Button>
                 </div>
-                <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg z-90 origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
+                <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
                   <div className="px-1 py-1">
                     {
                       levels && levels.map((elem: any, index:number) => {
@@ -123,11 +123,11 @@ export const TopBanner = () => {
     ) : (
       <div className="h-full grid-rows-2">
         <AdminTopBanner/>
-        <div className="relative flex items-center justify-between h-20 h-auto px-4 py-2 bg-white shadow-2xl bg-opacity-70 ">
+        <div className="relative flex items-center justify-between h-20 px-4 py-2 bg-white shadow-2xl bg-opacity-70 ">
           <div className="relative h-12 w-60">
             <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
           </div>
-          <div className="flex items-center justify-between hidden w-full h-full mx-3 my-2 ml-8 lg:flex ">
+          <div className="flex items-center justify-between w-full h-full mx-3 my-2 ml-8 lg:flex ">
             <div className="flex items-center justify-end h-full mr-20 font-semibold tracking-tighter text-black">
               {
                 levels && levels.map((elem: any) => {
@@ -158,7 +158,7 @@ export const TopBanner = () => {
                     <MenuIcon className='w-8 h-8'/>
                   </Menu.Button>
                 </div>
-                <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg z-90 origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
+                <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
                   <div className="px-1 py-1">
                     {
                       levels && levels.map((elem: any, index:number) => {
