@@ -19,8 +19,8 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
    * Consumo de la API con el ID recabado desde la query enviada.
    * @param token Token requerido para el consumo de las API's del backend
    */
-  const fetchData = (token:any) => {
-    axios.get(process.env.apiURL + '/fileEspecific/' + unitFileDataID,{
+  const fetchData = (token: any) => {
+    axios.get(process.env.apiURL + '/fileEspecific/' + unitFileDataID, {
       headers: {
         'Authorization': "Bearer " + token
       }
@@ -63,7 +63,11 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
                     }}>
                     <div className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 lg:w-44 lg:h-60">
                       <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                        <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />
+                        {
+                          unitFile.cover_url ?
+                            (<Image src={unitFile.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :
+                            (<Image src="/img/document.png" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />)
+                        }
                       </div>
                       <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                         <div className="flex items-center justify-center h-1/5 ">
@@ -80,7 +84,7 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
                     </div>
                   </button>
                 )
-              }else if (unitFile.documentType == 3) {
+              } else if (unitFile.documentType == 3) {
                 return (
                   <button className="transform hover:scale-110 duration-500">
                     <Link href={{
