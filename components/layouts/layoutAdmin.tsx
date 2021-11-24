@@ -411,14 +411,14 @@ const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
             {/**Herramientas de la opcion*/}
             <div className="flex flex-row items-center justify-between flex-none w-full h-12 bg-gray-200">
               <span className="text-xs pl-7">
-                Cloud Drive
+                Cloud Drivejlkj
               </span>
               <div className="flex">
                 <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
                   <button className="flex items-center justify-center h-8 bg-red-300 bg-opacity-30 space-x-1">
                     <PlusCircleIcon className="w-6 h-6 text-green-600" />
                     <p className="text-sm">
-                      New Folder
+                      New Folder llll
                     </p>
                   </button>
                   <button className="flex items-center justify-center h-8 bg-red-300 bg-opacity-30 space-x-1">

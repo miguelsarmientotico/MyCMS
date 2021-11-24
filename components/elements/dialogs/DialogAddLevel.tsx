@@ -1,0 +1,126 @@
+import React from 'react';
+import {Level} from 'types/fileManager'
+import {Dialog} from 'primereact/dialog';
+import {GetToken} from 'api/RelengAPI/RelengAPI';
+import {EnlaceHistory} from 'types/fileManager';
+
+type   viewModal = (()=>void);
+
+interface Props{
+  parentId: string;
+  endpoint: string;
+  token: any;
+  onclose:() => void;
+}
+
+//postLevel(newLevel, addLevelParams.levelParams.parent_id.toString());
+async function postLevel(name:string, addLevelParams:AddLevel){ 
+  let endpoint = "https://relengapiv1.relengcorp.com/api/createLevel"
+  console.log("historial",addLevelParams.history);
+  console.log("numero de orden",addLevelParams.history.length);
+
+  console.log("parametros",addLevelParams.history[0]);
+  console.log("parametros",addLevelParams.history[addLevelParams.history.length-1]);
+  let parentId:string|null = addLevelParams.history[addLevelParams.history.length-1].id;
+  parentId===""?parentId=null:null;
+  console.log(document.cookie);
+  console.log("name",name)
+  console.log("parentid",parentId)
+  const token = await GetToken();
+  console.log("token", token)
+  const settings = {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      name:name, 
+      parent_id: parentId
+    })
+  };
+  console.log("settings", settings);
+  try{
+    const levelsData = await fetch(endpoint, settings);
+    console.log("levelsData", levelsData);
+    const respuesta= await levelsData.json();
+    return {
+      props:{
+        data: respuesta.data,
+      },
+    };
+  }
+  catch(error){
+    console.log("error");
+  }
+}
+
+interface AddLevel{
+  levelParams: any;
+  funcionVer: any;
+  estado: boolean
+  cambioEstado: any;
+  history: any;
+  updateHistory: any;
+  actualizar: any
+}
+
+//postLevel(newLevel, addLevelParams.levelParams.parent_id.toString());
+const renderFooter = (newLevel:any, addLevelParams: any) => {
+  return (
+      <div className="flex flex-row justify-end space-x-4">
+        <button 
+          onClick={async() => {
+            await postLevel(newLevel, addLevelParams);
+            console.log("actualizar");
+            await addLevelParams.actualizar()
+          }} 
+          className="px-3 py-1 text-white bg-indigo-500 rounded-2xl"
+        >
+          Agregar Nivel
+        </button>
+        <button onClick={()=>{
+          //props.onclose
+          }} className="px-4 py-1 text-white bg-red-500 rounded-2xl">
+          Cerrar
+        </button>
+      </div>
+  );
+}
+
+const DialogAddLevel = (addLevelParams: AddLevel) => {
+
+  const [newLevel, setNewLevel] = React.useState<string>("");
+  const inputHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const inputLevel = event.target.value;
+    setNewLevel(inputLevel);
+  }
+  return (
+ <Dialog 
+   header="Agregar Nivel" 
+   visible={addLevelParams.estado} 
+   onHide={() => addLevelParams.cambioEstado(false)} 
+   breakpoints={{'960px': '75vw'}} 
+   style={{width: '50vw'}} 
+   footer={renderFooter(newLevel, addLevelParams)}
+ >
+    <div className="flex flex-col w-full space-y-8">
+      <div className="flex flex-row space-x-4">
+        <p>
+          Nombre de Nivel:
+        </p>
+        <input 
+          type="text" 
+          placeholder="" 
+          onChange={(event)=>inputHandler(event)}
+          className="px-2 border-2 rounded-lg" 
+        />
+      </div>
+    </div>
+
+    </Dialog>
+  );
+}
+
+export default DialogAddLevel;
