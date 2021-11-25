@@ -70,7 +70,7 @@ const Main: React.FunctionComponent = () => {
   const [filesData, setFilesData] = useState<GeneralFile[]>([{
     id: 1,
     name: "",
-    icon_url: "http://relengapiv1.relengcorp.com/api/storage?path=icons/icon_12221.png",
+    icon_url: "http://relengapiv1-test.relengcorp.com/api/storage?path=icons/icon_12221.png",
     description: "",
     tag: "",
     cover_url: "",
@@ -175,7 +175,7 @@ const Main: React.FunctionComponent = () => {
           <AdminTopBanner />
           <div className="flex items-center justify-between h-20 bg-white shadow-2xl ">
             <div className="relative h-12 mx-3 my-2 ml-8 w-44">
-              <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
+              <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
             </div>
             <div className="flex items-center justify-end hidden h-full py-2 mr-10 font-semibold tracking-tighter text-blue-900 lg:flex">
               {
@@ -188,7 +188,7 @@ const Main: React.FunctionComponent = () => {
                         query: { id: level.id }
                       }}
                     >
-                      <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
+                      <div className="flex items-center justify-start h-full px-6 hover:bg-ant-blue-400 hover:bg-opacity-10">
                         <p className="text-sm font-normal">{level.name}</p>
                         <ChevronDownIcon className="w-5 h-5" />
                       </div>
@@ -252,7 +252,7 @@ const Main: React.FunctionComponent = () => {
                                 }}>
                                 <button
                                   key={file.id}
-                                  className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
+                                  className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-ant-blue-300 hover:bg-ant-orange-200 transform hover:scale-105 w-44 h-60 duration-500 hover:z-100">
                                   <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                     <Image src={file.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />
                                   </div>

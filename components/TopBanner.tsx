@@ -48,7 +48,7 @@ export const TopBanner = () => {
         <AdminTopBanner/>
         <div className="relative flex items-center justify-between h-20 px-4 py-2 bg-white shadow-2xl bg-opacity-70 ">
           <div className="relative h-12 w-60">
-            <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
+            <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
           </div>
           <div className="flex items-center justify-between w-full h-full mx-3 my-2 ml-8 lg:flex ">
             <div className="flex items-center justify-end h-full mr-20 font-semibold tracking-tighter text-black">
@@ -125,7 +125,7 @@ export const TopBanner = () => {
         <AdminTopBanner/>
         <div className="relative flex items-center justify-between h-20 px-4 py-2 bg-white shadow-2xl bg-opacity-70 ">
           <div className="relative h-12 w-60">
-            <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
+            <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
           </div>
           <div className="flex items-center justify-between w-full h-full mx-3 my-2 ml-8 lg:flex ">
             <div className="flex items-center justify-end h-full mr-20 font-semibold tracking-tighter text-black">

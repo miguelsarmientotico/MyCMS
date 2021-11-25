@@ -86,11 +86,11 @@ const Login: React.FunctionComponent = () => {
         <div className="flex flex-row w-full h-screen bg-center bg-cover bg-fondo-login">
           <div className="flex-1 hidden md:block">
           </div>
-          <div className="relative flex flex-col items-center justify-center flex-1 h-full bg-ant-blue-300 bg-opacity-80">
+          <div className="relative flex flex-col items-center justify-center flex-1 h-full bg-ant-blue-50 bg-opacity-80">
             <div className="absolute top-4 right-4 h-14 w-52">
               <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
             </div>
-            <div className="flex items-center w-5/6 px-4 py-4 shadow-2xl lg:px-16 lg:py-20 bg-bluelogin rounded-xl sm:w-3/6 bg-opacity-60">
+            <div className="flex items-center w-5/6 px-4 py-4 shadow-2xl lg:px-16 lg:py-20 bg-ant-blue-500 rounded-xl sm:w-3/6 bg-opacity-60">
               <form className="flex flex-col min-w-full space-y-4"
                 onSubmit={(e) => handleLogin(e)}>
                 <div className="my-10">
@@ -143,8 +143,6 @@ const Login: React.FunctionComponent = () => {
                     <span className="text-xs text-red-600">{errMsj}</span>
                   </div>)
                 }
-                
-                  /*
                 <div>
                   <input className="w-5 h-5 align-middle bg-gray-100 border-transparent rounded-sm opacity-50 appearance-none" type="checkbox" />
                   <span className="ml-2 text-sm text-white">

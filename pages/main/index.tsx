@@ -13,7 +13,7 @@ import AdminTopBanner from 'components/AdminTopBanner';
 import { Menu } from '@headlessui/react';
 import { LevelEstructure, FilesStructure, ImagesEstructure } from 'types/UsefullTypes'
 
-const data = require('./../../public/temp-data.json').generales;
+/*const data = require('./../../public/temp-data.json').generales;*/
 
 const dataIMG = [
   {
@@ -143,8 +143,8 @@ const Main: React.FunctionComponent = () => {
   return (
     <div>
       <Head>
-        <title>Main</title>
-        <meta name="description" content="Login de la aplicacion" />
+        <title>Página Principal</title>
+        <meta name="description" content="Página principal de aplicacion Antapaccay"/>
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <main>
@@ -172,9 +172,9 @@ const Main: React.FunctionComponent = () => {
           <AdminTopBanner />
           <div className="flex items-center justify-between h-20 bg-white shadow-2xl ">
             <div className="relative h-10 mx-1 ml-3 w-36 lg:ml-8 lg:mx-3 lg:my-2 lg:h-12 lg:w-44">
-              <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
+              <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
             </div>
-            <div className="flex items-center justify-end h-full py-2 mr-10 font-semibold tracking-tighter text-blue-900 lg:flex">
+            <button className="flex items-center justify-end h-full py-2 mr-10 font-semibold tracking-tighter text-blue-900 lg:flex">
               {
                 levelChild.map((level: LevelEstructure, index: number) => {
                   return (
@@ -185,7 +185,7 @@ const Main: React.FunctionComponent = () => {
                         query: { id: level.id }
                       }}
                     >
-                      <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
+                      <div className="flex items-center justify-start h-full px-6 hover:bg-ant-blue-400 hover:bg-opacity-10">
                         <p className="text-sm font-normal">{level.name}</p>
                         <ChevronDownIcon className="w-5 h-5" />
                       </div>
@@ -193,7 +193,7 @@ const Main: React.FunctionComponent = () => {
                   )
                 })
               }
-            </div>
+            </button>
             <div className='relative pr-1 lg:pr-8 lg:hidden'>
               <Menu as="div" className="relative inline-block text-left">
                 <div className="mr-2">
@@ -234,8 +234,8 @@ const Main: React.FunctionComponent = () => {
               <section className="container flex flex-1 h-full px-8 py-8 ml-auto bg-white bg-opacity-80">
                 <div className="flex flex-col flex-grow h-full">
                   <div className="w-full h-auto">
-                    <p className="px-3 py-2 text-base font-semibold text-yellow-600">Menu Interactivo</p>
-                    <p className="px-3 py-1 font-sans text-2xl font-bold text-green-600 lg:text-4xl">Menu Principal</p>
+                    <p className="px-3 py-2 text-base font-semibold text-ant-orange-400">Menu Interactivo</p>
+                    <p className="px-3 py-1 font-sans text-2xl font-bold text-ant-blue-400 lg:text-4xl">Menu Principal</p>
                   </div>
                   <div className="flex-1 w-full h-full lg:h-0 ">
                     <div className="flex flex-wrap justify-center h-full px-4 pt-2 overflow-y-auto border border-gray-200 rounded-lg shadow-xl lg:pt-12">
@@ -249,7 +249,7 @@ const Main: React.FunctionComponent = () => {
                               }}>
                                 <button
                                   key={file.id}
-                                  className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 lg:w-44 lg:h-60 duration-500 hover:z-100">
+                                  className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl z-90 bg-ant-blue-300 hover:bg-ant-orange-200 transform hover:scale-105 lg:w-44 lg:h-60 duration-500 hover:z-100">
                                   <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                     <Image src={file.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />
                                   </div>
@@ -284,10 +284,10 @@ const Main: React.FunctionComponent = () => {
                 <div>
                   <div className="flex flex-col h-auto max-w-full py-2 pl-5 text-white bg-gray-500 md:py-5 pr-14 space-y-2 md:space-y-6 bg-opacity-50">
                     <p className="flex justify-end text-2xl font-bold lg:text-5xl ">
-                      PROYECTO INCO
+                      PROYECTO ANTAPACCAY
                     </p>
                     <p className="flex justify-end text-xl font-normal lg:text-4xl ">
-                      Infraestuctura Complementaria
+                      Infraestructura Complementaria
                     </p>
                   </div>
                 </div>
