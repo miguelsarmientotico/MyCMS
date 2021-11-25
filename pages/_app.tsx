@@ -4,6 +4,9 @@ import '../styles/index.css'
 import '../styles/customRadio.css'
 import '../styles/text.css'
 import 'react-multi-carousel/lib/styles.css'
+import 'primereact/resources/themes/tailwind-light/theme.css';
+import 'primereact/resources/primereact.min.css';
+import 'primeicons/primeicons.css';
 import PageWithLayoutType  from '../types/pageWithLayout';
 import {Provider} from "next-auth/client"
 

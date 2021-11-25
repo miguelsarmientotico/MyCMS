@@ -1,24 +1,11 @@
-import React, {useState, Fragment} from 'react';
+import React, {useState, useRef} from 'react';
 import useSWR from 'swr';
 import SearchAdmin from '../../elements/searchs/searchAdmin';
-import ButtonOptionIcon from '../../elements/buttons/ButtonOptionIcon';
-import DialogLocal from '../../elements/dialogs/Dialog';
-import VideoPlay from '../../elements/videos/VideoPlay';
-import AllPages from '../../elements/documents/pdf/all-pages';
-import AddLevel from '../../elements/forms/addLevel';
-import AddFolder from '../../elements/forms/addFolder';
-import AddFile from '../../elements/forms/addFile'; 
-import AddVideo from '../../elements/forms/addVideo'; 
-import UpdateName from '../../elements/forms/updateName'; 
-import DeleteLevel from '../../elements/forms/deleteLevel'; 
 import HeaderAdmin from '../../elements/headers/headerAdmin';
-import {DotsHorizontalIcon} from '@heroicons/react/solid'
-import Image from 'next/image';
+import { Datas } from '../../elements/views/ViewLevelsAndFiles';
 import { useSession } from "next-auth/client"
-import {SaveToken} from '../../../services/auth-header';
 import type {UserToken} from '../../../services/auth-header';
 import {
-  SearchIcon,
   PlusCircleIcon,
   ArrowCircleUpIcon,
 } from '@heroicons/react/outline';
@@ -26,12 +13,258 @@ import {
   ChevronDownIcon,
   ChevronRightIcon,
   CloudIcon,
-  DotsVerticalIcon,
   ViewGridIcon,
   ViewListIcon,
-  BellIcon,
   HeartIcon,
 } from '@heroicons/react/solid';
+import type { Level } from 'types/fileManager'
+import type { File } from 'types/fileManager'
+import type { Response } from 'types/fileManager'
+import type { EnlaceHistory } from 'types/fileManager'
+import type { Enlace } from 'types/fileManager'
+import {fetcher} from 'api/RelengAPI/RelengAPI';
+
+declare module "primereact/dialog";
+import DialogAddLevel from 'components/elements/dialogs/DialogAddLevel';
+import DialogAddFolder from 'components/elements/dialogs/DialogAddFolder';
+import DialogAddFile from 'components/elements/dialogs/DialogAddFile';
+import DialogRemoveLevel from 'components/elements/dialogs/DialogRemoveLevel';
+import DialogRemoveFile from 'components/elements/dialogs/DialogRemoveFile';
+import DialogViewDocument from 'components/elements/dialogs/DialogViewDocument';
+import DialogViewVideo from 'components/elements/dialogs/DialogViewVideo';
+import DialogViewImage from 'components/elements/dialogs/DialogViewImage';
+import DialogUpdateFolder from 'components/elements/dialogs/DialogUpdateFolder';
+
+import { ContextMenu } from 'primereact/contextmenu';
+
+
+const items = [
+  {
+    label: 'File',
+    icon: 'pi pi-fw pi-file',
+    items: [
+      {
+        label: 'New',
+        icon: 'pi pi-fw pi-plus',
+        items: [
+          {
+            label: 'Bookmark',
+            icon: 'pi pi-fw pi-bookmark'
+          },
+          {
+            label: 'Video',
+            icon: 'pi pi-fw pi-video'
+          },
+
+        ]
+      },
+      {
+        label: 'Delete',
+        icon: 'pi pi-fw pi-trash'
+      },
+      {
+        separator: true
+      },
+      {
+        label: 'Export', icon: 'pi pi-fw pi-external-link' } ]
+  },
+  {
+    label: 'Edit',
+    icon: 'pi pi-fw pi-pencil',
+    items: [
+      {
+        label: 'Left',
+        icon: 'pi pi-fw pi-align-left'
+      },
+      {
+        label: 'Right',
+        icon: 'pi pi-fw pi-align-right'
+      },
+      {
+        label: 'Center',
+        icon: 'pi pi-fw pi-align-center'
+      },
+      {
+        label: 'Justify',
+        icon: 'pi pi-fw pi-align-justify'
+      },
+
+    ]
+  },
+  {
+    label: 'Users',
+    icon: 'pi pi-fw pi-user',
+    items: [
+      {
+        label: 'New',
+        icon: 'pi pi-fw pi-user-plus',
+
+      },
+      {
+        label: 'Delete',
+        icon: 'pi pi-fw pi-user-minus',
+
+      },
+      {
+        label: 'Search',
+        icon: 'pi pi-fw pi-users',
+        items: [
+          {
+            label: 'Filter',
+            icon: 'pi pi-fw pi-filter',
+            items: [
+              {
+                label: 'Print',
+                icon: 'pi pi-fw pi-print'
+              }
+            ]
+          },
+          {
+            icon: 'pi pi-fw pi-bars',
+            label: 'List'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    label: 'Events',
+    icon: 'pi pi-fw pi-calendar',
+    items: [
+      {
+        label: 'Edit',
+        icon: 'pi pi-fw pi-pencil',
+        items: [
+          {
+            label: 'Save',
+            icon: 'pi pi-fw pi-calendar-plus'
+          },
+          {
+            label: 'Delete',
+            icon: 'pi pi-fw pi-calendar-minus'
+          }
+        ]
+      },
+      {
+        label: 'Archieve',
+        icon: 'pi pi-fw pi-calendar-times',
+        items: [
+          {
+            label: 'Remove',
+            icon: 'pi pi-fw pi-calendar-minus'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    separator: true
+  },
+  {
+    label: 'Quit',
+    icon: 'pi pi-fw pi-power-off'
+  }
+];
+
+const items2 = [
+  {
+    label: 'Edit',
+    icon: 'pi pi-fw pi-pencil',
+    items: [
+      {
+        label: 'Left',
+        icon: 'pi pi-fw pi-align-left'
+      },
+      {
+        label: 'Right',
+        icon: 'pi pi-fw pi-align-right'
+      },
+      {
+        label: 'Center',
+        icon: 'pi pi-fw pi-align-center'
+      },
+      {
+        label: 'Justify',
+        icon: 'pi pi-fw pi-align-justify'
+      },
+
+    ]
+  },
+  {
+    label: 'Users',
+    icon: 'pi pi-fw pi-user',
+    items: [
+      {
+        label: 'New',
+        icon: 'pi pi-fw pi-user-plus',
+
+      },
+      {
+        label: 'Delete',
+        icon: 'pi pi-fw pi-user-minus',
+
+      },
+      {
+        label: 'Search',
+        icon: 'pi pi-fw pi-users',
+        items: [
+          {
+            label: 'Filter',
+            icon: 'pi pi-fw pi-filter',
+            items: [
+              {
+                label: 'Print',
+                icon: 'pi pi-fw pi-print'
+              }
+            ]
+          },
+          {
+            icon: 'pi pi-fw pi-bars',
+            label: 'List'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    label: 'Events',
+    icon: 'pi pi-fw pi-calendar',
+    items: [
+      {
+        label: 'Edit',
+        icon: 'pi pi-fw pi-pencil',
+        items: [
+          {
+            label: 'Save',
+            icon: 'pi pi-fw pi-calendar-plus'
+          },
+          {
+            label: 'Delete',
+            icon: 'pi pi-fw pi-calendar-minus'
+          }
+        ]
+      },
+      {
+        label: 'Archieve',
+        icon: 'pi pi-fw pi-calendar-times',
+        items: [
+          {
+            label: 'Remove',
+            icon: 'pi pi-fw pi-calendar-minus'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    separator: true
+  },
+  {
+    label: 'Quit',
+    icon: 'pi pi-fw pi-power-off'
+  }
+];
+
 
 const endpointsLevel = {
   init: 'https://relengapiv1-test.relengcorp.com/api/levels',
@@ -45,375 +278,220 @@ const endpointsFile = {
   post: 'https://relengapiv1-test.relengcorp.com/api/createLevel'
 };
 
-interface Level{
-  id: number|null;
-  name: string;
-  imgUrl: string|null;
-  description: string|null;
-  slug: string|null;
-  parent_id : number | null;
-  files: File[];
-  status: boolean;
-  images: ImageLevel[]|null;
-  levels: Level[];
-  functionsLevelMouse: {
-    ClickRight: (()=>void);
-    DoubleClickRight?:(()=>void); 
-    ClickLeft?:(()=>void)
-  }
-  functionsLevelOptions: {
-    OpenLevel: ((name:string, id:string, type:"level"|"file")=>void);
-    UpdateLevel: ((name:string, id:string, type:"level"|"file")=>void);
-    DeleteLevel: (()=>void);
-  }
+type DialogType = "AddLevel"|"AddFolder"|"AddFile"|"RemoveLevel"|"RemoveFolder"|"RemoveFile"|"UpdateLevel"|"UpdateFile"|"UpdateFolder"|"ViewDocument"|"ViewImage"|"ViewVideo"|"ViewInfo"|"MoveFile"|"MoveLevel"|"";
+
+interface DialogParams{
+  level: Level|null;
+  file?: File|null;
+  type: DialogType;
+  estado: boolean;
+  cambioEstado: any;
+  history:any;
+  cambioHistory:any;
+  actualizar: any
 }
 
-interface ImageLevel{
-  format: string;
-  url: string;
-  name: string;
-  level_id: string;
-  status: string;
-}
+const DialogOpen = (dialogParams:DialogParams) => {
 
-interface File{
-  id: number;
-  name: string;
-  description: null;
-  tag: null;
-  icon_url: string;
-  cover_url: null;
-  documentType: number;
-  file_url: null;
-  parent_id: null;
-  level_id: number;
-  status: boolean;
-  files: [];
-  functionsFileMouse: {
-    ClickRight:(()=>void); 
-    DoubleClickRight?:(()=>void); 
-    ClickLeft?:(()=>void)
+  //const [activeDialog, setActiveDialog] = useState<boolean>(false);
+  if(dialogParams.type === "AddLevel" && dialogParams.estado){
+    return(
+      <DialogAddLevel
+        levelParams = {dialogParams.level}
+        funcionVer = {(dialogParams.cambioEstado)}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
   }
-  functionsFileOptions: {
-    OpenFile:any,
-    OpenPDF: any,
-    OpenVideo: any,
-    UpdateFile: any,
-    DeleteFile: any,
-    DownloadFile: any,
-    ViewInfoFile: any
+  if(dialogParams.type === "AddFolder" && dialogParams.estado){
+    return(
+      <DialogAddFolder
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams.file}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
   }
-};
-
-interface SelectLevelTemp{
-  id: string;
-  name: string;
-  parent_id: string;
-  slug: string
-}
-
-interface SelectFileTemp{
-  id: string;
-  name: string;
-  parent_id: string;
-  slug: string
-}
-
-interface Data{
-  response: Response|null;
-  functionsLevel:{
-    SelectLevel: any;
-    OpenLevel: ((name:string, id:string, type:"level"|"file")=>void);
-    AddLevel: ((name:string, id:string, type:"level"|"file")=>void);
-    AddFolder: ((name:string, id:string, type:"level"|"file")=>void);
-    UpdateLevel: (()=>void);
-    DeleteLevel: (()=>void);
+  if(dialogParams.type === "AddFile"){
+    return(
+      <DialogAddFile
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
   }
 
+  if(dialogParams.type === "RemoveLevel"){
+    return(
+      <DialogRemoveLevel
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "RemoveFolder"){
+    return(
+      <DialogRemoveFile
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        //actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "ViewDocument"){
+    return(
+      <DialogViewDocument
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "ViewVideo"){
+    return(
+      <DialogViewVideo
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "ViewImage"){
+    return(
+      <DialogViewImage
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "UpdateFolder"){
+    return(
+      <DialogUpdateFolder
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
   /**
-   * funcion view Agregar
-   * funcion view Actualizar
-   * funcion de  abrir
-   * funcion de descargar
-   * funcion view info
-   * funcion favorito
-   * funcion send to chat
-   * function view get link
-   * function view compartir
-   * function view Renombrar
-   * function view Mover
-   * function view Copy
-   * function view remove
-   */
-  functionsFile:{
-    SelectFile: ((name:string, id:string, type:"level"|"file")=>void);
-    OpenFile:((file:File, id:string, type:"level"|"file")=>void);
-    OpenPDF: ((filedata:File)=>void);
-    OpenVideo: ((filedata:File)=>void);
-    AddFile: (()=>void);
-    UpdateFile: (()=>void);
-    DeleteFile: (()=>void);
-    DownloadFile: (()=>void);
-    ViewInfoFile: (()=>void);
+  if(dialogParams.type === "UpdateLevel"){
+    return(
+      <DialogUpdateLevel />) } if(dialogParams.type === "UpdateFile"){
+    return(
+      <DialogUpdateFile
+      />
+    )
   }
-}
-
-interface Response{
-  status: string;
-  message: string;
-  files: File[];
-  levels: Level[];
-}
-
-interface EnlaceHistory{
-  name: string;
-  id: string;
-  type: "level"|"file"
-};
-interface Enlace{
-  endpoint: string;
-  id: string;
-  type: "level"|"file";
-};
-
-let timer:NodeJS.Timeout;
-export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void):void ;
-export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void, DoubleClickRight?:()=>void):void ;
-export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void, DoubleClickRight?:()=>void, ClickLeft?:()=>void):void ;
-export function EventClick(event: React.MouseEvent<HTMLButtonElement>, ClickRight:()=>void, DoubleClickRight?:()=>void, ClickLeft?:()=>void):void {
-  event.preventDefault();
-  if(ClickLeft!==undefined){
-    if(event.button===2){ 
-      ClickLeft();
-    }
+  if(dialogParams.type === "OpenPDF"){
+    return(
+      <DialogOpenPDF
+      />
+    )
   }
-  if(DoubleClickRight!==undefined){
-    clearTimeout(timer);
-    if(event.detail===1){
-      timer = setTimeout(ClickRight, 100);
-    }
-    else if(event.detail===2){
-      console.log("doble click")
-      DoubleClickRight();
-    }
+  if(dialogParams.type === "OpenVideo"){
+    return(
+      <DialogOpenVideo
+      />
+    )
   }
-  else{
-    if(event.button===0){
-      ClickRight();
-    }
+  if(dialogParams.type === "ViewInfo"){
+    return(
+      <DialogViewInfo
+      />
+    )
   }
-}
+  if(dialogParams.type === "MoveFile"){
+    return(
+      <DialogMoveFile
+      />
+    )
+  }
+  if(dialogParams.type === "MoveLevel"){
+    return(
+      <DialogMoveLevel
+      />
+    )
+  }
+  if(dialogParams.type === "CopiarLevel"){
+    return(
+      <DialogOpenVideo
+      />
+    )
+  }
+  if(dialogParams.type === "CopiarFile"){
+    return(
+      <DialogAddLevel
+      />
+    )
+  }
+  if(dialogParams.type === "RomoveLevel"){
+    return(
+      <DialogRemoveLevel
+      />
+    )
+  }
+  if(dialogParams.type === "RemoveFile"){
+    return(
+      <RemoveFile
+      />
+    )
+  }
+  
+    */
 
-
-const ButtonLevel:React.FC<Level> = ({name, functionsLevelOptions, functionsLevelMouse }: Level) => {
-  const buttonRef = React.useRef<HTMLButtonElement>(null);
   return (
-    <button 
-      onClick={(event) => EventClick(event, functionsLevelMouse.ClickRight, functionsLevelMouse.DoubleClickRight, functionsLevelMouse.ClickLeft)}
-      onContextMenu={(event) => EventClick(event,functionsLevelMouse.ClickRight, functionsLevelMouse.DoubleClickRight, functionsLevelMouse.ClickLeft )} 
-      className="relative flex flex-col items-center justify-center w-48 h-48 mt-6 ml-6 bg-gray-100 group rounded-xl ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none"
-      ref={buttonRef}
-    >
-      <div className="w-full py-5 h-4/5">
-        <div className="relative w-full h-full ">
-          <Image src="/folder/fDarkGray.svg" alt="Folder logo" layout="fill" objectFit="contain" />
-        </div>
-      </div>
-      <div className="relative flex items-center justify-center w-11/12 rounded-xl h-1/5">
-        <p className="text-xs font-medium text-center text-gray-600 truncate">
-          {name}
-        </p>
-        <ButtonOptionIcon 
-          RefButton={buttonRef} 
-          functionsLevelOptions={functionsLevelOptions}
-        />
-      </div>
-    </button>
+    <>
+    </>
   );
-};
-
-const ButtonFile:React.FC<File> = ({name, documentType,functionsFileMouse , functionsFileOptions}: File) => {
-
-  let srcImage = ""; 
-  switch(documentType){
-    //0: carpeta iconos
-    case 0:
-      srcImage="/folder/fYellow.svg" ;
-    break;
-    //1: carpeta contenedora
-    case 1:
-      srcImage="/folder/fDarkBlue.svg" ;
-    break;
-    //2: documento
-    case 2:
-      srcImage="/file/pdf.svg" ;
-    break;
-    //3: video
-    case 3:
-      srcImage="/file/multimedia.svg" ;
-    break;
-    //4: modelo 3d
-    case 4:
-      srcImage="/file/modelado-3d.svg" ;
-    break;
-    //5: imagen
-    case 5:
-      srcImage="/file/imagen.svg" ;
-    break;
-    //default: carpeta contenedora
-    default:
-      srcImage="/folder/fYellow.svg" ;
-    break;
-  }
-  const buttonRef = React.useRef<HTMLButtonElement>(null);
-  return (
-    <button 
-      onClick={(event) => EventClick(event, functionsFileMouse.ClickRight, functionsFileOptions.OpenFile, functionsFileMouse.ClickLeft)}
-      onContextMenu={(event) => EventClick(event, ()=>functionsFileMouse.ClickRight, ()=>functionsFileMouse.DoubleClickRight, ()=>functionsFileMouse.ClickLeft)} 
-      className="flex flex-col items-center justify-center w-48 h-48 mt-6 ml-6 bg-gray-100 rounded-xl ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group"
-      ref={buttonRef}
-    >
-      <div className="w-full py-5 h-4/5">
-        <div className="relative w-full h-full ">
-          <Image src={srcImage} alt="Folder logo" layout="fill" objectFit="contain" />
-        </div>
-      </div>
-      <div className="relative flex items-center justify-center w-11/12 rounded-xl h-1/5">
-        <p className="text-xs font-medium text-center text-gray-600 truncate">
-          {name}
-        </p>
-        <ButtonOptionIcon 
-          RefButton={buttonRef} 
-          functionsFileOptions={functionsFileOptions}
-        />
-      </div>
-    </button>
-  );
-};
-
-//file
-//parentid
-//documentType
-//levelid
-
-async function fetcher(url:string, idFile:string, type:"level"|"file", token:any):Promise<Response>{
-  const settings = {
-    method: "GET",
-    headers: {
-      Authorization: "Bearer "+token.accessToken,
-    },
-  };
-  try{
-    url = url + idFile;
-    const levelsData = await fetch(url, settings);
-    const respuesta= await levelsData.json();
-    let files:File[] = respuesta.data[0].files;
-    let levels:Level[] = [];
-    if(type === "level"){
-      levels = respuesta.data[0].levels
-    }
-    if(idFile === ""){
-      levels = respuesta.data;
-      files = [];
-    }
-    const response:Response = {
-      status: respuesta.status,
-      message: respuesta.message,
-      files: files,
-      levels: levels,
-    }
-    console.log(response);
-    return response;
-  }
-  catch(error){
-    console.log(error);
-    return {
-      status: "errorr",
-      message: "error",
-      files: [],
-      levels: [],
-    };
-  }
 }
 
-const Datas:React.FC<Data> = ({response, functionsLevel, functionsFile }:Data) => {
-  if(!response) return <p>Loading...</p>
-    return (
-      <>
-        {
-          response?
-          response.levels.map((level:Level, index:number)=>(
-            <ButtonLevel 
-              key={index} 
-              id={level.id}
-              name={level.name} 
-              imgUrl={level.imgUrl}
-              description={level.description}
-              slug={level.slug}
-              parent_id={level.parent_id} 
-              files={level.files}
-              status={level.status}
-              images={level.images}
-              levels={level.levels}
-              functionsLevelMouse={{
-                ClickRight:functionsLevel.SelectLevel,
-                DoubleClickRight:()=>functionsLevel.OpenLevel(level.name,`${level.id}`, "level"), 
-                ClickLeft:functionsLevel.UpdateLevel, 
-              }}
-              functionsLevelOptions={{
-                OpenLevel: functionsLevel.OpenLevel,
-                UpdateLevel:functionsLevel.UpdateLevel, 
-                DeleteLevel:functionsLevel.DeleteLevel 
-              }}
-            />
-          ))
-          :
-            null
-        }
-        {
-          response?
-          response.files.map((file:File, index:number)=>(
-            <ButtonFile 
-              key={index} 
-              id={file.id}
-              name={file.name}
-              description={file.description}
-              tag={file.tag} icon_url= {file.icon_url}
-              cover_url= {file.cover_url}
-              documentType= {file.documentType}
-              file_url= {file.file_url}
-              parent_id= {file.parent_id}
-              level_id= {file.level_id}
-              status= {file.status} files= {file.files}
-              functionsFileMouse={{
-                ClickRight:()=>functionsFile.SelectFile,
-                DoubleClickRight:()=>functionsFile.OpenFile, 
-                ClickLeft:()=>functionsFile.SelectFile, 
-              }}
-              functionsFileOptions={{
-                OpenFile:()=>functionsFile.OpenFile(file,""+file.id, "file"),
-                OpenPDF: functionsFile.OpenPDF,
-                OpenVideo: functionsFile.OpenVideo,
-                UpdateFile: functionsFile.UpdateFile,
-                DeleteFile: functionsFile.DeleteFile,
-                DownloadFile: functionsFile.DownloadFile,
-                ViewInfoFile: functionsFile.ViewInfoFile
-              }}
-            />
-          )) :
-            null
-        }
-      </>
-    );
-};
 
-const optionMenu = () => {
+const OptionMenu = () => {
+
+  const cm = useRef<any>(null);
+  const cm2 = useRef<any>(null);
+
   const [token, setToken] = useState<UserToken|null>(null);
   const [session, loading] = useSession();
-  const tokenSave = new SaveToken();
-  React.useEffect(() => {
-    setToken(token);
-  }, []);
   const [endpoint, setEndpoint] = useState(endpointsLevel.init);
   const [id, setId] = useState("");
   const [type, setType] = useState<"level"|"file">("level");
@@ -422,7 +500,6 @@ const optionMenu = () => {
     id: id,
     type: type
   });
-  const [newLevel, setNewLevel] = useState<string>("");
 
   const { data, error, mutate, isValidating } = useSWR([enlace.endpoint, enlace.id, enlace.type, session], fetcher);
 
@@ -442,16 +519,37 @@ const optionMenu = () => {
 
   /**Funcion de Historial de Navegación*/
   const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:'', type:"level"}]);
-  /**Funcion de Abrir Dialog*/ const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [isOpenFile, setIsOpenFile] = useState<boolean>(false);
+  /**Funcion de Abrir Dialog*/ 
   const [isLevel, setIsLevel] = useState<boolean>(true);
   const [isFolder, setIsFolder] = useState<boolean>(false);
   const [isFile, setIsFile] = useState<boolean>(false);
 
   React.useEffect(() => {
+    setToken(token);
+  }, []);
+
+  React.useEffect(() => {
     setIsFolder(enlaceHistory.length!==1);
     setIsFile(enlaceHistory[enlaceHistory.length-1].type==="file");
+    mutate()
+    console.log("hubo una actualizacion")
   }, [enlaceHistory]);
+
+  const [levelCurrentSelected, setLevelCurrentSelected] = useState<Level|null>(null);
+  const [fileCurrentSelected, setFileCurrentSelected] = useState<File|null>(null);
+  /**
+   * Selecciona los datos del Objeto seleccionado
+   */
+  const SelectCurrentLevel = (level:Level) => {
+    console.log("se selecciono:", level)
+    setLevelCurrentSelected(level)
+  }
+
+  const SelectCurrentFile = (file:File) => {
+    console.log("se selecciono:", file)
+    setFileCurrentSelected(file)
+  }
+
 
   const changeReturnLevel = (index:number) => {
     setEnlaceHistory(enlaceHistory.slice(0,index+1));
@@ -476,227 +574,84 @@ const optionMenu = () => {
     });
   }
 
-  const [levelCurrentSelected, setLevelCurrentSelected] = useState<SelectLevelTemp>({id: "", name: "", parent_id:"", slug:""});
-  const [fileCurrentSelected, setFileCurrentSelected] = useState<SelectFileTemp>({id: "", name: "", parent_id:"", slug:""});
-  /**
-   * Selecciona los datos del Objeto seleccionado
-   */
-  const SelectCurrentLevel = (id: string,name: string, parent_id:string, slug:string) => {
-    console.log("seleccionado");
-    setLevelCurrentSelected({id:id, name:name,parent_id:parent_id, slug:""})
-
-  }
-
-  const SelectCurrentFile = (id: string,name: string, parent_id:string) => {
-    setFileCurrentSelected({id:id, name:name,parent_id:parent_id, slug:""})
-  }
-
-  /**
-   * Doble click a level seleccionado
-   */
-
-  const changeAddLevel= async(name: string, id: string, type: "level"|"file")=> {
+  const changeLevel= async(level:Level )=> {
     let endpoint:string = endpointsLevel.init;
-    setEnlaceHistory([...enlaceHistory, {name:name,id:id, type:type}]);
-    if(id === ''){
+    console.log("level",level);
+    let historyTemp:EnlaceHistory = {
+      name: level?.name!.toString(),
+      id: level?.id!.toString(), 
+      type:"level"
+    }
+    console.log("historyTemp", historyTemp);
+    setEnlaceHistory([...enlaceHistory, historyTemp]);
+    if(level?.id!.toString() === ''){
       endpoint = endpointsLevel.init;
     }
-    if(id !== ''){
-      if(type === "level"){
-        endpoint = endpointsLevel.others;
-      }
-      if(type === "file"){
-        endpoint = endpointsFile.others;
-      }
+    if(level?.id!.toString() !== ''){
+      //if(type === "level"){
+      endpoint = endpointsLevel.others;
+      //}
+      //if(type === "file"){
+        //endpoint = endpointsFile.others;
+      //}
     }
     setEnlace({
       endpoint: endpoint,
-      id: id,
-      type: type
+      id: level?.id!.toString(),
+      type: "level"
     });
   }
 
-  /**
-   * Doble click a folder seleccionado
-   */
-  const changeAddFile= async(file:File, id: string, type: "level"|"file")=> {
+  const changeFile= async(file:File)=> {
     let endpoint:string = endpointsLevel.init;
-    setEnlaceHistory([...enlaceHistory, {name:file.name,id:id, type:type}]);
-    if(id === ''){
+    let historyTemp:EnlaceHistory = {
+      name:file?.name,
+      id:file?.id!.toString(), 
+      type:"file"
+    }
+    setEnlaceHistory([...enlaceHistory, historyTemp]);
+
+    if(file?.id.toString() === ''){
       endpoint = endpointsLevel.init;
     }
-    if(id !== ''){
-      if(type === "level"){
-        endpoint = endpointsLevel.others;
-      }
-      if(type === "file"){
+    if(file?.id.toString() !== ''){
+      //if(type === "level"){
+        //endpoint = endpointsLevel.others;
+      //}
+      //if(type === "file"){
         endpoint = endpointsFile.others;
-      }
+      //}
     }
+
     setEnlace({
       endpoint: endpoint,
-      id: id,
-      type: type
+      id: file?.id.toString(),
+      type: "file"
     });
   }
 
-  const openVideo= (filedata:File) => {
-    setURLVideo(""+filedata.file_url);
-    setDialogState(true);
-  }
-  const [URLVideo, setURLVideo] = useState<string>("");
   const [dialogState, setDialogState] = useState<boolean>(false);
-  const dialogClose = () => {
-    setDialogState(false);
+  const [dialogType, setDialogType] = useState<DialogType>("");
+  const openDialog = (dialogType:DialogType) => {
+    setDialogState(true);
+    setDialogType(dialogType)
   }
 
-  const openPDF= (filedata:File) => {
-    setURLpdf(""+filedata.file_url);
-    setDialogStatePDF(true);
-  }
-  const [URLpdf, setURLpdf] = useState<string>("");
-  const [dialogStatePDF, setDialogStatePDF] = useState<boolean>(false);
-  const dialogClosePDF = () => {
-    setDialogStatePDF(false);
-  }
-
-  const openAddLevel= () => {
-    setDialogStateAddLevel(true);
-  }
-  const [dialogStateAddLevel, setDialogStateAddLevel] = useState<boolean>(false);
-  const dialogCloseAddLevel = () => {
-    setDialogStateAddLevel(false);
-  }
-
-  const openAddFolder= () => {
-    setDialogStateAddFolder(true);
-  }
-  const [dialogStateAddFolder, setDialogStateAddFolder] = useState<boolean>(false);
-  const dialogCloseAddFolder = () => {
-    setDialogStateAddFolder(false);
-  }
-
-  const openAddDocument= () => {
-    setDialogStateAddDocument(true);
-  }
-  const [dialogStateAddDocument, setDialogStateAddDocument] = useState<boolean>(false);
-  const dialogCloseAddDocument = () => {
-    setDialogStateAddDocument(false);
-  }
-
-  /**
-   * UpdateLevel
-   */
-
-  const openUpdateNameLevel= () => {
-    setDialogStateUpdateNameLevel(true);
-  }
-  const [dialogStateUpdateNameLevel, setDialogStateUpdateNameLevel] = useState<boolean>(false);
-  const dialogCloseUpdateNameLevel= () => {
-    setDialogStateUpdateNameLevel(false);
-  }
-
-  /**
-   * DeleteLevel
-   */
-
-  const openDeleteLevel = () => {
-    setDialogStateDeleteLevel(true);
-  }
-  const [dialogStateDeleteLevel, setDialogStateDeleteLevel] = useState<boolean>(false);
-  const dialogCloseDeleteLevel= () => {
-    setDialogStateDeleteLevel(false);
-  }
-
-  /**
-   * UpdateFile
-   */
-
-  const openUpdateNameFile= () => {
-    setDialogStateUpdateNameFile(true);
-  }
-  const [dialogStateUpdateNameFile, setDialogStateUpdateNameFile] = useState<boolean>(false);
-  const dialogCloseUpdateNameFile= () => {
-    setDialogStateUpdateNameFile(false);
-  }
-
-  /**
-   * DeleteLevel
-   */
-
-  const openDeleteFile = () => {
-    setDialogStateDeleteFile(true);
-  }
-  const [dialogStateDeleteFile, setDialogStateDeleteFile] = useState<boolean>(false);
-  const dialogCloseDeleteFile= () => {
-    setDialogStateDeleteFile(false);
-  }
-
-
-  const openAddVideo= () => {
-    setDialogStateAddVideo(true);
-  }
-  const [dialogStateAddVideo, setDialogStateAddVideo] = useState<boolean>(false);
-  const dialogCloseAddVideo = () => {
-    setDialogStateAddVideo(false);
-  }
+  const [visible, setVisible] = React.useState(false);
+  const [nestedVisible, setNestedVisible] = React.useState(false);
 
   return (
     <>
-      {/**
-        * Dialog View Pdf
-        */}
-      <DialogLocal open={dialogStatePDF} onClose={dialogClosePDF}>
-        <AllPages pdf={URLpdf}/>
-      </DialogLocal>
-      {/**
-        * Dialog View Video
-        */}
-      <DialogLocal open={dialogState} onClose={dialogClose}>
-        <VideoPlay src={URLVideo}/>
-      </DialogLocal>
-      {/**
-        * Dialog View AddLevel
-        */}
-      <DialogLocal open={dialogStateAddLevel} onClose={dialogCloseAddLevel}>
-        <AddLevel onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
-      </DialogLocal>
-      {/**
-        * Dialog View AddFolder
-        */}
-      <DialogLocal open={dialogStateAddFolder} onClose={dialogCloseAddFolder}>
-        <AddFolder 
-          onclose={dialogCloseAddFolder} 
-          levelId={enlaceHistory[enlaceHistory.length-1].type === "level"?enlaceHistory[enlaceHistory.length-1].id:null} 
-          parentId={enlaceHistory[enlaceHistory.length-1].type === "file"?enlaceHistory[enlaceHistory.length-1].id:null} 
-          endpoint={endpointsFile.post} 
-          token={session}
-        />
-      </DialogLocal>
-      {/**
-        * Dialog View AddFile
-        */}
-      <DialogLocal open={dialogStateAddDocument} onClose={dialogCloseAddDocument}>
-        <AddFile onclose={dialogCloseAddDocument} parentId={enlaceHistory[enlaceHistory.length-1].id}  token={session} />
-      {/**
-        * Dialog View AddVideo
-        */}
-      </DialogLocal>
-      <DialogLocal open={dialogStateAddVideo} onClose={dialogCloseAddVideo}>
-        <AddVideo />
-      </DialogLocal>
-      {/**
-        * Dialog View UpdateNameLevel
-        */}
-      <DialogLocal open={dialogStateUpdateNameLevel} onClose={dialogCloseUpdateNameLevel}>
-        <UpdateName onclose={dialogCloseAddLevel} parentId={enlaceHistory[enlaceHistory.length-1].id} endpoint={endpointsLevel.post} token={session}/>
-      </DialogLocal>
-      {/**
-        * Dialog View AddLevel
-        */}
-      <DialogLocal open={dialogStateDeleteLevel} onClose={dialogCloseDeleteLevel}>
-        <DeleteLevel onclose={dialogCloseAddLevel} id={levelCurrentSelected.id} name={levelCurrentSelected.name} endpoint={endpointsLevel.delete} token={session}/>
-      </DialogLocal>
+      <DialogOpen
+        level={levelCurrentSelected}
+        file={fileCurrentSelected}
+        type={dialogType}
+        estado= {dialogState}
+        cambioEstado={setDialogState}
+        history={enlaceHistory}
+        cambioHistory={setEnlaceHistory}
+        actualizar={mutate}
+      />
       {/**Tercera Columna
         * Opcion
         */}
@@ -738,7 +693,9 @@ const optionMenu = () => {
           </div>
           <div className="flex">
             <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
-              {isLevel && <button onClick={openAddLevel} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
+              {
+              //isLevel && <button onClick={openAddLevel} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
+                isLevel && <button onClick={()=>openDialog("AddLevel")} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
                 <PlusCircleIcon className="w-6 h-6 text-blue-600" />
                 <p className="text-sm">
                   New Level
@@ -746,7 +703,7 @@ const optionMenu = () => {
               </button>
               }
               {
-                isFolder && <button onClick={openAddFolder} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
+                isFolder && <button onClick={()=>openDialog("AddFolder")} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
                   <PlusCircleIcon className="w-6 h-6 text-green-800" />
                   <p className="text-sm">
                     New Folder
@@ -754,8 +711,8 @@ const optionMenu = () => {
                 </button>
               }
               {
-                isFile && <button onClick={openAddDocument} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
-                  <PlusCircleIcon className="w-6 h-6 text-ant-blue-900" />
+                isFile && <button onClick={()=>openDialog("AddFile")} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
+                  <PlusCircleIcon className="w-6 h-6 text-green-600" />
                   <p className="text-sm">
                     New File
                   </p>
@@ -781,10 +738,16 @@ const optionMenu = () => {
           </div>
         </div>
         {/**Estado de la Aplicacion*/}
-        <div className="flex-grow w-full overflow-y-auto bg-white pb-7">
+        <div 
+          className="z-10 flex-grow w-full overflow-y-auto bg-white card pb-7" 
+        >
           {/**Aplicacion Vacia*/}
-          <div className="flex items-center justify-center hidden w-full h-full ">
-            <div className="flex flex-col items-center justify-center w-56 h-56 text-gray-200 space-y-4 rounded-xl">
+          <div 
+            className="flex items-center justify-center hidden w-full h-full "
+          >
+            <div 
+              className="z-20 flex flex-col items-center justify-center w-56 h-56 text-gray-200 space-y-4 rounded-xl"
+            >
               <CloudIcon className="w-28 h-28" />
               <p className="text-lg">Empty Cloud Drive</p>
             </div>
@@ -797,24 +760,75 @@ const optionMenu = () => {
               className="flex flex-row flex-wrap w-10/12 pb-8 overflow-y-auto border-t-2"
             >
 
+
               <Datas 
                 response={issues} 
                 functionsLevel={{
-                  SelectLevel: (SelectCurrentLevel),
-                  OpenLevel: (changeAddLevel),
-                  AddLevel: (openAddLevel),
-                  AddFolder: (openAddFolder),
-                  UpdateLevel: (openUpdateNameLevel),
-                  DeleteLevel: (openDeleteLevel)
+                  SelectLevel: {
+                    function: (SelectCurrentLevel),
+                    name: "seleccionar",
+                    args: null
+                  },
+                  OpenLevel: {
+                    function: (changeLevel),
+                    name: "seleccionar",
+                    args: null
+                  },
+                  AddLevel: {
+                    function: (SelectCurrentLevel),
+                    name: "seleccionar",
+                    args: null
+                  },
+                  AddFolder: {
+                    function: (SelectCurrentLevel),
+                    name: "seleccionar",
+                    args: null
+                  },
+                  UpdateLevel: {
+                    function: (openDialog),
+                    name: "Actualizar",
+                    args: null
+                  },
+                  DeleteLevel: {
+                    function: (openDialog),
+                    name: 'Eliminar',
+                    args: 'RemoveLevel'
+                  }
                 }}
                 functionsFile={{
-                  SelectFile: (()=>console.log),
-                  OpenFile: (changeAddFile),
-                  OpenPDF: (openPDF),
-                  OpenVideo: (openVideo),
-                  AddFile: (openAddDocument),
-                  UpdateFile: (openUpdateNameFile),
-                  DeleteFile: (openDeleteFile),
+                  SelectFile: (SelectCurrentFile),
+                  OpenFile: {
+                    function: (changeFile) ,
+                    name: "seleccionar" ,
+                    args: null
+                  },
+                  OpenPDF: {
+                    function: (openDialog),
+                    name: "Eliminar",
+                    args: "ViewDocument"
+                  },
+                  OpenVideo: {
+                    function: (openDialog),
+                    name: "Eliminar",
+                    args: "ViewVideo"
+                  },
+                  OpenImage: {
+                    function: (openDialog),
+                    name: "Eliminar",
+                    args: "ViewImage"
+                  },
+                  AddFile: (()=>{}),
+                  UpdateFile: (()=>{}),
+                  UpdateFolder: {
+                    function: (openDialog),
+                    name: "Eliminar",
+                    args: "UpdateFolder"
+                  },
+                  DeleteFile: {
+                    function: (openDialog),
+                    name: "Eliminar",
+                    args: "RemoveFolder"
+                  },
                   DownloadFile: (()=>console.log),
                   ViewInfoFile: (()=>console.log)
                 }}
@@ -1031,4 +1045,4 @@ const optionMenu = () => {
   );
 }
 
-export default optionMenu;
+export default OptionMenu;

@@ -10,6 +10,7 @@ async function postFile(file:File, parentId:string, token: any){
   const formData = new FormData();
   console.log("tipo de documento: "+file.type);
   formData.append("file", file);
+  console.log("file", file);
   formData.append("parent_id", parentId);
   formData.append("documentType", "3");
   formData.append("level_id", '');

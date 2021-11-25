@@ -139,7 +139,7 @@ const Especifico: React.FunctionComponent = () => {
                     {
                       levelChild.map((elem: any) => {
                         return (
-                          <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner lg:w-72 bg-colorbottom1 lg:h-96 w-44 h-72">
+                          <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl lg:w-72 bg-colorbottom1 lg:h-96 w-44 h-72">
                             <div className="relative flex items-center justify-center flex-1 w-full h-full">
                               {
                                 elem.images.length > 0 ?
@@ -157,7 +157,7 @@ const Especifico: React.FunctionComponent = () => {
                                 <Link href={{
                                   pathname: '/general',
                                   query: { id: elem.id }
-                                  }}>
+                                }}>
                                   <button className="px-2 py-1 text-sm font-medium text-black bg-white rounded-full lg:px-8 lg:py-4">
                                     Entrar
                                   </button>
@@ -183,7 +183,7 @@ const Especifico: React.FunctionComponent = () => {
                           pathname: "/document",
                           query: { id: elem.id }
                         }}>
-                          <button className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl shadow-inner z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 lg:w-44 lg:h-60 duration-500 hover:z-100 ">
+                          <button className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 lg:w-44 lg:h-60 duration-500 hover:z-100 ">
                             <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                               {
                                 elem.icon_url ?
@@ -197,7 +197,7 @@ const Especifico: React.FunctionComponent = () => {
                                   {elem.name}
                                 </p>
                               </div>
-                              <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                              <div className="items-center justify-center hidden px-4 py-2 h-4/5">
                                 <p className="items-center text-xs text-center text-white align-middle">
                                   {elem.description}
                                 </p>

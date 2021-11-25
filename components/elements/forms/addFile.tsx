@@ -55,6 +55,7 @@ async function postFile(file:File, parentId:string, token: any, setProgressLoadF
   const documentType:number = IdTypeDocument(file.type);
   console.log("tipo de documento: "+file.type);
   formData.append("file", file);
+  console.log("file", file);
   formData.append("parent_id", parentId);
   formData.append("documentType", `${documentType}`);
   formData.append("level_id", '');
