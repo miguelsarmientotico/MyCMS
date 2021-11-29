@@ -112,13 +112,13 @@ const Main: React.FunctionComponent = () => {
             generalImgLevel.length > 0 && generalImgLevel.map((elem: ImagesEstructure, index: number) => {
               if (index == numImage) {
                 return (
-                  <div key={index} className={"absolute bottom-0 inset-x-0 flex  w-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"} style={{height: refHeight.current?.clientHeight}}>
+                  <div key={index} className={"relative h-screen bottom-0 inset-x-0 flex  w-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>
                     <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
                   </div>
                 );
               }
               return (
-                <div key={index} className="absolute inset-x-0 bottom-0 flex w-0 transition-all ease-in-out duration-1000 transform translate-x-full slide" style={{height: refHeight.current?.clientHeight}}>
+                <div key={index} className="absolute h-screen inset-x-0 bottom-0 flex w-0 transition-all ease-in-out duration-1000 transform translate-x-full slide">
                   <Image src={elem.url} alt="Logo" layout="fill" objectFit="cover" />
                 </div>
               );
