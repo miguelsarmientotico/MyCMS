@@ -21,7 +21,7 @@ async function deleteFolder(addFolderParams:AddFolder){
     },
   };
   try{
-    const url = addFolderParams.fileParams.documentType === 1 ?"https://relengapiv1-test.relengcorp.com/api/deleteFile/":"https://relengapiv1-test.relengcorp.com/api/deleteFileStorage/";
+    const url = addFolderParams.fileParams.documentType === 1 ?"http://antapaccay.relengcorp.com/api/deleteFile/":"http://antapaccay.relengcorp.com/api/deleteFileStorage/";
     const levelsData = await fetch(`${url}${addFolderParams.fileParams.id}`, settings);
     const respuesta= await levelsData.json();
     console.log(levelsData);

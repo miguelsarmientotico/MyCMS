@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon, MenuIcon } from '@heroicons/react/solid';
 import axios from 'axios';
 import PageWithLayoutType from '../../types/pageWithLayout';
-
 import MainLayout from '../../layouts/mainLayout';
 import Link from 'next/link';
 import { useRouter } from 'next/router'; import { useSession } from "next-auth/client"
@@ -13,49 +12,9 @@ import AdminTopBanner from 'components/AdminTopBanner';
 import { Menu } from '@headlessui/react';
 import { LevelEstructure, FilesStructure, ImagesEstructure } from 'types/UsefullTypes'
 
-/*const data = require('./../../public/temp-data.json').generales;*/
-
-const dataIMG = [
-  {
-    index: 0,
-    src:"/img/login/minaLogin.jpg",
-  }
-];
-
-interface GeneralFile {
-  id: number,
-  name: string,
-  icon_url: string,
-  description: string,
-  tag: string,
-  cover_url: string,
-  documentType: number,
-  file_url: string,
-  parent_id: number,
-  level_id: number,
-};
-interface GeneralLevel {
-  id: string,
-  name: string,
-  imgUrl: string,
-  parent_id: number,
-}
-
-interface GeneralImageLevel {
-  id: number,
-  format: string,
-  url: string,
-  name: string,
-  level_id: number
-}
-
-interface Image {
-  index: number,
-  src: string,
-};
 
 //NIVEL GENERAL  - ID
-const level = "18";
+const level = "117";
 
 function MyLink(props: any) {
   let { href, children, ...rest } = props
@@ -88,19 +47,19 @@ const Main: React.FunctionComponent = () => {
     setNumImage(move);
   }
   const changeImageRight = () => {
-    if(numImage+1>dataIMG.length-1){
+    if (numImage + 1 > generalImgLevel.length - 1) {
       setNumImage(0);
     }
-    else{
-      setNumImage(numImage+1);
+    else {
+      setNumImage(numImage + 1);
     }
   }
   const changeImageLeft = () => {
-    if(numImage-1<0){
-      setNumImage(dataIMG.length-1);
+    if (numImage - 1 < 0) {
+      setNumImage(generalImgLevel.length - 1);
     }
-    else{
-      setNumImage(numImage-1);
+    else {
+      setNumImage(numImage - 1);
     }
   }
 
@@ -144,7 +103,7 @@ const Main: React.FunctionComponent = () => {
     <div>
       <Head>
         <title>Página Principal</title>
-        <meta name="description" content="Página principal de aplicacion Antapaccay"/>
+        <meta name="description" content="Página principal" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <main>
@@ -284,10 +243,10 @@ const Main: React.FunctionComponent = () => {
                 <div>
                   <div className="flex flex-col h-auto max-w-full py-2 pl-5 text-white bg-gray-500 md:py-5 pr-14 space-y-2 md:space-y-6 bg-opacity-50">
                     <p className="flex justify-end text-2xl font-bold lg:text-5xl ">
-                      PROYECTO ANTAPACCAY
+                      ANTAPACCAY
                     </p>
                     <p className="flex justify-end text-xl font-normal lg:text-4xl ">
-                      Infraestructura Complementaria
+                      Infraestuctura Complementaria
                     </p>
                   </div>
                 </div>
@@ -367,3 +326,4 @@ const Main: React.FunctionComponent = () => {
 (Main as PageWithLayoutType).layout = MainLayout;
 
 export default Main;
+

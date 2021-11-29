@@ -7,15 +7,15 @@ import {BriefcaseIcon, DotsHorizontalIcon} from '@heroicons/react/solid'
 import adminLayout from '../../layouts/adminLayout';
 
 const endpointsLevel = {
-  init: 'https://relengapiv1-test.relengcorp.com/api/levels',
-  others: 'https://relengapiv1-test.relengcorp.com/api/levelEspecific/',
-  post: 'https://relengapiv1-test.relengcorp.com/api/createLevel'
+  init: 'http://antapaccay.relengcorp.com/api/levels',
+  others: 'http://antapaccay.relengcorp.com/api/levelEspecific/',
+  post: 'http://antapaccay.relengcorp.com/api/createLevel'
 };
 
 const endpointsFile = {
-  init: 'https://relengapiv1-test.relengcorp.com/api/files',
-  others: 'https://relengapiv1-test.relengcorp.com/api/fileEspecific/',
-  post: 'https://relengapiv1-test.relengcorp.com/api/createLevel'
+  init: 'http://antapaccay.relengcorp.com/api/files',
+  others: 'http://antapaccay.relengcorp.com/api/fileEspecific/',
+  post: 'http://antapaccay.relengcorp.com/api/createLevel'
 };
 
 interface ImageLevel{
