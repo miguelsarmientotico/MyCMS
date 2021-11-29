@@ -3,15 +3,15 @@ import useSWR from 'swr';
 import adminLayout from '../../layouts/adminLayout';
 
 const endpointsLevel = {
-  init: 'http://antapaccay.relengcorp.com/api/levels',
-  others: 'http://antapaccay.relengcorp.com/api/levelEspecific/',
-  post: 'http://antapaccay.relengcorp.com/api/createLevel'
+  init: 'https://antapaccay.relengcorp.com/api/levels',
+  others: 'https://antapaccay.relengcorp.com/api/levelEspecific/',
+  post: 'https://antapaccay.relengcorp.com/api/createLevel'
 };
 
 const endpointsFile = {
-  init: 'http://antapaccay.relengcorp.com/api/files',
-  others: 'http://antapaccay.relengcorp.com/api/fileEspecific/',
-  post: 'http://antapaccay.relengcorp.com/api/createLevel'
+  init: 'https://antapaccay.relengcorp.com/api/files',
+  others: 'https://antapaccay.relengcorp.com/api/fileEspecific/',
+  post: 'https://antapaccay.relengcorp.com/api/createLevel'
 };
 
 interface Nivel{

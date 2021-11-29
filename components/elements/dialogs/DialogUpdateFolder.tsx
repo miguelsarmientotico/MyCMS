@@ -31,7 +31,7 @@ async function postFolder(name:string, addFolderParams:AddFolder){
     })
   };
   try{
-    const levelsData = await fetch("http://antapaccay.relengcorp.com/api/createFiles", settings);
+    const levelsData = await fetch("https://antapaccay.relengcorp.com/api/createFiles", settings);
     const respuesta= await levelsData.json();
     console.log(levelsData);
     console.log(respuesta);
@@ -124,7 +124,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
   }
   const [dialogIcons, setDialogIcons] = React.useState<boolean>(false)
 
-  const { data, error, mutate, isValidating } = useSWR(["http://antapaccay.relengcorp.com/api/icons"], fetcher);
+  const { data, error, mutate, isValidating } = useSWR(["https://antapaccay.relengcorp.com/api/icons"], fetcher);
   const isRefreshing = isValidating && (typeof data !== 'undefined');
   const issues:ResponseIcon|null = data ? data : null; 
   return (

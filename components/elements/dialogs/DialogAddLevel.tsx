@@ -15,7 +15,7 @@ interface Props{
 
 //postLevel(newLevel, addLevelParams.levelParams.parent_id.toString());
 async function postLevel(name:string, addLevelParams:AddLevel){ 
-  let endpoint = "http://antapaccay.relengcorp.com/api/createLevel"
+  let endpoint = "https://antapaccay.relengcorp.com/api/createLevel"
   console.log("historial",addLevelParams.history);
   console.log("numero de orden",addLevelParams.history.length);
 

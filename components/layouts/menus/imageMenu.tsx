@@ -39,16 +39,16 @@ import DialogViewImageLevel from 'components/elements/dialogs/DialogViewImageLev
 import DialogRemoveImageLevel from 'components/elements/dialogs/DialogRemoveImageLevel';
 
 const endpointsLevel = {
-  init: 'http://antapaccay.relengcorp.com/api/levels',
-  others: 'http://antapaccay.relengcorp.com/api/levelEspecific/',
-  post: 'http://antapaccay.relengcorp.com/api/createLevel',
-  delete: 'http://antapaccay.relengcorp.com/api/deleteLevel'
+  init: 'https://antapaccay.relengcorp.com/api/levels',
+  others: 'https://antapaccay.relengcorp.com/api/levelEspecific/',
+  post: 'https://antapaccay.relengcorp.com/api/createLevel',
+  delete: 'https://antapaccay.relengcorp.com/api/deleteLevel'
 };
 
 const endpointsFile = {
-  init: 'http://antapaccay.relengcorp.com/api/files',
-  others: 'http://antapaccay.relengcorp.com/api/fileEspecific/',
-  post: 'http://antapaccay.relengcorp.com/api/createFiles'
+  init: 'https://antapaccay.relengcorp.com/api/files',
+  others: 'https://antapaccay.relengcorp.com/api/fileEspecific/',
+  post: 'https://antapaccay.relengcorp.com/api/createFiles'
 };
 
 type DialogType = "AddLevel"|"AddFolder"|"AddFile"|"AddImageLevel"|"RemoveLevel"|"RemoveFolder"|"RemoveImageLevel"|"RemoveFile"|"UpdateLevel"|"UpdateFolder"|"UpdateFile"|"ViewDocument"|"ViewImage"|"ViewImageLevel"|"ViewVideo"|"ViewInfo"|"MoveFile"|"MoveLevel"|"";

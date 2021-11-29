@@ -40,16 +40,16 @@ declare module "primereact/dialog";
 import {Dialog} from 'primereact/dialog';
 
 const endpointsLevel = {
-  init: 'http://antapaccay.relengcorp.com/api/levels',
-  others: 'http://antapaccay.relengcorp.com/api/levelEspecific/',
-  post: 'http://antapaccay.relengcorp.com/api/createLevel',
-  delete: 'http://antapaccay.relengcorp.com/api/deleteLevel'
+  init: 'https://antapaccay.relengcorp.com/api/levels',
+  others: 'https://antapaccay.relengcorp.com/api/levelEspecific/',
+  post: 'https://antapaccay.relengcorp.com/api/createLevel',
+  delete: 'https://antapaccay.relengcorp.com/api/deleteLevel'
 };
 
 const endpointsFile = {
-  init: 'http://antapaccay.relengcorp.com/api/files',
-  others: 'http://antapaccay.relengcorp.com/api/fileEspecific/',
-  post: 'http://antapaccay.relengcorp.com/api/createFiles'
+  init: 'https://antapaccay.relengcorp.com/api/files',
+  others: 'https://antapaccay.relengcorp.com/api/fileEspecific/',
+  post: 'https://antapaccay.relengcorp.com/api/createFiles'
 };
 
 type DialogType = "AddLevel"|"AddFile"|"UpdateLevel"|"UpdateFile"|"OpenPDF"|"OpenVideo"|"ViewInfo"|"MoveFile"|"MoveLevel";
