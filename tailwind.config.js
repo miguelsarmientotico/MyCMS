@@ -39,8 +39,7 @@ module.exports = {
             }),
             backgroundImage: theme => ({
                 'fondo-login': "url('../public/img/login/minaLogin.jpg')",
-                'login-pattern': "linear-gradient(to top, rgba(67, 124, 144, 0.9), rgba(190, 227, 219, 0.7))",
-                'fondo-main': "url('../public/fondo.png')",
+                'login-pattern': "linear-gradient(to top, rgba(67, 124, 144, 0.9), rgba(190, 227, 219, 0.7))"
             }),
             spacing: {
                 '': '',
