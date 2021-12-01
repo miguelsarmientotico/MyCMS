@@ -113,7 +113,7 @@ export const Footer = () => {
             <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1 md:space-x-10">
                 <div className="flex flex-col justify-center w-56 space-y-4">
                     <div className="relative w-56 mx-auto h-14">
-                        <Image src="/img/logo_antapacay_blanco.png" alt="Logo" layout="fill" objectFit="contain" />
+                        <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
                     </div>
                     <p className="w-56 text-xs text-justify">
                         {description}

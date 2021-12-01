@@ -102,7 +102,7 @@ const Main: React.FunctionComponent = () => {
   return (
     <div>
       <Head>
-        <title>Página Principal</title>
+        <title>Tintaya - Página Principal</title>
         <meta name="description" content="Página principal" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -243,10 +243,10 @@ const Main: React.FunctionComponent = () => {
                 <div>
                   <div className="flex flex-col h-auto max-w-full py-2 pl-5 text-white bg-gray-500 md:py-5 pr-14 space-y-2 md:space-y-6 bg-opacity-50">
                     <p className="flex justify-end text-2xl font-bold lg:text-5xl ">
-                      ANTAPACCAY
+                      TINTAYA
                     </p>
                     <p className="flex justify-end text-xl font-normal lg:text-4xl ">
-                      Infraestuctura Complementaria
+                      Infraestructura Complementaria
                     </p>
                   </div>
                 </div>
