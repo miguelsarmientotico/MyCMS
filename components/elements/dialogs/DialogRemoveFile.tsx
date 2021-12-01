@@ -21,7 +21,7 @@ async function deleteFolder(addFolderParams:AddFolder){
     },
   };
   try{
-    const levelsData = await fetch(`https://relengapiv1.relengcorp.com/api/deleteFile/${addFolderParams.fileParams.id}`, settings);
+    const levelsData = await fetch(`https://tintaya.relengcorp.com/api/deleteFile/${addFolderParams.fileParams.id}`, settings);
     const respuesta= await levelsData.json();
     console.log(levelsData);
     console.log(respuesta);

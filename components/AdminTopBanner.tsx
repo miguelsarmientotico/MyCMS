@@ -50,14 +50,11 @@ export default function AdminTopBanner() {
       console.log(err);
     }
   }
-
-
-
   return (
     <Disclosure as="nav" className="bg-black">
       {({ open }) => (
         <>
-          <div className="px-2 mx-auto max-w-8xl sm:px-6 lg:px-8">
+          <div className="px-2 mx-auto max-w-8xl sm:px-6 lg:px-8 bg-gray-600">
             <div className="relative flex items-center justify-between h-10">
               <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
                 {/* Mobile menu button*/}
@@ -71,7 +68,21 @@ export default function AdminTopBanner() {
                 </Disclosure.Button>
               </div>
               <div className="flex items-center justify-center flex-1 sm:items-stretch sm:justify-start">
-                <div className="hidden sm:block sm:ml-1">
+                <div className="flex items-center flex-shrink-0">
+                  {/**Display Solo Logo de acuerdo al tamaño de la pantalla */}
+                  <img
+                    className="block lg:hidden h-8 w-auto"
+                    src="/img/logo_antapacay_blanco.png"
+                    alt="Workflow"
+                  />
+                  {/**Display Logo y texto de acuerdo al tamaño de la pantalla */}
+                  <img
+                    className="hidden lg:block h-8 w-auto"
+                    src="/img/logo_antapacay_blanco.png"
+                    alt="Workflow"
+                  />
+                </div>
+                <div className="hidden sm:block sm:ml-6">
                   <div className="flex space-x-4">
                     {navigation.map((item) => (
                       <Link href={item.href}>
@@ -122,7 +133,7 @@ export default function AdminTopBanner() {
                     leaveFrom="transform opacity-100 scale-100"
                     leaveTo="transform opacity-0 scale-95"
                   >
-                    <Menu.Items className="absolute right-0 w-48 py-1 mt-2 bg-white shadow-lg origin-top-right rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
+                    <Menu.Items className="absolute right-0 w-48 py-1 mt-2 bg-white shadow-lg origin-top-right rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none z-20">
                       <Menu.Item>
                         {({ active }) => (
                           <a

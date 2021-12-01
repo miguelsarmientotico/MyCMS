@@ -86,11 +86,11 @@ const Login: React.FunctionComponent = () => {
         <div className="flex flex-row w-full h-screen bg-center bg-cover bg-fondo-login">
           <div className="flex-1 hidden md:block">
           </div>
-          <div className="relative flex flex-col items-center justify-center flex-1 h-full shadow-2xl bg-bluelogin bg-opacity-80">
+          <div className="relative flex flex-col items-center justify-center flex-1 h-full bg-ant-blue-50 bg-opacity-80">
             <div className="absolute top-4 right-4 h-14 w-52">
-              <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
+              <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
             </div>
-            <div className="flex items-center w-5/6 px-4 py-4 shadow-2xl lg:px-16 lg:py-20 bg-bluelogin rounded-xl sm:w-3/6 bg-opacity-60">
+            <div className="flex items-center w-5/6 px-4 py-4 shadow-2xl lg:px-16 lg:py-20 bg-ant-blue-500 rounded-xl sm:w-3/6 bg-opacity-60">
               <form className="flex flex-col min-w-full space-y-4"
                 onSubmit={(e) => handleLogin(e)}>
                 <div className="my-10">
@@ -103,7 +103,7 @@ const Login: React.FunctionComponent = () => {
                 </div>
                 <div>
                   <div className="flex flex-row">
-                    <UserIcon className="w-5 h-5 mr-2 text-yellow-500" />
+                    <UserIcon className="w-5 h-5 mr-2 text-ant-orange-400" />
                     <p className="text-white">
                       Usuario
                     </p>
@@ -121,7 +121,7 @@ const Login: React.FunctionComponent = () => {
                 </div>
                 <div>
                   <div className="flex flex-row">
-                    <LockClosedIcon className="w-5 h-5 mr-2 text-yellow-500" />
+                    <LockClosedIcon className="w-5 h-5 mr-2 text-ant-orange-400" />
                     <p className="text-white">
                       Contraseña
                     </p>
@@ -143,25 +143,15 @@ const Login: React.FunctionComponent = () => {
                     <span className="text-xs text-red-600">{errMsj}</span>
                   </div>)
                 }
-                {
-                  /*
                 <div>
-                  <button
-                    className="px-3 py-2 text-center text-white bg-blueloginbutton rounded-md" onClick={(e)=>handleLoginAzure(e)}>
-                    Iniciar Sesión con Azure
-                  </button>
-                </div>
-                   **/
-                }
-                <div>
-                  <input className="w-5 h-5 align-middle bg-gray-100 border-transparent rounded-sm opacity-50 " type="checkbox" />
+                  <input className="w-5 h-5 align-middle bg-gray-100 border-transparent rounded-sm opacity-50 appearance-none" type="checkbox" />
                   <span className="ml-2 text-sm text-white">
                     Recuerdame
                   </span>
                 </div>
                 <div>
                   <button
-                    className="min-w-full px-3 py-2 text-center text-white bg-blueloginbutton rounded-md"
+                    className="min-w-full px-3 py-2 text-center text-white bg-ant-orange-200 rounded-md"
                     type="submit"
                   >
                     Iniciar Sesión

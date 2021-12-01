@@ -58,21 +58,25 @@ const General: React.FunctionComponent = () => {
   const changePagePrevious = () => {
     Router.back();
   };
+
+  const onClickOpenWindow = (href:string) => {
+    window.open(href);
+  }
   return (
     <div>
       <Head>
-        <title>Main</title>
+        <title>{levelName}</title>
         <meta name="description" content="Login de la aplicacion" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicMainn.ico" />
       </Head>
       <main>
         {/* body */}
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white">
           {/* Header Menu */}
-          <div className="flex flex-col h-auto bg-center bg-no-repeat bg-cover" style={{ backgroundImage: `url(${generalImgLevel.length > 0 && generalImgLevel[0].url})` }}>
-            <TopBanner ></TopBanner>
-            <div className="flex mt-4 ml-8">
-              <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={changePagePrevious}>
+          <div className="flex flex-col bg-center bg-no-repeat bg-black bg-opacity-80 bg-cover" style={{ backgroundImage: `url(${generalImgLevel.length > 0 && generalImgLevel[0].url})` }}>
+            <TopBanner></TopBanner>
+            <div className="flex ml-8">
+              <button className="w-auto px-3 border-2 border-white rounded-lg" onClick={changePagePrevious}>
                 <div className="flex items-center">
                   <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-black" />
                   <p className="text-black">Atras</p>
@@ -102,7 +106,7 @@ const General: React.FunctionComponent = () => {
                           query: { id: elem.id }
                         }}>
                           <button>
-                            <div className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorcard1 lg:w-44 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
+                            <div className="flex flex-col w-2 mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-ant-blue-300 w-44 h-60 hover:bg-ant-orange-200 transform hover:scale-105 duration-500 ">
                               <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                 {
                                   elem.icon_url ?
@@ -125,7 +129,6 @@ const General: React.FunctionComponent = () => {
                             </div>
                           </button>
                         </Link>
-
                       );
                     })
                   }

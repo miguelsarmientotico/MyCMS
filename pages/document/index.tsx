@@ -73,11 +73,10 @@ const DocumentView: React.FunctionComponent = () => {
       {openModal && <PDFViewer closeModal={setOpenModal} fileInfo={myFile} />}
 
       <Head>
-        <title>Main</title>
+        <title>Documentos</title>
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
         {/* body */}
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
           {/* Header Menu */}
@@ -95,9 +94,9 @@ const DocumentView: React.FunctionComponent = () => {
                   </button>
                 </div>
 
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                  <p className="px-3 text-base font-semibold text-green-500">Manual Interactivo</p>
-                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{folderName} </p>
+                <div className="w-full h-auto p-3 rounded-lg bg-ant-blue-200 bg-opacity-40 space-y-2">
+                  <p className="px-3 text-base font-semibold text-white">Manual Interactivo</p>
+                  <p className="px-3 font-sans text-3xl font-bold text-ant-blue-900">{folderName} </p>
                 </div>
                 <div className="flex-1 h-0 overflow-y-auto ">
                   <div className="flex flex-wrap justify-start flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
@@ -110,7 +109,7 @@ const DocumentView: React.FunctionComponent = () => {
                                 setOpenModal(true);
                                 setMyFile(file);
                               }}>
-                              <div className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 lg:w-44 lg:h-60">
+                              <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-ant-blue-400 w-44 h-60">
                                 <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                   {
                                     file.cover_url ?
@@ -141,8 +140,8 @@ const DocumentView: React.FunctionComponent = () => {
                                 pathname: "/video",
                                 query: { id: file.id }
                               }}>
-                                <div className="mx-px my-4 shadow-2xl shadow-inner grid grid-rows-3 bg-colorbottom1 w-60 h-60">
-                                  <div className="relative flex items-center justify-center w-full h-full row-span-2 ">
+                                <div className="grid grid-rows-3 mx-px my-4 shadow-2xl shadow-inner bg-ant-blue-400 w-60 h-60">
+                                  <div className="relative row-span-2 flex items-center justify-center w-full h-full ">
                                     {
                                       file.cover_url ?
                                         (<Image src={file.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :
@@ -187,7 +186,6 @@ const DocumentView: React.FunctionComponent = () => {
           {/* Seccion Final */}
           <Footer ></Footer>
         </div>
-      </main>
     </div>
   )
 

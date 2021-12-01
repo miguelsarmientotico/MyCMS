@@ -267,16 +267,15 @@ const items2 = [
 
 
 const endpointsLevel = {
-  init: 'https://relengapiv1.relengcorp.com/api/levels',
-  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createLevel',
-  delete: 'https://relengapiv1.relengcorp.com/api/deleteLevel'
+  init: 'https://tintaya.relengcorp.com/api/levels',
+  others: 'https://tintaya.relengcorp.com/api/levelEspecific/',
+  post: 'https://tintaya.relengcorp.com/api/createLevel'
 };
 
 const endpointsFile = {
-  init: 'https://relengapiv1.relengcorp.com/api/files',
-  others: 'https://relengapiv1.relengcorp.com/api/fileEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createFiles'
+  init: 'https://tintaya.relengcorp.com/api/files',
+  others: 'https://tintaya.relengcorp.com/api/fileEspecific/',
+  post: 'https://tintaya.relengcorp.com/api/createLevel'
 };
 
 type DialogType = "AddLevel"|"AddFolder"|"AddFile"|"RemoveLevel"|"RemoveFolder"|"RemoveFile"|"UpdateLevel"|"UpdateFile"|"UpdateFolder"|"ViewDocument"|"ViewImage"|"ViewVideo"|"ViewInfo"|"MoveFile"|"MoveLevel"|"";
@@ -724,7 +723,7 @@ const OptionMenu = () => {
                 <p className="text-sm">
                   Upload...
                 </p>
-                <ChevronDownIcon className="w-4 h-4 text-green-600" />
+                <ChevronDownIcon className="w-4 h-4 text-ant-blue-900" />
               </button>
             </div>
             <div className="flex flex-row items-center flex-none hidden h-8 px-4 space-x-3">
@@ -1018,7 +1017,7 @@ const OptionMenu = () => {
           <div className="flex">
             <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
               <button className="flex items-center justify-center h-8 space-x-1">
-                <PlusCircleIcon className="w-6 h-6 text-green-600" />
+                <PlusCircleIcon className="w-6 h-6 text-ant-blue-900" />
                 <p className="text-sm">
                   New Folder
                 </p>
@@ -1028,7 +1027,7 @@ const OptionMenu = () => {
                 <p className="text-sm">
                   Upload...
                 </p>
-                <ChevronDownIcon className="w-4 h-4 text-green-600" />
+                <ChevronDownIcon className="w-4 h-4 text-ant-blue-900" />
               </button>
             </div>
             <div className="flex flex-row items-center flex-none h-8 px-4 space-x-3">

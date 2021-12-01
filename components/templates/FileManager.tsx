@@ -114,7 +114,7 @@ export const getServerSideProps: GetServerSideProps<{
     },
   };
   try{
-    const levelsData = await fetch('https://relengapiv1.relengcorp.com/api/levels', settings);
+    const levelsData = await fetch('https://tintaya.relengcorp.com/api/levels', settings);
     const respuesta= await levelsData.json();
     return {
       props:{
@@ -132,14 +132,14 @@ export const getServerSideProps: GetServerSideProps<{
 };
 
 const endpointsLevel = {
-  init: 'https://relengapiv1.relengcorp.com/api/levels',
-  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
+  init: 'https://tintaya.relengcorp.com/api/levels',
+  others: 'https://tintaya.relengcorp.com/api/levelEspecific/',
+  post: 'https://tintaya.relengcorp.com/api/createLevel'
 };
 const endpointsFile = {
-  init: 'https://relengapiv1.relengcorp.com/api/levels',
-  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createLevel'
+  init: 'https://tintaya.relengcorp.com/api/levels',
+  others: 'https://tintaya.relengcorp.com/api/levelEspecific/',
+  post: 'https://tintaya.relengcorp.com/api/createLevel'
 };
 
 interface Response{

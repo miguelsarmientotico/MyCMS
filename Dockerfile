@@ -1,14 +1,14 @@
 FROM node:14
 
-RUN mkdir /inco_frontend
+RUN mkdir /antapacay_frontend
 
-WORKDIR /inco_frontend
+WORKDIR /antapacay_frontend
 
-COPY ./package.json /inco_frontend
+COPY ./package.json /antapacay_frontend
 
 RUN npm install
 
-COPY . /inco_frontend
+COPY . /antapacay_frontend
 
 RUN npm run build
 

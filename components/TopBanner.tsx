@@ -8,7 +8,7 @@ import { useSession } from "next-auth/client"
 import AdminTopBanner from './AdminTopBanner';
 import {Menu} from '@headlessui/react';
 //NIVEL GENERAL
-const level = "6";
+const level = "18";
 
 function MyLink(props:any) {
   let { href, children, ...rest } = props
@@ -46,11 +46,11 @@ export const TopBanner = () => {
     Router.route == "/document" || Router.route == "/video" ? (
       <div className="flex flex-col min-w-full ">
         <AdminTopBanner/>
-        <div className="relative flex items-center justify-between h-20 h-auto px-4 py-2 bg-white shadow-2xl bg-opacity-70 ">
+        <div className="relative flex items-center justify-between h-20 px-4 py-2 bg-white shadow-2xl bg-opacity-70 ">
           <div className="relative h-12 w-60">
-            <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
+            <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
           </div>
-          <div className="flex items-center justify-between hidden w-full h-full mx-3 my-2 ml-8 lg:flex ">
+          <div className="flex items-center justify-between w-full h-full mx-3 my-2 ml-8 lg:flex ">
             <div className="flex items-center justify-end h-full mr-20 font-semibold tracking-tighter text-black">
               {
                 levels && levels.map((elem: any) => {
@@ -81,7 +81,7 @@ export const TopBanner = () => {
                     <MenuIcon className='w-8 h-8'/>
                   </Menu.Button>
                 </div>
-                <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg z-90 origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
+                <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
                   <div className="px-1 py-1">
                     {
                       levels && levels.map((elem: any, index:number) => {
@@ -123,11 +123,11 @@ export const TopBanner = () => {
     ) : (
       <div className="h-full grid-rows-2">
         <AdminTopBanner/>
-        <div className="relative flex items-center justify-between h-20 h-auto px-4 py-2 bg-white shadow-2xl bg-opacity-70 ">
+        <div className="relative flex items-center justify-between h-20 px-4 py-2 bg-white shadow-2xl bg-opacity-70 ">
           <div className="relative h-12 w-60">
-            <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
+            <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
           </div>
-          <div className="flex items-center justify-between hidden w-full h-full mx-3 my-2 ml-8 lg:flex ">
+          <div className="flex items-center justify-between w-full h-full mx-3 my-2 ml-8 lg:flex ">
             <div className="flex items-center justify-end h-full mr-20 font-semibold tracking-tighter text-black">
               {
                 levels && levels.map((elem: any) => {
@@ -136,7 +136,7 @@ export const TopBanner = () => {
                       pathname: '/especifico',
                       query: { id: elem.id }
                     }}>
-                      <button className="block h-full px-6 py-4 bg-none hover:bg-gray-500 hover:bg-opacity-25">
+                      <button className="block h-full bg-none hover:bg-gray-700 hover:bg-opacity-25 px-6">
                         <div className="flex items-center justify-start">
                           <p className="text-sm">
                             {elem.name}
@@ -158,7 +158,7 @@ export const TopBanner = () => {
                     <MenuIcon className='w-8 h-8'/>
                   </Menu.Button>
                 </div>
-                <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg z-90 origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
+                <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
                   <div className="px-1 py-1">
                     {
                       levels && levels.map((elem: any, index:number) => {
@@ -184,13 +184,8 @@ export const TopBanner = () => {
             </div>
             <div className="flex items-center justify-start h-full uppercase space-x-6">
               <Link href="/main">
-                <button className="block h-full px-2 font-semibold bg-none hover:bg-gray-500 hover:bg-opacity-25">
-                  <div className="flex flex-col items-center justify-center">
-                    <HomeIcon className="w-8 h-8 text-gray-600" /> 
-                    <p className="hidden text-xs text-gray-600 uppercase lg:flex">
-                      Menu Principal
-                    </p>
-                  </div>
+                <button className="block h-full bg-none hover:bg-gray-700 hover:bg-opacity-25 px-6 font-semibold">
+                  Menu Principal
                 </button>
               </Link>
             </div>

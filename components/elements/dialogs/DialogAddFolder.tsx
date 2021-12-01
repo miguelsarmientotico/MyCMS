@@ -29,7 +29,7 @@ async function postFolder(name:string, addFolderParams:AddFolder){
     })
   };
   try{
-    const levelsData = await fetch("https://relengapiv1.relengcorp.com/api/createFiles", settings);
+    const levelsData = await fetch("https://tintaya.relengcorp.com/api/createFiles", settings);
     const respuesta= await levelsData.json();
     console.log(levelsData);
     console.log(respuesta);

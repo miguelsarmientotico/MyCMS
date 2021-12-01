@@ -19,8 +19,8 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
    * Consumo de la API con el ID recabado desde la query enviada.
    * @param token Token requerido para el consumo de las API's del backend
    */
-  const fetchData = (token:any) => {
-    axios.get(process.env.apiURL + '/fileEspecific/' + unitFileDataID,{
+  const fetchData = (token: any) => {
+    axios.get(process.env.apiURL + '/fileEspecific/' + unitFileDataID, {
       headers: {
         'Authorization': "Bearer " + token
       }
@@ -48,7 +48,7 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
   return (
     <div className="flex flex-col flex-grow max-h-full min-h-full space-y-3">
       <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-        <p className="px-3 font-sans text-3xl font-bold text-green-600">{myData.name} </p>
+        <p className="px-3 font-sans text-3xl font-bold text-ant-blue-900">{myData.name} </p>
       </div>
       <div className="flex-1 h-0 overflow-y-auto border border-gray-200 rounded-lg shadow-xl">
         <div className="flex flex-wrap justify-start flex-1 px-4 pt-4">
@@ -61,9 +61,13 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
                       setModal(true);
                       fileInfo(unitFile);
                     }}>
-                    <div className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorbottom1 lg:w-44 lg:h-60">
+                    <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-ant-blue-400 w-44 h-60">
                       <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                        <Image src="/foto.jpg" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />
+                        {
+                          unitFile.cover_url ?
+                            (<Image src={unitFile.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :
+                            (<Image src="/img/document.png" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />)
+                        }
                       </div>
                       <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                         <div className="flex items-center justify-center h-1/5 ">
@@ -80,15 +84,15 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
                     </div>
                   </button>
                 )
-              }else if (unitFile.documentType == 3) {
+              } else if (unitFile.documentType == 3) {
                 return (
                   <button className="transform hover:scale-110 duration-500">
                     <Link href={{
                       pathname: "/video",
                       query: { id: unitFile.id }
                     }}>
-                      <div className="w-40 h-40 mx-px my-4 shadow-2xl shadow-inner grid grid-rows-3 bg-colorbottom1 lg:w-60 lg:h-60">
-                        <div className="relative flex items-center justify-center w-full h-full row-span-2 ">
+                      <div className="grid grid-rows-3 mx-px my-4 shadow-2xl shadow-inner bg-ant-blue-400 w-60 h-60">
+                        <div className="relative row-span-2 flex items-center justify-center w-full h-full ">
                           {
                             unitFile.cover_url ?
                               (<Image src={unitFile.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :
@@ -127,7 +131,7 @@ const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
                   }}>
                     <button className="flex flex-col items-center justify-center h-auto transform hover:scale-110 duration-500 w-44">
                       <div className="relative w-32 h-32 mx-px my-4 ">
-                        <Image src={section.icon_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-full bg-colorbottom1" />
+                        <Image src={section.icon_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-full bg-ant-blue-400" />
                       </div>
                       <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                         <div className="flex items-center justify-center h-1/5 ">

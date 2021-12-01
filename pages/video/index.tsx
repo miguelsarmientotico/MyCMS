@@ -71,8 +71,8 @@ const Detail: React.FunctionComponent = () => {
               </div>
               <div className="flex flex-grow w-full h-auto p-3 rounded-lg bg-opacity-40 space-y-2">
                 <div className="flex flex-col w-5/12 min-h-full mt-28 space-y-3">
-                  <p className="px-3 text-xl font-medium text-green-500">Paseo Virtual</p>
-                  <p className="px-3 text-3xl font-medium text-yellow-400">{levelName}</p>
+                  <p className="px-3 text-xl font-medium text-ant-orange-200">Paseo Virtual</p>
+                  <p className="px-3 text-3xl font-medium text-ant-blue-400">{levelName}</p>
                   <p className="px-3 text-sm font-normal text-black"> {levelDesc} </p>
                 </div>
                 <div className="flex items-center justify-center w-full min-h-full border-2 shadow-xl rounded-xl">
