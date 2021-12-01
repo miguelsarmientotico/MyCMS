@@ -38,7 +38,7 @@ async function deleteFolder(addFolderParams:AddFolder){
     body: JSON.stringify(images)
   };
   try{
-    const url = "https://relengapiv1-test.relengcorp.com/api/updateImages";
+    const url = "https://antapaccay.relengcorp.com/api/updateImages";
     console.log("url", url)
     const levelsData = await fetch(`${url}`, settings);
     const respuesta= await levelsData.json();
