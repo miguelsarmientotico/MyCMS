@@ -246,7 +246,7 @@ const Main: React.FunctionComponent = () => {
                       ANTAPACCAY
                     </p>
                     <p className="flex justify-end text-xl font-normal lg:text-4xl ">
-                      Infraestuctura Complementaria
+                      Infraestructura Complementaria
                     </p>
                   </div>
                 </div>

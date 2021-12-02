@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e678547b816f7c04cb3e49344f70ad31, type: 3}
+  m_Name: 01_Gerencias File 2
+  m_EditorClassIdentifier: 
+  _gerencias:
+  - _name_gerencia: EPC1
+    _id_gerencia: 1
+    _id_operaciones: 000000000100000002000000030000000400000005000000
+  _todas_Operaciones:
+  - _name_operacion: "Transporte, Acopio y Recuperaci\xF3n de mineral grueso"
+    _id_operacion: 0
+    _tipoOperacion: 0
+    _id_operaciones_hijo: 
+    _sub_procedimientos:
+    - id_subprocedimiento: 1
+      _nombre: Alarmas
+    - id_subprocedimiento: 2
+      _nombre: Enclavamientos
+    - id_subprocedimiento: 3
+      _nombre: Lazos de control
+    _id_procedimiento: 0
+  - _name_operacion: Molienda
+    _id_operacion: 1
+    _tipoOperacion: 0
+    _id_operaciones_hijo: 
+    _sub_procedimientos:
+    - id_subprocedimiento: 1
+      _nombre: Alarmas
+    - id_subprocedimiento: 2
+      _nombre: Enclavamientos
+    - id_subprocedimiento: 3
+      _nombre: Lazos de control
+    _id_procedimiento: 1
+  - _name_operacion: "Flotaci\xF3n"
+    _id_operacion: 2
+    _tipoOperacion: 0
+    _id_operaciones_hijo: 
+    _sub_procedimientos:
+    - id_subprocedimiento: 1
+      _nombre: Alarmas
+    - id_subprocedimiento: 2
+      _nombre: Enclavamientos
+    - id_subprocedimiento: 3
+      _nombre: Lazos de Control
+    _id_procedimiento: 2
+  - _name_operacion: Reactivos
+    _id_operacion: 3
+    _tipoOperacion: 0
+    _id_operaciones_hijo: 
+    _sub_procedimientos:
+    - id_subprocedimiento: 1
+      _nombre: Alarmas
+    - id_subprocedimiento: 2
+      _nombre: Enclavamientos
+    - id_subprocedimiento: 3
+      _nombre: Lazos de control
+    _id_procedimiento: 3
+  - _name_operacion: Servicios Auxiliares
+    _id_operacion: 4
+    _tipoOperacion: 0
+    _id_operaciones_hijo: 
+    _sub_procedimientos:
+    - id_subprocedimiento: 1
+      _nombre: Alarmas
+    - id_subprocedimiento: 2
+      _nombre: Enclavamientos
+    _id_procedimiento: 0

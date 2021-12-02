@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0962d0d7e061a9e42b4f78f0f778fee9, type: 3}
+  m_Name: 0_procedimientos
+  m_EditorClassIdentifier: 
+  _procedimentos:
+  - _name: "Transporte, Acopio y Recuperaci\xF3n de mineral grueso"
+    _description: 
+    _folder_name: 
+    _tablas: {fileID: 0}
+    _subprocedimientos:
+    - _name: Alarmas
+      id_plano_principal:
+      - 26148-220-V56-WA42-00001-rB
+      - 26148-220-V56-WA42-00002-rB
+      - 26148-220-V56-WA42-00011-rB
+      - 26148-220-V56-WA42-00012-rB
+      _description: esto es una descripcion de alarmas
+      Actividades: []
+    - _name: Enclavamientos
+      id_plano_principal:
+      - 26148-220-V56-WA42-00003-rB
+      - 26148-220-V56-WA42-00004-rB
+      - 26148-220-V56-WA42-00009-rB
+      - 26148-220-V56-WA42-00010-rB
+      _description: esto es una descripcion de enclavamientos
+      Actividades: []
+    - _name: Lazos de control
+      id_plano_principal:
+      - 26148-220-V56-WA42-00005-rB
+      _description: 
+      Actividades: []
+  - _name: Molienda
+    _description: 
+    _folder_name: 
+    _tablas: {fileID: 0}
+    _subprocedimientos:
+    - _name: Alarmas
+      id_plano_principal:
+      - 26148-220-V56-WA42-00040-rB
+      - 26148-220-V56-WA42-00041-rB
+      - 26148-220-V56-WA42-00042-rB
+      - 26148-220-V56-WA42-00043-rB
+      - 26148-220-V56-WA42-00044-rB
+      - 26148-220-V56-WA42-00045-rB
+      - 26148-220-V56-WA42-00046-rB
+      - 26148-220-V56-WA42-00047-rB
+      _description: 
+      Actividades: []
+    - _name: Enclavamientos
+      id_plano_principal:
+      - 26148-220-V56-WA42-00048-rB
+      - 26148-220-V56-WA42-00049-rB
+      - 26148-220-V56-WA42-00050-rB
+      - 26148-220-V56-WA42-00051-rB
+      - 26148-220-V56-WA42-00052-rB
+      - 26148-220-V56-WA42-00053-rB
+      - 26148-220-V56-WA42-00054-rB
+      - 26148-220-V56-WA42-00055-rB
+      _description: 
+      Actividades: []
+    - _name: Lazos de control
+      id_plano_principal:
+      - 26148-220-V56-WA42-00057-rB
+      - 26148-220-V56-WA42-00058-rB
+      - 26148-220-V56-WA42-00062-rB
+      _description: 
+      Actividades: []
+  - _name: "Flotaci\xF3n"
+    _description: 
+    _folder_name: 
+    _tablas: {fileID: 0}
+    _subprocedimientos:
+    - _name: Alarmas
+      id_plano_principal:
+      - 26148-220-V56-WA42-00018-rB
+      - 26148-220-V56-WA42-00019-rB
+      _description: 
+      Actividades: []
+    - _name: Enclavamientos
+      id_plano_principal:
+      - 26148-220-V56-WA42-00020-rB
+      - 26148-220-V56-WA42-00021-rB
+      _description: 
+      Actividades: []
+    - _name: Lazos de Control
+      id_plano_principal:
+      - 26148-220-V56-WA42-00022-rB
+      - 26148-220-V56-WA42-00023-rB
+      _description: 
+      Actividades: []
+  - _name: 
+    _description: 
+    _folder_name: 
+    _tablas: {fileID: 0}
+    _subprocedimientos: []
+  - _name: 
+    _description: 
+    _folder_name: 
+    _tablas: {fileID: 0}
+    _subprocedimientos: []
