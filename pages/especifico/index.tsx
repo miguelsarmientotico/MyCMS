@@ -144,7 +144,7 @@ const Especifico: React.FunctionComponent = () => {
                               {
                                 elem.images.length > 0 ?
                                   (<Image src={elem.images[0].url} alt="Logo" layout="fill" objectFit="cover" />) :
-                                  (<Image src="/banner/banner-3.jpg" alt="Logo" layout="fill" objectFit="cover" />)
+                                  (<Image src="/img/banner-3.jpg" alt="Logo" layout="fill" objectFit="cover" />)
                               }
                             </div>
                             <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
