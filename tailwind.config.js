@@ -50,6 +50,7 @@ module.exports = {
         },
     },
     variants: {
+      opacity: ({ after }) => after(['disabled']),
         extend: {
             zIndex: ['hover', 'active'],
             ringWidth: ['hover', 'active'],

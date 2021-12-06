@@ -1,0 +1,25 @@
+import React from 'react';
+import type {ReactElement} from 'react';
+
+// layout for page
+import MainMenu from 'components/layouts/menus/mainMenu';
+import SectionMenu from 'components/layouts/menus/sectionMenu';
+import OptionMenu from 'components/layouts/menus/optionMenu';
+
+function FileSectionElements() {
+  return (
+      <OptionMenu/>
+  );
+}
+
+FileSectionElements.getLayout = function getLayout(page:  ReactElement){
+  return (
+    <MainMenu> 
+      <SectionMenu>
+        {page}
+      </SectionMenu>
+    </MainMenu>
+  );
+}
+
+export default FileSectionElements;

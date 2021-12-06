@@ -87,10 +87,10 @@ const DocumentView: React.FunctionComponent = () => {
             <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
               <div className="flex flex-col flex-grow min-h-full space-y-3">
                 <div className="flex ">
-                  <button className="w-auto px-3 border-2 border-white rounded-lg" onClick={changePagePrevious}>
+                  <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={changePagePrevious}>
                     <div className="flex items-center">
-                      <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-blue-700" />
-                      <p className="text-blue-700">Atras</p>
+                      <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-black" />
+                      <p className="text-black">Atras</p>
                     </div>
                   </button>
                 </div>
