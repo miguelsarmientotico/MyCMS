@@ -11,7 +11,7 @@ export const Datas:React.FC<Data> = (data:Data) => {
       <>
         {
           data.response?
-          data.response.levels.map((level:Level, index:number)=>(
+          data.response.levels?.map((level:Level, index:number)=>(
             <ButtonLevel 
               key={index} 
               id={level.id}
@@ -32,7 +32,7 @@ export const Datas:React.FC<Data> = (data:Data) => {
         }
         {
           data.response?
-          data.response.files.map((file:File, index:number)=>(
+          data.response.files?.map((file:File, index:number)=>(
             <ButtonFile 
               key={index} 
               id={file.id}
