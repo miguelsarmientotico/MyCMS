@@ -4,8 +4,8 @@ import '@react-pdf-viewer/core/lib/styles/index.css';
 import { Worker } from '@react-pdf-viewer/core';
 
 //https://unpkg.com/pdfjs-dist@2.6.347/build/pdf.worker.min.js
-export const PDFViewer = ({ closeModal, fileInfo } : any) => {
-  const renderToolbar = (Toolbar: (props: any ) => JSX.Element) => (
+export const PDFViewer = ({ closeModal, fileInfo }: any) => {
+  const renderToolbar = (Toolbar: (props: any) => JSX.Element) => (
     <Toolbar>
       {(slots: any) => {
         const {
@@ -24,7 +24,7 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
             <div className="flex rounded shadow-md bg-white justify-self-center grid grid-cols-3 place-items-center">
               <div style={{ padding: '0px 2px' }}>
                 <ZoomOut>
-                  {(props :any) => (
+                  {(props: any) => (
                     <button onClick={props.onClick}>
 
                       <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#006c84">
@@ -35,11 +35,11 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
                 </ZoomOut>
               </div>
               <div style={{ padding: '0px 2px' }}>
-                <CurrentScale>{(props:any) => <span>{`${Math.round(props.scale * 100)}%`}</span>}</CurrentScale>
+                <CurrentScale>{(props: any) => <span>{`${Math.round(props.scale * 100)}%`}</span>}</CurrentScale>
               </div>
               <div style={{ padding: '0px 2px' }}>
                 <ZoomIn>
-                  {(props:any) => (
+                  {(props: any) => (
                     <button onClick={props.onClick} >
                       <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#006c84">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
@@ -60,7 +60,7 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
             </div>
             <div className="flex rounded shadow-md bg-white justify-self-center grid place-items-center">
               <EnterFullScreen>
-                {(props :any) => (
+                {(props: any) => (
                   <button className="flex justify-center content-center" onClick={props.onClick} >
                     <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="#006c84">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
@@ -98,7 +98,7 @@ export const PDFViewer = ({ closeModal, fileInfo } : any) => {
             <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="#006c84">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
-            <p className="text-2xl ml-8 font-semibold text-mainfontcolor">{fileInfo.tag}</p>
+            <p className="text-2xl ml-8 font-semibold text-mainfontcolor">{fileInfo.description}</p>
           </div>
           <div className=" mt-7">
             <a href={fileInfo.file_url} target="_blank" rel="noopener noreferrer" className="flex border-2 border-bordermaincolor rounded">
