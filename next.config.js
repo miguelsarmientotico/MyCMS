@@ -1,4 +1,4 @@
-module.exports = function(...args) {
+module.exports = function (...args) {
     let original = require('./next.config.original.1628198952144.js');
     const finalConfig = {};
     const target = { target: 'experimental-serverless-trace' };
@@ -34,9 +34,9 @@ const {
 module.exports = (phase) => {
     // when started in development mode `next dev` or `npm run dev` regardless of the value of STAGING environmental variable
     const isDev = phase === PHASE_DEVELOPMENT_SERVER
-        // when `next build` or `npm run build` is used
+    // when `next build` or `npm run build` is used
     const isProd = phase === PHASE_PRODUCTION_BUILD && process.env.STAGING !== '1'
-        // when `next build` or `npm run build` is used
+    // when `next build` or `npm run build` is used
     const isStaging =
         phase === PHASE_PRODUCTION_BUILD && process.env.STAGING === '1'
 
@@ -59,7 +59,7 @@ module.exports = (phase) => {
     }
 
     const images = {
-        domains: ['relengapiv1.relengcorp.com'],
+        domains: ['relengapiv1.relengcorp.com', 'services-mlpinco.manualinteractivo.com'],
     };
 
     // next.config.js object

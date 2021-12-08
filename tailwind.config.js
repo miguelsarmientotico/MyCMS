@@ -1,6 +1,7 @@
 module.exports = {
     purge: ['./pages/**/*.{js,ts,jsx,tsx}', './components/**/*.{js,ts,jsx,tsx}'],
     darkMode: false, // or 'media' or 'class'
+    important: true,
     theme: {
         fontFamily: {
             'nunito': ['Helvetica'],
@@ -22,7 +23,8 @@ module.exports = {
             'hover-skyblue': '#eef9fe',
             'gray-inco': '#5a5c61',
             'yellow-inco': '#eaa200',
-            'onColor': '#a0c1d1'
+            'onColor': '#a0c1d1',
+            'important-var2': '#00758c !important'
         }),
         textColor: {
             'colorfont': '#0f6b82',
@@ -44,13 +46,17 @@ module.exports = {
                 'login-pattern': "linear-gradient(to top, rgba(67, 124, 144, 0.9), rgba(190, 227, 219, 0.7))",
                 'fondo-main': "url('../public/fondo.png')",
             }),
-            spacing: {
-                '': '',
-            }
+            boxShadow: theme => ({
+                'navbtn': ' 0 0 6px 2px rgba(92, 195, 192)',
+                'navbtn-focus': ' 0 0 6px 7px rgba(92, 195, 192)',
+                'docleft': '-15px 0px 15px 0px rgba(131,131,131)',
+                'docbot': '0px 15px 15px 0px rgba(131,131,131)',
+                'doc': '-35px 35px 50px rgba(0,0,0,1)'
+            }),
         },
     },
     variants: {
-      opacity: ({ after }) => after(['disabled']),
+        opacity: ({ after }) => after(['disabled']),
         extend: {
             zIndex: ['hover', 'active'],
             ringWidth: ['hover', 'active'],

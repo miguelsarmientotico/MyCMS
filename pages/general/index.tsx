@@ -9,55 +9,52 @@ import axios from 'axios';
 import Link from 'next/link';
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
-import { useSession } from 'next-auth/client';
+import { getSession, useSession } from 'next-auth/client';
+import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
+import { getLevelById } from 'api/FetchData/rest/LevelsFetch';
+import { LevelEstructure } from 'types/UsefullTypes';
+import SidebarNav from 'components/navigation/SidebarNav';
 
-
-const General: React.FunctionComponent = () => {
-  const [session, loading] = useSession();
-  const Router = useRouter();
-
-  /**
-   * filesData : Carpetas Contenedoras hijas generalImgLevel : Arreglo de las URL's de las Imagenes del Nivel actual levelName : Nombre del Nivel actual
-   * levelDesc : Descripción del Nivel actual
-   */
-  const [filesData, setFilesData] = useState<any[]>([]);
-  const [generalImgLevel, setGeneralImgLevel] = useState<any[]>([]);
-  const [levelName, setLevelName] = useState<any>();
-  const [levelDesc, setLevelDesc] = useState<any>();
-  let reqId = Router.query.id
-
-  useEffect(() => {
-    /**
-     * Consumo de la API con el ID recabado desde la query enviada.
-     * @param token Token requerido para el consumo de las API's del backend
-     */
-    const reqData = async (token: any) => {
-      const res = await axios.get(process.env.apiURL + "/levelEspecific/" + reqId, {
-        headers: {
-          'Authorization': "Bearer " + token
-        }
-      });
-      const levelData = await res.data;
-      try {
-        setFilesData(levelData.data[0].files);
-        setGeneralImgLevel(levelData.data[0].images);
-        setLevelName(levelData.data[0].name);
-        setLevelDesc(levelData.data[0].description);
-      } catch (err) {
-        console.log(err);
+export const getServerSideProps: GetServerSideProps = async (context) => {
+  const queryID = context.query.id;
+  const session = await getSession(context);
+  if (session && queryID) {
+    const res = await getLevelById(queryID, session.accessToken);
+    const data = await res.data;
+    return {
+      props: {
+        levelData: data.data[0],
+        session,
+        origin: { from: 1, id: queryID }
       }
     }
-    if (!session && !loading) {
-      Router.push('/login');
+  } else {
+    return {
+      redirect: {
+        destination: '/login',
+        permanent: false,
+      },
     }
-    if (session) {
-      reqData(session.accessToken);
-    }
-  }, [reqId, session, loading])
+  }
+}
 
-  const changePagePrevious = () => {
-    Router.back();
-  };
+const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+  const router = useRouter();
+  const [session, loading] = useSession();
+  const [data, setData] = useState<LevelEstructure>(levelData)
+
+
+  useEffect(() => {
+    if (!session) {
+      if (!loading) {
+        router.push('/login');
+      }
+    }
+    setData(levelData);
+  }, [loading, session, levelData])
+
+
+  if (typeof window !== "undefined" && loading) return null;
   return (
     <div>
       <Head>
@@ -65,14 +62,15 @@ const General: React.FunctionComponent = () => {
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
+      <SidebarNav session={session} origin={origin} />
       <main>
         {/* body */}
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white">
           {/* Header Menu */}
-          <div className="flex flex-col h-auto bg-center bg-no-repeat bg-cover" style={{ backgroundImage: `url(${generalImgLevel.length > 0 && generalImgLevel[0].url})` }}>
+          <div className="flex flex-col h-auto bg-center bg-no-repeat bg-cover" style={{ backgroundImage: `url(${data.images.length > 0 && data.images[0].url})` }}>
             <TopBanner ></TopBanner>
             <div className="flex mt-4 ml-8">
-              <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={changePagePrevious}>
+              <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={() => { router.back() }}>
                 <div className="flex items-center">
                   <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-black" />
                   <p className="text-black">Atras</p>
@@ -81,8 +79,8 @@ const General: React.FunctionComponent = () => {
             </div>
             <div className="flex items-center justify-center h-full">
               <p className="w-1/2 py-56 text-4xl font-semibold text-center text-white uppercase">
-                {levelName} <br></br>
-                {levelDesc}
+                {data.name} <br></br>
+                {data.description}
               </p>
             </div>
           </div>
@@ -95,14 +93,14 @@ const General: React.FunctionComponent = () => {
               <div className="flex-1 h-0 overflow-y-auto ">
                 <div className="flex flex-wrap justify-center flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
                   {
-                    filesData.map((elem: any) => {
+                    data?.files?.map((elem: any) => {
                       return (
                         <Link href={{
                           pathname: "/document",
                           query: { id: elem.id }
                         }}>
                           <button>
-                            <div className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-colorcard1 lg:w-44 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
+                            <div className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl bg-colorcard1 lg:w-44 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
                               <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                                 {
                                   elem.icon_url ?
@@ -116,7 +114,7 @@ const General: React.FunctionComponent = () => {
                                     {elem.name}
                                   </p>
                                 </div>
-                                <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
+                                <div className="items-center justify-center hidden px-4 py-2 h-4/5">
                                   <p className="items-center text-xs text-center text-white align-middle">
                                     {elem.description}
                                   </p>
