@@ -7,9 +7,7 @@ import ViewFilesMenu from '../../../components/layouts/menus/viewFilesMenu';
 
 function FileSection() {
   return (
-    <SectionMenu>
       <OptionMenu/>
-    </SectionMenu>
   );
 }
 
