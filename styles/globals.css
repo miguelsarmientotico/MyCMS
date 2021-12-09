@@ -4,3 +4,13 @@
 .tox-notifications-container {
     display: none;
 }
+
+div.p-accordion-header a{
+    background: #00758c  !important;
+}
+div.activeNavigation > a{
+    background: #eb9806 !important;
+}
+span.p-accordion-toggle-icon {
+    color: white;
+}
