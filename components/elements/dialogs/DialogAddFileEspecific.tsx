@@ -60,7 +60,7 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   const documentType:number = IdTypeDocument(file.type);
   //console.log("tipo de documento: "+files[0].type);
   //console.log("documentType", documentType);
-  formData.append("name", fileParamsEspecific.name);
+  formData.append("description", fileParamsEspecific.name);
   formData.append("code_primary", fileParamsEspecific.primaryCode);
   formData.append("code_secondary", fileParamsEspecific.secondaryCode);
   console.log(fileParamsEspecific.file.current.files[0])
