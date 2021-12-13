@@ -1,4 +1,4 @@
-import React, {ReactNode} from 'react';
+import React, { ReactNode } from 'react';
 import '../styles/globals.css'
 import '../styles/index.css'
 import '../styles/customRadio.css'
@@ -7,27 +7,38 @@ import 'react-multi-carousel/lib/styles.css'
 import 'primereact/resources/themes/tailwind-light/theme.css';
 import 'primereact/resources/primereact.min.css';
 import 'primeicons/primeicons.css';
-import PageWithLayoutType  from '../types/pageWithLayout';
-import {Provider} from "next-auth/client"
+import PageWithLayoutType from '../types/pageWithLayout';
+import { Provider } from "next-auth/client"
+import NProgress from "nprogress";
+import nProgress from 'nprogress';
+import 'nprogress/nprogress.css'
+import Router from 'next/router';
 
-interface AppLayoutProps{
+interface AppLayoutProps {
   Component: PageWithLayoutType,
   pageProps: any
   children: ReactNode
 }
 
-const MyApp:React.FunctionComponent<AppLayoutProps> = ({ Component, pageProps, children }) => {
-
+const MyApp: React.FunctionComponent<AppLayoutProps> = ({ Component, pageProps, children }) => {
+  NProgress.configure({ showSpinner: false });
   const Layout = Component.layout || children;
+  Router.events.on('routeChangeStart', (url) => {
+    NProgress.start()
+
+  });
+  Router.events.on('routeChangeComplete', (url) => {
+    nProgress.done()
+  });
 
   return (
     <Provider session={pageProps.session} options={
-      {clientMaxAge:60*55}
+      { clientMaxAge: 60 * 55 }
     }>
       <Layout><Component {...pageProps} /></Layout>
     </Provider>
   )
-  
+
 }
 
 export default MyApp;
