@@ -1,7 +1,6 @@
 module.exports = {
     purge: ['./pages/**/*.{js,ts,jsx,tsx}', './components/**/*.{js,ts,jsx,tsx}'],
     darkMode: false, // or 'media' or 'class'
-    important: true,
     theme: {
         fontFamily: {
             'nunito': ['Helvetica'],
@@ -26,6 +25,9 @@ module.exports = {
             'onColor': '#a0c1d1',
             'important-var2': '#00758c !important'
         }),
+        scale: {
+            '102': '1.02',
+        },
         textColor: {
             'colorfont': '#0f6b82',
         },
@@ -42,13 +44,15 @@ module.exports = {
                 'yellow-inco': '#eaa200'
             }),
             backgroundImage: theme => ({
-                'fondo-login': "url('../public/img/login/minaLogin.jpg')",
+                'fondo-login': "url('/banner/banner-3.jpg')",
                 'login-pattern': "linear-gradient(to top, rgba(67, 124, 144, 0.9), rgba(190, 227, 219, 0.7))",
                 'fondo-main': "url('../public/fondo.png')",
             }),
             boxShadow: theme => ({
                 'navbtn': ' 0 0 6px 2px rgba(92, 195, 192)',
                 'navbtn-focus': ' 0 0 6px 7px rgba(92, 195, 192)',
+                'side-level-link': ' 0 0 6px 2px rgba(92, 195, 192)',
+                'side-folder-link': ' 0 0 6px 2px white',
                 'docleft': '-15px 0px 15px 0px rgba(131,131,131)',
                 'docbot': '0px 15px 15px 0px rgba(131,131,131)',
                 'doc': '-35px 35px 50px rgba(0,0,0,1)'

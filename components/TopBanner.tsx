@@ -64,7 +64,6 @@ export const TopBanner = () => {
                           <p className="text-sm">
                             {elem.name}
                           </p>
-                          <ChevronDownIcon className="w-5 " />
                         </div>
                       </button>
                     </Link>
@@ -141,7 +140,6 @@ export const TopBanner = () => {
                           <p className="text-sm">
                             {elem.name}
                           </p>
-                          <ChevronDownIcon className="w-5 " />
                         </div>
                       </button>
                     </Link>
