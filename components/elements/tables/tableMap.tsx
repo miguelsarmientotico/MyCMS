@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { classNames } from 'primereact/utils';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
-import { ProcedureService } from 'api/RelengAPI/RelengAPI';
+import { MapControllers } from 'api/RelengAPI/PlanesControllers/MapControllers';
 import { Toast } from 'primereact/toast';
 import { Button } from 'primereact/button';
 import { Toolbar } from 'primereact/toolbar';
@@ -24,7 +24,7 @@ const TableMap = () => {
   /**
    * Categoria Vacia
    */
-  const dataMapType: MapType[] =mapTypes.data;
+  //const dataMapType: MapType[] =mapTypes!.data!;
   let emptyProduct:Map = !mapTypes?{
     id: null,
     code: '',
@@ -36,7 +36,7 @@ const TableMap = () => {
     image_url: '',
     type_data: '1',
     procedure_id: '',
-    type_id: dataMapType[0]!.id!.toString(),
+    type_id: '',
     parent_id: null,
     deleted_at: null,
     created_at: '',
@@ -145,7 +145,7 @@ const TableMap = () => {
   /**
    * class de procedimientos
    */
-  const procedure = new ProcedureService()
+  const procedure = new MapControllers()
 
   /**
    * Metodos de Categorias
@@ -331,7 +331,7 @@ const TableMap = () => {
 
                 <DataTable 
                   ref={dt} 
-                  value={data.data!} 
+                  value={data!.data!} 
                   selection={selectedCategories} 
                   onSelectionChange={(e) => setSelectedCategories(e.value)}
                   dataKey="id" 

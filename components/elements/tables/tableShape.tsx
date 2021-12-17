@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { classNames } from 'primereact/utils';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
-import { ProcedureService } from 'api/RelengAPI/RelengAPI';
+import { ShapeControllers } from 'api/RelengAPI/PlanesControllers/ShapeControllers';
 import { Toast } from 'primereact/toast';
 import { Button } from 'primereact/button';
 import { Toolbar } from 'primereact/toolbar';
@@ -129,7 +129,7 @@ const TableShape = () => {
   /**
    * class de procedimientos
    */
-  const procedure = new ProcedureService()
+  const procedure = new ShapeControllers()
 
   /**
    * Metodos de Categorias
@@ -356,13 +356,13 @@ const TableShape = () => {
                   <label htmlFor="name">Name</label>
                   <InputText 
                     id="name" 
-                    value={shape.code} 
+                    value={shape.created_at} 
                     required 
                     autoFocus 
                     className={classNames({ 'p-invalid': submitted && !shape.name })} 
                     disabled
                   />
-                  {submitted && !shape.code && <small className="p-error">Name is required.</small>}
+                  {submitted && !shape.created_at && <small className="p-error">Name is required.</small>}
                 </div>
                 <div className="p-field">
                   <label 
@@ -372,7 +372,7 @@ const TableShape = () => {
                   </label>
                   <InputTextarea 
                     id="description" 
-                    value={shape.name} 
+                    value={shape.created_at} 
                     required 
                     rows={3} 
                     cols={20} 
@@ -399,13 +399,13 @@ const TableShape = () => {
                   <label htmlFor="name">Name</label>
                   <InputText 
                     id="name" 
-                    value={shape.code} 
+                    value={shape.created_at} 
                     onChange={(e) => handleChangeShape(e, 'code')} 
                     required 
                     autoFocus 
                     className={classNames({ 'p-invalid': submitted && !shape.name })} 
                   />
-                  {submitted && !shape.code && <small className="p-error">El codigo es requerido.</small>}
+                  {submitted && !shape.created_at && <small className="p-error">El codigo es requerido.</small>}
                 </div>
                 <div className="p-field">
                   <label 
@@ -415,7 +415,7 @@ const TableShape = () => {
                   </label>
                   <InputTextarea 
                     id="description" 
-                    value={shape.name} 
+                    value={shape.created_at} 
                     onChange={(e) => handleChangeShape(e, 'name')} 
                     required 
                     rows={3} 

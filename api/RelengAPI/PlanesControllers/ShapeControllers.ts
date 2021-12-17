@@ -42,18 +42,18 @@ export class ShapeControllers {
 
   async createShape(shapeSend:Shape) {
     //const {name}: ShapeCreate = shapeSend;
-    const shape: ShapeCreate ={
+    const shape: ShapeCreate = {
       item_shape: shapeSend.item_shape!,
-    name: shapeSend.name!,
-    category_id: shapeSend.category_id!,
-    instrument_shape: shapeSend.instrument_shape!,
-    tag: shapeSend.tag!,
-    description: shapeSend.description!,
-    cause_shape: shapeSend.cause_shape!,
-    solution_shape: shapeSend.solution_shape!,
-    information_shape: shapeSend.information_shape!,
-    map_id: 1,
-    actions: [],
+      name: shapeSend.name!,
+      category_id: shapeSend.category_id!,
+      instrument_shape: shapeSend.instrument_shape!,
+      tag: shapeSend.tag!,
+      description: shapeSend.description!,
+      cause_shape: shapeSend.cause_shape!,
+      solution_shape: shapeSend.solution_shape!,
+      information_shape: shapeSend.information_shape!,
+      map_id: 1,
+      actions: [],
     }
     //console.log("shape", shape);
     console.log("data",shape);
@@ -78,10 +78,19 @@ export class ShapeControllers {
   }
 
   async updateShape(shapeSend:Shape) {
-    const{name, code}: ShapeCreate = shapeSend;
+    //const{name, code}: ShapeCreate = shapeSend;
     const shape: ShapeCreate ={
-      name: name,
-      code: code
+      item_shape: shapeSend.item_shape!,
+      name: shapeSend.name!,
+      category_id: shapeSend.category_id!,
+      instrument_shape: shapeSend.instrument_shape!,
+      tag: shapeSend.tag!,
+      description: shapeSend.description!,
+      cause_shape: shapeSend.cause_shape!,
+      solution_shape: shapeSend.solution_shape!,
+      information_shape: shapeSend.information_shape!,
+      map_id: 1,
+      actions: [],
     }
     //console.log("shape", shape);
     console.log("data",shape);

@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { classNames } from 'primereact/utils';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
-import { ProcedureService } from 'api/RelengAPI/RelengAPI';
+import { ProcedureControllers } from 'api/RelengAPI/PlanesControllers/ProcedureControllers';
 import { Toast } from 'primereact/toast';
 import { Button } from 'primereact/button';
 import { Toolbar } from 'primereact/toolbar';
@@ -118,7 +118,7 @@ const TableProcedure = () => {
   /**
    * class de procedimientos
    */
-  const procedureService = new ProcedureService()
+  const procedureService = new ProcedureControllers()
 
   /**
    * Metodos de Categorias

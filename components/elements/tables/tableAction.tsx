@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { classNames } from 'primereact/utils';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
-import { ProcedureService } from 'api/RelengAPI/RelengAPI';
+import { ActionControllers } from 'api/RelengAPI/PlanesControllers/ActionControllers';
 import { Toast } from 'primereact/toast';
 import { Button } from 'primereact/button';
 import { Toolbar } from 'primereact/toolbar';
@@ -118,7 +118,7 @@ const TableAction = () => {
   /**
    * class de procedimientos
    */
-  const procedure = new ProcedureService()
+  const procedure = new ActionControllers()
 
   /**
    * Metodos de Categorias
@@ -345,13 +345,13 @@ const TableAction = () => {
                   <label htmlFor="name">Name</label>
                   <InputText 
                     id="name" 
-                    value={action.code} 
+                    value={action.title} 
                     required 
                     autoFocus 
-                    className={classNames({ 'p-invalid': submitted && !action.name })} 
+                    className={classNames({ 'p-invalid': submitted && !action.title })} 
                     disabled
                   />
-                  {submitted && !action.code && <small className="p-error">Name is required.</small>}
+                  {submitted && !action.title && <small className="p-error">Name is required.</small>}
                 </div>
                 <div className="p-field">
                   <label 
@@ -361,7 +361,7 @@ const TableAction = () => {
                   </label>
                   <InputTextarea 
                     id="description" 
-                    value={action.name} 
+                    value={action.title} 
                     required 
                     rows={3} 
                     cols={20} 
@@ -388,13 +388,13 @@ const TableAction = () => {
                   <label htmlFor="name">Name</label>
                   <InputText 
                     id="name" 
-                    value={action.code} 
+                    value={action.title} 
                     onChange={(e) => handleChangeAction(e, 'code')} 
                     required 
                     autoFocus 
-                    className={classNames({ 'p-invalid': submitted && !action.name })} 
+                    className={classNames({ 'p-invalid': submitted && !action.title })} 
                   />
-                  {submitted && !action.code && <small className="p-error">El codigo es requerido.</small>}
+                  {submitted && !action.title && <small className="p-error">El codigo es requerido.</small>}
                 </div>
                 <div className="p-field">
                   <label 
@@ -404,13 +404,13 @@ const TableAction = () => {
                   </label>
                   <InputTextarea 
                     id="description" 
-                    value={action.name} 
+                    value={action.title} 
                     onChange={(e) => handleChangeAction(e, 'name')} 
                     required 
                     rows={3} 
                     cols={20} 
                   />
-                  {submitted && !action.name && <small className="p-error">El nombre es requerido..</small>}
+                  {submitted && !action.title && <small className="p-error">El nombre es requerido..</small>}
                 </div>
 
               </Dialog>
@@ -430,7 +430,7 @@ const TableAction = () => {
               >
                 <div className="confirmation-content">
                   <i className="pi pi-exclamation-triangle p-mr-3" style={{ fontSize: '2rem'}} />
-                  {action && <span>Are you sure you want to delete <b>{action.name}</b>?</span>}
+                  {action && <span>Are you sure you want to delete <b>{action.title}</b>?</span>}
                 </div>
               </Dialog>
               {
