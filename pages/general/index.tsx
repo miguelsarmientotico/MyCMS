@@ -43,6 +43,7 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
   const [session, loading] = useSession();
   const [data, setData] = useState<LevelEstructure>(levelData)
 
+  const TIPO_INTERACTIVO = 10;
 
   useEffect(() => {
     if (!session) {
@@ -96,7 +97,7 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
                     data?.files?.map((elem: any) => {
                       return (
                         <Link href={{
-                          pathname: "/document",
+                          pathname: elem.documentType == TIPO_INTERACTIVO?"/interactivo":  "/document",
                           query: { id: elem.id }
                         }}>
                           <button>
