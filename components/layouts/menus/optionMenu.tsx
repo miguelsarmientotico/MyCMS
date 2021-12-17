@@ -268,16 +268,16 @@ const items2 = [
 
 
 const endpointsLevel = {
-  init: 'https://relengapiv1.relengcorp.com/api/levels',
-  others: 'https://relengapiv1.relengcorp.com/api/levelEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createLevel',
-  delete: 'https://relengapiv1.relengcorp.com/api/deleteLevel'
+  init: `${process.env.RELENG_API_HOST}levels`,
+  others: `${process.env.RELENG_API_HOST}levelEspecific/`,
+  post: `${process.env.RELENG_API_HOST}createLevel`,
+  delete: `${process.env.RELENG_API_HOST}deleteLevel`
 };
 
 const endpointsFile = {
-  init: 'https://relengapiv1.relengcorp.com/api/files',
-  others: 'https://relengapiv1.relengcorp.com/api/fileEspecific/',
-  post: 'https://relengapiv1.relengcorp.com/api/createFiles'
+  init: `${process.env.RELENG_API_HOST}files`,
+  others: `${process.env.RELENG_API_HOST}fileEspecific/`,
+  post: `${process.env.RELENG_API_HOST}createFiles`
 };
 
 type DialogType = "AddLevel"|"AddFolder"|"AddFile"|"AddFileEspecific"|"RemoveLevel"|"RemoveFolder"|"RemoveFile"|"UpdateLevel"|"UpdateFile"|"UpdateFolder"|"ViewDocument"|"ViewImage"|"ViewVideo"|"ViewInfo"|"MoveFile"|"MoveLevel"|"";

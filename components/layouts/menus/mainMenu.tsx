@@ -57,23 +57,33 @@ const ElementsMenu = [
     icon: null,
   },
   {
+    name: "Registrar Procedimiento",
+    href: "/admin/registroplanos/registerProcedure",
+    icon: <CloudIcon className="h-6 "/>
+  },
+  {
+    name: "Registrar Map Types",
+    href: "/admin/registroplanos/registerMapType",
+    icon: <CloudIcon className="h-6 "/>
+  },
+  {
+    name: "Registrar Map",
+    href: "/admin/registroplanos/registerMap",
+    icon: <CloudIcon className="h-6 " />
+  },
+  {
     name: "Registrar Categorias",
     href: "/admin/registroplanos/registerCategory",
     icon: <CloudIcon className="h-6 "/>
   },
   {
-    name: "Registro Map",
-    href: "/admin/registroplanos/registerMap",
-    icon: <CloudIcon className="h-6 " />
-  },
-  {
-    name: "Registrar Map Category",
-    href: "/admin/registroplanos/registerMapType",
+    name: "Registrar Shapes",
+    href: "/admin/registroplanos/registerShape",
     icon: <CloudIcon className="h-6 "/>
   },
   {
-    name: "Registrar Procedimiento",
-    href: "/admin/registroplanos/registerProcedure",
+    name: "Registrar Action",
+    href: "/admin/registroplanos/registerAction",
     icon: <CloudIcon className="h-6 "/>
   },
   {

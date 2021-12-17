@@ -1,11 +1,11 @@
 import React from 'react';
 // layout for page
 import MainMenu from '../../../components/layouts/menus/mainMenu';
-import RegisterMenu from '../../../components/layouts/menus/registerMenu';
+import TableSection from '../../../components/elements/tables/tableSection';
 
 function FileSection() {
   return (
-      <RegisterMenu/>
+      <TableSection/>
   );
 }
 
