@@ -16,7 +16,7 @@ import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from 'typ
 import SidebarNav from 'components/navigation/SidebarNav';
 import DocumentRow from 'components/DocumentRow';
 import { getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
-
+import Link from 'next/link';
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const session = await getSession(context);
@@ -170,7 +170,12 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                     <div className="flex-1 mt-5">
                       <div className="flex flex-wrap justify-center flex-1 px-4 pt-4">
 
-                        {equipos.map((item: any) => (<div className="mx-3">
+                        {equipos.map((item: any) => (
+                        <Link href={{
+                          pathname: "/interactivo/detalle",
+                          query: { id: origin.id, equipo_id:item.id }
+                        }}>
+                        <div className="mx-3">
                           <button className="">
                             <div className="flex flex-col w-44 h-48 my-4 rounded-lg shadow-2xl bg-colorbottom1 lg:w-56 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
                               <div className='h-4/5'>
@@ -185,7 +190,7 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                                 </div>
                             </div>
                           </button>
-                        </div>))}
+                        </div></Link>))}
 
 
 
