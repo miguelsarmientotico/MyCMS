@@ -67,7 +67,13 @@ functionName: props.functionsLevelOptions!==undefined?props.functionsLevelOption
     <div
       className="absolute right-0 h-6 group-focus:visible"
     >
-      <Menu model={options} popup ref={menu} id="popup_menu" />      
+      <Menu 
+        model={options} 
+        popup 
+        ref={menu} 
+        id="popup_menu" 
+        baseZIndex={10}
+      />      
         <button 
           className={`${props.RefButton.current?.focus===null?'opacity-100':'opacity-50'}
           text-black group bg-orange-700 p-0.5 rounded-md inline-flex items-center text-base font-medium hover:text-opacity-100 bg-gray-300 rounded-xl opacity-50 hover:opacity-100 focus:outline-none `}

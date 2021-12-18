@@ -5,9 +5,9 @@ import Image from 'next/image';
 import type { File } from 'types/fileManager'
 
 export const ButtonFile:React.FC<File> = (file: File) => {
-
   let srcImage = ""; 
-  switch(file.documentType){
+  console.log("inicio de la validacion");
+  switch(parseInt(file.documentType.toString())){
     //0: carpeta iconos
     case 0:
       srcImage="/folder/fYellow.svg" ;
@@ -38,10 +38,10 @@ export const ButtonFile:React.FC<File> = (file: File) => {
     break;
   }
   const open = (file:File) => {
-  switch(file.documentType){
+  switch(parseInt(file.documentType.toString())){
     //0: carpeta iconos
     case 0:
-      srcImage="/folder/fYellow.svg" ;
+      file.functionsFile.OpenFile.function(file)
     break;
     //1: carpeta contenedora
     case 1:

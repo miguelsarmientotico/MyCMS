@@ -31,7 +31,7 @@ module.exports = {
     },
     extend: {
       zIndex:{
-        '900': 900,
+        '100': 100,
       },
       textColor: theme => ({
         ...theme('colors'),
