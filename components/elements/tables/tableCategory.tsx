@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { classNames } from 'primereact/utils';
+//import { classNames } from 'primereact/utils';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
 import { ProcedureService } from 'api/RelengAPI/RelengAPI';
@@ -395,7 +395,7 @@ Editar
                   onChange={(e) => handleChangeCategory(e, 'code')} 
                   required 
                   autoFocus 
-                  className={classNames({ 'p-invalid': submitted && !category.name })} 
+                  //className={classNames({ 'p-invalid': submitted && !category.name })} 
                   disabled
                 />
                 {submitted && !category.name && <small className="p-error">Name is required.</small>}
@@ -435,7 +435,7 @@ Editar
                   onChange={(e) => handleChangeCategory(e, 'code')} 
                   required 
                   autoFocus 
-                  className={classNames({ 'p-invalid': submitted && !category.name })} 
+                  //className={classNames({ 'p-invalid': submitted && !category.name })} 
                 />
                 {submitted && !category.name && <small className="p-error">Name is required.</small>}
               </div>

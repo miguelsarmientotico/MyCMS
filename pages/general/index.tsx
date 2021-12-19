@@ -14,6 +14,7 @@ import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getLevelById } from 'api/FetchData/rest/LevelsFetch';
 import { LevelEstructure } from 'types/UsefullTypes';
 import SidebarNav from 'components/navigation/SidebarNav';
+import Bullets from 'components/files/Bullets';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -90,45 +91,7 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
               <div className="w-full h-auto p-3 bg-blue-200 rounded-lg bg-opacity-40 space-y-2">
                 <p className="px-3 font-sans text-3xl font-bold text-center text-yellow-500 uppercase"> Información General</p>
               </div>
-              <div className="flex-1 h-0 overflow-y-auto ">
-                <div className="flex flex-wrap justify-center flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
-                  {
-                    data?.files?.map((elem: any) => {
-                      return (
-                        <Link href={{
-                          pathname: "/document",
-                          query: { id: elem.id }
-                        }}>
-                          <button>
-                            <div className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl bg-colorcard1 lg:w-44 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
-                              <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                                {
-                                  elem.icon_url ?
-                                    (<Image src={elem.icon_url} alt="Logo" layout="fill" objectFit="contain" />) :
-                                    (<Image src="/icon-temp/16.png" alt="Logo" layout="fill" objectFit="contain" />)
-                                }
-                              </div>
-                              <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                                <div className="flex items-center justify-center h-1/5 ">
-                                  <p className="text-base font-semibold text-center text-white">
-                                    {elem.name}
-                                  </p>
-                                </div>
-                                <div className="items-center justify-center hidden px-4 py-2 h-4/5">
-                                  <p className="items-center text-xs text-center text-white align-middle">
-                                    {elem.description}
-                                  </p>
-                                </div>
-                              </div>
-                            </div>
-                          </button>
-                        </Link>
-
-                      );
-                    })
-                  }
-                </div>
-              </div>
+              <Bullets files={data?.files} />
             </div>
           </section>
           {/* Seccion Final */}
