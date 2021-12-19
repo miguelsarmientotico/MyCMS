@@ -44,7 +44,6 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
   const [session, loading] = useSession();
   const [data, setData] = useState<LevelEstructure>(levelData)
 
-
   useEffect(() => {
     if (!session) {
       if (!loading) {
