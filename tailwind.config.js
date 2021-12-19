@@ -23,25 +23,29 @@ module.exports = {
             'gray-inco': '#5a5c61',
             'yellow-inco': '#eaa200',
             'onColor': '#a0c1d1',
-            'important-var2': '#00758c !important'
+            'important-var2': '#00758c !important',
+            
         }),
         scale: {
             '102': '1.02',
         },
         textColor: {
             'colorfont': '#0f6b82',
+            'yellow-inco': '#eaa200',
         },
         extend: {
             textColor: theme => ({
                 ...theme('colors'),
-                'mainfontcolor': '#0f6b82'
+                'mainfontcolor': '#0f6b82',
+                'greenINCO':'#53c2be'
             }),
             borderColor: theme => ({
                 ...theme('colors'),
                 'bordermaincolor': '#0f6b82',
                 'var1-pantone-inco': '#8ccccd',
                 'var2-pantone-inco': '#00758c',
-                'yellow-inco': '#eaa200'
+                'yellow-inco': '#eaa200',
+                'greenINCO': '#53c2be'
             }),
             backgroundImage: theme => ({
                 'fondo-login': "url('/banner/banner-3.jpg')",

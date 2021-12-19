@@ -2,17 +2,55 @@ import React from 'react'
 import { FilesStructure } from 'types/UsefullTypes'
 import Link from 'next/link'
 import Image from 'next/image'
+const TIPO_INTERACTIVO = 10;
+const TIPO_PFD = 12;
+const TIPO_PIDS = 11;
+const TIPO_INTERATIVO_PROCEDIMIENTO = 9;
+const TIPO_TROUBLESHOOTING = 13;
 
-const Bullets = ({files}:any) => {
+const Bullets = ({ files }: any) => {
+  const link_tipo_documento = (documentType: any, file: FilesStructure) => {
+    switch (parseInt(documentType)) {
+      case TIPO_INTERACTIVO:
+        return "/interactivo"
+      case TIPO_PFD:
+        return ""
+      case TIPO_PIDS:
+        return ""
+      case TIPO_INTERATIVO_PROCEDIMIENTO:
+        return ""
+      case TIPO_TROUBLESHOOTING:
+        return "/troubleshooting"
+      default: {
+        if (file.is_pdf && !file.is_video)
+          return "/document";
+        else if (!file.is_pdf && file.is_video)
+          return "/video/multimedia"
+        else
+          return "/document"
+      }
+    }
+  }
+  if (!files) {
+    return (
+      <div className="w-full">
+        <div className="pt-5 mx-auto max-w-lg sm:max-w-xl lg:max-w-3xl xl:max-w-4xl 2xl:max-w-6xl px-6">
+          <div className="flex flex-wrap pb-10">
+            No hay Documentos
+          </div>
+        </div>
+      </div>
+    )
+  }
   return (
     <div className="flex-1 w-full h-full lg:h-0">
       <div className="flex flex-wrap justify-center h-full px-4 pt-2 overflow-y-auto border border-gray-200 rounded-lg shadow-xl lg:pt-12">
         {
           files.map((file: FilesStructure) => {
-            if (file.documentType == 1 || file.documentType == 0)
+            if (file.documentType == 1 || file.documentType == 0 || file.documentType >= 7)
               return (
                 <Link href={{
-                  pathname: "/document",
+                  pathname: link_tipo_documento(file.documentType, file),
                   query: { id: file.id }
                 }}>
                   <button

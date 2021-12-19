@@ -119,7 +119,7 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
             <div className="relative h-10 mx-1 ml-3 w-36 lg:ml-8 lg:mx-3 lg:my-2 lg:h-12 lg:w-44">
               <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
             </div>
-            <div className="flex items-center justify-end h-full py-2 mr-10 font-semibold tracking-tighter text-blue-900 lg:flex cursor-pointer">
+            <div className="hidden items-center justify-end h-full py-2 mr-10 font-semibold tracking-tighter text-blue-900 lg:flex cursor-pointer">
               {
                 levelData?.levels.map((level: LevelEstructure, index: number) => {
                   return (
