@@ -130,7 +130,7 @@ const DialogOpen = (dialogParams:DialogParams) => {
         cambioEstado = {dialogParams.cambioEstado}
         history = {dialogParams.history}
         updateHistory = {dialogParams.cambioHistory}
-        //actualizar = {dialogParams.actualizar}
+        actualizar = {dialogParams.actualizar}
       />
     )
   }
@@ -242,8 +242,7 @@ const DialogOpen = (dialogParams:DialogParams) => {
       <DialogViewInfo
       />
     )
-  }
-  if(dialogParams.type === "MoveFile"){
+  } if(dialogParams.type === "MoveFile"){
     return(
       <DialogMoveFile
       />
