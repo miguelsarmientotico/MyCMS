@@ -64,7 +64,6 @@ export const TopBanner = () => {
                           <p className="text-sm">
                             {elem.name}
                           </p>
-                          <ChevronDownIcon className="w-5 " />
                         </div>
                       </button>
                     </Link>
@@ -127,7 +126,7 @@ export const TopBanner = () => {
           <div className="relative h-12 w-60">
             <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
           </div>
-          <div className="flex items-center justify-between w-full h-full mx-3 my-2 ml-8 lg:flex ">
+          <div className="hidden items-center justify-between w-full h-full mx-3 my-2 ml-8 lg:flex ">
             <div className="flex items-center justify-end h-full mr-20 font-semibold tracking-tighter text-black">
               {
                 levels && levels.map((elem: any) => {
@@ -141,7 +140,6 @@ export const TopBanner = () => {
                           <p className="text-sm">
                             {elem.name}
                           </p>
-                          <ChevronDownIcon className="w-5 " />
                         </div>
                       </button>
                     </Link>

@@ -5,7 +5,6 @@ import HeaderNav from './HeaderNav';
 import { getNavigationData } from 'api/FetchData/rest/LevelsFetch';
 import { Navigation, FileFolder } from 'types/NavigationTypes';
 import { useRouter } from 'next/router';
-import { getAllPath } from 'api/FetchData/rest/FilesFetch';
 
 const SidebarNav = ({ session, origin, bread }: any) => {
   const router = useRouter();
@@ -13,9 +12,9 @@ const SidebarNav = ({ session, origin, bread }: any) => {
   const [firstLevel, setFirstLevel] = useState<any>(null);
   const [secondLevel, setSecondLevel] = useState<any>(null);
   const [navigationData, setNavigationData] = useState<Navigation>();
-  const [allPath, setAllPath] = useState<any>();
-
   const [indexFile, setIndexFile] = useState<any>(null);
+
+  const goToPage = (id: any, route: any) => { router.push({ pathname: `/${route}`, query: { id: id } }) }
 
   useEffect(() => {
     const request = async () => {
@@ -72,6 +71,7 @@ const SidebarNav = ({ session, origin, bread }: any) => {
 
     }
   }, [navigationData, origin])
+
   return (
     <div>
       <div className="fixed top-1/2 left-5" onClick={() => { setVisible(true) }}>
@@ -80,7 +80,7 @@ const SidebarNav = ({ session, origin, bread }: any) => {
         />
       </div>
       {console.log(firstLevel)}
-      <div>
+      <div className="side-acordion-bar">
         <Sidebar
           icons={() => (
             <React.Fragment>
@@ -99,22 +99,30 @@ const SidebarNav = ({ session, origin, bread }: any) => {
             {
               navigationData?.level_recursivo_navigation.map((nav: Navigation, index: number) => {
                 return (
-                  <AccordionTab header={<HeaderNav nombre={nav.name} />} headerClassName={`${index == firstLevel ? 'activeNavigation' : ''}`}>
+                  <AccordionTab header={<HeaderNav nombre={nav.name} nivel={0} id={nav.id} />} headerClassName={`${index == firstLevel ? 'activeNavigation' : ''} w-full`}>
                     <Accordion activeIndex={secondLevel}>
                       {
                         nav.level_recursivo_navigation?.map((subNav: Navigation, index2: number) => {
                           return (
-                            <AccordionTab header={<HeaderNav nombre={subNav.name} />} headerClassName={`${index2 == secondLevel ? 'activeNavigation' : ''}`}>
+                            <AccordionTab header={<HeaderNav nombre={subNav.name} nivel={1} id={subNav.id} />} headerClassName={`${index2 == secondLevel ? 'activeNavigation' : ''}`}>
                               <div className="mt-2 flex flex-col space-y-1">
                                 {
                                   subNav?.files.map((file: FileFolder, index: number) => {
                                     if (file.id == indexFile)
                                       return (
-                                        <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm"><i className="pi pi-folder mr-2" />{file.name}</div>
+                                        <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
+                                          <i className="pi pi-folder mr-2" />{file.name}
+                                        </div>
                                       )
                                     else
                                       return (
-                                        <div className="p-3 text-black bg-gray-300 border-l-2 border-gray-900 flex text-sm"><i className="pi pi-folder mr-2" />{file.name}</div>
+                                        <div className="p-3 text-black bg-gray-300 border-l-2 border-gray-900 flex text-sm">
+                                          <i className="pi pi-folder mr-2" />{file.name}
+                                          <div className='flex justify-end ml-6'>
+                                            <button className='text-white hover:shadow-side-folder-link' onClick={() => { goToPage(file.id, '/document') }}>
+                                              <i className='pi pi-external-link p-1 rounded-xl' />
+                                            </button>
+                                          </div></div>
                                       )
                                   })
                                 }
@@ -130,11 +138,19 @@ const SidebarNav = ({ session, origin, bread }: any) => {
                         nav?.files.map((file: FileFolder, index: number) => {
                           if (file.id == indexFile)
                             return (
-                              <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm"><i className="pi pi-folder mr-2" />{file.name}</div>
+                              <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
+                                <i className="pi pi-folder mr-2" />{file.name}
+                              </div>
                             )
                           else
                             return (
-                              <div className="p-3 text-black bg-gray-300 border-l-2 border-gray-900 flex text-sm"><i className="pi pi-folder mr-2" />{file.name}</div>
+                              <div className="p-3 text-black bg-gray-300 border-l-2 border-gray-900 flex text-sm">
+                                <i className="pi pi-folder mr-2" />{file.name}
+                                <div className='flex justify-end ml-6'>
+                                  <button className='text-white hover:shadow-side-folder-link' onClick={() => { goToPage(file.id, '/document') }}>
+                                    <i className='pi pi-external-link p-1 rounded-xl' />
+                                  </button>
+                                </div></div>
                             )
                         })
                       }
@@ -149,11 +165,20 @@ const SidebarNav = ({ session, origin, bread }: any) => {
               navigationData?.files.map((file: FileFolder, index: number) => {
                 if (file.id == indexFile)
                   return (
-                    <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm"><i className="pi pi-folder mr-2" />{file.name}</div>
+                    <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
+                      <i className="pi pi-folder mr-2" />{file.name}
+                    </div>
                   )
                 else
                   return (
-                    <div className="p-3 text-black bg-gray-300 border-l-2 border-gray-900 flex text-sm"><i className="pi pi-folder mr-2" />{file.name}</div>
+                    <div className="p-3 text-black bg-gray-300 border-l-2 border-gray-900 flex text-sm">
+                      <i className="pi pi-folder mr-2" />{file.name}
+                      <div className='flex justify-end ml-6'>
+                        <div className='text-white hover:shadow-side-folder-link' onClick={() => { goToPage(file.id, '/document') }}>
+                          <i className='pi pi-external-link p-1 rounded-xl' />
+                        </div>
+                      </div>
+                    </div>
                   )
               })
             }

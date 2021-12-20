@@ -1,5 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { classNames } from 'primereact/utils';
+import React, { useState, useEffect, useRef } from 'react';
+//import { classNames } from 'primereact/utils';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
 import { CategoryControllers } from 'api/RelengAPI/PlanesControllers/CategoryControllers';
@@ -452,6 +454,102 @@ const TableCategory = () => {
               </Dialog>
 
             </div>
+<<<<<<< HEAD
+=======
+
+            <Dialog 
+              visible={viewDialog} 
+              style={{ width: '450px' }} 
+              header="Categoria" 
+              modal 
+              className="p-fluid" 
+              footer={viewDialogFooter} 
+              onHide={hideViewDialog}
+            >
+              <div className="p-field">
+                <label htmlFor="name">Name</label>
+                <InputText 
+                  id="name" 
+                  value={category.code} 
+                  onChange={(e) => handleChangeCategory(e, 'code')} 
+                  required 
+                  autoFocus 
+                  //className={classNames({ 'p-invalid': submitted && !category.name })} 
+                  disabled
+                />
+                {submitted && !category.name && <small className="p-error">Name is required.</small>}
+              </div>
+              <div className="p-field">
+                <label 
+                  htmlFor="description"
+                >
+                  Name
+                </label>
+                <InputTextarea 
+                  id="description" 
+                  value={category.name} 
+                  onChange={(e) => handleChangeCategory(e, 'name')} 
+                  required 
+                  rows={3} 
+                  cols={20} 
+                  disabled
+                />
+              </div>
+
+            </Dialog>
+            <Dialog 
+              visible={productDialog} 
+              style={{ width: '450px' }} 
+              header="Nueva Categoria" 
+              modal 
+              className="p-fluid" 
+              footer={productDialogFooter} 
+              onHide={hideDialog}
+            >
+              <div className="p-field">
+                <label htmlFor="name">Name</label>
+                <InputText 
+                  id="name" 
+                  value={category.code} 
+                  onChange={(e) => handleChangeCategory(e, 'code')} 
+                  required 
+                  autoFocus 
+                  //className={classNames({ 'p-invalid': submitted && !category.name })} 
+                />
+                {submitted && !category.name && <small className="p-error">Name is required.</small>}
+              </div>
+              <div className="p-field">
+                <label 
+                  htmlFor="description"
+                >
+                  Name
+                </label>
+                <InputTextarea 
+                  id="description" 
+                  value={category.name} 
+                  onChange={(e) => handleChangeCategory(e, 'name')} 
+                  required 
+                  rows={3} 
+                  cols={20} 
+                />
+              </div>
+
+            </Dialog>
+
+            <Dialog visible={deleteProductDialog} style={{ width: '450px' }} header="Confirm" modal footer={deleteProductDialogFooter} onHide={hideDeleteProductDialog}>
+              <div className="confirmation-content">
+                <i className="pi pi-exclamation-triangle p-mr-3" style={{ fontSize: '2rem'}} />
+                {category && <span>Are you sure you want to delete <b>{category.name}</b>?</span>}
+              </div>
+            </Dialog>
+
+            <Dialog visible={deleteProductsDialog} style={{ width: '450px' }} header="Confirm" modal footer={deleteProductsDialogFooter} onHide={hideDeleteProductsDialog}>
+              <div className="confirmation-content">
+                <i className="pi pi-exclamation-triangle p-mr-3" style={{ fontSize: '2rem'}} />
+                {category && <span>Are you sure you want to delete the selected products?</span>}
+              </div>
+            </Dialog>
+>>>>>>> development
           </div>
         </div>
       </>
