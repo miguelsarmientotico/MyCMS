@@ -81,6 +81,19 @@ const DialogOpen = (dialogParams:DialogParams) => {
       />
     )
   }
+  if(dialogParams.type === "UpdateLevel" && dialogParams.estado){
+    return(
+      <DialogRemoveLevel
+        levelParams = {dialogParams.level}
+        fileParams = {dialogParams.file}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
   if(dialogParams.type === "RemoveLevel" && dialogParams.estado){
     return(
       <DialogRemoveLevel
@@ -580,8 +593,8 @@ const OptionMenu = () => {
                   },
                   UpdateLevel: {
                     function: (openDialog),
-                    name: "Actualizar",
-                    args: null
+                    name: 'Actualizar',
+                    args: 'UpdateLevel'
                   },
                   DeleteLevel: {
                     function: (openDialog),

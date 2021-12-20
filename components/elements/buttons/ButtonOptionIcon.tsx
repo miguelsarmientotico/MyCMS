@@ -30,6 +30,13 @@ const ButtonOptionIcon = (props: PropsButton) => {
           }
         },
         {
+          label: 'Actualizar',
+          icon: 'pi pi-refresh',
+          command: () => {
+            props.level?.functionsLevel?.UpdateLevel.function(props.level?.functionsLevel?.UpdateLevel.args)
+          }
+        },
+        {
           label: 'Remover',
           icon: 'pi pi-refresh',
           command: () => {
