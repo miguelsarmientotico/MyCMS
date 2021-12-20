@@ -1,72 +1,75 @@
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
-import axios from 'axios';
 import Head from 'next/head';
-import Image from 'next/image';
+import Image from 'next/image'
 import React, { useState } from 'react';
 import { useRouter } from 'next/router';
 import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PDFViewer from "../../components/PDFViewer";
-import DocumentRow from "../../components/DocumentRow";
 import TopBanner from 'components/TopBanner';
-import Link from 'next/link';
 import Footer from 'components/Footer';
 import { useEffect } from 'react';
-import { useSession } from 'next-auth/client';
+import { getSession, useSession } from 'next-auth/client';
+import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
+import { getBreadCrumByFileID, getFilesById, getFilesByIdRecursisve } from 'api/FetchData/rest/FilesFetch';
+import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from 'types/UsefullTypes';
+import SidebarNav from 'components/navigation/SidebarNav';
+import DocumentRow from 'components/DocumentRow';
 
-const DocumentView: React.FunctionComponent = () => {
-  const Router = useRouter();
+export const getServerSideProps: GetServerSideProps = async (context) => {
+  const queryID = context.query.id;
+  const session = await getSession(context);
+  if (session) {
+    const res = await getFilesById(queryID, session.accessToken);
+    const data = await res.data;
+    const dataFile = data.data[0];
+
+    const response = await getBreadCrumByFileID(queryID, session.accessToken);
+    const bread = await response.data;
+    return {
+      props: { session, dataFile, origin: { from: 2, id: queryID }, breadcrum: bread.data }
+    }
+  } else {
+    return {
+      redirect: {
+        destination: '/login',
+        permanent: false,
+      },
+    }
+  }
+}
+
+const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+  const router = useRouter();
   const [session, loading] = useSession();
-  let reqId = Router.query.id
-  /**
-   * openModal : Boolean para editar el estado del Modal
-   * myFile : Objeto con información del Documento seleccionado
-   * fileFolder : Arreglo del Files hijos (entre documentos y Folders)
-   * folderName : Nombre del folder relacionado al ID recabado en el query
-   */
+  //Check Type
+  let type = false;
+  dataFile?.files.forEach((element: FilesStructure) => {
+    if (element.documentType == 3) {
+      type = true
+      return;
+    }
+  });
+
+  //View PDF Modal
   const [openModal, setOpenModal] = useState(false);
-  const [myFile, setMyFile] = useState([]);
-  const [fileFolder, setFileFolder] = useState<any>([]);
-  const [folderName, setFolderName] = useState<any>([]);
+  //Data
+  const [myFile, setMyFile] = useState<any>();
+  const [fileFolder, setFileFolder] = useState<FileRecursiveStructure>(dataFile);
+  const [bread, setBread] = useState<BreadcrumbStructure[]>(breadcrum);
 
-  /**
-   * Hook React useEffect
-   */
+
+  //React Reendering
   useEffect(() => {
-    /**
-     * Consumo de la API con el ID recabado desde la query enviada.
-     * @param token Token requerido para el consumo de las API's del backend
-     */
-    const reqData = async (token: any) => {
-      const res = await axios.get(process.env.apiURL + '/fileEspecific/' + reqId, {
-        headers: {
-          'Authorization': "Bearer " + token
-        }
-      });
-      const data = await res.data;
-      try {
-
-        setFileFolder(data.data[0].files);
-        setFolderName(data.data[0].name);
-      } catch (err) {
-        console.log(err);
+    if (!session) {
+      if (!loading) {
+        router.push('/login');
       }
     }
+    setFileFolder(dataFile)
+  }, [loading, dataFile])
 
-    if (!session && !loading) {
-      Router.push('/login');
-    }
-    if (session) {
-      reqData(session.accessToken);
-    }
-  }, [reqId, session, loading])
-
-  /**
-   * Funcion para regresar a la PAGE previa
-   */
-  const changePagePrevious = () => {
-    Router.back();
-  };
+  if (typeof window !== "undefined" && loading) return null;
 
   return (
     <div>
@@ -77,115 +80,95 @@ const DocumentView: React.FunctionComponent = () => {
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-        {/* body */}
+      <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
+
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
-          {/* Header Menu */}
+
           <TopBanner />
-          {/* Seccion Intemedia */}
-          {
-            <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
-              <div className="flex flex-col flex-grow min-h-full space-y-3">
-                <div className="flex ">
-                  <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={changePagePrevious}>
-                    <div className="flex items-center">
-                      <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-black" />
-                      <p className="text-black">Atras</p>
-                    </div>
-                  </button>
-                </div>
-
-                <div className="w-full h-auto p-3 rounded-lg bg-ant-blue-200 bg-opacity-40 space-y-2">
-                  <p className="px-3 text-base font-semibold text-white">Manual Interactivo</p>
-                  <p className="px-3 font-sans text-3xl font-bold text-ant-blue-900">{folderName} </p>
-                </div>
-                <div className="flex-1 h-0 overflow-y-auto ">
-                  <div className="flex flex-wrap justify-start flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
+          <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
+            <div className="flex flex-col flex-grow min-h-full space-y-3">
+              <div className="flex ">
+                <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={() => { router.back() }}>
+                  <div className="flex items-center">
+                    <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-black" />
+                    <p className="text-black">Atras</p>
+                  </div>
+                </button>
+              </div>
+              <div>
+                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-20 space-y-2">
+                  <p className="px-3 text-base font-semibold text-ant-blue-500">
                     {
-                      fileFolder.map((file: any) => {
-                        if (file.documentType == 2) {
+                      bread.map((step: BreadcrumbStructure, index: number) => {
+                        if (index == 0) {
                           return (
-                            <button className="transform hover:scale-110 duration-500"
-                              onClick={() => {
-                                setOpenModal(true);
-                                setMyFile(file);
-                              }}>
-                              <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-ant-blue-400 w-44 h-60">
-                                <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                                  {
-                                    file.cover_url ?
-                                      (<Image src={file.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :
-                                      (<Image src="/img/document.png" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />)
-                                  }
-
-                                </div>
-                                <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                                  <div className="flex items-center justify-center h-1/5 ">
-                                    <p className="text-base font-semibold text-center text-white">
-                                      {file.tag}
-                                    </p>
-                                  </div>
-                                  <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
-                                    <p className="items-center text-xs text-center text-white align-middle">
-                                      {file.tag}
-                                    </p>
-                                  </div>
-                                </div>
-                              </div>
-                            </button>
-                          );
-                        } else if (file.documentType == 3) {
+                            <span><i className="pi pi-home" />Antapaccay</span>
+                          )
+                        } else {
                           return (
-                            <button className="transform hover:scale-110 duration-500">
-                              <Link href={{
-                                pathname: "/video",
-                                query: { id: file.id }
-                              }}>
-                                <div className="grid grid-rows-3 mx-px my-4 shadow-2xl shadow-inner bg-ant-blue-400 w-60 h-60">
-                                  <div className="relative row-span-2 flex items-center justify-center w-full h-full ">
-                                    {
-                                      file.cover_url ?
-                                        (<Image src={file.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :
-                                        (<Image src="/img/video.png" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />)
-                                    }
-                                  </div>
-                                  <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                                    <div className="flex items-center justify-center h-1/5 ">
-                                      <p className="text-base font-semibold text-center text-white">
-                                        {file.tag}
-                                      </p>
-                                    </div>
-                                    <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
-                                      <p className="items-center text-xs text-center text-white align-middle">
-                                        {file.tag}
-                                      </p>
-                                    </div>
-                                  </div>
-                                </div>
-                              </Link>
-                            </button>
+                            <span><i className="pi pi-chevron-right" />{step.name}</span>
                           )
                         }
                       })
                     }
-                  </div>
+                    <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
+                  </p>
+                  <p className="px-3 font-sans text-3xl font-bold text-ant-blue-600">{fileFolder.name} </p>
                 </div>
 
+                <div className="flex-1">
+                  <div className="shadow overflow-hidden border border-gray-200 rounded-lg">
+                    <table className="min-w-full divide-y divide-gray-200">
+                      <thead className="bg-gray-50">
+                        <tr>
+                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-5/12" >
+                            Nombre
+                          </th>
+                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12" >
+                            Código INCO
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="bg-white divide-y divide-gray-200">
+                        {
+                          fileFolder?.files.map((file: FilesStructure) => {
+                            if (file.documentType == 2) {
+                              return (
+                                <tr className="cursor-pointer" onClick={() => {
+                                  setOpenModal(true);
+                                  setMyFile(file);
+                                }}>
+                                  <td className="px-6 py-4 whitespace-nowrap">
+                                    <div className="text-gray-700"><i className="pi pi-file-pdf" /> {file.description}</div>
+                                  </td>
+                                  <td className="px-6 py-4 whitespace-nowrap  text-gray-500">
+                                    <div className=" text-gray-900">{file.code_secondary}</div>
+                                  </td>
+                                </tr>
+                              )
+                            }
+                          })
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
                 {
-                  fileFolder.map((section: any) => {
-                    if (section.documentType == 1) {
+                  fileFolder.files.map((folder: FileRecursiveStructure) => {
+                    if (folder.documentType == 1) {
                       return (
-                        <DocumentRow unitFileDataID={section.id} setModal={setOpenModal} fileInfo={setMyFile} />
+                        <DocumentRow fileFolder={folder} setOpenModal={setOpenModal} setMyFile={setMyFile} />
                       )
                     }
                   })
                 }
               </div>
-            </section>
 
-          }
-          {/* Seccion Final */}
-          <Footer ></Footer>
+            </div>
+          </section>
+          <Footer />
         </div>
+      </main>
     </div>
   )
 

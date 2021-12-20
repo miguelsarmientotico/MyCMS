@@ -202,3 +202,8 @@ export interface Enlace{
   id: string;
   type: "level"|"file";
 };
+
+export interface Category{
+  name: string;
+  code: string;
+}

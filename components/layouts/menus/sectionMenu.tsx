@@ -23,7 +23,7 @@ const sectionMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
         {/**Nombre de la Seccion*/}
         <div className="flex items-center flex-none w-full h-16 pl-3 placeholder-gray-400 ">
           <span className="text-lg antialiased font-semibold tracking-wider font-nunito">
-            My Files
+            Files
           </span>
         </div>
         {/**Opciones de la Seccion*/}

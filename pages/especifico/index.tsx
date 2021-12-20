@@ -10,8 +10,36 @@ import axios from 'axios';
 import Link from 'next/link';
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
-import { useSession } from 'next-auth/client';
+import { getSession, useSession } from 'next-auth/client';
 import Carousel from 'react-multi-carousel'
+import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
+import { getLevelById } from '../../api/FetchData/rest/LevelsFetch'
+import { LevelEstructure } from 'types/UsefullTypes';
+import SidebarNav from 'components/navigation/SidebarNav';
+import Bullets from 'components/files/Bullets';
+
+export const getServerSideProps: GetServerSideProps = async (context) => {
+  const queryID = context.query.id;
+  const session = await getSession(context);
+  if (session && queryID) {
+    const res = await getLevelById(queryID, session.accessToken);
+    const data = await res.data;
+    return {
+      props: {
+        levelData: data.data[0],
+        session,
+        origin: { from: 0, id: queryID }
+      }
+    }
+  } else {
+    return {
+      redirect: {
+        destination: '/login',
+        permanent: false,
+      },
+    }
+  }
+}
 
 const responsive = {
   superLargeDesktop: {
@@ -34,76 +62,29 @@ const responsive = {
 }
 
 
-const Especifico: React.FunctionComponent = () => {
+const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+  const router = useRouter();
   const [session, loading] = useSession();
-  const Router = useRouter();
-  let reqId = Router.query.id;
-  /**
-   * filesData : Carpetas Contenedoras hijas
-   * levelChild : Niveles hijos
-   * generalImgLevel : Arreglo de las URL's de las Imagenes del Nivel actual
-   * levelName : Nombre del Nivel actual
-   * levelDesc : Descripción del Nivel actual
-   */
-  const [filesData, setFilesData] = useState<any[]>([]);
-  const [levelChild, setLevelChild] = useState<any[]>([]);
-  const [generalImgLevel, setGeneralImgLevel] = useState<any[]>([]);
-  const [levelName, setLevelName] = useState<any>();
-  const [levelDesc, setLevelDesc] = useState<any>();
+  const [data, setData] = useState<LevelEstructure>(levelData)
 
-  
-  /**
-   * Consumo de la API con el ID recabado desde la query enviada.
-   * @param token Token requerido para el consumo de las API's del backend
-   */
-  const reqData = async (token: any) => {
-    const res = await axios.get(process.env.apiURL + "/levelEspecific/" + reqId, {
-      headers: {
-        'Authorization': "Bearer " + token
-      }
-    });
-    const levelData = await res.data;
-    try {
-      setFilesData(levelData.data[0].files);
-      setLevelChild(levelData.data[0].levels);
-      setGeneralImgLevel(levelData.data[0].images);
-      setLevelName(levelData.data[0].name);
-      setLevelDesc(levelData.data[0].description);
-    } catch (err) {
-      console.log(err);
-    }
-
-  }
 
   useEffect(() => {
-    if (!session && !loading) {
-      Router.push('/login');
+    if (!session) {
+      if (!loading) {
+        router.push('/login');
+      }
     }
-    if (session) {
-      reqData(session.accessToken);
-    }
-  }, [reqId, session, loading])
+    setData(levelData);
+  }, [loading, session, levelData])
 
-  /**
-   * Funcion para regresar a la PAGE previa
-   */
-  const changePagePrevious = () => {
-    Router.back();
-  };
 
-  const settings = {
-    dots: true,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 3,
-    slidesToScroll: 3
-  };
-  
+  if (typeof window !== "undefined" && loading) return null;
+
   return (
 
     <div>
       <Head>
-        <title>Antapaccay - {levelName}</title>
+        <title>Planta Concentradora</title>
         <meta name="description" content="" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -111,33 +92,31 @@ const Especifico: React.FunctionComponent = () => {
         {/* body */}
         <div className="flex flex-col justify-start min-h-screen bg-white">
           {/* Header Menu */}
-          <div className="flex flex-col bg-black bg-center bg-no-repeat bg-cover bg-opacity-80" style={{ backgroundImage: `url(${generalImgLevel.length > 0 && generalImgLevel[0].url})` }}>
-            <TopBanner/>
+          <div className="flex flex-col bg-black bg-center bg-no-repeat bg-cover bg-opacity-80" style={{ backgroundImage: `url(${data?.images.length > 0 && data?.images[0].url})` }}>
+            <TopBanner />
             <div className="flex mt-4 ml-8">
-              <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={changePagePrevious}>
+              <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={() => { router.back() }}>
                 <div className="flex items-center">
                   <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-black" />
                   <p className="text-black">Atras</p>
                 </div>
               </button>
             </div>
-            <div className="flex items-center justify-center h-full py-44">
-              <p className="text-5xl font-semibold text-center text-white bg-black bg-opacity-40 p-3 rounded-md">
-                {levelName}<br></br>
-                {levelDesc}
+            <div className="flex items-center justify-center h-full py-56">
+              <p className="px-2 py-4 text-5xl font-semibold text-center text-white bg-black rounded-lg bg-opacity-40">
+                {data?.name}<br></br>
+                {data?.description}
               </p>
             </div>
           </div>
           {/* Seccion Intemedia */}
-
-          {/*<div className={"absolute inset-0 flex w-screen h-screen transition-all ease-in-out duration-1000 transform translate-x-0 slide"}>*/}
           <section className="container h-full px-0 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col justify-between max-h-full min-h-full">
               <div className="flex items-center justify-between py-4 -mt-44">
                 <div className="flex flex-row items-center justify-around flex-1 w-full h-full overflow-x-auto ">
                   <Carousel responsive={responsive} className="w-10/12 h-full px-8 py-2 bg-white border-2 shadow-2xl lg:p-4 border-gray-50 rounded-xl bg-opacity-90">
                     {
-                      levelChild.map((elem: any) => {
+                      data?.levels.map((elem: any) => {
                         return (
                           <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl lg:w-72 bg-ant-blue-400 lg:h-96 w-44 h-72">
                             <div className="relative flex items-center justify-center flex-1 w-full h-full">
@@ -174,42 +153,7 @@ const Especifico: React.FunctionComponent = () => {
               <div className="w-full h-auto p-3 mt-32 rounded-lg bg-e-200 bg-opacity-40 space-y-2">
                 <p className="px-3 font-sans text-3xl font-bold text-center text-yellow-500 uppercase"> Información General</p>
               </div>
-              <div className="flex flex-wrap justify-center flex-1 px-4 pt-4 border border-gray-200 rounded-lg shadow-xl">
-                {
-                  filesData.map(
-                    (elem: any) => {
-                      return (
-                        <Link href={{
-                          pathname: "/document",
-                          query: { id: elem.id }
-                        }}>
-                          <button className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl z-90 bg-ant-blue-300 hover:bg-ant-orange-200 transform hover:scale-105 lg:w-44 lg:h-60 duration-500 hover:z-100 ">
-                            <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                              {
-                                elem.icon_url ?
-                                  (<Image src={elem.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />) :
-                                  (<Image src="/icon-temp/16.png" alt="Logo" layout="fill" objectFit="contain" className="" />)
-                              }
-                            </div>
-                            <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                              <div className="flex items-center justify-center pb-6 h-1/5">
-                                <p className="text-xl font-normal text-center text-white lg:font-semibold">
-                                  {elem.name}
-                                </p>
-                              </div>
-                              <div className="items-center justify-center hidden px-4 py-2 h-4/5">
-                                <p className="items-center text-xs text-center text-white align-middle">
-                                  {elem.description}
-                                </p>
-                              </div>
-                            </div>
-                          </button>
-                        </Link>
-                      )
-                    }
-                  )
-                }
-              </div>
+              <Bullets files={data?.files} ></Bullets>
             </div>
           </section>
           {/* Seccion Final */}

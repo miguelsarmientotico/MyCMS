@@ -9,11 +9,11 @@ module.exports = {
             ...theme('colors'),
             'bluelogin': '#428b91',
             'blueloginbutton': '#00637B',
-            'colorcard1': '#5cc3c0',
+            'colorcard1': '#0036a4',
             'colorcard2': '#8a3035',
-            'colorcardactivate1': '#eb9806',
+            'colorcardactivate1': '#ff5014',
             'colorbottom1': '#0f6b82',
-            'colorbottom2': '#b7e0de',
+            'colorbottom2': '#3268d6',
             'coloroff': '#f4f4f5',
             'var1-pantone-inco': '#8ccccd',
             'var2-pantone-inco': '#00758c',
@@ -22,25 +22,35 @@ module.exports = {
             'hover-skyblue': '#eef9fe',
             'gray-inco': '#5a5c61',
             'yellow-inco': '#eaa200',
-            'onColor': '#a0c1d1'
+            'onColor': '#a0c1d1',
+            'important-var2': '#00758c !important',
+            
         }),
-        
+        scale: {
+            '102': '1.02',
+        },
+        textColor: {
+            'colorfont': '#0f6b82',
+            'yellow-inco': '#eaa200',
+        },
         extend: {
             textColor: theme => ({
                 ...theme('colors'),
-                'mainfontcolor': '#0f6b82'
+                'mainfontcolor': '#0f6b82',
+                'greenINCO':'#53c2be'
             }),
             borderColor: theme => ({
                 ...theme('colors'),
                 'bordermaincolor': '#0f6b82',
                 'var1-pantone-inco': '#8ccccd',
                 'var2-pantone-inco': '#00758c',
-                'yellow-inco': '#eaa200'
+                'yellow-inco': '#eaa200',
+                'greenINCO': '#53c2be'
             }),
             backgroundImage: theme => ({
-                'fondo-login': "url('../public/img/login/minaLogin.jpg')",
+                'fondo-login': "url('public/img/login/minaLogin.jpg')",
                 'login-pattern': "linear-gradient(to top, rgba(67, 124, 144, 0.9), rgba(190, 227, 219, 0.7))",
-                'fondo-main': "url('../public/fondo.png')",
+                'fondo-main': "url('../public/img/login/minaLogin.jpg')",
             }),
             spacing: {
                 '': '',
@@ -86,7 +96,7 @@ module.exports = {
         },
     },
     variants: {
-      opacity: ({ after }) => after(['disabled']),
+        opacity: ({ after }) => after(['disabled']),
         extend: {
             zIndex: ['hover', 'active'],
             ringWidth: ['hover', 'active'],

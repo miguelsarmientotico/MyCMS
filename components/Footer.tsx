@@ -51,8 +51,8 @@ export const Footer = () => {
             console.log(resp);
             if (resp) {
                 const res: any = await signOut({
-                    callbackUrl: `${window.location.origin}/login`,
-                    redirect:false
+                    callbackUrl: `/login`,
+                    redirect:true
                 });
             }
         } catch (err) {

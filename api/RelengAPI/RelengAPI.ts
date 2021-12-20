@@ -3,6 +3,7 @@ import type { File } from 'types/fileManager'
 import type { ImageLevel } from 'types/fileManager'
 import type { Response } from 'types/fileManager'
 import type { ResponseLevelImage } from 'types/fileManager'
+import type { Category } from 'types/fileManager'
 import { getSession } from "next-auth/client"
 
 
@@ -40,7 +41,22 @@ export namespace RelengAPI{
 }
 
 
-
+//export class CategoryService{
+    //constructor(private http: HttpClient) {}
+    //
+    //add(){}
+    //update(){}
+    //remove(){}
+    //autentication(userpass: UserPass): Observable<any> {
+        //var _headers = new Headers();
+        //
+        //return this.http.post<any>(
+          //`${environment.apiBase}` + 'Autenticacion', 
+          //userpass, 
+          //{observe: 'response'}
+        //);
+    //}
+//}
 export async function GetToken() {
   let session: any = await getSession()
   console.log("session",session);
@@ -127,3 +143,155 @@ export async function fetcher2(url:string, idFile:string, type:"level"|"file", t
     };
   }
 }
+
+export class ProcedureService {
+
+  async getCategory(id:number) {
+    const settings = {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${await GetToken()}`,
+      },
+    };
+    const fetcher = await fetch(`${process.env.RELENG_API_HOST}category/getEspecific/${id}`, settings)
+    const respuesta = await fetcher.json();
+    let response:any = {
+      status: respuesta.status,
+      message: respuesta.message,
+      data: respuesta.data
+    }
+    return response;
+  }
+
+  async getAllCategories() {
+    const settings = {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${await GetToken()}`,
+      },
+    };
+    const fetcher = await fetch(`${process.env.RELENG_API_HOST}category/getAll`, settings)
+    const respuesta = await fetcher.json();
+    let response:any = {
+      status: respuesta.status,
+      message: respuesta.message,
+      data: respuesta.data
+    }
+    return response;
+  }
+
+  async createCategory(category:Category) {
+    const settings = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${await GetToken()}`,
+      },
+      body: JSON.stringify(category),
+    };
+    const fetcher = await fetch(`${process.env.RELENG_API_HOST}category/create`, settings)
+    const respuesta = await fetcher.json();
+    let response:any = {
+      status: respuesta.status,
+      message: respuesta.message,
+      data: respuesta.data
+    }
+    return response;
+  }
+
+  async updateCategory(id:number, category:Category) {
+    const settings = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${await GetToken()}`,
+      },
+      body: JSON.stringify(category),
+    };
+    const fetcher = await fetch(`${process.env.RELENG_API_HOST}category/update/${id}`, settings)
+    const respuesta = await fetcher.json();
+    let response:any = {
+      status: respuesta.status,
+      message: respuesta.message,
+      data: respuesta.data
+    }
+    return response;
+  }
+
+  async deleteCategory(id:number) {
+    const settings = {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${await GetToken()}`,
+      },
+    };
+    const fetcher = await fetch(`${process.env.RELENG_API_HOST}category/delete/${id}`, settings)
+    const respuesta = await fetcher.json();
+    let response:any = {
+      status: respuesta.status,
+      message: respuesta.message,
+      data: respuesta.data
+    }
+    return response;
+  }
+
+  async getMapTypes() {
+
+    const settings = {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${await GetToken()}`,
+      },
+    };
+    const categories = await fetch(`${process.env.RELENG_API_HOST}category/getAll`, settings)
+    const response = await categories.json();
+    return {
+      props:{
+        status: response.status,
+        message: response.message,
+        data: response.data?response.data:[]
+      }
+    };
+  }
+  async getMaps() {
+
+    const settings = {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${await GetToken()}`,
+      },
+    };
+    const categories = await fetch(`${process.env.RELENG_API_HOST}category/getAll`, settings)
+    const response = await categories.json();
+    return {
+      props:{
+        status: response.status,
+        message: response.message,
+        data: response.data?response.data:[]
+      }
+    };
+  }
+  async getProcedures() {
+
+    const settings = {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${await GetToken()}`,
+      },
+    };
+    const categories = await fetch(`${process.env.RELENG_API_HOST}category/getAll`, settings)
+    const response = await categories.json();
+    return {
+      props:{
+        status: response.status,
+        message: response.message,
+        data: response.data?response.data:[]
+      }
+    };
+  }
+
+  getProducts() {
+
+    //return fetch('./products.json').then(res => res.json()).then(d => d.data);
+  }
+
+}
+

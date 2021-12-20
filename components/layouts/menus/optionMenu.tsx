@@ -28,6 +28,7 @@ declare module "primereact/dialog";
 import DialogAddLevel from 'components/elements/dialogs/DialogAddLevel';
 import DialogAddFolder from 'components/elements/dialogs/DialogAddFolder';
 import DialogAddFile from 'components/elements/dialogs/DialogAddFile';
+import DialogAddFileEspecific from 'components/elements/dialogs/DialogAddFileEspecific';
 import DialogRemoveLevel from 'components/elements/dialogs/DialogRemoveLevel';
 import DialogRemoveFile from 'components/elements/dialogs/DialogRemoveFile';
 import DialogViewDocument from 'components/elements/dialogs/DialogViewDocument';
@@ -278,7 +279,7 @@ const endpointsFile = {
   post: 'http://antapaccay.relengcorp.com/api/createLevel'
 };
 
-type DialogType = "AddLevel"|"AddFolder"|"AddFile"|"RemoveLevel"|"RemoveFolder"|"RemoveFile"|"UpdateLevel"|"UpdateFile"|"UpdateFolder"|"ViewDocument"|"ViewImage"|"ViewVideo"|"ViewInfo"|"MoveFile"|"MoveLevel"|"";
+type DialogType = "AddLevel"|"AddFolder"|"AddFile"|"AddFileEspecific"|"RemoveLevel"|"RemoveFolder"|"RemoveFile"|"UpdateLevel"|"UpdateFile"|"UpdateFolder"|"ViewDocument"|"ViewImage"|"ViewVideo"|"ViewInfo"|"MoveFile"|"MoveLevel"|"";
 
 interface DialogParams{
   level: Level|null;
@@ -333,7 +334,19 @@ const DialogOpen = (dialogParams:DialogParams) => {
       />
     )
   }
-
+  if(dialogParams.type === "AddFileEspecific"){
+    return(
+      <DialogAddFileEspecific
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
   if(dialogParams.type === "RemoveLevel"){
     return(
       <DialogRemoveLevel
@@ -715,6 +728,14 @@ const OptionMenu = () => {
                   <PlusCircleIcon className="w-6 h-6 text-green-600" />
                   <p className="text-sm">
                     New File
+                  </p>
+                </button>
+              }
+              {
+                isFile && <button onClick={()=>openDialog("AddFileEspecific")} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
+                  <PlusCircleIcon className="w-6 h-6 text-green-600" />
+                  <p className="text-sm">
+                    New File Especific
                   </p>
                 </button>
               }
