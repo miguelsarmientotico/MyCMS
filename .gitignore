@@ -43,3 +43,8 @@ yarn-error.log*
 
 # package
 /package-lock.json
+/public/compilados/
+
+#builds
+/public/IncoOffline/
+/public/despieces/
