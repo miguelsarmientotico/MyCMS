@@ -1,11 +1,11 @@
 import React from 'react';
 // layout for page
 import MainMenu from '../../../components/layouts/menus/mainMenu';
-import AddProcedure from '../../../components/elements/forms/addProcedure';
+import TableProcedure from '../../../components/elements/tables/tableProcedure';
 
 function RegisterProcedure() {
   return (
-      <AddProcedure/>
+      <TableProcedure/>
   );
 }
 

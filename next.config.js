@@ -46,7 +46,7 @@ module.exports = (phase) => {
 
     const env = {
         RELENG_API_HOST: (() => {
-            if (isDev) return 'https://relengapiv1.relengcorp.com/api/'
+            if (isDev) return 'https://services-mlpinco.manualinteractivo.com/api/'
             if (isProd) return 'https://relengapiv1.relengcorp.com/api/'
             if (isStart) return 'https://relengapiv1.relengcorp.com/api/'
             if (isStaging) return 'http://localhost:11639'

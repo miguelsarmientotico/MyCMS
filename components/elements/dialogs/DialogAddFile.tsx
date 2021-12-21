@@ -11,6 +11,7 @@ import {Dialog} from 'primereact/dialog';
 import {GetToken} from 'api/RelengAPI/RelengAPI';
 import {EnlaceHistory} from 'types/fileManager';
 import axios from 'axios';
+import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 
 
 interface AddFile{
@@ -82,7 +83,7 @@ async function postFile(file:any, fileParams:AddFile, config: any){
   }
 }
 
-function uploadFile({files}:any,fileParams:AddFile){
+async function uploadFile({files}:any,fileParams:AddFile){
   let sizeFiles = files.length;
   let sizeCompleted = 0;
   const config = {
@@ -93,9 +94,9 @@ function uploadFile({files}:any,fileParams:AddFile){
   }
   console.log("size conpleted",sizeCompleted)
 
-  files.map((file:any)=>{
-    postFile(file, fileParams, config);
-  });
+  return Promise.all(files.map(async(file:any)=>{
+    await postFile(file, fileParams, config);
+  }));
 }
 
 const uploadInvoice = async (invoiceFile:any) => {
@@ -136,14 +137,19 @@ const DialogAddFile = (addFileParams: AddFile) => {
     const [value1, setValue1] = useState(0);
 
     const refUpdate = React.useRef<HTMLDivElement>(null);
-
+  const [dialogState, setDialogState] = React.useState<boolean>(false);
   return (
+    <>
+      <DialogLoading
+        dialogState={dialogState}
+      />
     <Dialog 
       header="Agregar Folder" 
       visible={addFileParams.estado} 
       onHide={() => addFileParams.cambioEstado(false)} 
       breakpoints={{'960px': '75vw'}} 
       style={{width: '50vw'}} 
+      baseZIndex={10}
     >
       <div className="flex flex-col w-full space-y-8" ref={refUpdate}>
         <Toast ref={toast}></Toast>
@@ -165,18 +171,23 @@ const DialogAddFile = (addFileParams: AddFile) => {
               <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
             }
             progressBarTemplate={
-                <ProgressBar mode="indeterminate" style={{ height: '6px' }}></ProgressBar>
+              <ProgressBar mode="indeterminate" style={{ height: '6px' }}></ProgressBar>
             }
             itemTemplate={null}
             headerTemplate={null}
-            uploadHandler={(e)=>uploadFile(e, addFileParams)}
+            uploadHandler={async(e)=>{
+              setDialogState(true);
+              const res = await uploadFile(e, addFileParams)
+              await addFileParams.actualizar();
+              console.log("addFileParams",addFileParams);
+              setDialogState(false);
+              addFileParams.cambioEstado(false);
+            }}
              />
         </div>
       </div>
-      <button onClick={()=>{console.log(refUpdate)}}>
-        ggggg
-      </button>
     </Dialog>
+      </>
   );
 }
 export default DialogAddFile;

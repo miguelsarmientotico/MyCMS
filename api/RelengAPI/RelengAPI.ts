@@ -4,8 +4,46 @@ import type { ImageLevel } from 'types/fileManager'
 import type { Response } from 'types/fileManager'
 import type { ResponseLevelImage } from 'types/fileManager'
 import type { Category } from 'types/fileManager'
+import type { CategoryCreate } from 'types/fileManager'
 import { getSession } from "next-auth/client"
 
+
+export class Releng{
+  constructor () {}
+  async GetToken() {
+    let session: any = await getSession()
+    console.log("session",session);
+    return `${session.accessToken}`
+  }
+  async genericFetcher(url:string):Promise<any>{
+    const token = await this.GetToken();
+    const settings = {
+      method: "GET",
+      headers: {
+        Authorization: "Bearer "+token,
+      },
+    };
+    try{
+      const levelsData = await fetch(url, settings);
+      const respuesta= await levelsData.json();
+      const response:any = {
+        status: respuesta.status,
+        message: respuesta.message,
+        data: respuesta.data,
+      }
+      console.log(response);
+      return response;
+    }
+    catch(error){
+      console.log(error);
+      return {
+        status: "errorr",
+        message: "error",
+        data: [],
+      };
+    }
+  }
+}
 
 
 export namespace RelengAPI{
@@ -40,6 +78,42 @@ export namespace RelengAPI{
   }
 }
 
+
+export async function genericFetcher(url:string):Promise<any>{
+  const token = await GetToken();
+  const settings = {
+    method: "GET",
+    headers: {
+      Authorization: "Bearer "+token,
+    },
+  };
+  try{
+    const levelsData = await fetch(url, settings);
+    const respuesta= await levelsData.json();
+    const response:any = {
+      status: respuesta.status,
+      message: respuesta.message,
+      data: respuesta.data,
+    }
+    console.log(response);
+    return response;
+  }
+  catch(error){
+    console.log(error);
+    return {
+      status: "errorr",
+      message: "error",
+      data: [],
+    };
+  }
+}
+//function ConvertType (category:Category):CategoryCreate{
+  //let newCategory:CategoryCreate = new CategoryCreate();
+
+
+  //console.log("new Category",newCategory)
+  //return newCategory;
+//}
 
 //export class CategoryService{
     //constructor(private http: HttpClient) {}
@@ -180,15 +254,25 @@ export class ProcedureService {
     return response;
   }
 
-  async createCategory(category:Category) {
+  async createCategory(categorySend:Category) {
+    const{name, code}: CategoryCreate = categorySend;
+    const category: CategoryCreate ={
+      name: name,
+      code: code
+    }
+    //console.log("category", category);
+    console.log("data",category);
     const settings = {
       method: "POST",
       headers: {
+        'Content-Type': 'application/json',
         Authorization: `Bearer ${await GetToken()}`,
       },
       body: JSON.stringify(category),
     };
+    console.log("settings",settings)
     const fetcher = await fetch(`${process.env.RELENG_API_HOST}category/create`, settings)
+    console.log("fetcher",fetcher)
     const respuesta = await fetcher.json();
     let response:any = {
       status: respuesta.status,
@@ -198,15 +282,25 @@ export class ProcedureService {
     return response;
   }
 
-  async updateCategory(id:number, category:Category) {
+  async updateCategory(categorySend:Category) {
+    const{name, code}: CategoryCreate = categorySend;
+    const category: CategoryCreate ={
+      name: name,
+      code: code
+    }
+    //console.log("category", category);
+    console.log("data",category);
     const settings = {
-      method: "POST",
+      method: "PUT",
       headers: {
+        'Content-Type': 'application/json',
         Authorization: `Bearer ${await GetToken()}`,
       },
       body: JSON.stringify(category),
     };
-    const fetcher = await fetch(`${process.env.RELENG_API_HOST}category/update/${id}`, settings)
+    console.log("settings",settings);
+    const fetcher = await fetch(`${process.env.RELENG_API_HOST}category/update/${categorySend.id}`, settings);
+    console.log("fetcher",fetcher);
     const respuesta = await fetcher.json();
     let response:any = {
       status: respuesta.status,
@@ -216,14 +310,14 @@ export class ProcedureService {
     return response;
   }
 
-  async deleteCategory(id:number) {
+  async deleteCategory(categorySend:Category) {
     const settings = {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${await GetToken()}`,
       },
     };
-    const fetcher = await fetch(`${process.env.RELENG_API_HOST}category/delete/${id}`, settings)
+    const fetcher = await fetch(`${process.env.RELENG_API_HOST}category/delete/${categorySend.id}`, settings)
     const respuesta = await fetcher.json();
     let response:any = {
       status: respuesta.status,

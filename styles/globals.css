@@ -14,3 +14,11 @@ div.activeNavigation > a{
 span.p-accordion-toggle-icon {
     color: white;
 }
+a span.p-accordion-header-text{
+    width: 100% !important;
+}
+
+#nprogress .bar {
+    background: #eab308 !important;
+    height: 4px !important;
+  }

@@ -14,6 +14,7 @@
  * function view remove
  */
 
+
 export interface FunctionsLevel{
   SelectLevel: {
     function: ((level:Level)=>void),
@@ -204,6 +205,13 @@ export interface Enlace{
 };
 
 export interface Category{
+  id:number|null;
+  name: string;
+  code: string;
+  created_at: string;
+  updated_at: string;
+}
+export interface CategoryCreate{
   name: string;
   code: string;
 }
