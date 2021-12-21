@@ -71,7 +71,11 @@ export interface FunctionsFile{
     args: null|string
   }
   AddFile: (()=>void);
-  UpdateFile: (()=>void);
+  UpdateFile: {
+    function: any,
+    name: string,
+    args: null|string
+  };
   UpdateFolder: {
     function: any,
     name: string,
@@ -132,6 +136,8 @@ export interface File{
   status: boolean;
   files: [];
   functionsFile: FunctionsFile
+  code_primary?: string;
+  code_secondary?: string;
 };
 
 export interface SelectLevelTemp{
