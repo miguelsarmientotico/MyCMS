@@ -8,6 +8,16 @@ export const getFilesById = async (id: any, token: any) => {
   })
 }
 
+export const getFilesRecursive = async (id: any, token: any) => {
+
+  return apiRest.get(`/fileEspecificRecursivo/${id}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  })
+}
+
+
 export const getAllPath = async (id: any, token: any) => {
   return apiRest.get(`/fileEspecific/navigation/`, {
     headers: {
