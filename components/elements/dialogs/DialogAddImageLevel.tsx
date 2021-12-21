@@ -12,6 +12,7 @@ import {Dialog} from 'primereact/dialog';
 import {GetToken} from 'api/RelengAPI/RelengAPI';
 import {EnlaceHistory} from 'types/fileManager';
 import axios from 'axios';
+import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 
 
 interface AddFile{
@@ -81,9 +82,9 @@ async function postFile(file:any, fileParams:AddFile, config: any){
       headers: {'Authorization': `Bearer ${token}`},
       onUploadProgress: config.onUploadProgress
       //onUploadProgress: function(progressEvent:any) {
-        //let percentCompleted = Math.round((progressEvent.loaded * 100)/progressEvent.total);
-     //   setProgressLoadFile(percentCompleted);
-        //console.log(progressEvent.loaded);
+      //let percentCompleted = Math.round((progressEvent.loaded * 100)/progressEvent.total);
+      //   setProgressLoadFile(percentCompleted);
+      //console.log(progressEvent.loaded);
       //}
     })
     const respuesta= await levelsData.data
@@ -102,19 +103,19 @@ async function postFile(file:any, fileParams:AddFile, config: any){
 
 const getBase64 = (file:any) =>
   new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    if (file) {
-      reader.readAsDataURL(file);
-    }
-    reader.onload = () => {
-      resolve(reader.result);
-    };
-    reader.onerror = error => {
-      reject(error);
-    };
-  });
+  const reader = new FileReader();
+  if (file) {
+    reader.readAsDataURL(file);
+  }
+  reader.onload = () => {
+    resolve(reader.result);
+  };
+  reader.onerror = error => {
+    reject(error);
+  };
+});
 
-function uploadFile({files}:any,fileParams:AddFile){
+async function uploadFile({files}:any,fileParams:AddFile){
   let sizeFiles = files.length;
   let sizeCompleted = 0;
   const config = {
@@ -125,14 +126,14 @@ function uploadFile({files}:any,fileParams:AddFile){
   }
   console.log("size conpleted",sizeCompleted)
 
-  files.map((file:any)=>{
-    postFile(file, fileParams, config);
-  });
+  return Promise.all(files.map(async(file:any)=>{
+    await postFile(file, fileParams, config);
+  }));
 }
 
 const uploadInvoice = async (invoiceFile:any) => {
-    let formData = new FormData();
-    console.log('invoiceFile', invoiceFile);
+  let formData = new FormData();
+  console.log('invoiceFile', invoiceFile);
 };
 
 async function enviardatos({files}:any){ 
@@ -140,7 +141,7 @@ async function enviardatos({files}:any){
   console.log("files",filesLocal);
   //const fileReader = new FileReader();
   //fileReader.onload = (e) => {
-    //uploadInvoice(e.target.result);
+  //uploadInvoice(e.target.result);
   //};
   //fileReader.readAsDataURL(file);
   //console.log("event", event);
@@ -158,50 +159,64 @@ const DialogAddImageLevel = (addFileParams: AddFile) => {
     setNewFolder(inputLevel);
   }
 
-    const [value1, setValue1] = useState(0);
+  const [value1, setValue1] = useState(0);
 
-    const refUpdate = React.useRef<HTMLDivElement>(null);
+  const refUpdate = React.useRef<HTMLDivElement>(null);
 
+  const [dialogState, setDialogState] = React.useState<boolean>(false);
   return (
-    <Dialog 
-      header="Agregar Folder" 
-      visible={addFileParams.estado} 
-      onHide={() => addFileParams.cambioEstado(false)} 
-      breakpoints={{'960px': '75vw'}} 
-      style={{width: '50vw'}} 
-    >
-      <div className="flex flex-col w-full space-y-8" ref={refUpdate}>
-        <Toast ref={toast}></Toast>
+
+    <>
+      <DialogLoading
+        dialogState={dialogState}
+      />
+      <Dialog 
+        header="Agregar Folder" 
+        visible={addFileParams.estado} 
+        onHide={() => addFileParams.cambioEstado(false)} 
+        breakpoints={{'960px': '75vw'}} 
+        style={{width: '50vw'}} 
+        baseZIndex={10}
+      >
+        <div className="flex flex-col w-full space-y-8" ref={refUpdate}>
+          <Toast ref={toast}></Toast>
 
 
-        <div className="card">
-          <FileUpload 
-            name="files[]" 
-            url="https://primefaces.org/primereact/showcase/upload.php" 
-            mode="advanced"
-            multiple 
-            //onUpload={onUpload} 
-            chooseLabel="Anadir"
-            uploadLabel="Subir"
-            cancelLabel="Cancelar"
-            previewWidth={100}
-            customUpload={true}
-            emptyTemplate={
-              <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
-            }
-            progressBarTemplate={
+          <div className="card">
+            <FileUpload 
+              name="files[]" 
+              url="https://primefaces.org/primereact/showcase/upload.php" 
+              mode="advanced"
+              multiple 
+              //onUpload={onUpload} 
+              chooseLabel="Anadir"
+              uploadLabel="Subir"
+              cancelLabel="Cancelar"
+              previewWidth={100}
+              customUpload={true}
+              emptyTemplate={
+                <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
+              }
+              progressBarTemplate={
                 <ProgressBar mode="indeterminate" style={{ height: '6px' }}></ProgressBar>
-            }
-            itemTemplate={null}
-            headerTemplate={null}
-            uploadHandler={(e)=>uploadFile(e, addFileParams)}
-             />
+              }
+              itemTemplate={null}
+              headerTemplate={null}
+              uploadHandler={async(e)=>{
+
+                setDialogState(true);
+                console.log("add")
+                const res = await uploadFile(e, addFileParams)
+                await addFileParams.actualizar();
+                console.log("se actualizp");
+                setDialogState(false);
+                addFileParams.cambioEstado(false);
+              }}
+            />
+          </div>
         </div>
-      </div>
-      <button onClick={()=>{console.log(refUpdate)}}>
-        ggggg
-      </button>
-    </Dialog>
+      </Dialog>
+    </>
   );
 }
 export default DialogAddImageLevel;

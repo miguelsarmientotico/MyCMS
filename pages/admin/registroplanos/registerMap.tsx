@@ -1,11 +1,11 @@
 import React from 'react';
 // layout for page
 import MainMenu from '../../../components/layouts/menus/mainMenu';
-import AddMap from '../../../components/elements/forms/addMap';
+import TableMap from '../../../components/elements/tables/tableMap';
 
 function RegisterMap() {
   return (
-      <AddMap/>
+      <TableMap/>
   );
 }
 

@@ -20,7 +20,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const session = await getSession(context);
   if (session) {
-    const res = await getFilesById(queryID, session.accessToken);
+    const res = await getFilesByIdRecursisve(queryID, session.accessToken);
     const data = await res.data;
     const dataFile = data.data[0];
 
@@ -42,14 +42,25 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const router = useRouter();
   const [session, loading] = useSession();
-  //Check Type
-  let type = false;
-  dataFile?.files.forEach((element: FilesStructure) => {
-    if (element.documentType == 3) {
-      type = true
-      return;
+  //Check Docs
+  const checkDocs = (files: any) => {
+    let check = false;
+    if (files) {
+      for (let element of files) {
+        console.log("outside", element)
+        let doc = parseInt(element.documentType)
+        console.log(doc)
+        if (doc > 1 && doc < 7) {
+          check = true;
+          console.log("insiede", element)
+          break
+        }
+      }
     }
-  });
+    return check;
+  }
+
+
 
   //View PDF Modal
   const [openModal, setOpenModal] = useState(false);
@@ -116,43 +127,46 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
                   <p className="px-3 font-sans text-3xl font-bold text-ant-blue-600">{fileFolder.name} </p>
                 </div>
 
-                <div className="flex-1">
-                  <div className="shadow overflow-hidden border border-gray-200 rounded-lg">
-                    <table className="min-w-full divide-y divide-gray-200">
-                      <thead className="bg-gray-50">
-                        <tr>
-                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-5/12" >
-                            Nombre
-                          </th>
-                          <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12" >
-                            Código INCO
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody className="bg-white divide-y divide-gray-200">
-                        {
-                          fileFolder?.files.map((file: FilesStructure) => {
-                            if (file.documentType == 2) {
-                              return (
-                                <tr className="cursor-pointer" onClick={() => {
-                                  setOpenModal(true);
-                                  setMyFile(file);
-                                }}>
-                                  <td className="px-6 py-4 whitespace-nowrap">
-                                    <div className="text-gray-700"><i className="pi pi-file-pdf" /> {file.description}</div>
-                                  </td>
-                                  <td className="px-6 py-4 whitespace-nowrap  text-gray-500">
-                                    <div className=" text-gray-900">{file.code_secondary}</div>
-                                  </td>
-                                </tr>
-                              )
-                            }
-                          })
-                        }
-                      </tbody>
-                    </table>
+                {
+                  checkDocs(fileFolder.files) &&
+                  <div className="flex-1">
+                    <div className="shadow overflow-hidden border border-gray-200 rounded-lg">
+                      <table className="min-w-full divide-y divide-gray-200">
+                        <thead className="bg-gray-50">
+                          <tr>
+                            <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-5/12" >
+                              Nombre
+                            </th>
+                            <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12" >
+                              Código INCO
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="bg-white divide-y divide-gray-200">
+                          {
+                            fileFolder?.files.map((file: FilesStructure) => {
+                              if (file.documentType == 2) {
+                                return (
+                                  <tr className="cursor-pointer" onClick={() => {
+                                    setOpenModal(true);
+                                    setMyFile(file);
+                                  }}>
+                                    <td className="px-6 py-4 w-5/12 ">
+                                      <div className="text-gray-700"><i className="pi pi-file-pdf" /> {file.description}</div>
+                                    </td>
+                                    <td className="px-6 py-4 text-gray-500 w-4/12">
+                                      <div className=" text-gray-900">{file.code_secondary}</div>
+                                    </td>
+                                  </tr>
+                                )
+                              }
+                            })
+                          }
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
-                </div>
+                }
                 {
                   fileFolder.files.map((folder: FileRecursiveStructure) => {
                     if (folder.documentType == 1) {

@@ -1,10 +1,7 @@
 import React from 'react';
-import {Level} from 'types/fileManager'
 import {Dialog} from 'primereact/dialog';
 import {GetToken} from 'api/RelengAPI/RelengAPI';
-import {EnlaceHistory} from 'types/fileManager';
-
-type   viewModal = (()=>void);
+import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 
 interface Props{
   parentId: string;
@@ -15,19 +12,19 @@ interface Props{
 
 //postLevel(newLevel, addLevelParams.levelParams.parent_id.toString());
 async function postLevel(name:string, addLevelParams:AddLevel){ 
-  let endpoint = "http://antapaccay.relengcorp.com/api/createLevel"
-  console.log("historial",addLevelParams.history);
-  console.log("numero de orden",addLevelParams.history.length);
+  console.log("agregando el nivel");
+  //console.log("historial",addLevelParams.history);
+  //console.log("numero de orden",addLevelParams.history.length);
 
-  console.log("parametros",addLevelParams.history[0]);
-  console.log("parametros",addLevelParams.history[addLevelParams.history.length-1]);
+  //console.log("parametros",addLevelParams.history[0]);
+  //console.log("parametros",addLevelParams.history[addLevelParams.history.length-1]);
   let parentId:string|null = addLevelParams.history[addLevelParams.history.length-1].id;
   parentId===""?parentId=null:null;
-  console.log(document.cookie);
-  console.log("name",name)
-  console.log("parentid",parentId)
+  //console.log(document.cookie);
+  //console.log("name",name)
+  //console.log("parentid",parentId)
   const token = await GetToken();
-  console.log("token", token)
+  //console.log("token", token)
   const settings = {
     method: 'POST',
     headers: {
@@ -42,7 +39,7 @@ async function postLevel(name:string, addLevelParams:AddLevel){
   };
   console.log("settings", settings);
   try{
-    const levelsData = await fetch(endpoint, settings);
+    const levelsData = await fetch(`${process.env.RELENG_API_HOST}createLevel`, settings);
     console.log("levelsData", levelsData);
     const respuesta= await levelsData.json();
     return {
@@ -67,14 +64,17 @@ interface AddLevel{
 }
 
 //postLevel(newLevel, addLevelParams.levelParams.parent_id.toString());
-const renderFooter = (newLevel:any, addLevelParams: any) => {
+const renderFooter = (newLevel:any, addLevelParams: any, setDialogState: any) => {
   return (
       <div className="flex flex-row justify-end space-x-4">
         <button 
           onClick={async() => {
-            await postLevel(newLevel, addLevelParams);
-            console.log("actualizar");
-            await addLevelParams.actualizar()
+            setDialogState(true);
+            const response = await postLevel(newLevel, addLevelParams);
+            console.log("response",response);
+            await addLevelParams.actualizar();
+            setDialogState(false);
+            addLevelParams.cambioEstado(false);
           }} 
           className="px-3 py-1 text-white bg-indigo-500 rounded-2xl"
         >
@@ -90,36 +90,42 @@ const renderFooter = (newLevel:any, addLevelParams: any) => {
 }
 
 const DialogAddLevel = (addLevelParams: AddLevel) => {
-
   const [newLevel, setNewLevel] = React.useState<string>("");
   const inputHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
     const inputLevel = event.target.value;
     setNewLevel(inputLevel);
   }
+  const [dialogState, setDialogState] = React.useState<boolean>(false);
   return (
- <Dialog 
-   header="Agregar Nivel" 
-   visible={addLevelParams.estado} 
-   onHide={() => addLevelParams.cambioEstado(false)} 
-   breakpoints={{'960px': '75vw'}} 
-   style={{width: '50vw'}} 
-   footer={renderFooter(newLevel, addLevelParams)}
- >
-    <div className="flex flex-col w-full space-y-8">
-      <div className="flex flex-row space-x-4">
-        <p>
-          Nombre de Nivel:
-        </p>
-        <input 
-          type="text" 
-          placeholder="" 
-          onChange={(event)=>inputHandler(event)}
-          className="px-2 border-2 rounded-lg" 
-        />
-      </div>
-    </div>
+    <>
+      <DialogLoading
+        dialogState={dialogState}
+      />
+      <Dialog 
+        header="Agregar Nivel" 
+        visible={addLevelParams.estado} 
+        onHide={() => addLevelParams.cambioEstado(false)} 
+        breakpoints={{'960px': '75vw'}} 
+        style={{width: '50vw'}} 
+        footer={renderFooter(newLevel, addLevelParams,setDialogState)}
+        baseZIndex={10}
+      >
+        <div className="flex flex-col w-full space-y-8">
+          <div className="flex flex-row space-x-4">
+            <p>
+              Nombre de Nivel:
+            </p>
+            <input 
+              type="text" 
+              placeholder="" 
+              onChange={(event)=>inputHandler(event)}
+              className="px-2 border-2 rounded-lg" 
+            />
+          </div>
+        </div>
 
-    </Dialog>
+      </Dialog>
+    </>
   );
 }
 

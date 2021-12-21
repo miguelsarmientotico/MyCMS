@@ -12,6 +12,7 @@ import {Dialog} from 'primereact/dialog';
 import {GetToken} from 'api/RelengAPI/RelengAPI';
 import {EnlaceHistory} from 'types/fileManager';
 import axios from 'axios';
+import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 
 
 interface AddFile{
@@ -60,7 +61,7 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   const documentType:number = IdTypeDocument(file.type);
   //console.log("tipo de documento: "+files[0].type);
   //console.log("documentType", documentType);
-  formData.append("name", fileParamsEspecific.name);
+  formData.append("description", fileParamsEspecific.name);
   formData.append("code_primary", fileParamsEspecific.primaryCode);
   formData.append("code_secondary", fileParamsEspecific.secondaryCode);
   console.log(fileParamsEspecific.file.current.files[0])
@@ -123,12 +124,16 @@ async function enviardatos({files}:any){
   //console.log("event", event);
 }
 
-const renderFooter = (addFile: any, addFileEspecific:any) => {
+const renderFooter = (addFile: any, addFileEspecific:any, setDialogState:any) => {
   return (
       <div className="flex flex-row justify-end space-x-4">
         <button 
           onClick={async() => {
-            postFile(addFile, addFileEspecific)
+            setDialogState(true);
+            await postFile(addFile, addFileEspecific)
+            await addFile.actualizar();
+            setDialogState(false);
+            addFile.cambioEstado(false);
           }} 
           className="px-4 py-2 text-white bg-indigo-600 rounded-xl"
         >
@@ -187,58 +192,65 @@ const DialogAddFile = (addFileParams: AddFile) => {
 
     const refUpdate = React.useRef<HTMLDivElement>(null);
 
+  const [dialogState, setDialogState] = React.useState<boolean>(false);
   return (
-    <Dialog 
-      header="Agregar Documento" 
-      visible={addFileParams.estado} 
-      onHide={() => addFileParams.cambioEstado(false)} 
-      breakpoints={{'960px': '75vw'}} 
-      style={{width: '50vw'}} 
-      footer={()=>renderFooter(addFileParams,infoFile)}
-    >
-      <div className="flex flex-col w-full space-y-8" ref={refUpdate}>
-        <Toast ref={toast}></Toast>
-        <span className="p-float-label">
-          <InputText id="name" onChange={(e) => handleChange(e,'name')} />
-          <label htmlFor="name">Nombre</label>
-        </span>
-        <span className="p-float-label">
-          <InputText id="primaryCode" onChange={(e) => handleChange(e, 'primaryCode')} />
-          <label htmlFor="primaryCode">Codigo Primario</label>
-        </span>
-        <span className="p-float-label">
-          <InputText id="secondaryCode" onChange={(e) => handleChange(e, 'secondaryCode')} />
-          <label htmlFor="SecondaryCode">Codigo Secundario</label>
-        </span>
-        <div className="card">
-          <FileUpload 
-            name="files[]" 
-            url="https://primefaces.org/primereact/showcase/upload.php" 
-            mode="advanced"
-            multiple 
-            //onUpload={onUpload} 
-            cancelOptions={cancelOptions}
-            uploadOptions={uploadOptions}
-            chooseLabel="Anadir"
-            uploadLabel="Subir"
-            cancelLabel="Cancelar"
-            previewWidth={100}
-            customUpload={true}
-            emptyTemplate={
-              <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
-            }
-            progressBarTemplate={
-              <ProgressBar mode="indeterminate" style={{ height: '6px' }}></ProgressBar>
-            }
-            itemTemplate={null}
-            headerTemplate={null}
-            onSelect={(e)=>selectFile(e, refUploadFile)}
-            //uploadHandler={(e)=>uploadFile(e, addFileParams)}
-            ref={refUploadFile}
-          />
+    <>
+      <DialogLoading
+        dialogState={dialogState}
+      />
+      <Dialog 
+        header="Agregar Documento" 
+        visible={addFileParams.estado} 
+        onHide={() => addFileParams.cambioEstado(false)} 
+        breakpoints={{'960px': '75vw'}} 
+        style={{width: '50vw'}} 
+        footer={()=>renderFooter(addFileParams,infoFile, setDialogState)}
+        baseZIndex={10}
+      >
+        <div className="flex flex-col w-full space-y-8" ref={refUpdate}>
+          <Toast ref={toast}></Toast>
+          <span className="p-float-label">
+            <InputText id="name" onChange={(e) => handleChange(e,'name')} />
+            <label htmlFor="name">Nombre</label>
+          </span>
+          <span className="p-float-label">
+            <InputText id="primaryCode" onChange={(e) => handleChange(e, 'primaryCode')} />
+            <label htmlFor="primaryCode">Codigo Primario</label>
+          </span>
+          <span className="p-float-label">
+            <InputText id="secondaryCode" onChange={(e) => handleChange(e, 'secondaryCode')} />
+            <label htmlFor="SecondaryCode">Codigo Secundario</label>
+          </span>
+          <div className="card">
+            <FileUpload 
+              name="files[]" 
+              url="https://primefaces.org/primereact/showcase/upload.php" 
+              mode="advanced"
+              multiple 
+              //onUpload={onUpload} 
+              cancelOptions={cancelOptions}
+              uploadOptions={uploadOptions}
+              chooseLabel="Anadir"
+              uploadLabel="Subir"
+              cancelLabel="Cancelar"
+              previewWidth={100}
+              customUpload={true}
+              emptyTemplate={
+                <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
+              }
+              progressBarTemplate={
+                <ProgressBar mode="indeterminate" style={{ height: '6px' }}></ProgressBar>
+              }
+              itemTemplate={null}
+              headerTemplate={null}
+              onSelect={(e)=>selectFile(e, refUploadFile)}
+              //uploadHandler={(e)=>uploadFile(e, addFileParams)}
+              ref={refUploadFile}
+            />
+          </div>
         </div>
-      </div>
-    </Dialog>
+      </Dialog>
+    </>
   );
 }
 export default DialogAddFile;
