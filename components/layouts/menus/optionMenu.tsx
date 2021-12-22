@@ -34,7 +34,9 @@ import DialogRemoveFile from 'components/elements/dialogs/DialogRemoveFile';
 import DialogViewDocument from 'components/elements/dialogs/DialogViewDocument';
 import DialogViewVideo from 'components/elements/dialogs/DialogViewVideo';
 import DialogViewImage from 'components/elements/dialogs/DialogViewImage';
+import DialogUpdateFile from 'components/elements/dialogs/DialogUpdateFile';
 import DialogUpdateFolder from 'components/elements/dialogs/DialogUpdateFolder';
+import DialogUpdateLevel from 'components/elements/dialogs/DialogUpdateLevel';
 
 import { ContextMenu } from 'primereact/contextmenu';
 
@@ -83,7 +85,7 @@ const DialogOpen = (dialogParams:DialogParams) => {
   }
   if(dialogParams.type === "UpdateLevel" && dialogParams.estado){
     return(
-      <DialogRemoveLevel
+      <DialogUpdateLevel
         levelParams = {dialogParams.level}
         fileParams = {dialogParams.file}
         estado = {dialogParams.estado}
@@ -201,6 +203,19 @@ const DialogOpen = (dialogParams:DialogParams) => {
   if(dialogParams.type === "UpdateFolder"){
     return(
       <DialogUpdateFolder
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "UpdateFile"){
+    return(
+      <DialogUpdateFile
         levelParams = {dialogParams?.level!}
         fileParams = {dialogParams?.file!}
         estado = {dialogParams.estado}
@@ -625,7 +640,11 @@ const OptionMenu = () => {
                     args: "ViewImage"
                   },
                   AddFile: (()=>{}),
-                  UpdateFile: (()=>{}),
+                  UpdateFile: {
+                    function: (openDialog),
+                    name: "Eliminar",
+                    args: "UpdateFile"
+                  },
                   UpdateFolder: {
                     function: (openDialog),
                     name: "Eliminar",
