@@ -33,7 +33,7 @@ const DocumentRow = ({ fileFolder, setOpenModal, setMyFile }: any) => {
         checkDocs(fileFolder?.files) ?
           <div className="mt-3">
             <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-              <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
+              <p className="px-3 font-sans text-xl font-bold text-green-600">{fileFolder.name} </p>
             </div>
             <div className="flex-1">
               <div className="shadow overflow-hidden border border-gray-200 rounded-lg">
