@@ -47,16 +47,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipos }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const router = useRouter();
   const [session, loading] = useSession();
-  //Check Type
-  let type = false;
-  dataFile?.files.forEach((element: FilesStructure) => {
-    if (element.documentType == 3) {
-      type = true
-      return;
-    }
-  });
-
-
   const [fileFolder, setFileFolder] = useState<FileRecursiveStructure>(dataFile);
   const [bread, setBread] = useState<BreadcrumbStructure[]>(breadcrum);
 
@@ -69,8 +59,7 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
         router.push('/login');
       }
     }
-    setFileFolder(dataFile)
-  }, [loading, dataFile])
+  }, [loading])
 
   if (typeof window !== "undefined" && loading) return null;
 
@@ -83,7 +72,6 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <SidebarNav session={session} origin={origin} bread={breadcrum} />
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
@@ -99,82 +87,35 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                   </div>
                 </button>
               </div>
-              {
-                type ? (
-                  <div>
-                    <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                      <p className="px-3 text-base font-semibold text-green-500">
-                        {
-                          bread.map((step: BreadcrumbStructure, index: number) => {
-                            if (index == 0) {
-                              return (
-                                <span><i className="pi pi-home" />INCO</span>
-                              )
-                            } else {
-                              return (
-                                <span><i className="pi pi-chevron-right" />{step.name}</span>
-                              )
-                            }
-                          })
+              <div>
+                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                  <p className="px-3 text-base font-semibold text-green-500">
+                    {
+                      bread.map((step: BreadcrumbStructure, index: number) => {
+                        if (index == 0) {
+                          return (
+                            <span><i className="pi pi-home" />INCO</span>
+                          )
+                        } else {
+                          return (
+                            <span><i className="pi pi-chevron-right" />{step.name}</span>
+                          )
                         }
-                        <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
-                      </p>
-                      <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
-                    </div><div className='border-2 border-gray-400 shadow-md p-5 rounded-lg flex flex-col  space-y-5'>
+                      })
+                    }
+                    <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
+                  </p>
+                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
+                </div>
 
-                      {
-                        fileFolder.files.map((sfile: FilesStructure) => {
-                          if (sfile.documentType == 3)
-                            return (
-                              <>
-                                <div className='flex p-3 hover:scale-102 transition transform duration-200 cursor-pointer hover:bg-gray-200'
-                                  onClick={() => { router.push({ pathname: '/video', query: { id: sfile.id } }) }}>
-                                  <div className='relative w-1/3 h-64'>
-                                    {sfile.cover_url ?
-                                      <Image src={sfile.cover_url} layout='fill' /> :
-                                      <Image src="/banner/banner8.jpg" layout='fill' />
-                                    }
-                                    <div className='absolute bottom-2 right-2 text-white'>{"Multimedia"}</div>
-                                  </div>
-                                  <div className='text-4xl text-yellow-500 font-semibold w-2/3'>{sfile.description}</div>
-                                </div>
-                                <div className='space-x-5 border-b-2 border-gray-200 w-full h-2'></div>
-                              </>
-                            )
-                        })
-                      }
-                    </div>
-                  </div>
-                ) : (
-                  <div>
-                    <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                      <p className="px-3 text-base font-semibold text-green-500">
-                        {
-                          bread.map((step: BreadcrumbStructure, index: number) => {
-                            if (index == 0) {
-                              return (
-                                <span><i className="pi pi-home" />INCO</span>
-                              )
-                            } else {
-                              return (
-                                <span><i className="pi pi-chevron-right" />{step.name}</span>
-                              )
-                            }
-                          })
-                        }
-                        <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
-                      </p>
-                      <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
-                    </div>
+                <div className="flex-1 mt-5">
+                  <div className="flex flex-wrap justify-center flex-1 px-4 pt-4">
 
-                    <div className="flex-1 mt-5">
-                      <div className="flex flex-wrap justify-center flex-1 px-4 pt-4">
-
-                        {equipos.map((item: any) => (
-                        <Link href={{
-                          pathname: "/interactivo/detalle",
-                          query: { id: origin.id, equipo_id:item.id }
-                        }}>
+                    {equipos.map((item: any) => (
+                      <Link href={{
+                        pathname: "/interactivo/detalle",
+                        query: { id: origin.id, equipo_id: item.id }
+                      }}>
                         <div className="mx-3">
                           <button className="">
                             <div className="flex flex-col w-44 h-48 my-4 rounded-lg shadow-2xl bg-colorbottom1 lg:w-56 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
@@ -182,32 +123,18 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                                 <img className="relative flex items-center justify-center flex-1 w-full h-full " src={item.cover ? item.cover : IMAGEN_DAFULT}></img>
                               </div>
                               <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
-                                
-                                  <p className="text-xs font-semibold text-center text-white">
-                                    {item.name}
-                                  </p>
-                                
-                                </div>
+
+                                <p className="text-xs font-semibold text-center text-white">
+                                  {item.name}
+                                </p>
+
+                              </div>
                             </div>
                           </button>
                         </div></Link>))}
-
-
-
-
-
-
-
-
-
-                      </div>
-                    </div>
-
-
                   </div>
-                )
-              }
-
+                </div>
+              </div>
             </div>
           </section>
           <Footer />

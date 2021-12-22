@@ -13,34 +13,16 @@ const level = "9";
 export const Footer = () => {
     const [session, loading] = useSession();
     const Router = useRouter();
-    const [levels, setLevels] = useState<any>();
-    const [description, setDescription] = useState<any>();
 
-    const reqData = async (token: any) => {
-        const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level, {
-            headers: {
-                'Authorization': "Bearer " + token
-            }
-        });
-        const levelD = await res.data;
-        try {
-            setLevels(levelD.data[0].levels)
-            setDescription(levelD.data[0].description)
-        } catch (err) {
-            console.log(err);
-        }
-    }
     useEffect(() => {
-        if (session) {
-            reqData(session.accessToken);
-        }
-    }, [level, session, loading]);
+
+    }, [session, loading]);
 
     const handleSignOut = async (e: any) => {
         try {
             console.log(e.accessToken);
-            const logOut = await axios.post(process.env.apiURL + "/logout",{
-                
+            const logOut = await axios.post(process.env.apiURL + "/logout", {
+
             }, {
                 headers: {
                     accept: '*/*',
@@ -52,7 +34,7 @@ export const Footer = () => {
             if (resp) {
                 const res: any = await signOut({
                     callbackUrl: `/login`,
-                    redirect:true
+                    redirect: true
                 });
             }
         } catch (err) {
@@ -98,10 +80,10 @@ export const Footer = () => {
                 <div className="flex items-center justify-center sm:justify-end">
                     <button className="p-3 group rounded-3xl hover:bg-ant-blue-50" onClick={() => handleSignOut(session)}>
                         <div className="flex items-center space-x-1">
-                          <div className="w-6 h-6 p-1 bg-white group-hover:bg-ant-blue-50 rounded-xl">
-                            <FaPowerOff className="m-auto text-ant-blue-200 group-hover:text-white"/>
-                          </div>
-                          <p className="text-sm font-semibold group-hover:text-white">Cerrar Sesion</p>
+                            <div className="w-6 h-6 p-1 bg-white group-hover:bg-ant-blue-50 rounded-xl">
+                                <FaPowerOff className="m-auto text-ant-blue-200 group-hover:text-white" />
+                            </div>
+                            <p className="text-sm font-semibold group-hover:text-white">Cerrar Sesion</p>
                         </div>
                     </button>
                 </div>
@@ -116,29 +98,8 @@ export const Footer = () => {
                         <Image src="/img/logo_antapacay_blanco.png" alt="Logo" layout="fill" objectFit="contain" />
                     </div>
                     <p className="w-56 text-xs text-justify">
-                        {description}
+                        
                     </p>
-                </div>
-                <div className="flex flex-col justify-center px-2 ">
-                    <div className="flex flex-row items-center justify-center md:justify-start">
-                        <p className="text-xs font-bold text-justify">Areas</p>
-                    </div>
-                    {
-                        levels && levels.map((elem: any) => {
-                            return (
-                                <Link href={{
-                                    pathname: '/especifico',
-                                    query: { id: elem.id }
-                                }}>
-                                    <a>
-                                        <div className="flex flex-row items-center justify-center md:justify-start">
-                                            <p className="text-xs text-justify">{elem.name}</p>
-                                        </div>
-                                    </a>
-                                </Link>
-                            )
-                        })
-                    }
                 </div>
                 <div className="flex flex-col justify-center px-2 ">
                     <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Información</p>

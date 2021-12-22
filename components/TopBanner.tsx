@@ -6,11 +6,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useSession } from "next-auth/client"
 import AdminTopBanner from './AdminTopBanner';
-import {Menu} from '@headlessui/react';
+import { Menu } from '@headlessui/react';
+import { getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
 //NIVEL GENERAL
 const level = "18";
 
-function MyLink(props:any) {
+function MyLink(props: any) {
   let { href, children, ...rest } = props
   return (
     <Link href={href}>
@@ -24,11 +25,7 @@ export const TopBanner = () => {
   console.log(Router.route)
   const [levels, setLevels] = useState<any>();
   const reqData = async (token: any) => {
-    const res = await axios.get(process.env.apiURL + "/levelEspecific/" + level, {
-      headers: {
-        'Authorization': "Bearer " + token
-      }
-    });
+    const res = await getMainLevelData(token);
     const levelData = await res.data;
     console.log(levelData);
     try {
@@ -45,7 +42,7 @@ export const TopBanner = () => {
   return (
     Router.route == "/document" || Router.route == "/video" ? (
       <div className="flex flex-col min-w-full ">
-        <AdminTopBanner/>
+        <AdminTopBanner />
         <div className="relative flex items-center justify-between h-20 px-4 py-2 bg-white shadow-2xl bg-opacity-70 ">
           <div className="relative h-12 w-60">
             <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
@@ -77,18 +74,18 @@ export const TopBanner = () => {
               <Menu as="div" className="relative inline-block text-left">
                 <div className="mr-2">
                   <Menu.Button className="inline-flex justify-center w-full px-1 py-1 text-sm font-medium lg:px-4 lg:py-2 rounded-md hover:bg-opacity-30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75">
-                    <MenuIcon className='w-8 h-8'/>
+                    <MenuIcon className='w-8 h-8' />
                   </Menu.Button>
                 </div>
                 <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
                   <div className="px-1 py-1">
                     {
-                      levels && levels.map((elem: any, index:number) => {
+                      levels && levels.map((elem: any, index: number) => {
                         return (
                           <Menu.Item>
-                            <MyLink 
+                            <MyLink
                               key={index}
-                              className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" 
+                              className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md"
                               href={{
                                 pathname: '/especifico',
                                 query: { id: elem.id }
@@ -108,7 +105,7 @@ export const TopBanner = () => {
               <Link href="/main">
                 <button className="block h-full px-2 font-semibold bg-none hover:bg-gray-500 hover:bg-opacity-25">
                   <div className="flex flex-col items-center justify-center">
-                    <HomeIcon className="w-8 h-8 text-gray-600" /> 
+                    <HomeIcon className="w-8 h-8 text-gray-600" />
                     <p className="hidden text-xs text-gray-600 uppercase lg:flex">
                       Menu Principal
                     </p>
@@ -121,7 +118,7 @@ export const TopBanner = () => {
       </div>
     ) : (
       <div className="h-full grid-rows-2">
-        <AdminTopBanner/>
+        <AdminTopBanner />
         <div className="relative flex items-center justify-between h-20 px-4 py-2 bg-white shadow-2xl bg-opacity-70 ">
           <div className="relative h-12 w-60">
             <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
@@ -153,18 +150,18 @@ export const TopBanner = () => {
               <Menu as="div" className="relative inline-block text-left">
                 <div className="mr-2">
                   <Menu.Button className="inline-flex justify-center w-full px-1 py-1 text-sm font-medium lg:px-4 lg:py-2 rounded-md hover:bg-opacity-30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75">
-                    <MenuIcon className='w-8 h-8'/>
+                    <MenuIcon className='w-8 h-8' />
                   </Menu.Button>
                 </div>
                 <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
                   <div className="px-1 py-1">
                     {
-                      levels && levels.map((elem: any, index:number) => {
+                      levels && levels.map((elem: any, index: number) => {
                         return (
                           <Menu.Item>
-                            <MyLink 
+                            <MyLink
                               key={index}
-                              className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md" 
+                              className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md"
                               href={{
                                 pathname: '/especifico',
                                 query: { id: elem.id }

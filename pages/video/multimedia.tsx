@@ -93,7 +93,7 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum }: In
               </div>
               <div>
                 <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                  <p className="px-3 text-base font-semibold text-green-500">
+                  <p className="px-3 text-base font-semibold text-ant-blue-600">
                     {
                       bread.map((step: BreadcrumbStructure, index: number) => {
                         if (index == 0) {
@@ -109,7 +109,7 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum }: In
                     }
                     <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
                   </p>
-                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
+                  <p className="px-3 font-sans text-3xl font-bold text-ant-blue-600">{fileFolder.name} </p>
                 </div><div className='border-2 border-gray-400 shadow-md p-5 rounded-lg flex flex-col  space-y-5'>
 
                   {
