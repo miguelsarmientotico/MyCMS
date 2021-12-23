@@ -74,7 +74,7 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
 
       <Head>
         <title>Main</title>
-        <meta name="description" content="Login de la aplicacion" />
+        <meta name="description" content="Despieces" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <SidebarNav session={session} origin={origin} bread={breadcrum} />
