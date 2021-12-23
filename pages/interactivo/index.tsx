@@ -59,8 +59,7 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
 
   const [fileFolder, setFileFolder] = useState<FileRecursiveStructure>(dataFile);
   const [bread, setBread] = useState<BreadcrumbStructure[]>(breadcrum);
-
-  const IMAGEN_DAFULT = "http://localhost:3000/_next/image?url=https%3A%2F%2Fservices-mlpinco.manualinteractivo.com%2Fapi%2Fstorage%3Fpath%3DlevelImagenes%2F84%2Fz5lMXXIOZk1636547784.jpeg&w=1080&q=75";
+  const IMAGEN_DAFULT = "/banner/3dModel.png";
 
   //React Reendering
   useEffect(() => {
@@ -171,43 +170,31 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                       <div className="flex flex-wrap justify-center flex-1 px-4 pt-4">
 
                         {equipos.map((item: any) => (
-                        <Link href={{
-                          pathname: "/interactivo/detalle",
-                          query: { id: origin.id, equipo_id:item.id }
-                        }}>
-                        <div className="mx-3">
-                          <button className="">
-                            <div className="flex flex-col w-44 h-48 my-4 rounded-lg shadow-2xl bg-colorbottom1 lg:w-56 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
-                              <div className='h-4/5'>
-                                <img className="relative flex items-center justify-center flex-1 w-full h-full " src={item.cover ? item.cover : IMAGEN_DAFULT}></img>
-                              </div>
-                              <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
-                                
-                                  <p className="text-xs font-semibold text-center text-white">
-                                    {item.name}
-                                  </p>
-                                
+                          <Link href={{
+                            pathname: "/interactivo/detalle",
+                            query: { id: origin.id, equipo_id: item.id }
+                          }}>
+                            <div className="mx-3">
+                              <button className="">
+                                <div className="flex flex-col w-44 h-48 my-4 rounded-lg shadow-2xl bg-colorbottom1 lg:w-56 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
+                                  <div className='h-4/5'>
+                                    <img className="relative flex items-center justify-center flex-1 w-full h-full " src={item.cover ? item.cover : IMAGEN_DAFULT}></img>
+                                  </div>
+                                  <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
+
+                                    <p className="text-xs font-semibold text-center text-white">
+                                      {item.name}
+                                    </p>
+
+                                  </div>
                                 </div>
-                            </div>
-                          </button>
-                        </div></Link>))}
-
-
-
-
-
-
-
-
-
+                              </button>
+                            </div></Link>))}
                       </div>
                     </div>
-
-
                   </div>
                 )
               }
-
             </div>
           </section>
           <Footer />

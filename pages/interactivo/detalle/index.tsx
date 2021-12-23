@@ -48,12 +48,12 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const router = useRouter();
   const [session, loading] = useSession();
-  
+
 
   const [fileFolder, setFileFolder] = useState<FileRecursiveStructure>(dataFile);
   const [bread, setBread] = useState<BreadcrumbStructure[]>(breadcrum);
 
-  const IMAGEN_DAFULT = "http://localhost:3000/_next/image?url=https%3A%2F%2Fservices-mlpinco.manualinteractivo.com%2Fapi%2Fstorage%3Fpath%3DlevelImagenes%2F84%2Fz5lMXXIOZk1636547784.jpeg&w=1080&q=75";
+  const IMAGEN_DAFULT = "/banner/3dModel.png";
 
   console.log(equipo);
   //React Reendering
@@ -70,8 +70,6 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
 
   return (
     <div>
-
-
       <Head>
         <title>Main</title>
         <meta name="description" content="Despieces" />
@@ -139,8 +137,7 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
                         </Link>
                       </div>
                       <div className="mx-3">
-
-                        <a className="" href={`${equipo.url_iteractivo}`}>
+                        <div className="cursor-pointer" onClick={() => { router.push({ pathname: '/interactivo/despiece', query: { equipo_id: equipo.id } }) }}>
                           <div className="flex flex-col w-60 h-64 my-4 rounded-lg shadow-2xl  lg:w-80 lg:h-96  text-cyan-600 hover:text-yellow-500 transform hover:scale-105 duration-100 ">
                             <div className='h-4/5'>
                               <img className="relative flex items-center justify-center flex-1 w-full h-full " src={equipo.main ? equipo.main : IMAGEN_DAFULT}></img>
@@ -153,15 +150,12 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
                               </p>
                             </div>
                           </div>
-                        </a>
+                        </div>
                       </div>
                     </div>
                   </div>
-
-
                 </div>
               }
-
             </div>
           </section>
           <Footer />

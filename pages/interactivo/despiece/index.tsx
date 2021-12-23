@@ -56,7 +56,7 @@ const Despiece: React.FunctionComponent = ({ equipo }: InferGetServerSidePropsTy
                   </div>
                 </div>
                 <div className='w-full h-screen'>
-                  <iframe src="/build/CompensacionAgua/index.html" frameBorder="0" className='w-full h-full'></iframe>
+                  <iframe src={equipment.url_iteractivo + ""} frameBorder="0" className='w-full h-full'></iframe>
                 </div>
               </div>
             </div>
