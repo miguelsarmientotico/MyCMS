@@ -13,7 +13,7 @@ import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getBreadCrumByFileID, getFilesById, getFilesByIdRecursisve } from 'api/FetchData/rest/FilesFetch';
 import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from 'types/UsefullTypes';
-import SidebarNav from 'components/navigation/SidebarNav';
+
 import DocumentRow from 'components/DocumentRow';
 import { getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import Link from 'next/link';
@@ -88,13 +88,13 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                 </button>
               </div>
               <div>
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                  <p className="px-3 text-base font-semibold text-green-500">
+                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-30 space-y-2">
+                  <p className="px-3 text-base font-semibold text-ant-blue-500">
                     {
                       bread.map((step: BreadcrumbStructure, index: number) => {
                         if (index == 0) {
                           return (
-                            <span><i className="pi pi-home" />INCO</span>
+                            <span><i className="pi pi-home" />ANTAPACCAY</span>
                           )
                         } else {
                           return (
@@ -105,7 +105,7 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                     }
                     <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
                   </p>
-                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
+                  <p className="px-3 font-sans text-3xl font-bold text-ant-blue-600">{fileFolder.name} </p>
                 </div>
 
                 <div className="flex-1 mt-5">

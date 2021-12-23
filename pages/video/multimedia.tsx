@@ -92,13 +92,13 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum }: In
                 </button>
               </div>
               <div>
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-30 space-y-2">
                   <p className="px-3 text-base font-semibold text-ant-blue-600">
                     {
                       bread.map((step: BreadcrumbStructure, index: number) => {
                         if (index == 0) {
                           return (
-                            <span><i className="pi pi-home" />INCO</span>
+                            <span><i className="pi pi-home" />ANTAPACCAY</span>
                           )
                         } else {
                           return (

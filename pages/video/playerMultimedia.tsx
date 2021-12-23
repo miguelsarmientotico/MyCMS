@@ -77,7 +77,7 @@ const playerMultimedia: React.FunctionComponent = ({ dataFile }: InferGetServerS
                   </div>
                 </button>
               </div>
-              <div className="flex flex-col w-full h-auto p-3 rounded-lg bg-opacity-40 lg:flex-grow lg:flex-row">
+              <div className="flex flex-col w-full h-auto p-3 rounded-lg bg-opacity-30 lg:flex-grow lg:flex-row">
                 <div className="flex flex-col w-5/12 min-h-full mt-28 space-y-3">
                   <p className="px-3 text-xl font-bold text-greenINCO">Multimedia</p>
                   <p className="px-3 text-3xl font-semibold text-yellow-inco">{file.description}</p>

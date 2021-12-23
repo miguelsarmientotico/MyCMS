@@ -79,7 +79,7 @@ const Troubleshooting: React.FunctionComponent = ({ data }: InferGetServerSidePr
                 </button>
               </div>
               <div>
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-30 space-y-2">
                   <p className="px-3 text-base font-semibold text-green-500">
                     <span><i className="pi pi-home" />HOME</span>
                     <span><i className="pi pi-chevron-right" />{'Troubleshooting'}</span>

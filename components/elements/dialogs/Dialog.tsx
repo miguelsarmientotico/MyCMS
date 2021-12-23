@@ -11,7 +11,7 @@ export default function Dialog(props:Props){
     return <></>;
   }
   return (
-    <div className="fixed inset-0 z-50 flex overflow-auto bg-black bg-opacity-40">
+    <div className="fixed inset-0 z-50 flex overflow-auto bg-black bg-opacity-30">
       <div className="absolute right-0 top-1">
         <button className="w-5 h-5" onClick={()=>onClose()}>
           x

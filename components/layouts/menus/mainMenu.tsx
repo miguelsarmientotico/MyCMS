@@ -132,7 +132,7 @@ const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
                         :
                         <Link href={element.href}>
                           <button 
-                            className={`${option === index ? 'bg-black bg-opacity-20':''} flex flex-row items-center w-full h-8 pl-2 rounded hover:bg-black hover:bg-opacity-20 text-nunito space-x-1`}
+                            className={`${option === index ? 'bg-black bg-opacity-30':''} flex flex-row items-center w-full h-8 pl-2 rounded hover:bg-black hover:bg-opacity-30 text-nunito space-x-1`}
                             onClick={()=> setOption(index)}
                           >
                             {element.icon}

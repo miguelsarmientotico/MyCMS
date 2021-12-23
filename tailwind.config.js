@@ -12,7 +12,7 @@ module.exports = {
       'colorcard1': '#0036a4',
       'colorcard2': '#8a3035',
       'colorcardactivate1': '#ff5014',
-      'colorbottom1': '#0f6b82',
+      'colorbottom1': '#285ecc',
       'colorbottom2': '#3268d6',
       'coloroff': '#f4f4f5',
       'var1-pantone-inco': '#8ccccd',

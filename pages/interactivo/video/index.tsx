@@ -13,7 +13,7 @@ import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getBreadCrumByFileID, getFilesById, getFilesByIdRecursisve } from 'api/FetchData/rest/FilesFetch';
 import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from 'types/UsefullTypes';
-import SidebarNav from 'components/navigation/SidebarNav';
+
 import DocumentRow from 'components/DocumentRow';
 import { getEquipoInteractivoById, getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import Link from 'next/link';
@@ -87,7 +87,7 @@ const Detalle: React.FunctionComponent = ({ origin, breadcrum, equipo }: InferGe
                 </button>
               </div>
               <div>
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-30 space-y-2">
                   <p className="px-3 text-base font-semibold text-green-500">
                     {
                       bread.map((step: BreadcrumbStructure, index: number) => {

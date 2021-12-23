@@ -15,7 +15,7 @@ import Carousel from 'react-multi-carousel'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getLevelById } from '../../api/FetchData/rest/LevelsFetch'
 import { LevelEstructure } from 'types/UsefullTypes';
-import SidebarNav from 'components/navigation/SidebarNav';
+
 import Bullets from 'components/files/Bullets';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
@@ -103,7 +103,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
               </button>
             </div>
             <div className="flex items-center justify-center h-full py-56">
-              <p className="px-2 py-4 text-5xl font-semibold text-center text-white bg-black rounded-lg bg-opacity-40">
+              <p className="px-2 py-4 text-5xl font-semibold text-center text-white bg-black rounded-lg bg-opacity-30">
                 {data?.name}<br></br>
                 {data?.description}
               </p>
@@ -150,7 +150,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
                   </Carousel>
                 </div>
               </div>
-              <div className="w-full h-auto p-3 mt-32 rounded-lg bg-e-200 bg-opacity-40 space-y-2">
+              <div className="w-full h-auto p-3 mt-32 rounded-lg bg-e-200 bg-opacity-30 space-y-2">
                 <p className="px-3 font-sans text-3xl font-bold text-center text-yellow-500 uppercase"> Información General</p>
               </div>
               <Bullets files={data?.files} ></Bullets>

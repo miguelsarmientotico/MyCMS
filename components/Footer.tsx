@@ -3,12 +3,9 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { PhoneIcon, LocationMarkerIcon, LightningBoltIcon } from '@heroicons/react/solid';
+import { PhoneIcon, LocationMarkerIcon,} from '@heroicons/react/solid';
 import { signOut, useSession } from "next-auth/client"
 import { FaPowerOff } from "@react-icons/all-files/fa/FaPowerOff";
-
-//NIVEL GENERAL
-const level = "9";
 
 export const Footer = () => {
     const [session, loading] = useSession();
@@ -45,9 +42,6 @@ export const Footer = () => {
     if (Router.route == "/main") {
         return (
             <div className="flex flex-col px-6 py-5 text-white shadow-2xl md:justify-center bg-ant-blue-400 md:justify-between md:flex-row space-y-2">
-                {/*
-                    <div className="flex flex-col w-auto bg-red-300 justify-items-center md:justify-start md:flex-row space-x-14 space-y-2">
-                  */}
                 <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1">
                     <div className="relative w-56 mx-auto h-14">
                         <Image src="/img/logo_antapacay_blanco.png" alt="Logo" layout="fill" objectFit="contain" />
@@ -63,19 +57,6 @@ export const Footer = () => {
                             <p className="text-xs text-justify">Teléfono</p>
                         </div>
                     </div>
-                    {/* 
-                      <div className="flex flex-col flex-1 w-full ml-0 bg-green-300 justify- md:w-52">
-                      <p className="text-xs font-semibold text-center text-white md:text-left">Informacion</p>
-                      <div className="flex flex-row w-full">
-                      <LocationMarkerIcon className="w-8 h-full m-1 mt-0"/>
-                      <p className="text-xs text-justify">Av. Apoquindo 4001, Piso 18. Los Condes, Santiago, Chile </p>
-                      </div>
-                      <div className="flex flex-row ">
-                      <PhoneIcon className="w-4 h-full m-1 mt-0 "/>
-                      <p className="text-xs ">(56-2) 2798 7000</p>
-                      </div>
-                      </div>
-                    */}
                 </div>
                 <div className="flex items-center justify-center sm:justify-end">
                     <button className="p-3 group rounded-3xl hover:bg-ant-blue-50" onClick={() => handleSignOut(session)}>
@@ -114,9 +95,9 @@ export const Footer = () => {
                 </div>
             </div>
             <div className="flex items-center justify-center sm:justify-end">
-                <button className="p-3 rounded hover:bg-green-700" onClick={() => handleSignOut(session)}>
+                <button className="p-3 rounded hover:bg-ant-blue-700" onClick={() => handleSignOut(session)}>
                     <div className="flex items-center">
-                        <LightningBoltIcon className="h-5" />
+                        <FaPowerOff className="h-5" />
                         <p className="text-sm font-semibold">Cerrar Sesion</p>
                     </div>
                 </button>

@@ -13,7 +13,7 @@ import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getLevelById } from 'api/FetchData/rest/LevelsFetch';
 import { LevelEstructure } from 'types/UsefullTypes';
-import SidebarNav from 'components/navigation/SidebarNav';
+
 import Bullets from 'components/files/Bullets';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
@@ -86,7 +86,7 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
           {/* Seccion Intemedia */}
           <section className="container h-full px-8 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col flex-grow max-h-full min-h-full space-y-3">
-              <div className="w-full h-auto p-3 bg-blue-200 rounded-lg bg-opacity-40 space-y-2">
+              <div className="w-full h-auto p-3 bg-blue-200 rounded-lg bg-opacity-30 space-y-2">
                 <p className="px-3 font-sans text-3xl font-bold text-center text-yellow-500 uppercase"> Información General</p>
               </div>
               <Bullets files={data?.files} />
