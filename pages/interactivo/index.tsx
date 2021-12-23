@@ -30,7 +30,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
     const responseData = await getEquiposInteractivos(queryID, session.accessToken);
     const equipos = responseData.data;
-    console.log("hola", equipos);
     return {
       props: { session, dataFile, origin: { from: 2, id: queryID }, breadcrum: bread.data, equipos: equipos.data }
     }
