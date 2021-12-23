@@ -103,7 +103,7 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                       })
                     }
                   </p>
-                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
+                  <p className="px-3 font-sans text-3xl font-bold text-ant-blue-600">{fileFolder.name} </p>
                 </div>
 
                 <div className="flex-1 mt-5">
@@ -133,7 +133,6 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                   </div>
                 </div>
               </div>
-              )
             </div>
           </section>
           <Footer />
