@@ -30,7 +30,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
     const responseData = await getEquiposInteractivos(queryID, session.accessToken);
     const equipos = responseData.data;
-    console.log("hola", equipos);
     return {
       props: { session, dataFile, origin: { from: 2, id: queryID }, breadcrum: bread.data, equipos: equipos.data }
     }
@@ -49,8 +48,7 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
   const [session, loading] = useSession();
   const [fileFolder, setFileFolder] = useState<FileRecursiveStructure>(dataFile);
   const [bread, setBread] = useState<BreadcrumbStructure[]>(breadcrum);
-
-  const IMAGEN_DAFULT = "http://localhost:3000/_next/image?url=https%3A%2F%2Fservices-mlpinco.manualinteractivo.com%2Fapi%2Fstorage%3Fpath%3DlevelImagenes%2F84%2Fz5lMXXIOZk1636547784.jpeg&w=1080&q=75";
+  const IMAGEN_DAFULT = "/banner/3dModel.png";
 
   //React Reendering
   useEffect(() => {
@@ -101,11 +99,11 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                             <span><i className="pi pi-chevron-right" />{step.name}</span>
                           )
                         }
+                        <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
                       })
                     }
-                    <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
                   </p>
-                  <p className="px-3 font-sans text-3xl font-bold text-ant-blue-600">{fileFolder.name} </p>
+                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
                 </div>
 
                 <div className="flex-1 mt-5">
@@ -135,6 +133,7 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                   </div>
                 </div>
               </div>
+              )
             </div>
           </section>
           <Footer />

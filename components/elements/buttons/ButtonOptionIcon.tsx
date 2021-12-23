@@ -92,9 +92,14 @@ const ButtonOptionIcon = (props: PropsButton) => {
             label: 'Actualizar',
             icon: 'pi pi-refresh',
             command: () => {
-              console.log("props",props)
-              if(props.file?.documentType===1){
-                props.file?.functionsFile?.UpdateFolder?.function(props.file?.functionsFile?.UpdateFolder.args)
+              console.log("props",parseInt(props.file!.documentType.toString())===1)
+              //if(props.file?.documentType===1){
+              console.log("props function", props);
+              if(parseInt(props.file!.documentType.toString())===1){
+                props.file?.functionsFile?.UpdateFolder.function(props.file?.functionsFile?.UpdateFolder.args)
+              }
+              if(parseInt(props.file!.documentType.toString())===2){
+                props.file?.functionsFile?.UpdateFile.function(props.file?.functionsFile?.UpdateFile.args)
               }
             }
           },
