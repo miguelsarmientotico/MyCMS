@@ -1,9 +1,8 @@
 import React from 'react';
 import {Level} from 'types/fileManager'
-import {File} from 'types/fileManager'
+import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 import {Dialog} from 'primereact/dialog';
 import {GetToken} from 'api/RelengAPI/RelengAPI';
-import {EnlaceHistory} from 'types/fileManager';
 
 async function deleteFolder(addFolderParams:AddFolder){ 
   let levelId: string|null = null;
@@ -21,7 +20,7 @@ async function deleteFolder(addFolderParams:AddFolder){
     },
   };
   try{
-    const levelsData = await fetch(`https://antapaccay.relengcorp.com/api/deleteLevel/${addFolderParams.levelParams.id}`, settings);
+    const levelsData = await fetch(`${process.env.RELENG_API_HOST}deleteLevel/${addFolderParams.levelParams.id}`, settings);
     const respuesta= await levelsData.json();
     console.log(levelsData);
     console.log(respuesta);
@@ -37,7 +36,7 @@ async function deleteFolder(addFolderParams:AddFolder){
 }
 
 interface AddFolder{
-  levelParams: Level;
+  levelParams: any;
   fileParams: any;
   estado: boolean;
   cambioEstado: any;
@@ -47,12 +46,17 @@ interface AddFolder{
 }
 
 
-const renderFooter = (addFolderParams: any) => {
+const renderFooter = (addFolderParams: any, setDialogState: any) => {
   return (
     <div className="flex flex-row justify-end space-x-4">
       <button 
-        onClick={() => {
-          deleteFolder(addFolderParams);
+        onClick={async() => {
+
+          setDialogState(true);
+          await deleteFolder(addFolderParams);
+          await addFolderParams.actualizar(true);
+          setDialogState(false);
+          addFolderParams.cambioEstado(false);
         }} 
         className="px-3 py-1 text-white bg-indigo-500 rounded-2xl"
       >
@@ -65,24 +69,31 @@ const renderFooter = (addFolderParams: any) => {
   );
 }
 
-const DialogAddFolder = (addFolderParams: AddFolder) => {
+const DialogRemoveLevel = (addFolderParams: AddFolder) => {
+  const [dialogState, setDialogState]= React.useState<boolean>(false);
   return (
-    <Dialog 
-      header="Eliminar Nivel" 
-      visible={addFolderParams.estado} 
-      onHide={() => addFolderParams.cambioEstado(false)} 
-      breakpoints={{'960px': '75vw'}} 
-      style={{width: '50vw'}} 
-      footer={renderFooter( addFolderParams)}
-    >
-      <div className="flex flex-col w-full space-y-8">
-        <div className="flex flex-row space-x-4">
-          <p>
-            Esta seguro que desea eliminar el Nivel?
-          </p>
+    <>
+      <DialogLoading
+        dialogState={dialogState}
+      />
+      <Dialog 
+        header="Eliminar Nivel" 
+        visible={addFolderParams.estado} 
+        onHide={() => addFolderParams.cambioEstado(false)} 
+        breakpoints={{'960px': '75vw'}} 
+        style={{width: '50vw'}} 
+        footer={renderFooter( addFolderParams, setDialogState)}
+        baseZIndex={10}
+      >
+        <div className="flex flex-col w-full space-y-8">
+          <div className="flex flex-row space-x-4">
+            <p>
+              Esta seguro que desea eliminar el Nivel?j
+            </p>
+          </div>
         </div>
-      </div>
-    </Dialog>
+      </Dialog>
+    </>
   );
 }
-export default DialogAddFolder;
+export default DialogRemoveLevel;

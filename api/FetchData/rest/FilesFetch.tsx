@@ -1,0 +1,46 @@
+import apiRest from "../AxiosInstance";
+
+export const getFilesById = async (id: any, token: any) => {
+  return apiRest.get(`/fileEspecific/${id}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  })
+}
+
+export const getFilesRecursive = async (id: any, token: any) => {
+
+  return apiRest.get(`/fileEspecificRecursivo/${id}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  })
+}
+
+
+export const getAllPath = async (id: any, token: any) => {
+  return apiRest.get(`/fileEspecific/navigation/`, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  })
+}
+
+export const getBreadCrumByFileID = async (id: any, token: any) => {
+  return apiRest.get(`/levelAndFile/breadcrumb/${id}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    },
+    params: {
+      tipo: 2
+    }
+  })
+}
+
+export const getFilesByIdRecursisve = async (id: any, token: any) => {
+  return apiRest.get(`/fileEspecificRecursivo/${id}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  })
+}

@@ -5,6 +5,7 @@ import {ImageLevel} from 'types/fileManager'
 import {Dialog} from 'primereact/dialog';
 import {GetToken} from 'api/RelengAPI/RelengAPI';
 import {EnlaceHistory} from 'types/fileManager';
+import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 
 async function deleteFolder(addFolderParams:AddFolder){ 
   let imageLevel:ImageLevel = addFolderParams.imageParams;
@@ -38,9 +39,7 @@ async function deleteFolder(addFolderParams:AddFolder){
     body: JSON.stringify(images)
   };
   try{
-    const url = "https://antapaccay.relengcorp.com/api/updateImages";
-    console.log("url", url)
-    const levelsData = await fetch(`${url}`, settings);
+    const levelsData = await fetch(`${process.env.RELENG_API_HOST}updateImages`, settings);
     const respuesta= await levelsData.json();
     console.log(levelsData);
     console.log(respuesta);
@@ -67,12 +66,16 @@ interface AddFolder{
 }
 
 
-const renderFooter = (addFolderParams: any) => {
+const renderFooter = (addFolderParams: any, setDialogState:any) => {
   return (
     <div className="flex flex-row justify-end space-x-4">
       <button 
-        onClick={() => {
-          deleteFolder(addFolderParams);
+        onClick={async() => {
+          setDialogState(true);
+          await deleteFolder(addFolderParams);
+          await addFolderParams.actualizar();
+          setDialogState(false);
+          addFolderParams.cambioEstado(false);
         }} 
         className="px-3 py-1 text-white bg-indigo-500 rounded-2xl"
       >
@@ -86,24 +89,30 @@ const renderFooter = (addFolderParams: any) => {
 }
 
 const DialogRemoveImageLevel = (addFolderParams: AddFolder) => {
-
+  const [dialogState, setDialogState] = React.useState<boolean>(false);
   return (
-    <Dialog 
-      header="Agregar Folder" 
-      visible={addFolderParams.estado} 
-      onHide={() => addFolderParams.cambioEstado(false)} 
-      breakpoints={{'960px': '75vw'}} 
-      style={{width: '50vw'}} 
-      footer={renderFooter(addFolderParams)}
-    >
-      <div className="flex flex-col w-full space-y-8">
-        <div className="flex flex-row space-x-4">
-          <p>
-            Esta seguro que desea eliminar el Archivo?
-          </p>
+    <>
+      <DialogLoading
+        dialogState={dialogState}
+      />
+      <Dialog 
+        header="Agregar Folder" 
+        visible={addFolderParams.estado} 
+        onHide={() => addFolderParams.cambioEstado(false)} 
+        breakpoints={{'960px': '75vw'}} 
+        style={{width: '50vw'}} 
+        footer={renderFooter(addFolderParams, setDialogState)}
+        baseZIndex={10}
+      >
+        <div className="flex flex-col w-full space-y-8">
+          <div className="flex flex-row space-x-4">
+            <p>
+              Esta seguro que desea eliminar el Archivo?
+            </p>
+          </div>
         </div>
-      </div>
-    </Dialog>
+      </Dialog>
+    </>
   );
 }
 export default DialogRemoveImageLevel;

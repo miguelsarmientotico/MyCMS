@@ -30,6 +30,13 @@ const ButtonOptionIcon = (props: PropsButton) => {
           }
         },
         {
+          label: 'Actualizar',
+          icon: 'pi pi-refresh',
+          command: () => {
+            props.level?.functionsLevel?.UpdateLevel.function(props.level?.functionsLevel?.UpdateLevel.args)
+          }
+        },
+        {
           label: 'Remover',
           icon: 'pi pi-refresh',
           command: () => {
@@ -85,9 +92,14 @@ const ButtonOptionIcon = (props: PropsButton) => {
             label: 'Actualizar',
             icon: 'pi pi-refresh',
             command: () => {
-              console.log("props",props)
-              if(props.file?.documentType===1){
-                props.file?.functionsFile?.UpdateFolder?.function(props.file?.functionsFile?.UpdateFolder.args)
+              console.log("props",parseInt(props.file!.documentType.toString())===1)
+              //if(props.file?.documentType===1){
+              console.log("props function", props);
+              if(parseInt(props.file!.documentType.toString())===1){
+                props.file?.functionsFile?.UpdateFolder.function(props.file?.functionsFile?.UpdateFolder.args)
+              }
+              if(parseInt(props.file!.documentType.toString())===2){
+                props.file?.functionsFile?.UpdateFile.function(props.file?.functionsFile?.UpdateFile.args)
               }
             }
           },
@@ -130,7 +142,13 @@ functionName: props.functionsLevelOptions!==undefined?props.functionsLevelOption
     <div
       className="absolute right-0 h-6 group-focus:visible"
     >
-      <Menu model={options} popup ref={menu} id="popup_menu" />      
+      <Menu 
+        model={options} 
+        popup 
+        ref={menu} 
+        id="popup_menu" 
+        baseZIndex={10}
+      />      
         <button 
           className={`${props.RefButton.current?.focus===null?'opacity-100':'opacity-50'}
           text-black group bg-orange-700 p-0.5 rounded-md inline-flex items-center text-base font-medium hover:text-opacity-100 bg-gray-300 rounded-xl opacity-50 hover:opacity-100 focus:outline-none `}

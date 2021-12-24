@@ -28,257 +28,33 @@ declare module "primereact/dialog";
 import DialogAddLevel from 'components/elements/dialogs/DialogAddLevel';
 import DialogAddFolder from 'components/elements/dialogs/DialogAddFolder';
 import DialogAddFile from 'components/elements/dialogs/DialogAddFile';
+import DialogAddFileEspecific from 'components/elements/dialogs/DialogAddFileEspecific';
 import DialogRemoveLevel from 'components/elements/dialogs/DialogRemoveLevel';
 import DialogRemoveFile from 'components/elements/dialogs/DialogRemoveFile';
 import DialogViewDocument from 'components/elements/dialogs/DialogViewDocument';
 import DialogViewVideo from 'components/elements/dialogs/DialogViewVideo';
 import DialogViewImage from 'components/elements/dialogs/DialogViewImage';
+import DialogUpdateFile from 'components/elements/dialogs/DialogUpdateFile';
 import DialogUpdateFolder from 'components/elements/dialogs/DialogUpdateFolder';
+import DialogUpdateLevel from 'components/elements/dialogs/DialogUpdateLevel';
 
 import { ContextMenu } from 'primereact/contextmenu';
 
 
-const items = [
-  {
-    label: 'File',
-    icon: 'pi pi-fw pi-file',
-    items: [
-      {
-        label: 'New',
-        icon: 'pi pi-fw pi-plus',
-        items: [
-          {
-            label: 'Bookmark',
-            icon: 'pi pi-fw pi-bookmark'
-          },
-          {
-            label: 'Video',
-            icon: 'pi pi-fw pi-video'
-          },
-
-        ]
-      },
-      {
-        label: 'Delete',
-        icon: 'pi pi-fw pi-trash'
-      },
-      {
-        separator: true
-      },
-      {
-        label: 'Export', icon: 'pi pi-fw pi-external-link' } ]
-  },
-  {
-    label: 'Edit',
-    icon: 'pi pi-fw pi-pencil',
-    items: [
-      {
-        label: 'Left',
-        icon: 'pi pi-fw pi-align-left'
-      },
-      {
-        label: 'Right',
-        icon: 'pi pi-fw pi-align-right'
-      },
-      {
-        label: 'Center',
-        icon: 'pi pi-fw pi-align-center'
-      },
-      {
-        label: 'Justify',
-        icon: 'pi pi-fw pi-align-justify'
-      },
-
-    ]
-  },
-  {
-    label: 'Users',
-    icon: 'pi pi-fw pi-user',
-    items: [
-      {
-        label: 'New',
-        icon: 'pi pi-fw pi-user-plus',
-
-      },
-      {
-        label: 'Delete',
-        icon: 'pi pi-fw pi-user-minus',
-
-      },
-      {
-        label: 'Search',
-        icon: 'pi pi-fw pi-users',
-        items: [
-          {
-            label: 'Filter',
-            icon: 'pi pi-fw pi-filter',
-            items: [
-              {
-                label: 'Print',
-                icon: 'pi pi-fw pi-print'
-              }
-            ]
-          },
-          {
-            icon: 'pi pi-fw pi-bars',
-            label: 'List'
-          }
-        ]
-      }
-    ]
-  },
-  {
-    label: 'Events',
-    icon: 'pi pi-fw pi-calendar',
-    items: [
-      {
-        label: 'Edit',
-        icon: 'pi pi-fw pi-pencil',
-        items: [
-          {
-            label: 'Save',
-            icon: 'pi pi-fw pi-calendar-plus'
-          },
-          {
-            label: 'Delete',
-            icon: 'pi pi-fw pi-calendar-minus'
-          }
-        ]
-      },
-      {
-        label: 'Archieve',
-        icon: 'pi pi-fw pi-calendar-times',
-        items: [
-          {
-            label: 'Remove',
-            icon: 'pi pi-fw pi-calendar-minus'
-          }
-        ]
-      }
-    ]
-  },
-  {
-    separator: true
-  },
-  {
-    label: 'Quit',
-    icon: 'pi pi-fw pi-power-off'
-  }
-];
-
-const items2 = [
-  {
-    label: 'Edit',
-    icon: 'pi pi-fw pi-pencil',
-    items: [
-      {
-        label: 'Left',
-        icon: 'pi pi-fw pi-align-left'
-      },
-      {
-        label: 'Right',
-        icon: 'pi pi-fw pi-align-right'
-      },
-      {
-        label: 'Center',
-        icon: 'pi pi-fw pi-align-center'
-      },
-      {
-        label: 'Justify',
-        icon: 'pi pi-fw pi-align-justify'
-      },
-
-    ]
-  },
-  {
-    label: 'Users',
-    icon: 'pi pi-fw pi-user',
-    items: [
-      {
-        label: 'New',
-        icon: 'pi pi-fw pi-user-plus',
-
-      },
-      {
-        label: 'Delete',
-        icon: 'pi pi-fw pi-user-minus',
-
-      },
-      {
-        label: 'Search',
-        icon: 'pi pi-fw pi-users',
-        items: [
-          {
-            label: 'Filter',
-            icon: 'pi pi-fw pi-filter',
-            items: [
-              {
-                label: 'Print',
-                icon: 'pi pi-fw pi-print'
-              }
-            ]
-          },
-          {
-            icon: 'pi pi-fw pi-bars',
-            label: 'List'
-          }
-        ]
-      }
-    ]
-  },
-  {
-    label: 'Events',
-    icon: 'pi pi-fw pi-calendar',
-    items: [
-      {
-        label: 'Edit',
-        icon: 'pi pi-fw pi-pencil',
-        items: [
-          {
-            label: 'Save',
-            icon: 'pi pi-fw pi-calendar-plus'
-          },
-          {
-            label: 'Delete',
-            icon: 'pi pi-fw pi-calendar-minus'
-          }
-        ]
-      },
-      {
-        label: 'Archieve',
-        icon: 'pi pi-fw pi-calendar-times',
-        items: [
-          {
-            label: 'Remove',
-            icon: 'pi pi-fw pi-calendar-minus'
-          }
-        ]
-      }
-    ]
-  },
-  {
-    separator: true
-  },
-  {
-    label: 'Quit',
-    icon: 'pi pi-fw pi-power-off'
-  }
-];
-
-
 const endpointsLevel = {
-  init: 'https://antapaccay.relengcorp.com/api/levels',
-  others: 'https://antapaccay.relengcorp.com/api/levelEspecific/',
-  post: 'https://antapaccay.relengcorp.com/api/createLevel'
+  init: `${process.env.RELENG_API_HOST}levels`,
+  others: `${process.env.RELENG_API_HOST}levelEspecific/`,
+  post: `${process.env.RELENG_API_HOST}createLevel`,
+  delete: `${process.env.RELENG_API_HOST}deleteLevel`
 };
 
 const endpointsFile = {
-  init: 'https://antapaccay.relengcorp.com/api/files',
-  others: 'https://antapaccay.relengcorp.com/api/fileEspecific/',
-  post: 'https://antapaccay.relengcorp.com/api/createLevel'
+  init: `${process.env.RELENG_API_HOST}files`,
+  others: `${process.env.RELENG_API_HOST}fileEspecific/`,
+  post: `${process.env.RELENG_API_HOST}createFiles`
 };
 
-type DialogType = "AddLevel"|"AddFolder"|"AddFile"|"RemoveLevel"|"RemoveFolder"|"RemoveFile"|"UpdateLevel"|"UpdateFile"|"UpdateFolder"|"ViewDocument"|"ViewImage"|"ViewVideo"|"ViewInfo"|"MoveFile"|"MoveLevel"|"";
+type DialogType = "AddLevel"|"AddFolder"|"AddFile"|"AddFileEspecific"|"RemoveLevel"|"RemoveFolder"|"RemoveFile"|"UpdateLevel"|"UpdateFile"|"UpdateFolder"|"ViewDocument"|"ViewImage"|"ViewVideo"|"ViewInfo"|"MoveFile"|"MoveLevel"|"";
 
 interface DialogParams{
   level: Level|null;
@@ -299,6 +75,32 @@ const DialogOpen = (dialogParams:DialogParams) => {
       <DialogAddLevel
         levelParams = {dialogParams.level}
         funcionVer = {(dialogParams.cambioEstado)}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "UpdateLevel" && dialogParams.estado){
+    return(
+      <DialogUpdateLevel
+        levelParams = {dialogParams.level}
+        fileParams = {dialogParams.file}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "RemoveLevel" && dialogParams.estado){
+    return(
+      <DialogRemoveLevel
+        levelParams = {dialogParams.level}
+        fileParams = {dialogParams.file}
         estado = {dialogParams.estado}
         cambioEstado = {dialogParams.cambioEstado}
         history = {dialogParams.history}
@@ -333,10 +135,9 @@ const DialogOpen = (dialogParams:DialogParams) => {
       />
     )
   }
-
-  if(dialogParams.type === "RemoveLevel"){
+  if(dialogParams.type === "AddFileEspecific"){
     return(
-      <DialogRemoveLevel
+      <DialogAddFileEspecific
         levelParams = {dialogParams?.level!}
         fileParams = {dialogParams?.file!}
         estado = {dialogParams.estado}
@@ -356,7 +157,7 @@ const DialogOpen = (dialogParams:DialogParams) => {
         cambioEstado = {dialogParams.cambioEstado}
         history = {dialogParams.history}
         updateHistory = {dialogParams.cambioHistory}
-        //actualizar = {dialogParams.actualizar}
+        actualizar = {dialogParams.actualizar}
       />
     )
   }
@@ -402,6 +203,19 @@ const DialogOpen = (dialogParams:DialogParams) => {
   if(dialogParams.type === "UpdateFolder"){
     return(
       <DialogUpdateFolder
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "UpdateFile"){
+    return(
+      <DialogUpdateFile
         levelParams = {dialogParams?.level!}
         fileParams = {dialogParams?.file!}
         estado = {dialogParams.estado}
@@ -718,6 +532,14 @@ const OptionMenu = () => {
                   </p>
                 </button>
               }
+              {
+                isFile && <button onClick={()=>openDialog("AddFileEspecific")} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
+                  <PlusCircleIcon className="w-6 h-6 text-green-600" />
+                  <p className="text-sm">
+                    New File Especific
+                  </p>
+                </button>
+              }
               <button className="flex items-center justify-center hidden h-8 bg-opacity-30 space-x-1">
                 <ArrowCircleUpIcon className="w-6 h-6 text-blue-500" />
                 <p className="text-sm">
@@ -786,8 +608,8 @@ const OptionMenu = () => {
                   },
                   UpdateLevel: {
                     function: (openDialog),
-                    name: "Actualizar",
-                    args: null
+                    name: 'Actualizar',
+                    args: 'UpdateLevel'
                   },
                   DeleteLevel: {
                     function: (openDialog),
@@ -818,7 +640,11 @@ const OptionMenu = () => {
                     args: "ViewImage"
                   },
                   AddFile: (()=>{}),
-                  UpdateFile: (()=>{}),
+                  UpdateFile: {
+                    function: (openDialog),
+                    name: "Eliminar",
+                    args: "UpdateFile"
+                  },
                   UpdateFolder: {
                     function: (openDialog),
                     name: "Eliminar",
@@ -1010,7 +836,7 @@ const OptionMenu = () => {
           </div>
         </div>
         {/**Opciones de Heramienta General*/}
-        <div className="z-10 flex flex-row items-center justify-between flex-none w-full h-16 bg-gray-200">
+        <div className="z-10 flex flex-row items-center justify-between flex-none hidden w-full h-16 bg-gray-200">
           <span className="text-xs pl-7">
             Cloud Drive
           </span>

@@ -1,22 +1,43 @@
 
-export type LevelEstructure ={
+export type LevelEstructure = {
   id: number,
   name: string,
   imgUrl: string,
   description: string,
   parent_id: number,
   slug: string,
-  images: ImagesEstructure[]
+  files: FilesStructure[]
+  images: ImagesEstructure[],
+  levels: LevelEstructure[]
 }
 
-export type ImagesEstructure={
+export type ImagesEstructure = {
   id: number,
   format: string,
   url: string,
   level_id: number,
   status: boolean
 }
-
+export type FileFolder = {
+  id: number,
+  name: string,
+  description: string,
+  tag: string,
+  icon_url: string,
+  cover_url: string,
+  documentType: number,
+  file_url: string,
+  slug: string,
+  parent_id: number,
+  level_id: number,
+  have_questions: boolean,
+  is_pdf: boolean,
+  is_video: boolean,
+  status: boolean,
+  code_primary: string,
+  code_secondary: string,
+  files: FilesStructure[]
+}
 export type FilesStructure = {
   id: number,
   name: string,
@@ -32,7 +53,32 @@ export type FilesStructure = {
   have_questions: boolean,
   is_pdf: boolean,
   is_video: boolean,
-  status: boolean
+  status: boolean,
+  count_documents: number,
+  code_primary: string,
+  code_secondary: string,
+}
+
+export type FileRecursiveStructure = {
+  id: number,
+  name: string,
+  description: string,
+  tag: string,
+  icon_url: string,
+  cover_url: string,
+  documentType: number,
+  file_url: string,
+  slug: string,
+  parent_id: number,
+  level_id: number,
+  have_questions: boolean,
+  is_pdf: boolean,
+  is_video: boolean,
+  status: boolean,
+  count_documents: number,
+  code_primary: string,
+  code_secondary: string,
+  files: FileRecursiveStructure[]
 }
 
 export type QuestionLiteStructure = {
@@ -72,4 +118,9 @@ export type QuestionLevelStructure = {
   title: string,
   description: string,
   value: number
+}
+
+export type BreadcrumbStructure = {
+  id: number,
+  name: string
 }

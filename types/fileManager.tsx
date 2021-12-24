@@ -14,6 +14,7 @@
  * function view remove
  */
 
+
 export interface FunctionsLevel{
   SelectLevel: {
     function: ((level:Level)=>void),
@@ -70,7 +71,11 @@ export interface FunctionsFile{
     args: null|string
   }
   AddFile: (()=>void);
-  UpdateFile: (()=>void);
+  UpdateFile: {
+    function: any,
+    name: string,
+    args: null|string
+  };
   UpdateFolder: {
     function: any,
     name: string,
@@ -131,6 +136,8 @@ export interface File{
   status: boolean;
   files: [];
   functionsFile: FunctionsFile
+  code_primary?: string;
+  code_secondary?: string;
 };
 
 export interface SelectLevelTemp{
@@ -202,3 +209,15 @@ export interface Enlace{
   id: string;
   type: "level"|"file";
 };
+
+export interface Category{
+  id:number|null;
+  name: string;
+  code: string;
+  created_at: string;
+  updated_at: string;
+}
+export interface CategoryCreate{
+  name: string;
+  code: string;
+}

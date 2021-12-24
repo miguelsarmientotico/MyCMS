@@ -6,9 +6,7 @@ import ImageMenu from '../../../components/layouts/menus/imageMenu';
 
 function FileSection() {
   return (
-    <SectionMenu>
       <ImageMenu/>
-    </SectionMenu>
   );
 }
 
