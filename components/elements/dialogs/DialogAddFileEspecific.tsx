@@ -13,7 +13,7 @@ import {GetToken} from 'api/RelengAPI/RelengAPI';
 import {EnlaceHistory} from 'types/fileManager';
 import axios from 'axios';
 import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
-
+import Resumable from 'resumablejs';
 
 interface AddFile{
   levelParams: Level;
@@ -74,6 +74,7 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   formData.append("level_id", '');
   //console.log("formData", formData);
   const token = await GetToken();
+  if(documentType.toString()!=='2'){
   try{
     //const levelsData = await fetch(process.env.RELENG_API_HOST+"createFilesStorage", settings);
     const levelsData = await axios.post(`${process.env.RELENG_API_HOST}createFilesStorage`, formData, {
@@ -95,6 +96,51 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   }
   catch(error){
     console.log("error", error);
+  }
+  }
+  else {
+    let resumable = new Resumable({
+      target: `${process.env.RELENG_API_HOST}createFilesStorage`,
+      query:{
+        _token:'{{ csrf_token() }}',
+        parent_id: fileParams.history[fileParams.history.length-1].id,
+        documentType: documentType,
+        level_id: '',
+        code_primary: fileParamsEspecific.primaryCode,
+        code_secondary: fileParamsEspecific.secondaryCode,
+        description: fileParamsEspecific.name
+      } ,// CSRF token
+      fileType: ['mp4', 'pdf'],
+      headers: {
+        'Accept' : 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      testChunks: false,
+      //throttleProgressCallbacks: 1,
+    });
+
+    //resumable.assignBrowse(file,true);
+    resumable.addFile(file);
+
+    resumable.on('fileAdded', function (file:any) { // trigger when file picked
+      //showProgress();
+      resumable.upload() // to actually start uploading.
+    });
+
+    resumable.on('fileProgress', function (file:any) { // trigger when file progress update
+      //updateProgress(Math.floor(file.progress() * 100));
+    });
+
+    resumable.on('fileSuccess', function (file:any, response:any) { // trigger when file upload complete
+      response = JSON.parse(response);
+      console.log('respppp',response);
+      //$('#videoPreview').attr('src', response.path);
+      //$('.card-footer').show();
+    });
+
+    resumable.on('fileError', function (file, response) { // trigger when there is any error
+      alert('file uploading error.')
+    });
   }
 }
 
