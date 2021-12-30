@@ -64,7 +64,7 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
       </Head>
       <main>
         {/* body */}
-        <div className="flex flex-col justify-end flex-1 min-h-screen bg-white">
+        <div className="flex flex-col justify-end flex-1 h-auto bg-white">
           {/* Header Menu */}
           <div className="flex flex-col h-auto bg-center bg-no-repeat bg-cover" style={{ backgroundImage: `url(${data.images.length > 0 && data.images[0].url})` }}>
             <TopBanner ></TopBanner>
