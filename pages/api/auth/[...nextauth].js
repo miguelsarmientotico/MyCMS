@@ -89,15 +89,15 @@ const callbacks = {
         if (user && account) {
             if (account.type == "credentials") {
                 const tok = {
-                    accessToken: user.data.token,
-                    accessTokenExpires: Date.now() + (59 * 60 * 1000)
-                }
-                //console.log("Primer Sign In Cred------------------------------------------------------------------------------------------------------------------------");
-                //console.log(tok);
+                        accessToken: user.data.token,
+                        accessTokenExpires: Date.now() + (59 * 60 * 1000)
+                    }
+                    //console.log("Primer Sign In Cred------------------------------------------------------------------------------------------------------------------------");
+                    //console.log(tok);
                 return tok;
             }
             if (account.type == "oauth") {
-                const signInCustom = async () => {
+                const signInCustom = async() => {
                     const resp = await axios.post(process.env.apiURL + "/microsoft/login", {
                         token_id: account.idToken,
                         acces_token: account.accessToken
@@ -112,11 +112,11 @@ const callbacks = {
                 const customSignIn = await signInCustom();
 
                 const tok = {
-                    accessToken: customSignIn.token,
-                    accessTokenExpires: Date.now() + (59 * 60 * 1000),
-                    accessTokenAzure: account.accessToken
-                }
-                //console.log("Primer Sign In Azure------------------------------------------------------------------------------------------------------------------------");
+                        accessToken: customSignIn.token,
+                        accessTokenExpires: Date.now() + (59 * 60 * 1000),
+                        accessTokenAzure: account.accessToken
+                    }
+                    //console.log("Primer Sign In Azure------------------------------------------------------------------------------------------------------------------------");
                 console.log(tok)
                 return tok;
             }
@@ -139,13 +139,17 @@ const callbacks = {
      * @returns Objeto sesión que sera usado del lado del cliente
      */
     async session(session, token) {
-
+        const obtenerRol = (roles) => {
+            let isUser = roles.find(element => element.slug == 'usuario');
+            return isUser ? 'user' : 'admin';
+        }
         const dec = jwt.decode(token.accessToken, { complete: true });
         session.accessToken = token.accessToken;
         session.accessTokenAzure = token.accessTokenAzure;
         session.user = dec.payload.name;
         session.email = dec.payload.email;
         session.id = dec.payload.id;
+        session.rol = obtenerRol(dec.payload.roles);
         return session;
     }
 }

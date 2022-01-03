@@ -1,0 +1,31 @@
+import { BreadcrumbStructure } from "../../../../../types/UsefullTypes"
+import Link from 'next/link'
+import { useRouter } from "next/router"
+
+function BreadCrum({ current, breadCrum }: any) {
+  const router = useRouter();
+  return (
+    <div className="m-5 flex flex-wrap items-center">
+      {
+        breadCrum?.map((slice: BreadcrumbStructure) => {
+          return (
+            <button className="flex items-center" onClick={() => {
+              router.push({
+                pathname: '/admin/evaluations/QuestionManager',
+                query: { level: slice.id }
+              });
+            }}>
+              <span className="flex-initial pb-1 px-2 hover:bg-gray-200 rounded-md">{slice.name}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 flex-initial" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          )
+        })
+      }
+      <span className="flex-initial pb-1 font-bold px-2">{current?.name}</span>
+    </div>
+  )
+}
+
+export default BreadCrum
