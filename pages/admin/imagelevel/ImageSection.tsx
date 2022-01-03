@@ -3,10 +3,18 @@ import React from 'react';
 import MainMenu from '../../../components/layouts/menus/mainMenu';
 import SectionMenu from '../../../components/layouts/menus/sectionMenu';
 import ImageMenu from '../../../components/layouts/menus/imageMenu';
+import Head from 'next/head';
 
 function FileSection() {
   return (
-      <ImageMenu/>
+    <>
+      <Head>
+        <title>Admin. Imágenes</title>
+        <meta name="description" content="Admin" />
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
+      <ImageMenu />
+    </>
   );
 }
 

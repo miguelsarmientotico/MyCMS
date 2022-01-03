@@ -4,10 +4,18 @@ import MainMenu from '../../../components/layouts/menus/mainMenu';
 import SectionMenu from '../../../components/layouts/menus/sectionMenu';
 import OptionMenu from '../../../components/layouts/menus/optionMenu';
 import ViewFilesMenu from '../../../components/layouts/menus/viewFilesMenu';
+import Head from 'next/head';
 
 function FileSection() {
   return (
-      <OptionMenu/>
+    <>
+      <Head>
+        <title>Admin. Documentos</title>
+        <meta name="description" content="Admin" />
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
+      <OptionMenu />
+    </>
   );
 }
 
