@@ -8,3 +8,11 @@ export const getResultExams = async (token: any) => {
         }
     });
 }
+
+export const getResultExamById = async (id:any, token: any) => {
+    return evaluations.get(`/examResult/getDetailsResult/${id}`, {
+        headers: {
+            'Authorization': `Bearer ${token}`,
+        }
+    });
+}

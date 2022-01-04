@@ -1,8 +1,9 @@
 
+import Footer from "components/Footer";
 import { useSession } from "next-auth/client"
 import { useRouter } from "next/router";
 import { useEffect } from "react";
-import Footer from "../generals/Footer";
+
 import NavigationMenuUser from "../generals/NavigationMenuUser";
 
 const LayoutUser = ({ children }: { children: React.ReactNode }) => {
@@ -18,7 +19,7 @@ const LayoutUser = ({ children }: { children: React.ReactNode }) => {
     <div>
       <NavigationMenuUser />
 
-      <div className="mx-2 sm:mx-4 lg:mx-6 mt-10">
+      <div className="mx-2 sm:mx-4 lg:mx-6 mt-10 mb-36">
         {children}
       </div>
       <Footer />

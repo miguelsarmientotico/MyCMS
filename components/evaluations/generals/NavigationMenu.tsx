@@ -8,10 +8,9 @@ import { logoutService } from 'api/FetchData/evaluations/Evaluations';
 import Link from 'next/link';
 const navigationAdmin = [
   { name: 'Preguntas', path: "/evaluacion/admin/QuestionManager", index: 0 },
-  { name: 'Examenes', path: "/admin/evaluations/ExamManager", index: 1 },
-  { name: 'Resultados', path: "/admin/evaluations/ResultManager", index: 2 },
-  { name: 'Usuarios', path: "/admin/evaluations/UserManager", index: 3 },
-  { name: 'Capsulas', path: "/admin/evaluations/CapsuleManager", index: 4 },
+  { name: 'Examenes', path: "/evaluacion/admin/ExamManager", index: 1 },
+  { name: 'Resultados', path: "/evaluacion/admin/ResultManager", index: 2 },
+
 ]
 
 interface Rol {
