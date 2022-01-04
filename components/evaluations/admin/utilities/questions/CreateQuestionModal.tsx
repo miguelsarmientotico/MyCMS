@@ -114,7 +114,7 @@ const CreateQuestionModal = ({ update, state, closeModal, session }: any) => {
                 item ?
                   <animated.div style={style} className="z-30 w-10/12 h-5/6 rounded-md bg-white overflow-auto overflow-x-hidden">
                     {/*Titulo del modal*/}
-                    < div className="text-lg font-medium leading-6 text-white flex bg-azulmedioteck1 p-2 rounded-t-md" >
+                    < div className="text-lg font-medium leading-6 text-white flex bg-colorbottom1 p-2 rounded-t-md" >
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="white">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>

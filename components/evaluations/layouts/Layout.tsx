@@ -21,8 +21,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div>
       <NavigationMenu />
-
-      <div className="mx-2 sm:mx-4 lg:mx-6 mt-10">
+      <div className="mx-2 sm:mx-4 lg:mx-6 mt-10 mb-36">
         {children}
       </div>
       <Footer />

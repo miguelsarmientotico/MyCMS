@@ -7,7 +7,7 @@ import axios from 'axios';
 import { logoutService } from 'api/FetchData/evaluations/Evaluations';
 import Link from 'next/link';
 const navigationAdmin = [
-  { name: 'Preguntas', path: "/admin/evaluations/QuestionManager", index: 0 },
+  { name: 'Preguntas', path: "/evaluacion/admin/QuestionManager", index: 0 },
   { name: 'Examenes', path: "/admin/evaluations/ExamManager", index: 1 },
   { name: 'Resultados', path: "/admin/evaluations/ResultManager", index: 2 },
   { name: 'Usuarios', path: "/admin/evaluations/UserManager", index: 3 },
@@ -29,7 +29,7 @@ const NavigationMenu: React.FunctionComponent = () => {
     { name: 'Dashboard', href: '#', current: false },
     { name: 'Documentos', href: '/admin/files/FileSection', current: false },
     { name: 'Imagen Nivel', href: '/admin/imagelevel/ImageSection', current: false },
-    { name: 'Evaluaciones', href: '/admin/test/TestManager', current: false },
+    { name: 'Evaluaciones', href: '/evaluacion/admin/QuestionManager', current: false },
   ]
 
   function classNames(...classes: any) {

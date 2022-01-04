@@ -72,7 +72,7 @@ const RowItemNavigationFile = ({ files, update }: any) => {
       <ResultActionWithResponse closeModal={closeModal} state={modal} response={resp} loading={loader} message={result} reset={reset} />
       <div className="flex flex-initial ml-5" onClick={(e) => {
         router.push({
-          pathname: '/admin/evaluations/QuestionManager',
+          pathname: '/evaluacion/admin/QuestionManager',
           query: { file: files.id }
         });
       }}>

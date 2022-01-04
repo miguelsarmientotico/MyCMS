@@ -5,7 +5,7 @@ const RowItemNavigationLevel = ({ level }: any) => {
   return (
     <div className="hover:bg-hover-skyblue cursor-pointer" onClick={() => {
       router.push({
-        pathname: '/admin/evaluations/QuestionManager',
+        pathname: '/evaluacion/admin/QuestionManager',
         query: { level: level.id }
       });
     }}>

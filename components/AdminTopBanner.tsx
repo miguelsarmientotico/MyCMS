@@ -10,7 +10,7 @@ const navigation = [
   { name: 'Dashboard', href: '#', current: false },
   { name: 'Documentos', href: '/admin/files/FileSection', current: false },
   { name: 'Imagen Nivel', href: '/admin/imagelevel/ImageSection', current: false },
-  { name: 'Evaluaciones', href: '/admin/test/TestManager', current: false },
+  { name: 'Evaluaciones', href: '/evaluacion/admin/QuestionManager', current: false },
 ]
 function classNames(...classes: any) {
   return classes.filter(Boolean).join(' ')

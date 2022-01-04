@@ -11,7 +11,7 @@ function BreadCrum({ current, breadCrum }: any) {
           return (
             <button className="flex items-center" onClick={() => {
               router.push({
-                pathname: '/admin/evaluations/QuestionManager',
+                pathname: '/evaluacion/admin/QuestionManager',
                 query: { level: slice.id }
               });
             }}>
