@@ -91,11 +91,12 @@ const ResultDetailModal = ({ data, visible, close }: any) => {
     }
   }
   const getExamResult = async (id: any) => {
+  
     const res = await getResultExamById(id, session?.accessToken);
     const payloadLevelData = await res.data;
 
     setExamResultDetail(payloadLevelData.data);
-
+   
     const labels = extraerLabels(payloadLevelData.data);
     const values = extraerValues(payloadLevelData.data);
     console.log(labels, values, "HOLAL");

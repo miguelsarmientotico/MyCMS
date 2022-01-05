@@ -12,12 +12,11 @@ import PageWithLayoutType from 'types/pageWithLayout';
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
   if (session) {
-    //const res = await getResultExams(session.accessToken);
-    //const payload = await res.data;
+    const res = await getResultExams(session.accessToken);
+    const payload = await res.data;
     return {
       props: {
-       // examResults: payload.data
-       examResults:[]
+       examResults: payload.data
       }
     }
   }

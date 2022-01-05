@@ -59,9 +59,9 @@ const Bullets = ({ files }: any) => {
                     <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                       {
                         file.icon_url ? (
-                          <Image src={file.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />
+                          <Image src={file.icon_url} alt="Logo" loader={()=>file.icon_url} layout="fill" objectFit="contain" className="" />
                         ) : (
-                          <Image src="/icon-temp/desc_equi.png" alt="Logo" layout="fill" objectFit="contain" className="" />
+                          <Image src="/icon-temp/desc_equi.png" loader={()=>"/icon-temp/desc_equi.png"} alt="Logo" layout="fill" objectFit="contain" className="" />
                         )
                       }
                     </div>
