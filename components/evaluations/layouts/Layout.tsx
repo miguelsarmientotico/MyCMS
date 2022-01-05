@@ -9,12 +9,12 @@ import NavigationMenu from "../generals/NavigationMenu";
 const Layout = ({ children }: { children: React.ReactNode }) => {
   const [session, loading] = useSession();
   const router = useRouter();
- 
+
   useEffect(() => {
     if (!loading && !session) {
       router.push('/');
     }
-    if(session && session.rol  == 'user'){
+    if (session && session.rol == 'user') {
       router.push('/evaluacion/EvaluacionExamenes');
     }
   }, [session])
@@ -24,7 +24,10 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       <div className="mx-2 sm:mx-4 lg:mx-6 mt-10 mb-36">
         {children}
       </div>
-      <Footer />
+      <div className="fixed bottom-0">
+        <Footer />
+      </div>
+
     </div>
   )
 }
