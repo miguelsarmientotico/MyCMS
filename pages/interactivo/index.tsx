@@ -31,7 +31,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     const responseData = await getEquiposInteractivos(queryID, session.accessToken);
     const equipos = responseData.data;
     return {
-      props: { session, dataFile, origin: { from: 2, id: queryID }, breadcrum: bread.data, equipos: equipos.data }
+      props: { session, dataFile, origin: { from: 2, id: queryID }, breadcrum: bread.data, equiposData: equipos.data }
     }
   } else {
     return {
@@ -43,9 +43,10 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipos }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equiposData }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const router = useRouter();
   const [session, loading] = useSession();
+  const [equipos, setEquipos] = useState<any>(equiposData);
   //Check Type
   let type = false;
   dataFile?.files.forEach((element: FilesStructure) => {
@@ -59,6 +60,24 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
   const [fileFolder, setFileFolder] = useState<FileRecursiveStructure>(dataFile);
   const [bread, setBread] = useState<BreadcrumbStructure[]>(breadcrum);
   const IMAGEN_DAFULT = "/banner/3dModel.png";
+  const activarGift = (idEquipo: any) => {
+    let data = equipos.map((equipo: any) => {
+      equipo.state_gift = false;
+      if (equipo.id == idEquipo) {
+        equipo.state_gift = true;
+      }
+      return equipo;
+    })
+    setEquipos(data);
+  }
+
+  const desactivarGift = (idEquipo: any) => {
+    let data = equipos.map((equipo: any) => {
+      equipo.state_gift = false;
+      return equipo;
+    })
+    setEquipos(data);
+  }
 
   //React Reendering
   useEffect(() => {
@@ -173,11 +192,20 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                             pathname: "/interactivo/detalle",
                             query: { id: origin.id, equipo_id: item.id }
                           }}>
-                            <div className="mx-3">
+                            <div className="mx-3" onMouseEnter={() => activarGift(item.id)}
+                              onMouseLeave={() => desactivarGift(item.id)} >
                               <button className="">
                                 <div className="flex flex-col w-44 h-48 my-4 rounded-lg shadow-2xl bg-colorbottom1 lg:w-56 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
                                   <div className='h-4/5'>
-                                    <img className="relative flex items-center justify-center flex-1 w-full h-full " src={item.cover ? item.cover : IMAGEN_DAFULT}></img>
+
+                                    <img
+                                      alt=""
+                                      className={`relative flex items-center justify-center flex-1 w-full h-full  ${item.state_gift ? 'hidden' : ''}`}
+                                      src={item.cover ? item.cover : IMAGEN_DAFULT}
+                                    />
+                                    <img className={`relative flex items-center justify-center flex-1 w-full h-full  ${item.state_gift ? '' : 'hidden'}`}
+                                      src={item.gift ? item.gift : IMAGEN_DAFULT} >
+                                    </img>
                                   </div>
                                   <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
 
