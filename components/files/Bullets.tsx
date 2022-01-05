@@ -2,11 +2,7 @@ import React from 'react'
 import { FilesStructure } from 'types/UsefullTypes'
 import Link from 'next/link'
 import Image from 'next/image'
-const TIPO_INTERACTIVO = 10;
-const TIPO_PFD = 12;
-const TIPO_PIDS = 11;
-const TIPO_INTERATIVO_PROCEDIMIENTO = 9;
-const TIPO_TROUBLESHOOTING = 13;
+import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO,TIPO_TROUBLESHOOTING } from 'types/FolderTypes';
 
 const Bullets = ({ files }: any) => {
   const link_tipo_documento = (documentType: any, file: FilesStructure) => {
@@ -17,7 +13,7 @@ const Bullets = ({ files }: any) => {
         return ""
       case TIPO_PIDS:
         return ""
-      case TIPO_INTERATIVO_PROCEDIMIENTO:
+      case TIPO_INTERACTIVO_DE_PROCEDIMIENTO:
         return ""
       case TIPO_TROUBLESHOOTING:
         return "/troubleshooting"

@@ -1,0 +1,15 @@
+export const TIPO_DOCUMENTO_CARPETA_ICONO = 0;
+export const TIPO_DOCUMENTO_CARPETA_CONTENEDORA = 1;
+export const TIPO_DOCUMENTO_ARCHIVO = 2;
+export const TIPO_DOCUMENTO_VIDEO = 3;
+export const TIPO_DOCUMENTO_MODELO3D = 4;
+export const TIPO_DOCUMENTO_IMAGEN = 5;
+export const TIPO_SHARE_POINT = 7;
+export const TIPO_SISTEMA_EVALUACION = 8;
+export const TIPO_INTERACTIVO_DE_PROCEDIMIENTO = 9;
+export const TIPO_INTERACTIVO = 10;
+export const TIPO_PIDS = 11;
+export const TIPO_PFD = 12;
+export const TIPO_TROUBLESHOOTING = 13;
+export const BREADCRUMB_LEVEL = 1;
+export const BREADCRUMB_FILE = 2;
