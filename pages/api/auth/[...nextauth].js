@@ -63,15 +63,12 @@ async function refreshAccessToken(token) {
         return {
             ...token,
             accessToken: refreshedTokens.token,
-            accessTokenExpires: Date.now() + (50 * 60 * 1000)
+            accessTokenExpires: Date.now() + (59 * 60 * 1000)
         };
     } catch (error) {
         console.log(error);
 
-        return {
-            ...token,
-            error: "RefreshAccessTokenError",
-        };
+        return null;
     }
 }
 
@@ -92,15 +89,15 @@ const callbacks = {
         if (user && account) {
             if (account.type == "credentials") {
                 const tok = {
-                        accessToken: user.data.token,
-                        accessTokenExpires: Date.now() + (50 * 60 * 1000)
-                    }
-                    //console.log("Primer Sign In Cred------------------------------------------------------------------------------------------------------------------------");
-                    //console.log(tok);
+                    accessToken: user.data.token,
+                    accessTokenExpires: Date.now() + (59 * 60 * 1000)
+                }
+                //console.log("Primer Sign In Cred------------------------------------------------------------------------------------------------------------------------");
+                //console.log(tok);
                 return tok;
             }
             if (account.type == "oauth") {
-                const signInCustom = async() => {
+                const signInCustom = async () => {
                     const resp = await axios.post(process.env.apiURL + "/microsoft/login", {
                         token_id: account.idToken,
                         acces_token: account.accessToken
@@ -115,11 +112,11 @@ const callbacks = {
                 const customSignIn = await signInCustom();
 
                 const tok = {
-                        accessToken: customSignIn.token,
-                        accessTokenExpires: Date.now() + (50 * 60 * 1000),
-                        accessTokenAzure: account.accessToken
-                    }
-                    //console.log("Primer Sign In Azure------------------------------------------------------------------------------------------------------------------------");
+                    accessToken: customSignIn.token,
+                    accessTokenExpires: Date.now() + (59 * 60 * 1000),
+                    accessTokenAzure: account.accessToken
+                }
+                //console.log("Primer Sign In Azure------------------------------------------------------------------------------------------------------------------------");
                 console.log(tok)
                 return tok;
             }
@@ -158,7 +155,7 @@ const session = {
     // Note: `jwt` is automatically set to `true` if no database is specified.
     jwt: true,
     // Seconds - How long until an idle session expires and is no longer valid.
-    maxAge: 60 * 55,
+    maxAge: 60 * 60,
 }
 
 const options = {

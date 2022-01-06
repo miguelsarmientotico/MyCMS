@@ -5,33 +5,23 @@ import {Level} from 'types/fileManager'
 import {File} from 'types/fileManager'
 import {Dialog} from 'primereact/dialog';
 import {GetToken} from 'api/RelengAPI/RelengAPI';
+import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 import {EnlaceHistory} from 'types/fileManager';
 
-async function postFolder(name:string, addFolderParams:AddFolder){ 
-  let levelId: string|null = null;
-  let parentId: string|null = null;
-  let folderTemp: any = addFolderParams.history[addFolderParams.history.length-1];
-  folderTemp.type==="level"?levelId=folderTemp.id:parentId=folderTemp.id;
-  console.log("level", levelId);
-  console.log("folder", parentId);
+async function postFolder(newValues:any, addFolderParams:AddFolder){ 
   const token = await GetToken();
   console.log("token", token);
   const settings = {
-    method: 'POST',
+    method: 'PUT',
     headers: {
       'Accept': 'application/json',
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify({
-      name:name, 
-      level_id: levelId,
-      documentType: 1,
-      parent_id: parentId,
-    })
+    body: JSON.stringify(newValues)
   };
   try{
-    const levelsData = await fetch("https://tintaya.relengcorp.com/api/createFiles", settings);
+    const levelsData = await fetch(`${process.env.RELENG_API_HOST}updateFile/${addFolderParams.fileParams.id}`, settings);
     const respuesta= await levelsData.json();
     console.log(levelsData);
     console.log(respuesta);
@@ -47,8 +37,8 @@ async function postFolder(name:string, addFolderParams:AddFolder){
 }
 
 interface AddFolder{
-  levelParams: Level;
-  fileParams: File;
+  levelParams: any;
+  fileParams: any;
   estado: boolean;
   cambioEstado: any;
   history: any;
@@ -67,16 +57,20 @@ interface ResponseIcon{
   data: Icon[]
 }
 
-const renderFooter = (newFolder:any, addFolderParams: any) => {
+const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any) => {
   return (
     <div className="flex flex-row justify-end space-x-4">
       <button 
-        onClick={() => {
-          postFolder(newFolder, addFolderParams);
+        onClick={async() => {
+          setDialogState(true);
+          await postFolder(newValues, addFolderParams);
+          await addFolderParams.actualizar();
+          setDialogState(false);
+          addFolderParams.cambioEstado(false);
         }} 
         className="px-3 py-1 text-white bg-indigo-500 rounded-2xl"
       >
-        Agregar Folder
+        Actualizar Nivel
       </button>
       <button onClick={()=>{}} className="px-4 py-1 text-white bg-red-500 rounded-2xl">
         Cerrar
@@ -84,6 +78,55 @@ const renderFooter = (newFolder:any, addFolderParams: any) => {
     </div>
   );
 }
+const renderFooterIcon = (actualizarIcon:any, setDialogStateAllIcons:any) => {
+  return (
+    <div className="flex flex-row justify-end space-x-4">
+      <button 
+        onClick={() => {
+          actualizarIcon();
+          setDialogStateAllIcons(false);
+        }} 
+        className="px-3 py-1 text-white bg-indigo-500 rounded-2xl"
+      >
+        Actualizar Icono
+      </button>
+      <button onClick={()=>{setDialogStateAllIcons(false)}} className="px-4 py-1 text-white bg-red-500 rounded-2xl">
+        Cerrar
+      </button>
+    </div>
+  );
+}
+
+const DataIcons:React.FC<any> = (data:DataIcon) => {
+  console.log('data', data);
+  console.log('data1', data.data);
+  console.log('data2', data.data?.data);
+  if(!data.data) return <p>Loading...</p>
+    return (
+      <>
+        {
+          data.data?
+          data.data.data.map((elem: Icon)=>(
+
+            <button onClick={()=>{
+              data.setIcon(elem.url);
+            }}>
+              <Image 
+                src={elem.url} 
+                alt="imagen"
+                width={100} 
+                height={100}
+                quality={20}
+                className="m-1 bg-black"
+              />
+            </button>
+          ))
+          :
+            null
+        }
+      </>
+    );
+} 
 
 export async function fetcher(url:string):Promise<ResponseIcon>{
   const token = await GetToken();
@@ -113,99 +156,147 @@ export async function fetcher(url:string):Promise<ResponseIcon>{
     }
   }
 }
+interface DataIcon{
+  data: ResponseIcon | null
+  setIcon: any
+}
 
+interface NewFolder{
+  name: string;
+  slug: string;
+  icon_url: string;
+  is_pdf: number;
+  is_video: number;
+  have_questions: number;
+}
+let empty:NewFolder = {
+  name: '',
+  slug: '',
+  icon_url: '#',
+  is_pdf: 1,
+  is_video: 1,
+  have_questions: 1,
+};
 const DialogAddFolder = (addFolderParams: AddFolder) => {
 
-  console.log(addFolderParams.history);
-  const [newFolder, setNewFolder] = React.useState<string>("");
-  const inputHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const inputLevel = event.target.value;
-    setNewFolder(inputLevel);
+  const [newValues, setNewValues] = React.useState<NewFolder>({
+    ...empty,
+    name: addFolderParams.fileParams.name,
+    slug: addFolderParams.fileParams.slug,
+    icon_url: addFolderParams.fileParams.icon_url,
+
+  });
+  const handleChange = (event:any, name:string) => {
+    try{
+      setNewValues({
+        ...newValues,
+        [name]: event.target.value
+      })
+    }
+    catch (e){
+      console.log("no se encontro el tipoo de dato");
+    }
   }
+  const actualizarIcon = () => {
+    setNewValues({
+      ...newValues,
+      icon_url: newIcon
+    })
+  }
+  console.log(addFolderParams.history);
   const [dialogIcons, setDialogIcons] = React.useState<boolean>(false)
 
-  const { data, error, mutate, isValidating } = useSWR(["https://tintaya.relengcorp.com/api/icons"], fetcher);
+  const { data, error, mutate, isValidating } = useSWR(`${process.env.RELENG_API_HOST}icons`, fetcher);
   const isRefreshing = isValidating && (typeof data !== 'undefined');
   const issues:ResponseIcon|null = data ? data : null; 
+  console.log("icon", newValues.icon_url);
+  const [dialogState, setDialogState] =React.useState<boolean>(false); 
+
+  const [dialogStateAllIcons, setDialogStateAllIcons] = React.useState<boolean>(false);
+
+  const [newIcon, setNewIcon] = React.useState<string>('');
+
   return (
     <>
-      
+      <DialogLoading
+        dialogState={dialogState}
+      />
       <Dialog 
-        header="Selecciona un Icono" 
-        visible={dialogIcons} 
-        onHide={() => setDialogIcons(false)} 
+        header="Actualizar" 
+        visible={addFolderParams.estado} 
+        onHide={() => {
+          addFolderParams.cambioEstado(false)
+        }} 
         breakpoints={{'960px': '75vw'}} 
         style={{width: '50vw'}} 
-        //footer={renderFooter(newFolder, addFolderParams)}
+        footer={renderFooter(newValues, addFolderParams, setDialogState)}
+        baseZIndex={10}
       >
         <div className="flex flex-col w-full space-y-8">
           <div className="flex flex-row space-x-4">
-            {data}
-            {
-              !data?<p>Loading...</p>:null
-            }
-            <>
-              </>
-            {
-              data?data.data.map((icon:Icon)=>{
-              <div className="relative w-32 h-32">
-                <div className="absolute w-full h-full bg-black">
-                  <Image
-                    alt="Mountains"
-                    src={icon.url}
-                    layout="fill"
-                    objectFit="contain"
-                  />
-                </div>
-                </div>
-            })
-            :
-              null
-            }
+            <p>
+              Nombre del Folder:
+            </p>
+            <input 
+              type="text" 
+              placeholder="" 
+              value={newValues!.name}
+              onChange={(event)=>handleChange(event,'name')}
+              className="px-2 border-2 rounded-lg" 
+            />
+          </div>
+        </div>
+        <div className="flex flex-col w-full space-y-8">
+          <div className="flex flex-row space-x-4">
+            <Image 
+              src={!newValues.icon_url?'/null.png':newValues.icon_url} 
+              alt="imagen"
+              width={100} 
+              height={100}
+              className="bg-black"
+            />
+          </div>
+        </div>
+        <div className="flex flex-col w-full space-y-8">
+          <div className="flex flex-row space-x-4">
+            <button 
+              onClick={()=>{
+                setNewIcon(!newValues.icon_url?'/null.png':newValues.icon_url);
+                setDialogStateAllIcons(true); 
+              }}
+            >
+              Selecciona otro Icono
+            </button>
           </div>
         </div>
       </Dialog>
       <Dialog 
         header="Actualizar" 
-        visible={addFolderParams.estado} 
-        onHide={() => addFolderParams.cambioEstado(false)} 
+        visible={dialogStateAllIcons} 
+        onHide={() => setDialogStateAllIcons(false)} 
         breakpoints={{'960px': '75vw'}} 
         style={{width: '50vw'}} 
-        footer={renderFooter(newFolder, addFolderParams)}
+        footer={renderFooterIcon(actualizarIcon, setDialogStateAllIcons)}
+        baseZIndex={10}
       >
-        <div className="flex flex-col w-full space-y-8">
-          <div className="flex flex-row space-x-4">
-            <p>
-              Nombre de Folder:
-            </p>
-            <input 
-              type="text" 
-              placeholder="" 
-              onChange={(event)=>inputHandler(event)}
-              value={addFolderParams.fileParams.name}
-              className="px-2 border-2 rounded-lg" 
+        <div className="flex flex-col w-full overflow-y-auto border-2 border-black space-y-8 max-h-80">
+          <div className="flex flex-row flex-wrap ">
+            <DataIcons
+              data={issues}
+              setIcon={setNewIcon}           
             />
           </div>
-          <div className="flex flex-row space-x-4">
-            <p>
-              Icono:
-            </p>
-            <div className="relative w-32 h-32">
-              <div className="absolute w-full h-full bg-black">
-                <Image
-                  alt="Mountains"
-                  src={addFolderParams.fileParams.icon_url}
-                  layout="fill"
-                  objectFit="contain"
-                />
-              </div>
-            </div>
-            <button 
-              className="h-10 p-1 text-white bg-gray-400 rounded-xl"
-              onClick={()=>setDialogIcons(true)}
-            >
-              Cambiar Icono
-            </button>
+        </div>
+        <div className="flex w-full">
+          <div className="flex flex-row justify-center w-full">
+            <Image 
+              src={newIcon} 
+              alt="imagen"
+              width={100} 
+              height={100}
+              quality={50}
+              className="m-1 bg-black"
+            />
           </div>
         </div>
       </Dialog>

@@ -3,158 +3,77 @@ import { useEffect, useState } from "react";
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSession } from "next-auth/client";
+import { FileRecursiveStructure, FilesStructure } from "types/UsefullTypes";
 
-const DocumentRow = ({ unitFileDataID, setModal, fileInfo }: any) => {
-  const [session, loading] = useSession();
-
+const DocumentRow = ({ fileFolder, setOpenModal, setMyFile }: any) => {
   /**
    * myData : Object con la información general del File (carpeta)
    * myFiles : Arreglo con los Files (carpeta/documentos) hijos del actual File (carpeta)
    */
-  const [myData, setMyData] = useState<any>([]);
-  const [myFiles, setMyFiles] = useState<any>([]);
-
-
-  /**
-   * Consumo de la API con el ID recabado desde la query enviada.
-   * @param token Token requerido para el consumo de las API's del backend
-   */
-  const fetchData = (token: any) => {
-    axios.get(process.env.apiURL + '/fileEspecific/' + unitFileDataID, {
-      headers: {
-        'Authorization': "Bearer " + token
+  console.log(fileFolder)
+  const checkDocs = (files: any) => {
+    console.log(files)
+    let check = false;
+    if (files) {
+      for (let element of files) {
+        console.log("outside", element)
+        let doc = parseInt(element.documentType)
+        if (doc > 1 && doc < 7) {
+          check = true;
+          console.log("insiede", element)
+          break
+        }
       }
-    })
-      .then((res) => {
-        console.log(res.data.data[0])
-        setMyData(res.data.data[0]);
-        setMyFiles(res.data.data[0].files)
-      })
-      .catch((err) => {
-        console.log(err);
-      })
-      .finally(() => {
-        console.log(myData);
-        console.log(myFiles);
-      })
-  }
-
-  useEffect(() => {
-    if (session) {
-      fetchData(session.accessToken);
     }
-  }, [session, loading])
-
+    return check;
+  }
   return (
-    <div className="flex flex-col flex-grow max-h-full min-h-full space-y-3">
-      <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-        <p className="px-3 font-sans text-3xl font-bold text-ant-blue-900">{myData.name} </p>
-      </div>
-      <div className="flex-1 h-0 overflow-y-auto border border-gray-200 rounded-lg shadow-xl">
-        <div className="flex flex-wrap justify-start flex-1 px-4 pt-4">
-          {
-            myFiles.map((unitFile: any) => {
-              if (unitFile.documentType == 2) {
-                return (
-                  <button className="transform hover:scale-110 duration-500"
-                    onClick={() => {
-                      setModal(true);
-                      fileInfo(unitFile);
-                    }}>
-                    <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl shadow-inner bg-ant-blue-400 w-44 h-60">
-                      <div className="relative flex items-center justify-center flex-1 w-full h-full ">
-                        {
-                          unitFile.cover_url ?
-                            (<Image src={unitFile.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :
-                            (<Image src="/img/document.png" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />)
-                        }
-                      </div>
-                      <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                        <div className="flex items-center justify-center h-1/5 ">
-                          <p className="text-sm font-normal text-center text-white lg:font-semibold lg:text-base">
-                            {unitFile.tag}
-                          </p>
-                        </div>
-                        <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
-                          <p className="items-center text-xs text-center text-white align-middle">
-                            {unitFile.tag}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </button>
-                )
-              } else if (unitFile.documentType == 3) {
-                return (
-                  <button className="transform hover:scale-110 duration-500">
-                    <Link href={{
-                      pathname: "/video",
-                      query: { id: unitFile.id }
-                    }}>
-                      <div className="grid grid-rows-3 mx-px my-4 shadow-2xl shadow-inner bg-ant-blue-400 w-60 h-60">
-                        <div className="relative row-span-2 flex items-center justify-center w-full h-full ">
-                          {
-                            unitFile.cover_url ?
-                              (<Image src={unitFile.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :
-                              (<Image src="/img/video.png" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />)
-                          }
-                        </div>
-                        <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                          <div className="flex items-center justify-center h-1/5 ">
-                            <p className="text-base font-semibold text-center text-white">
-                              {unitFile.tag}
-                            </p>
-                          </div>
-                          <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
-                            <p className="items-center text-xs text-center text-white align-middle">
-                              {unitFile.tag}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </Link>
-                  </button>
-                )
-              }
+    <>
+      {
+        checkDocs(fileFolder?.files) ?
+          <div className="mt-3">
+            <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-30 space-y-2">
+              <p className="px-3 font-sans text-3xl font-bold text-ant-blue-600">{fileFolder.name} </p>
+            </div>
+            <div className="flex-1">
+              <div className="shadow overflow-hidden border border-gray-200 rounded-lg pl-4">
+                {
+                  fileFolder?.files?.map((file: FileRecursiveStructure) => {
+                    if (file.documentType == 2) {
+                      return (
+                        <button className="transform transition hover:scale-110 duration-500"
+                          onClick={() => {
+                            setOpenModal(true);
+                            setMyFile(file);
+                          }}>
+                          <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl bg-ant-blue-400 w-44 h-60">
+                            <div className="relative flex items-center justify-center flex-1 h-1/2">
+                              {
+                                file.cover_url ?
+                                  (<Image src={file.cover_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />) :
+                                  (<Image src="/img/document.png" alt="Logo" layout="fill" objectFit="cover" className="rounded-tl-lg rounded-tr-lg" />)
+                              }
 
-            })
-          }
-        </div>
-        <div className="flex flex-wrap px-4 pt-4 pb-4">
-          {
-            myFiles.map((section: any) => {
-              if (section.documentType == 1) {
-                return (
-                  <Link href={{
-                    pathname: "/document",
-                    query: { id: section.id }
-                  }}>
-                    <button className="flex flex-col items-center justify-center h-auto transform hover:scale-110 duration-500 w-44">
-                      <div className="relative w-32 h-32 mx-px my-4 ">
-                        <Image src={section.icon_url} alt="Logo" layout="fill" objectFit="cover" className="rounded-full bg-ant-blue-400" />
-                      </div>
-                      <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                        <div className="flex items-center justify-center h-1/5 ">
-                          <p className="text-base font-semibold text-center text-black">
-                            {section.name}
-                          </p>
-                        </div>
-                        <div className="flex items-center justify-center hidden px-4 py-2 h-4/5">
-                          <p className="items-center text-xs text-center align-middle text-blac">
-                            {section.name}
-                          </p>
-                        </div>
-                      </div>
-                    </button>
-                  </Link>
-                )
-              }
-            })
-          }
-        </div>
-      </div>
-    </div>
-
+                            </div>
+                            <div className="flex flex-col items-center justify-center flex-1 h-1/2">
+                              <div className="flex items-center justify-center h-full">
+                                <p className="text-sm font-semibold text-center overflow-y-auto text-white">
+                                  {file.tag}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </button>
+                      )
+                    }
+                  })
+                }
+              </div>
+            </div>
+          </div> :
+          null
+      }
+    </>
   )
 }
 

@@ -13,7 +13,7 @@ const SignUp:React.FC = ()=> {
       <div className="absolute w-full h-screen bg-black bg-opacity-50">
       </div>
       <div className="absolute w-64 h-16 top-8 right-16">
-        <Image src="/img/logo2.png" alt="Logo" layout="fill" objectFit="cover"  />
+        <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover"  />
       </div>
       <div className="container relative w-full h-screen py-40 mx-auto ">
         <div className="flex flex-col w-1/3 h-full mx-auto bg-gray-100 shadow-2xl rounded-3xl drop-shadow-2xl">

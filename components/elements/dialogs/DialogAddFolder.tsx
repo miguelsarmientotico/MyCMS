@@ -1,9 +1,8 @@
 import React from 'react';
 import {Level} from 'types/fileManager'
-import {File} from 'types/fileManager'
 import {Dialog} from 'primereact/dialog';
 import {GetToken} from 'api/RelengAPI/RelengAPI';
-import {EnlaceHistory} from 'types/fileManager';
+import {DialogLoading} from 'components/elements/dialogs/DialogLoading'
 
 async function postFolder(name:string, addFolderParams:AddFolder){ 
   let levelId: string|null = null;
@@ -29,7 +28,7 @@ async function postFolder(name:string, addFolderParams:AddFolder){
     })
   };
   try{
-    const levelsData = await fetch("https://tintaya.relengcorp.com/api/createFiles", settings);
+    const levelsData = await fetch(`${process.env.RELENG_API_HOST}createFiles`, settings);
     const respuesta= await levelsData.json();
     console.log(levelsData);
     console.log(respuesta);
@@ -55,12 +54,17 @@ interface AddFolder{
 }
 
 
-const renderFooter = (newFolder:any, addFolderParams: any) => {
+const renderFooter = (newFolder:any, addFolderParams: any, setDialogState: any) => {
   return (
     <div className="flex flex-row justify-end space-x-4">
       <button 
-        onClick={() => {
-          postFolder(newFolder, addFolderParams);
+        onClick={async () => {
+          setDialogState(true);
+          const response = await postFolder(newFolder, addFolderParams);
+          console.log("response",response);
+          await addFolderParams.actualizar();
+          setDialogState(false);
+          addFolderParams.cambioEstado(false);
         }} 
         className="px-3 py-1 text-white bg-indigo-500 rounded-2xl"
       >
@@ -81,29 +85,36 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
     const inputLevel = event.target.value;
     setNewFolder(inputLevel);
   }
+  const [dialogState, setDialogState] = React.useState<boolean>(false);
   return (
-    <Dialog 
-      header="Agregar Folder" 
-      visible={addFolderParams.estado} 
-      onHide={() => addFolderParams.cambioEstado(false)} 
-      breakpoints={{'960px': '75vw'}} 
-      style={{width: '50vw'}} 
-      footer={renderFooter(newFolder, addFolderParams)}
-    >
-      <div className="flex flex-col w-full space-y-8">
-        <div className="flex flex-row space-x-4">
-          <p>
-            Nombre de Folder:
-          </p>
-          <input 
-            type="text" 
-            placeholder="" 
-            onChange={(event)=>inputHandler(event)}
-            className="px-2 border-2 rounded-lg" 
-          />
+    <>
+      <DialogLoading
+        dialogState={dialogState}
+      />
+      <Dialog 
+        header="Agregar Folder" 
+        visible={addFolderParams.estado} 
+        onHide={() => addFolderParams.cambioEstado(false)} 
+        breakpoints={{'960px': '75vw'}} 
+        style={{width: '50vw'}} 
+        footer={renderFooter(newFolder, addFolderParams, setDialogState)}
+        baseZIndex={10}
+      >
+        <div className="flex flex-col w-full space-y-8">
+          <div className="flex flex-row space-x-4">
+            <p>
+              Nombre de Folder:
+            </p>
+            <input 
+              type="text" 
+              placeholder="" 
+              onChange={(event)=>inputHandler(event)}
+              className="px-2 border-2 rounded-lg" 
+            />
+          </div>
         </div>
-      </div>
-    </Dialog>
+      </Dialog>
+    </>
   );
 }
 export default DialogAddFolder;

@@ -75,6 +75,7 @@ const DialogRemoveFolder = (addFolderParams: AddFolder) => {
       breakpoints={{'960px': '75vw'}} 
       style={{width: '50vw'}} 
       footer={renderFooter(addFolderParams)}
+      baseZIndex={10}
     >
       <div className="flex flex-col w-full space-y-8">
         <div className="flex flex-row space-x-4">

@@ -23,7 +23,7 @@ const sectionMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
         {/**Nombre de la Seccion*/}
         <div className="flex items-center flex-none w-full h-16 pl-3 placeholder-gray-400 ">
           <span className="text-lg antialiased font-semibold tracking-wider font-nunito">
-            My Files
+            Files
           </span>
         </div>
         {/**Opciones de la Seccion*/}
@@ -33,7 +33,7 @@ const sectionMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
               File Manager
             </span>
             <nav className="w-full space-y-1">
-              <button className="flex flex-row items-center w-full h-8 px-2 bg-black rounded bg-opacity-20 text-nunito space-x-1">
+              <button className="flex flex-row items-center w-full h-8 px-2 bg-black rounded bg-opacity-30 text-nunito space-x-1">
                 <ChevronRightIcon className="h-4" />
                 <CloudIcon className="h-6 " />
                 <span>
