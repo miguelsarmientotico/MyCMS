@@ -2,9 +2,7 @@ import React, { useState, DragEvent, useRef } from 'react'
 import { InputText } from 'primereact/inputtext';
 import { InputTextarea } from 'primereact/inputtextarea';
 import { useFormik } from 'formik';
-import FileToUpload from 'pages/test/FileToUpload';
 import DropZone from './DropZone';
-import { Equipment } from 'types/TroubleShootingType';
 import { updateEquipoInteractivo } from 'api/FetchData/rest/InteractivosFetch';
 import { Toast } from 'primereact/toast';
 
