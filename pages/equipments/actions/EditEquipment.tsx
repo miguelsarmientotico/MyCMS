@@ -50,16 +50,12 @@ const EditEquipment: React.FunctionComponent = ({ data }: InferGetServerSideProp
   const [session, loading] = useSession();
   const [equipment, setEquipment] = useState<Equipments>(data);
   const [editType, setEditType] = useState<any>(tipo[0]);
-  const [file, setFile] = useState();
-  const [files, setFiles] = useState();
-
-
 
   return (
     <div>
       <div className='max-w-11/12 lg:max-w-9/12 2xl:max-w-7/12 mx-auto border border-gray-300 mt-10 rounded-lg p-5'>
         <div className='text-xl font-semibold'>{`Equipo: ${equipment.name} - Editar`}</div>
-        <div>
+        <div className='mt-5'>
           <Select
             className="z-20"
             options={tipo}
@@ -72,7 +68,7 @@ const EditEquipment: React.FunctionComponent = ({ data }: InferGetServerSideProp
         </div>
         <div>
           {
-            editType.value == 0 ?
+            editType.id == 0 ?
               <EditVideo equipment={equipment} session={session} />
               :
               <EditDataEquipment equipment={equipment} session={session} />

@@ -48,7 +48,8 @@ const Despiece: React.FunctionComponent = ({ equipo }: InferGetServerSidePropsTy
             <div className="flex flex-col flex-grow min-h-full space-y-3">
               <div>
                 <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 flex flex-row">
-                  <div className="px-3 py-1 text-base font-semibold text-green-800 flex items-center hover:bg-green-200 rounded-lg border border-colorbottom2 hover:border-green-700 cursor-pointer">
+                  <div className="px-3 py-1 text-base font-semibold text-green-800 flex items-center hover:bg-green-200 rounded-lg border border-colorbottom2 hover:border-green-700 cursor-pointer"
+                    onClick={() => { router.back() }}>
                     <div><i className="pi pi-chevron-left" /></div><div>Atras</div>
                   </div>
                   <div className='w-full flex flex-row-reverse'>

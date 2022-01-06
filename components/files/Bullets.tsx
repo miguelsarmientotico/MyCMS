@@ -2,7 +2,7 @@ import React from 'react'
 import { FilesStructure } from 'types/UsefullTypes'
 import Link from 'next/link'
 import Image from 'next/image'
-import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO,TIPO_TROUBLESHOOTING } from 'types/FolderTypes';
+import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING } from 'types/FolderTypes';
 
 const Bullets = ({ files }: any) => {
   const link_tipo_documento = (documentType: any, file: FilesStructure) => {
@@ -55,9 +55,9 @@ const Bullets = ({ files }: any) => {
                     <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                       {
                         file.icon_url ? (
-                          <Image src={file.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />
+                          <Image src={file.icon_url} alt="Logo" loader={() => { return file.icon_url }} layout="fill" objectFit="contain" className="" />
                         ) : (
-                          <Image src="/icon-temp/desc_equi.png" alt="Logo" layout="fill" objectFit="contain" className="" />
+                          <Image src="/icon-temp/desc_equi.png" loader={() => { return '/icon-temp/desc_equi.png' }} alt="Logo" layout="fill" objectFit="contain" className="" />
                         )
                       }
                     </div>
