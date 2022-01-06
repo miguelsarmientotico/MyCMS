@@ -8,9 +8,21 @@ import Footer from 'components/Footer';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getAllTroubleShooting } from 'api/FetchData/rest/TroubleShooting';
 import TopBanner from 'components/TopBanner';
-import { TroubleShooting } from 'types/TroubleShootingType';
+import { Attachment, TroubleShooting } from 'types/TroubleShootingType';
+import { Dialog } from 'primereact/dialog';
+import Image from 'next/image'
 
-
+const getDate = (date: any) => {
+  if (date) {
+    const ndate = new Date(date);
+    const dia = ndate.getDate();
+    const mes = ndate.getMonth() + 1;
+    const year = ndate.getFullYear();
+    const hour = ndate.toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', hour12: true })
+    const fecha = (dia > 10 ? dia : `0${dia}`) + "-" + (mes > 10 ? mes : `0${mes}`) + "-" + year + " | " + hour;
+    return fecha;
+  }
+}
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
   if (session) {
@@ -45,6 +57,10 @@ const Troubleshooting: React.FunctionComponent = ({ data }: InferGetServerSidePr
   const router = useRouter();
   const [session, loading] = useSession();
   const [trouble, setTrouble] = useState<TroubleShooting[]>(data);
+  const [detailView, setDetailView] = useState(false);
+  const [focusTrouble, setFocusTrouble] = useState<TroubleShooting>();
+  const [multimedia, setMultimedia] = useState<string | null>(null);
+  const [viewMultimedia, setViewMultimedia] = useState(false)
 
   useEffect(() => {
     if (!session) {
@@ -64,6 +80,66 @@ const Troubleshooting: React.FunctionComponent = ({ data }: InferGetServerSidePr
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
+        <Dialog
+          header={<><div className='text-xl font-bold'>Visualización de Imagen Relacionada</div></>}
+          visible={viewMultimedia}
+          onHide={() => { setViewMultimedia(false) }}
+          breakpoints={{ '960px': '75vw', '640px': '100vw' }}
+          style={{ width: '50vw', "background-color": '#dddddd' }}>
+          <div className=' flex items-center justify-center'>
+            <div className='relative w-96 h-96'>
+              <Image src={multimedia + ""} loader={() => multimedia + ""} layout='fill' />
+            </div>
+          </div>
+        </Dialog>
+        <Dialog
+          header={<><div className='text-xl font-bold'>Detalle de TroubleShooting</div></>}
+          visible={detailView}
+          onHide={() => { setDetailView(false) }}
+          breakpoints={{ '960px': '75vw', '640px': '100vw' }}
+          style={{ width: '50vw', "background-color": '#dddddd' }}>
+          <div>
+            <div className='p-4 space-y-0 space-y-3' >
+              <div><span className='font-semibold text-lg'>Evento: </span> <span>{focusTrouble?.event}</span></div>
+              <div><span className='font-semibold text-lg'>Fecha: </span> <span>{getDate(new Date(focusTrouble?.date + ""))}</span></div>
+              <div><span className='font-semibold text-lg'>Super Intendente: </span> <span>{focusTrouble?.superintendent}</span></div>
+              <div><span className='font-semibold text-lg'>Supervisor: </span> <span>{focusTrouble?.supervisor}</span></div>
+              <div><span className='font-semibold text-lg'>Operador: </span> <span>{focusTrouble?.operators}</span></div>
+              <div><span className='font-semibold text-lg'>Tiempo de Parada: </span> <span>{focusTrouble?.downtime}</span></div>
+              <div><span className='font-semibold text-lg'>Causa: </span> <span dangerouslySetInnerHTML={{ __html: "<br>" + focusTrouble?.attributed_cause.replaceAll('\n', '<br>') }} /></div>
+              <div><span className='font-semibold text-lg'>Detalle: </span> <span dangerouslySetInnerHTML={{ __html: "<br>" + focusTrouble?.details.replaceAll('\n', '<br>') }} /></div>
+              <div><span className='font-semibold text-lg'>Acciones Tomadas: </span>  <span dangerouslySetInnerHTML={{ __html: "<br>" + focusTrouble?.take_actions.replaceAll('\n', '<br>') }} /></div>
+              <div><span className='font-semibold text-lg'>Resultados: </span> <span dangerouslySetInnerHTML={{ __html: "<br>" + focusTrouble?.results.replaceAll('\n', '<br>') }} /></div>
+              <div><span className='font-semibold text-lg'>Equipos Involucrados: </span>
+                {
+                  focusTrouble?.equipment ?
+                    <>
+                      <span className='text-gray-900 font-semibold'>{focusTrouble?.equipment?.name} </span>
+                      <span className='text-gray-600 font-medium'>{focusTrouble?.equipment?.name_english} </span>
+                      <span className='text-blue-600 font-bold'>{`(${focusTrouble?.equipment?.code})`}</span>
+                    </> :
+                    <span>Sin equipos relacionados</span>
+                }
+              </div>
+              <div className='flex flex-wrap'>
+                {
+                  focusTrouble?.attachments.map((att: Attachment, index: number) => {
+                    return (
+                      <button className='p-2 text-white bg-green-500 mx-2 rounded-md'
+                        onClick={() => {
+                          setMultimedia(att.url)
+                          setViewMultimedia(true);
+                        }}>
+                        Archivo Adjunto {index + 1}
+                      </button>
+                    )
+                  })
+                }
+              </div>
+            </div>
+          </div>
+
+        </Dialog>
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
 
@@ -108,7 +184,8 @@ const Troubleshooting: React.FunctionComponent = ({ data }: InferGetServerSidePr
                           trouble?.map((item: TroubleShooting) => {
                             return (
                               <tr className="cursor-pointer" onClick={() => {
-
+                                setFocusTrouble(item);
+                                setDetailView(true)
                               }}>
                                 <td className="px-6 py-4 whitespace-nowrap">
                                   <div className="text-gray-700"> {item.event}</div>
@@ -117,7 +194,7 @@ const Troubleshooting: React.FunctionComponent = ({ data }: InferGetServerSidePr
                                   <div className=" text-gray-900">{item.operators}</div>
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap  text-gray-500">
-                                  <div className=" text-gray-900">{(new Date(item.date)).toDateString()}</div>
+                                  <div className=" text-gray-900">{getDate(new Date(item.date))}</div>
                                 </td>
                               </tr>
                             )
