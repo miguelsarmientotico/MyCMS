@@ -856,6 +856,67 @@
   resolved "https://registry.yarnpkg.com/@sqltools/formatter/-/formatter-1.2.3.tgz#1185726610acc37317ddab11c3c7f9066966bd20"
   integrity sha512-O3uyB/JbkAEMZaP3YqyHH7TMnex7tWyCbCI4EfJdOCoN6HIhqdJBWTM6aCCiWQ/5f5wxjgU735QAIpJbjDvmzg==
 
+"@syncfusion/ej2-base@~19.4.38":
+  version "19.4.38"
+  resolved "https://registry.yarnpkg.com/@syncfusion/ej2-base/-/ej2-base-19.4.38.tgz#86ef95cefedb85547c0c51db81f231b2cda7f876"
+  integrity sha512-gtBlbeLcYcpNgMfm6czhLWqYF77kVNiOC5Isw72pVyEE58wS1D/cvF3jqgfBCY4Egi58pRod+zXUmXh2d6rV8Q==
+  dependencies:
+    "@syncfusion/ej2-icons" "~19.4.38"
+
+"@syncfusion/ej2-buttons@~19.4.38":
+  version "19.4.38"
+  resolved "https://registry.yarnpkg.com/@syncfusion/ej2-buttons/-/ej2-buttons-19.4.38.tgz#5426eb649ce3d8a22a76ea84856a57b88d219cc9"
+  integrity sha512-iMI78xDZOOPVbsVjMaz2YA9gH3ZXGDir5sRTDnpj4+XBEq1rx8NWTXgq0m7pNXpWQGp2qj+BZb749+Z9/FvUIA==
+  dependencies:
+    "@syncfusion/ej2-base" "~19.4.38"
+
+"@syncfusion/ej2-icons@~19.4.38":
+  version "19.4.38"
+  resolved "https://registry.yarnpkg.com/@syncfusion/ej2-icons/-/ej2-icons-19.4.38.tgz#2a0ca6f6e215530b6169646586319310694bba6a"
+  integrity sha512-7Uy1A76BkDBANdJpgxBRExrcYcz5YULhck9sYKqX4upAhdCubvcQzQslW+bKt0TZra4GLvC+iMG0rRMDzZQuxA==
+
+"@syncfusion/ej2-inputs@19.4.38":
+  version "19.4.38"
+  resolved "https://registry.yarnpkg.com/@syncfusion/ej2-inputs/-/ej2-inputs-19.4.38.tgz#9949deb9f4ffac16c0795da7e235839aed3538b4"
+  integrity sha512-yZbh7KHJ1XIL1tooyxD0PqC4e+vnZF2wuMdeVSKP14CQFz47nAxMNiTREKl6IApFoUm4N+x/jORWcRVaDWunuw==
+  dependencies:
+    "@syncfusion/ej2-base" "~19.4.38"
+    "@syncfusion/ej2-buttons" "~19.4.38"
+    "@syncfusion/ej2-popups" "~19.4.38"
+    "@syncfusion/ej2-splitbuttons" "~19.4.38"
+
+"@syncfusion/ej2-popups@~19.4.38":
+  version "19.4.38"
+  resolved "https://registry.yarnpkg.com/@syncfusion/ej2-popups/-/ej2-popups-19.4.38.tgz#668e56ad4916d638d2b6e0d1b1c42e6bd13ebbb3"
+  integrity sha512-aljv4mftK55K8pmd9T5EnNBZy3uCnNmwZtxWovNK+xvOqIorEHZ6wVChTmXxDdP5bJeMU42V9/GRgbamnOxRKQ==
+  dependencies:
+    "@syncfusion/ej2-base" "~19.4.38"
+    "@syncfusion/ej2-buttons" "~19.4.38"
+
+"@syncfusion/ej2-react-base@~19.4.38":
+  version "19.4.38"
+  resolved "https://registry.yarnpkg.com/@syncfusion/ej2-react-base/-/ej2-react-base-19.4.38.tgz#1f3dbfd19c4a626b9ef6915b799b4f7f43b84bf4"
+  integrity sha512-ev+RsHFQ51IXrOFsxNAixFmnRWWGZED4iezrhihCHlFbPF6F/0I7BGKvo+N0alxsV7O+vBiCdAi0d+gFwgWxdA==
+  dependencies:
+    "@syncfusion/ej2-base" "~19.4.38"
+
+"@syncfusion/ej2-react-inputs@^19.4.38":
+  version "19.4.38"
+  resolved "https://registry.yarnpkg.com/@syncfusion/ej2-react-inputs/-/ej2-react-inputs-19.4.38.tgz#20398ad2042b0c6c13d9a4739e04efded31c3a6e"
+  integrity sha512-h5ilgm+cMbvkutbB1/IpxFica85NGyQCkiECqzHNuiWuuzXEkhZi/5epwh7f6gx5pQxzCuatvk1PmhTkQBioXQ==
+  dependencies:
+    "@syncfusion/ej2-base" "~19.4.38"
+    "@syncfusion/ej2-inputs" "19.4.38"
+    "@syncfusion/ej2-react-base" "~19.4.38"
+
+"@syncfusion/ej2-splitbuttons@~19.4.38":
+  version "19.4.38"
+  resolved "https://registry.yarnpkg.com/@syncfusion/ej2-splitbuttons/-/ej2-splitbuttons-19.4.38.tgz#1d7ca8be8cbe827b4ed19787b4bdd1f88a1b1ce7"
+  integrity sha512-uvfgsPpKCIkvrwlSpGT7nO9vei0rCXhE16Jv2kozR0dEwUwhBMlgJrBF4rhr1+eqtPDl8LnYvcgzuG2CNcPAvg==
+  dependencies:
+    "@syncfusion/ej2-base" "~19.4.38"
+    "@syncfusion/ej2-popups" "~19.4.38"
+
 "@tailwindcss/forms@^0.3.3":
   version "0.3.4"
   resolved "https://registry.yarnpkg.com/@tailwindcss/forms/-/forms-0.3.4.tgz#e4939dc16450eccf4fd2029770096f38cbb556d4"
@@ -5042,6 +5103,11 @@ resolve@^1.20.0:
   dependencies:
     is-core-module "^2.2.0"
     path-parse "^1.0.6"
+
+resumablejs@^1.1.0:
+  version "1.1.0"
+  resolved "https://registry.yarnpkg.com/resumablejs/-/resumablejs-1.1.0.tgz#3160633688ac35bc2a0f119803c190ec369ef4d2"
+  integrity sha512-gUTWTtJ2aheRb5svHDGHMtQsBkGxTILpZApT11ODoxEe5D75GhYL7Nc/WYgCcJXY+5RVmm2BEsp2qriCkKWRRg==
 
 reusify@^1.0.4:
   version "1.0.4"

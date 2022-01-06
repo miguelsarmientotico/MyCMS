@@ -35,10 +35,48 @@ module.exports = {
       'yellow-inco': '#eaa200',
     },
     extend: {
+      maxHeight: {
+        '0': '0',
+        '1/4': '25%',
+        '1/2': '50%',
+        '3/4': '75%',
+        '5/6': '83.3%',
+        '1/12': '8.3%',
+        '2/12': '16.6%',
+        '3/12': '24.9%',
+        '4/12': '33.2%',
+        '5/12': '41.5%',
+        '6/12': '49.8%',
+        '7/12': '58.3%',
+        '8/12': '66.6%',
+        '9/12': '74.9%',
+        '10/12': '83.1%',
+        '11/12': '91.3%',
+        '12/12': '100%',
+      },
+      maxWidth: {
+        '0': '0',
+        '1/4': '25%',
+        '1/2': '50%',
+        '3/4': '75%',
+        '5/6': '83.3%',
+        '1/12': '8.3%',
+        '2/12': '16.6%',
+        '3/12': '24.9%',
+        '4/12': '33.2%',
+        '5/12': '41.5%',
+        '6/12': '49.8%',
+        '7/12': '58.3%',
+        '8/12': '66.6%',
+        '9/12': '74.9%',
+        '10/12': '83.1%',
+        '11/12': '91.3%',
+        '12/12': '100%',
+      },
       textColor: theme => ({
         ...theme('colors'),
         'mainfontcolor': '#0f6b82',
-        'greenINCO':'#53c2be'
+        'greenINCO': '#53c2be'
       }),
       borderColor: theme => ({
         ...theme('colors'),
@@ -88,7 +126,7 @@ module.exports = {
     'colorfont': '#0f6b82',
   },
   extend: {
-    zIndex:{
+    zIndex: {
       '100': 100,
     },
     textColor: theme => ({
@@ -118,17 +156,18 @@ module.exports = {
 
   variants: {
     opacity: ({ after }) => after(['disabled']),
-      extend: {
-        zIndex: ['hover', 'active'],
-          ringWidth: ['hover', 'active'],
-          ringColor: ['hover', 'active'],
-          visibility: ['hover', 'focus', 'group-hover'],
-          backgroundColor: ['checked']
-      },
-      plugins: [
-        require('@tailwindcss/forms')({
-          strategy: 'class'
-        }),
-      ],
+    extend: {
+      zIndex: ['hover', 'active'],
+      ringWidth: ['hover', 'active'],
+      ringColor: ['hover', 'active'],
+      visibility: ['hover', 'focus', 'group-hover'],
+      borderColor: ['hover', 'focus', 'active'],
+      backgroundColor: ['checked']
+    },
+    plugins: [
+      require('@tailwindcss/forms')({
+        strategy: 'class'
+      }),
+    ],
   }
 }
