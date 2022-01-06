@@ -221,3 +221,22 @@ export interface CategoryCreate{
   name: string;
   code: string;
 }
+
+export interface Icon{
+  id: number;
+  name: string;
+  tag: string | null;
+  url: string;
+  created_at?: string;
+  updated_at?: string
+}
+
+export interface DataIcon{
+  response: any,
+  functionsIcon: any
+}
+
+export interface IconFunction {
+  icon: Icon;
+  functionsIcon: any;
+}
