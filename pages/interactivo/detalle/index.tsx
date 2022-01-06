@@ -93,7 +93,7 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
               {
                 <div>
                   <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-30 space-y-2">
-                    <p className="px-3 text-base font-semibold text-green-500">
+                    <p className="px-3 text-base font-semibold text-ant-blue-500">
                       {
                         bread.map((step: BreadcrumbStructure, index: number) => {
                           if (index == 0) {
@@ -109,7 +109,7 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
                       }
                       <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
                     </p>
-                    <p className="px-3 font-sans text-2xl font-bold text-green-600"> {equipo.name} </p>
+                    <p className="px-3 font-sans text-2xl font-bold text-ant-blue-600"> {equipo.name} </p>
                   </div>
 
                   <div className="flex-1 mt-5">
