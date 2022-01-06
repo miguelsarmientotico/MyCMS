@@ -110,12 +110,15 @@ const DataIcons:React.FC<any> = (data:DataIcon) => {
 
             <button onClick={()=>{
               data.setIcon(elem.url);
-            }}>
+            }}
+              className="relative w-20 h-20 m-1"
+            >
               <Image 
+                loader={()=>elem.url}
                 src={elem.url} 
                 alt="imagen"
-                width={100} 
-                height={100}
+                layout="fill"
+                objectFit="cover"
                 quality={20}
                 className="m-1 bg-black"
               />
