@@ -11,5 +11,6 @@ export const TIPO_INTERACTIVO = 10;
 export const TIPO_PIDS = 11;
 export const TIPO_PFD = 12;
 export const TIPO_TROUBLESHOOTING = 13;
+export const TIPO_BUILDER = 20;
 export const BREADCRUMB_LEVEL = 1;
 export const BREADCRUMB_FILE = 2;
