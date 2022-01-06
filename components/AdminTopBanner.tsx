@@ -7,7 +7,6 @@ import { useSession, signOut } from 'next-auth/client';
 import axios from 'axios';
 
 const navigation = [
-  { name: 'Dashboard', href: '#', current: false },
   { name: 'Documentos', href: '/admin/files/FileSection', current: false },
   { name: 'Imagen Nivel', href: '/admin/imagelevel/ImageSection', current: false },
   { name: 'Evaluaciones', href: '/evaluacion/admin/QuestionManager', current: false },
@@ -43,7 +42,7 @@ export default function AdminTopBanner() {
       if (resp) {
         const res: any = await signOut({
           callbackUrl: `/login`,
-          redirect:true
+          redirect: true
         });
       }
     } catch (err) {
@@ -70,6 +69,16 @@ export default function AdminTopBanner() {
               <div className="flex items-center justify-center flex-1 sm:items-stretch sm:justify-start">
                 <div className="hidden sm:block sm:ml-1">
                   <div className="flex space-x-4">
+                    <Link href="/main">
+                      <button
+                        className={classNames(false ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
+                          'px-3 py-2 rounded-md text-sm font-medium'
+                        )}
+                        aria-current={false ? 'page' : undefined}
+                      >
+                        Inicio
+                      </button>
+                    </Link>
                     {session?.rol == 'admin' && navigation.map((item) => (
                       <Link href={item.href}>
                         <button
