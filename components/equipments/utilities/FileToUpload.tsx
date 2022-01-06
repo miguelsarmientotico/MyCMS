@@ -36,7 +36,7 @@ export default class FileToUpload {
       const remainingBytes = this.file.size - this.currentChunkFinalByte;
 
       if (this.currentChunkFinalByte === this.file.size) {
-        alert('Yay, download completed! Chao!');
+        alert('Yay, download completed!');
         return;
       } else if (remainingBytes < FileToUpload.chunkSize) {
         this.currentChunkStartByte = this.currentChunkFinalByte;

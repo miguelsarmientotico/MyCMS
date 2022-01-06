@@ -26,7 +26,7 @@ const EditVideo = ({ equipment, session }: any) => {
         <DropZone files={file} setFiles={setFile} format={".mp4, |video/*"} size={1228800000} />
       </div>
 
-      <div className='flex justify-end space-x-4'>
+      <div className='flex justify-end space-x-4 mt-10'>
         {
           waitUpdate ?
             <div className='text-white rounded-md px-2 py-1 bg-green-500'>
@@ -34,13 +34,13 @@ const EditVideo = ({ equipment, session }: any) => {
             </div>
             :
             <button className='text-white rounded-md px-2 py-1 bg-green-500' onClick={async () => {
-              setWaitUpdate(true);
+              //setWaitUpdate(true);
               try {
-                await updateEquipmentHandler();
-                toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
-                setWaitUpdate(false);
+                updateEquipmentHandler();
+                //toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
+                //setWaitUpdate(false);
               } catch (err) {
-                toast.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
+                //toast.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
               }
             }} >Actualizar</button>
         }
