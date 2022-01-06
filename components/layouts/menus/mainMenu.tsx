@@ -52,6 +52,11 @@ const ElementsMenu = [
     icon: <CloudIcon className="h-6 "/>
   },
   {
+    name: "Gestion de Iconos",
+    href: "/admin/icons/IconSection",
+    icon: <CloudIcon className="h-6 "/>
+  },
+  {
     name: "PROCEDIMIENTOS",
     href: null,
     icon: null,
