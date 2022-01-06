@@ -22,7 +22,9 @@ const LayoutUser = ({ children }: { children: React.ReactNode }) => {
       <div className="mx-2 sm:mx-4 lg:mx-6 mt-10 mb-36">
         {children}
       </div>
+      <div className="fixed bottom-0 w-screen">
       <Footer />
+      </div>
     </div>
   )
 }

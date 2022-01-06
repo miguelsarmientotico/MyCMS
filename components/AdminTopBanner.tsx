@@ -42,8 +42,8 @@ export default function AdminTopBanner() {
       console.log(resp);
       if (resp) {
         const res: any = await signOut({
-          callbackUrl: `${window.location.origin}/login`,
-          redirect:false
+          callbackUrl: `/login`,
+          redirect:true
         });
       }
     } catch (err) {
@@ -70,7 +70,7 @@ export default function AdminTopBanner() {
               <div className="flex items-center justify-center flex-1 sm:items-stretch sm:justify-start">
                 <div className="hidden sm:block sm:ml-1">
                   <div className="flex space-x-4">
-                    {navigation.map((item) => (
+                    {session?.rol == 'admin' && navigation.map((item) => (
                       <Link href={item.href}>
                         <button
                           key={item.name}
@@ -142,17 +142,7 @@ export default function AdminTopBanner() {
                       </Menu.Item>
                       <Menu.Item>
                         {({ active }) => (
-                          <a
-                            href="#"
-                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
-                          >
-                            Settings
-                          </a>
-                        )}
-                      </Menu.Item>
-                      <Menu.Item>
-                        {({ active }) => (
-                          <a
+                          <a href="#"
                             onClick={() => handleSignOut(session)}
                             className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
                           >

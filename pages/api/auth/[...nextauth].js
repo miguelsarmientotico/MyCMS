@@ -140,8 +140,9 @@ const callbacks = {
      */
     async session(session, token) {
         const obtenerRol = (roles) => {
-            let isUser = roles.find(element => element.slug == 'usuario');
-            return isUser ? 'user' : 'admin';
+            let isAdmin = roles.find(element => element.slug == 'admin');
+            console.log("es Usuario tipo:", isAdmin ? 'admin' : 'user');
+            return isAdmin ? 'admin' : 'user';
         }
         const dec = jwt.decode(token.accessToken, { complete: true });
         session.accessToken = token.accessToken;
