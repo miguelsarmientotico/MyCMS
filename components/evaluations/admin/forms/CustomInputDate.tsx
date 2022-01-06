@@ -1,9 +1,4 @@
-import { touchmove } from "dom7";
-import { Badge } from "primereact/badge";
-import { Button } from "primereact/button";
-import { Dialog } from "primereact/dialog"
-import { InputText } from "primereact/inputtext";
-import { Calendar } from 'primereact/calendar';
+
 const CustomInputDate = ({ label, name, value, onChange, touchedError, errors}: any) => {
 
   return (

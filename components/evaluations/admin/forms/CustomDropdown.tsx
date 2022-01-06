@@ -1,9 +1,4 @@
-import { touchmove } from "dom7";
-import { Badge } from "primereact/badge";
-import { Button } from "primereact/button";
-import { Dialog } from "primereact/dialog"
 import { Dropdown } from "primereact/dropdown";
-import { InputText } from "primereact/inputtext";
 
 const CustomInput = ({ label, name, value, options, optionLabel, optionValue, placeholder, onChange, onBlur, errors, touchedError }: any) => {
 
