@@ -5,6 +5,7 @@ import '../styles/customRadio.css'
 import '../styles/text.css'
 import '../styles/DataTableDemo.css'
 import '../styles/interactivos.css'
+import '../styles/pagination.css'
 import 'react-multi-carousel/lib/styles.css'
 import 'primereact/resources/themes/tailwind-light/theme.css';
 import 'primereact/resources/primereact.min.css';
@@ -15,6 +16,16 @@ import NProgress from "nprogress";
 import nProgress from 'nprogress';
 import 'nprogress/nprogress.css'
 import Router from 'next/router';
+
+import '@syncfusion/ej2-base/styles/material.css';
+import '@syncfusion/ej2-icons/styles/material.css';
+import '@syncfusion/ej2-buttons/styles/material.css';
+import '@syncfusion/ej2-splitbuttons/styles/material.css';
+import '@syncfusion/ej2-inputs/styles/material.css';
+import '@syncfusion/ej2-lists/styles/material.css';
+import '@syncfusion/ej2-navigations/styles/material.css';
+import '@syncfusion/ej2-popups/styles/material.css';
+import '@syncfusion/ej2-richtexteditor/styles/material.css';
 
 interface AppLayoutProps {
   Component: PageWithLayoutType,
