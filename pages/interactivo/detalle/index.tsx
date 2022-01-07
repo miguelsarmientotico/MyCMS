@@ -98,7 +98,7 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
                         bread.map((step: BreadcrumbStructure, index: number) => {
                           if (index == 0) {
                             return (
-                              <span><i className="pi pi-home" />ANTAPACCAY</span>
+                              <span><i className="pi pi-home" />Tintaya</span>
                             )
                           } else {
                             return (

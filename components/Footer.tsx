@@ -46,13 +46,14 @@ export const Footer = () => {
                     <div className="relative w-56 mx-auto h-14">
                         <Image src="/img/logo_bw.png" alt="Logo" layout="fill" objectFit="contain" />
                     </div>
-                    <div>
+                    {/*Troubleshooting*/}
+                    {/*<div>
                             <button className="p-3 rounded hover:bg-green-700">
                                 <a href="https://d-10.winudf.com/b/APK/Y29tLmluc3RhZ3JhbS5hbmRyb2lkXzMyMTQwMzg1OF9kMDJmZjcwZg?_fn=SW5zdGFncmFtX3YyMTQuMS4wLjI5LjEyMF9hcGtwdXJlLmNvbS5hcGs&_p=Y29tLmluc3RhZ3JhbS5hbmRyb2lk&am=kKY7kXnPzZfB1nAaO_iEGA&at=1638470816&k=26cdddb7f197d71f6ebcf82f558b1ff361aa6620&uu=http%3A%2F%2F172.16.61.1%2Fb%2FAPK%2FY29tLmluc3RhZ3JhbS5hbmRyb2lkXzMyMTQwMzg1OF9kMDJmZjcwZg%3Fk%3D3466916e03e7aed6d16c6f23ac63202661aa6620">
                                     <p className="text-sm font-semibold">Descargar Aplicativo Troubleshooting</p>
                                 </a>
                             </button>
-                        </div>
+                    </div>*/}
                     <div className="flex flex-col justify-center px-2 ">
                         <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Información</p>
                         <div className="flex flex-row items-center justify-center md:justify-start">
@@ -84,7 +85,7 @@ export const Footer = () => {
             <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1 md:space-x-10">
                 <div className="flex flex-col justify-center w-56 space-y-4">
                     <div className="relative w-56 mx-auto h-14">
-                        <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
+                        <Image src="/img/logo_bw.png" alt="Logo" layout="fill" objectFit="contain" />
                     </div>
                     <p className="w-56 text-xs text-justify">
                         
