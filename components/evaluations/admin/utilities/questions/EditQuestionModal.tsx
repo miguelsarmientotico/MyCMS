@@ -97,7 +97,7 @@ const EditQuestionModal = ({ update, state, closeModal, question, session }: any
             {
               transition((style, item) =>
                 item ?
-                  <animated.div style={style} className="z-30 max-w-4xl h-5/6 rounded-md bg-white overflow-auto overflow-x-hidden">
+                  <animated.div style={style} className="z-30 w-11/12 h-5/6 rounded-md bg-white overflow-auto overflow-x-hidden">
                     {/*Titulo del modal*/}
                     < div className="text-lg font-medium leading-6 text-white flex bg-colorbottom1 p-2 rounded-t-md" >
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="white">
@@ -113,7 +113,7 @@ const EditQuestionModal = ({ update, state, closeModal, question, session }: any
                             <RichTextEditorComponent id="imageRTE"
                               ref={(richtexteditor) => { setRichText(richtexteditor) }}
                               quickToolbarSettings={quickToolbarSettings}
-
+                              value={question.title}
                               onChange={(value: any) => {
                                 setValueText(value.value)
                               }}
