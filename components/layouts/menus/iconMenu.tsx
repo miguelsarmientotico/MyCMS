@@ -7,6 +7,7 @@ import { useSession } from "next-auth/client"
 import type {UserToken} from '../../../services/auth-header';
 import {
   PlusCircleIcon,
+  PlusIcon,
   ArrowCircleUpIcon,
 } from '@heroicons/react/outline';
 import { 
@@ -186,18 +187,33 @@ const ImageMenu = () => {
         */}
       <div className="flex flex-col flex-grow min-h-full bg-white">
         {/**Herramienta General de la Opcion y Cabezera General*/}
-        <div className="flex flex-row items-end flex-none w-full h-12 mb-2">
+        <div className="flex flex-row items-center flex-none w-full h-24 ">
           {/**Herramienta General*/}
           <SearchAdmin/>
           {/**Cabezera General*/}
           <HeaderAdmin />
         </div>
-        <div className="flex flex-row-reverse p-2">
-          <button
-            onClick={()=>openDialog("AddIcon")}
-          >
-            Agregar Icono
-          </button>
+        <div className="px-8 ">
+          <div className="flex flex-row items-center justify-between flex-none w-full h-28">
+            <div className="flex flex-col w-full space-y-5">
+              <div className="flex flex-row justify-between w-full ">
+                <p className="text-xl font-extrabold font-nunito">
+                  Iconos
+                </p>
+                <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
+                  {
+                    //isLevel && <button onClick={openAddLevel} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
+                    <button onClick={()=>openDialog("AddIcon")} className="flex items-center justify-center px-3 bg-gray-700 rounded-lg h-9 space-x-1">
+                      <PlusIcon className="w-4 h-4 text-white" />
+                      <p className="text-sm font-medium text-white">
+                        Nuevo Icono
+                      </p>
+                    </button>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
         {/**Estado de la Aplicacion*/}
         <div 
@@ -216,7 +232,7 @@ const ImageMenu = () => {
           </div>
           {/**thumbnail view*/}
           <div 
-            className="flex flex-row justify-between w-full min-w-full "
+            className="flex flex-row justify-between w-full min-w-full px-6"
           >
             <div 
               className="flex flex-row flex-wrap w-full pb-8 overflow-y-auto border-t-2"
@@ -379,37 +395,6 @@ const ImageMenu = () => {
                   </tr>
                 </tbody>
               </table>
-            </div>
-          </div>
-        </div>
-        {/**Opciones de Heramienta General*/}
-        <div className="z-10 flex flex-row items-center justify-between flex-none w-full h-16 bg-gray-200">
-          <span className="text-xs pl-7">
-            Cloud Drive
-          </span>
-          <div className="flex">
-            <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
-              <button className="flex items-center justify-center h-8 space-x-1">
-                <PlusCircleIcon className="w-6 h-6 text-green-600" />
-                <p className="text-sm">
-                  New Folder
-                </p>
-              </button>
-              <button className="flex items-center justify-center h-8 space-x-1">
-                <ArrowCircleUpIcon className="w-6 h-6 text-blue-500" />
-                <p className="text-sm">
-                  Upload...
-                </p>
-                <ChevronDownIcon className="w-4 h-4 text-green-600" />
-              </button>
-            </div>
-            <div className="flex flex-row items-center flex-none h-8 px-4 space-x-3">
-              <button className="flex items-center justify-center w-6 h-6 ">
-                <ViewListIcon className="w-6 h-6 " />
-              </button>
-              <button className="flex items-center justify-center w-6 h-6 ">
-                <ViewGridIcon className="w-6 h-6 " />
-              </button>
             </div>
           </div>
         </div>

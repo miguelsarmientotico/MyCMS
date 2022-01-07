@@ -25,6 +25,11 @@ module.exports = {
       'yellow-inco': '#eaa200',
       'onColor': '#a0c1d1',
       'important-var2': '#00758c !important',
+      'pantone-325': '#00778b',
+      'pantone-3145': '#64ccc9',
+      'pantone-124': '#eaaa00',
+      'pantone-1725': '#d22630',
+      'pantone-cool-gray-10': '#4d4d4d',
 
     }),
     scale: {
@@ -33,6 +38,11 @@ module.exports = {
     textColor: {
       'colorfont': '#0f6b82',
       'yellow-inco': '#eaa200',
+      'pantone-325': '#00778b',
+      'pantone-3145': '#64ccc9',
+      'pantone-124': '#eaaa00',
+      'pantone-1725': '#d22630',
+      'pantone-cool-gray-10': '#4d4d4d',
     },
     extend: {
       maxHeight: {

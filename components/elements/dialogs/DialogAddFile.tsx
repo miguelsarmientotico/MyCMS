@@ -217,17 +217,15 @@ const DialogAddFile = (addFileParams: AddFile) => {
         dialogState={dialogState}
       />
     <Dialog 
-      header="Agregar Folder" 
+      header="Nuevo Archivo" 
       visible={addFileParams.estado} 
       onHide={() => addFileParams.cambioEstado(false)} 
       breakpoints={{'960px': '75vw'}} 
-      style={{width: '50vw'}} 
+      style={{width: '40vw'}} 
       baseZIndex={10}
     >
-      <div className="flex flex-col w-full space-y-8" ref={refUpdate}>
+      <div className="flex flex-col w-full " ref={refUpdate}>
         <Toast ref={toast}></Toast>
-
-
         <div className="card">
           <FileUpload 
             name="files[]" 
@@ -235,9 +233,9 @@ const DialogAddFile = (addFileParams: AddFile) => {
             mode="advanced"
             multiple 
             //onUpload={onUpload} 
-            chooseLabel="Anadir"
-            uploadLabel="Subir"
-            cancelLabel="Cancelar"
+            chooseOptions={{label:"Anadir",  style:{backgroundColor:"#4d4d4d", borderColor: "#4d4d4d"}}}
+            uploadOptions={{label:"Subir",  style:{backgroundColor:"#00778b", borderColor: "#00778b"}}}
+            cancelOptions={{label:"Cancelar",  style:{backgroundColor:"#d22630", borderColor: "#d22630"}}}
             previewWidth={100}
             customUpload={true}
             emptyTemplate={

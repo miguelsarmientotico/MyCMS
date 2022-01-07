@@ -181,15 +181,15 @@ const renderFooter = (addFile: any, addFileEspecific:any, setDialogState:any) =>
             setDialogState(false);
             addFile.cambioEstado(false);
           }} 
-          className="px-4 py-2 text-white bg-indigo-600 rounded-xl"
+          className="px-5 py-2 text-white rounded-lg bg-pantone-325"
         >
-          Agregar 
+          Crear 
         </button>
         <button 
           onClick={()=>{
-            //props.onclose
+            addFile.cambioEstado(false);
           }} 
-          className="px-4 py-2 text-white bg-red-500 rounded-xl"
+          className="px-4 py-2 text-white rounded-lg bg-pantone-1725"
         >
           Cerrar
         </button>
@@ -245,11 +245,11 @@ const DialogAddFile = (addFileParams: AddFile) => {
         dialogState={dialogState}
       />
       <Dialog 
-        header="Agregar Documento" 
+        header="Nuevo Archivo" 
         visible={addFileParams.estado} 
         onHide={() => addFileParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
-        style={{width: '50vw'}} 
+        style={{width: '40vw'}} 
         footer={()=>renderFooter(addFileParams,infoFile, setDialogState)}
         baseZIndex={10}
       >
@@ -274,6 +274,7 @@ const DialogAddFile = (addFileParams: AddFile) => {
               mode="advanced"
               multiple 
               //onUpload={onUpload} 
+              chooseOptions={{style:{backgroundColor:"#4d4d4d", borderColor:"#4d4d4d"}}}
               cancelOptions={cancelOptions}
               uploadOptions={uploadOptions}
               chooseLabel="Anadir"

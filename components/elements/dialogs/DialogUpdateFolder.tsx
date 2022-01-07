@@ -68,11 +68,16 @@ const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any) 
           setDialogState(false);
           addFolderParams.cambioEstado(false);
         }} 
-        className="px-3 py-1 text-white bg-indigo-500 rounded-2xl"
+        className="px-4 py-1 text-white rounded-lg bg-pantone-325"
       >
-        Actualizar Nivel
+        Actualizar 
       </button>
-      <button onClick={()=>{}} className="px-4 py-1 text-white bg-red-500 rounded-2xl">
+      <button 
+        onClick={()=>{
+          addFolderParams.cambioEstado(false);
+        }} 
+        className="px-4 py-1 text-white rounded-lg bg-pantone-1725"
+      >
         Cerrar
       </button>
     </div>
@@ -86,11 +91,11 @@ const renderFooterIcon = (actualizarIcon:any, setDialogStateAllIcons:any) => {
           actualizarIcon();
           setDialogStateAllIcons(false);
         }} 
-        className="px-3 py-1 text-white bg-indigo-500 rounded-2xl"
+        className="px-4 py-1 text-white rounded-lg bg-pantone-325"
       >
-        Actualizar Icono
+        Actualizar
       </button>
-      <button onClick={()=>{setDialogStateAllIcons(false)}} className="px-4 py-1 text-white bg-red-500 rounded-2xl">
+      <button onClick={()=>{setDialogStateAllIcons(false)}} className="px-4 py-1 text-white rounded-lg bg-pantone-1725">
         Cerrar
       </button>
     </div>
@@ -225,18 +230,18 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
         dialogState={dialogState}
       />
       <Dialog 
-        header="Actualizar" 
+        header="Actualizar Folder" 
         visible={addFolderParams.estado} 
         onHide={() => {
           addFolderParams.cambioEstado(false)
         }} 
         breakpoints={{'960px': '75vw'}} 
-        style={{width: '50vw'}} 
+        style={{width: '40vw'}} 
         footer={renderFooter(newValues, addFolderParams, setDialogState)}
         baseZIndex={10}
       >
-        <div className="flex flex-col w-full space-y-8">
-          <div className="flex flex-row space-x-4">
+        <div className="flex flex-col w-full mb-6 space-y-8">
+          <div className="flex flex-row justify-between space-x-4">
             <p>
               Nombre del Folder:
             </p>
@@ -250,7 +255,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
           </div>
         </div>
         <div className="flex flex-col w-full space-y-8">
-          <div className="flex flex-row space-x-4">
+          <div className="flex flex-row items-center justify-between space-x-4">
             <Image 
               src={!newValues.icon_url?'/null.png':newValues.icon_url} 
               alt="imagen"
@@ -258,11 +263,8 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
               height={100}
               className="bg-black"
             />
-          </div>
-        </div>
-        <div className="flex flex-col w-full space-y-8">
-          <div className="flex flex-row space-x-4">
             <button 
+              className="h-10 px-5 py-1 text-white rounded-lg bg-pantone-cool-gray-10"
               onClick={()=>{
                 setNewIcon(!newValues.icon_url?'/null.png':newValues.icon_url);
                 setDialogStateAllIcons(true); 
@@ -274,7 +276,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
         </div>
       </Dialog>
       <Dialog 
-        header="Actualizar" 
+        header="Actualizar Icono" 
         visible={dialogStateAllIcons} 
         onHide={() => setDialogStateAllIcons(false)} 
         breakpoints={{'960px': '75vw'}} 
@@ -282,7 +284,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
         footer={renderFooterIcon(actualizarIcon, setDialogStateAllIcons)}
         baseZIndex={10}
       >
-        <div className="flex flex-col w-full overflow-y-auto border-2 border-black space-y-8 max-h-80">
+        <div className="flex flex-col w-full mb-4 overflow-y-auto border-2 border-black space-y-8 max-h-80">
           <div className="flex flex-row flex-wrap ">
             <DataIcons
               data={issues}
@@ -290,7 +292,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
             />
           </div>
         </div>
-        <div className="flex w-full">
+        <div className="flex w-full mb-4">
           <div className="flex flex-row justify-center w-full">
             <Image 
               src={newIcon} 
