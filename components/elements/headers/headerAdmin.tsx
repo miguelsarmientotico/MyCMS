@@ -10,14 +10,18 @@ import {Switch} from '@headlessui/react';
 import {SunIcon} from '@heroicons/react/solid'
 import {MoonIcon} from '@heroicons/react/outline'
 import {UpdateTheme} from 'constants/ThemeDark/Theme'
+import { useRouter } from 'next/router';
+import {LogOut} from 'api/RelengAPI/RelengAPI';
 const headerAdmin = () => {
   const menu = useRef<any>(null)
+
+  const Router = useRouter();
   const items = [
     {
       label: 'Inicio',
       icon: 'pi pi-refresh',
-      command: () => {
-        console.log('click');
+      command: async () => {
+        Router.push('/main');
       }
     },
     {
@@ -26,8 +30,8 @@ const headerAdmin = () => {
     {
       label: 'Cerrar Sesion',
       icon: 'pi pi-refresh',
-      command: () => {
-        console.log('click');
+      command: async () => {
+        await LogOut();
       }
     },
 
