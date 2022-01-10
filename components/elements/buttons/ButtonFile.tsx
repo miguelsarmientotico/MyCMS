@@ -3,8 +3,12 @@ import ButtonOptionIcon from '../../elements/buttons/ButtonOptionIcon';
 import {EventClick} from 'components/elements/common/EventClick';
 import Image from 'next/image';
 import type { File } from 'types/fileManager'
+import {Badge} from 'primereact/badge';
 
-export const ButtonFile:React.FC<File> = (file: File) => {
+interface ButtonFile {
+  file:File
+}
+export const ButtonFile:React.FC<ButtonFile> = ({file}) => {
   let srcImage = ""; 
   console.log("inicio de la validacion");
   switch(parseInt(file.documentType.toString())){
@@ -34,7 +38,7 @@ export const ButtonFile:React.FC<File> = (file: File) => {
     break;
     //default: carpeta contenedora
     default:
-      srcImage="/folder/fYellow.svg" ;
+      srcImage="/folder/fBlack.svg" ;
     break;
   }
   const open = (file:File) => {
@@ -75,16 +79,23 @@ export const ButtonFile:React.FC<File> = (file: File) => {
     <button 
       onClick={(event) => EventClick(event,()=>file.functionsFile.SelectFile(file), ()=>open(file), ()=>{})}
       onContextMenu={(event) => EventClick(event,()=>file.functionsFile.SelectFile, ()=>file.functionsFile.OpenFile, ()=>{})}
-      className="flex flex-col items-center justify-center w-48 h-48 mt-6 ml-6 bg-gray-100 rounded-xl ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group"
+      className="relative flex flex-col items-center justify-center w-48 h-48 mt-6 ml-6 bg-gray-100 rounded-xl ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group dark:bg-opacity-5"
       ref={buttonRef}
     >
+      {
+        file.slug && parseInt(file.documentType.toString())===1 && <Badge 
+          className="absolute z-50 top-2 right-2 " 
+          value={parseInt(file.slug)?file.slug:'0'} 
+          style={{backgroundColor:"black"}}
+        />
+      }
       <div className="w-full py-5 h-4/5">
         <div className="relative w-full h-full ">
           <Image src={srcImage} alt="Folder logo" layout="fill" objectFit="contain" />
         </div>
       </div>
       <div className="relative flex items-center justify-center w-11/12 rounded-xl h-1/5">
-        <p className="text-xs font-medium text-center text-gray-600 truncate">
+        <p className="text-xs font-medium text-center text-gray-600 truncate dark:text-white">
           {file.name}
         </p>
         <ButtonOptionIcon 

@@ -2,7 +2,7 @@ import React from 'react';
 import type { DataImage } from 'types/fileManager'
 import type { Level } from 'types/fileManager'
 import type { ImageLevel } from 'types/fileManager'
-import { ButtonLevel } from '../../elements/buttons/ButtonLevel';
+import { ButtonLevelImage } from '../../elements/buttons/ButtonLevelImage';
 import { ButtonImage } from '../../elements/buttons/ButtonImage';
 
 export const DatasImage:React.FC<DataImage> = (data:DataImage) => {
@@ -12,7 +12,7 @@ export const DatasImage:React.FC<DataImage> = (data:DataImage) => {
         {
           data.response?
           data.response.levels.map((level:Level, index:number)=>(
-            <ButtonLevel 
+            <ButtonLevelImage 
               key={index} 
               id={level.id}
               name={level.name} 

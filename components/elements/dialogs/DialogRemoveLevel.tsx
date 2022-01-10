@@ -58,11 +58,16 @@ const renderFooter = (addFolderParams: any, setDialogState: any) => {
           setDialogState(false);
           addFolderParams.cambioEstado(false);
         }} 
-        className="px-3 py-1 text-white bg-indigo-500 rounded-2xl"
+        className="px-3 py-1 text-white rounded-lg bg-pantone-325"
       >
         Eliminar
       </button>
-      <button onClick={()=>{}} className="px-4 py-1 text-white bg-red-500 rounded-2xl">
+      <button 
+        onClick={()=>{
+          addFolderParams.cambioEstado(false);
+        }} 
+        className="px-4 py-1 text-white rounded-lg bg-pantone-1725"
+      >
         Cerrar
       </button>
     </div>
@@ -81,14 +86,14 @@ const DialogRemoveLevel = (addFolderParams: AddFolder) => {
         visible={addFolderParams.estado} 
         onHide={() => addFolderParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
-        style={{width: '50vw'}} 
+        style={{width: '40vw'}} 
         footer={renderFooter( addFolderParams, setDialogState)}
         baseZIndex={10}
       >
         <div className="flex flex-col w-full space-y-8">
-          <div className="flex flex-row space-x-4">
+          <div className="flex flex-row justify-center space-x-4">
             <p>
-              Esta seguro que desea eliminar el Nivel?j
+              Esta seguro que desea eliminar el Nivel <span className="font-semibold">"{addFolderParams.levelParams.name}"</span>?
             </p>
           </div>
         </div>

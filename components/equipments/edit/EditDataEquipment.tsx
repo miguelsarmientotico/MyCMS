@@ -27,6 +27,8 @@ const EditDataEquipment = ({ equipment, session }: any) => {
   const [imagenCover, setImagenCover] = useState<File | null>();
   const [imagenGif, setImagenGif] = useState<File | null>();
   const [imagenVideo, setImagenVideo] = useState<File | null>();
+  const [waitUpdate, setWaitUpdate] = useState(false);
+
   const toast = useRef<any>(null);
   const updateEquipmentHandler = async () => {
     let fullData = new FormData();
@@ -105,19 +107,19 @@ const EditDataEquipment = ({ equipment, session }: any) => {
             <div className='w-40'>
               Imagen Principal
             </div>
-            <DropZone files={imagenMain} setFiles={setImagenMain} format={".jpg, .png, .jpeg, .gif |image/*"} />
+            <DropZone files={imagenMain} setFiles={setImagenMain} format={".jpg, .png, .jpeg, .gif |image/*"} size={12288000} />
           </div>
           <div className='flex-row flex items-center space-x-4'>
             <div className='w-40'>
               Imagen Pre-visualización
             </div>
-            <DropZone files={imagenCover} setFiles={setImagenCover} format={".jpg, .png, .jpeg, .gif |image/*"} />
+            <DropZone files={imagenCover} setFiles={setImagenCover} format={".jpg, .png, .jpeg, .gif |image/*"} size={12288000} />
           </div>
           <div className='flex-row flex items-center space-x-4'>
             <div className='w-40'>
               Imagen Gif Animada
             </div>
-            <DropZone files={imagenGif} setFiles={setImagenGif} format={".jpg, .png, .jpeg, .gif |image/*"} />
+            <DropZone files={imagenGif} setFiles={setImagenGif} format={".jpg, .png, .jpeg, .gif |image/*"} size={12288000} />
           </div>
           {
             /*
@@ -133,14 +135,23 @@ const EditDataEquipment = ({ equipment, session }: any) => {
       </div>
 
       <div className='flex justify-end space-x-4'>
-        <button className='text-white rounded-md px-2 py-1 bg-green-500' onClick={async () => {
-          try {
-            await updateEquipmentHandler();
-            toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
-          } catch (err) {
-            toast.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
-          }
-        }} >Guardar</button>
+        {
+          waitUpdate ?
+            <div className='text-white rounded-md px-2 py-1 bg-green-500'>
+              <i className="pi pi-spin pi-spinner" style={{ 'fontSize': '2em' }}></i>
+            </div>
+            :
+            <button className='text-white rounded-md px-2 py-1 bg-green-500' onClick={async () => {
+              setWaitUpdate(true);
+              try {
+                await updateEquipmentHandler();
+                toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
+                setWaitUpdate(false);
+              } catch (err) {
+                toast.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
+              }
+            }} >Actualizar</button>
+        }
         <button className='text-black rounded-md px-2 py-1 border border-gray-400'> Volver</button>
       </div>
 

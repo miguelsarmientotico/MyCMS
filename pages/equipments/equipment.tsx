@@ -51,7 +51,7 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
   const [currentEquipment, setCurrentEquipment] = useState<Equipments>();
   const [displayView, setDisplayView] = useState(false);
   const [displayMultimedia, setDisplayMultimedia] = useState(false);
-  const [multimedia, setMultimedia] = useState({ link: '', tipo: '' })
+  const [multimedia, setMultimedia] = useState({ link: '', tipo: 0 })
 
 
 
@@ -81,15 +81,17 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
     <div>
       <Dialog header="Recurso Multimedia" visible={displayMultimedia} className='w-11/12 md:w-7/12 h-4/6 m-5' onHide={() => setDisplayMultimedia(false)}>
         <div className='space-y-3 bg-gray-100'>
-          <div className='flex m-3 p-3 absolute bottom-0 right-0'>
+          <div className='flex items-center justify-center'>
             {
-              multimedia.tipo == "video" ?
-                <div className='relative w-full h-full'>
+              multimedia.tipo == 0 ?
+                <div className='relative w-96 h-96'>
                   <ReactPlayer url={multimedia.link} controls={true} width="100%" height="100%"></ReactPlayer>
                 </div>
                 :
-                <div className='relative w-full h-full'><Image src={multimedia.link} layout='fill'></Image></div>
+                <div className='relative w-96 h-96'><Image src={multimedia.link} loader={() => multimedia.link} layout='fill'></Image></div>
             }
+          </div>
+          <div className='flex m-3 p-3 absolute bottom-0 right-0'>
             <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-1 m-2'
               onClick={() => { setDisplayMultimedia(false) }}>
               Cerrar
@@ -98,7 +100,7 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
         </div>
       </Dialog>
       <Dialog header="Equipo Interactivo" visible={displayView} className='w-11/12 md:w-3/6 xl:2/5 h-4/6 m-5' onHide={() => setDisplayView(false)}>
-        <div className='space-y-3 bg-gray-100'>
+        <div className='space-y-3 p-5'>
           <div><span className='font-bold'>Equipo Seleccionado: </span><span className='font-medium'> {currentEquipment?.name}</span></div>
           <div><span className='font-bold'>Nombre Ingles </span><span className='font-medium'> {currentEquipment?.name_english}</span></div>
           <div><span className='font-bold'>Codigo </span><span className='font-medium'> {currentEquipment?.name_english}</span></div>
@@ -117,7 +119,7 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
               }
               {
                 currentEquipment?.description_2 &&
-                <AccordionTab header={<div className='text-white'>Descripción 1</div>}>
+                <AccordionTab header={<div className='text-white'>Descripción 2</div>}>
                   <div dangerouslySetInnerHTML={{ __html: currentEquipment?.description_2 + "" }} />
                 </AccordionTab>
               }
@@ -125,48 +127,53 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
           </div>
 
           <div className={`flex items-center ${classInactive(checkValidDate(currentEquipment?.main))}`}>
-            <div className='bg-green-500 text-white p-1 rounded'>Imagen Principal<i className='pi pi-eye text-white rounded-sm p-2'
+            <div className='bg-green-500 text-white p-1 rounded'
               onClick={() => {
                 if (checkValidDate(currentEquipment?.main)) {
+                  console.log(currentEquipment)
                   setDisplayMultimedia(true);
-                  setMultimedia({ link: currentEquipment?.main + '', tipo: 'image' })
+                  setMultimedia({ link: currentEquipment?.main + '', tipo: 1 })
                 }
-              }} /></div>
+              }}>Imagen Principal<i className='pi pi-eye text-white rounded-sm p-2' />
+            </div>
           </div>
           <div className={`flex items-center ${classInactive(checkValidDate(currentEquipment?.cover))}`}>
-            <div className='bg-green-500 text-white p-1 rounded'>Imagen Cover<i className='pi pi-eye text-white rounded-sm p-2'
+            <div className='bg-green-500 text-white p-1 rounded'
               onClick={() => {
                 if (checkValidDate(currentEquipment?.cover)) {
                   setDisplayMultimedia(true);
-                  setMultimedia({ link: currentEquipment?.cover + '', tipo: 'image' })
+                  setMultimedia({ link: currentEquipment?.cover + '', tipo: 1 })
                 }
-              }} /></div>
+              }}>Imagen Cover<i className='pi pi-eye text-white rounded-sm p-2' />
+            </div>
           </div>
           <div className={`flex items-center ${classInactive(checkValidDate(currentEquipment?.gift))}`}>
-            <div className='bg-green-500 text-white p-1 rounded'>Imagen Gif<i className='pi pi-eye text-white rounded-sm p-2'
+            <div className='bg-green-500 text-white p-1 rounded'
               onClick={() => {
                 if (checkValidDate(currentEquipment?.gift)) {
                   setDisplayMultimedia(true);
-                  setMultimedia({ link: currentEquipment?.gift + '', tipo: 'image' })
+                  setMultimedia({ link: currentEquipment?.gift + '', tipo: 1 })
                 }
-              }} /></div>
+              }}>Imagen Gif<i className='pi pi-eye text-white rounded-sm p-2' /></div>
           </div>
           <div className={`flex items-center ${classInactive(checkValidDate(currentEquipment?.video_imagen))}`}>
-            <div className='bg-green-500 text-white p-1 rounded'>Video Imagen<i className='pi pi-eye text-white rounded-sm p-2'
+            <div className='bg-green-500 text-white p-1 rounded'
               onClick={() => {
                 if (checkValidDate(currentEquipment?.video_imagen)) {
                   setDisplayMultimedia(true);
-                  setMultimedia({ link: currentEquipment?.video_imagen + '', tipo: 'image' })
+                  setMultimedia({ link: currentEquipment?.video_imagen + '', tipo: 1 })
                 }
-              }} /></div>
+              }}
+            >Video Imagen<i className='pi pi-eye text-white rounded-sm p-2' /></div>
           </div>
           <div className={`flex items-center ${classInactive(checkValidDate(currentEquipment?.video))}`}>
-            <div className='bg-green-500 text-white p-1 rounded'>Video<i className='pi pi-eye text-white rounded-sm p-2' onClick={() => {
-              if (checkValidDate(currentEquipment?.video)) {
-                setDisplayMultimedia(true);
-                setMultimedia({ link: currentEquipment?.video + '', tipo: 'video' })
-              }
-            }} /></div>
+            <div className='bg-green-500 text-white p-1 rounded'
+              onClick={() => {
+                if (checkValidDate(currentEquipment?.video)) {
+                  setDisplayMultimedia(true);
+                  setMultimedia({ link: currentEquipment?.video + '', tipo: 0 })
+                }
+              }}>Video<i className='pi pi-eye text-white rounded-sm p-2' /></div>
           </div>
 
           <div className='flex m-3 p-3 absolute bottom-0 right-0'>

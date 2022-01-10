@@ -1,6 +1,6 @@
 import React, { ChangeEvent, DragEvent, useState } from 'react'
 
-const DropZone = ({ files, setFiles, format }: any) => {
+const DropZone = ({ files, setFiles, format, size }: any) => {
   const [dropZoneActive, setDropZoneActive] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -8,10 +8,11 @@ const DropZone = ({ files, setFiles, format }: any) => {
     if (file) {
       let err = '';
       console.log(file.size, file.type)
-      if (file?.size && file?.size > 12288000) {
-        err = 'El archivo debe tener un tamaño menor a 12MB';
+      if (file?.size && file?.size > size) {
+        err = `El archivo debe tener un tamaño menor a ${size / 1024000}MB`;
       }
       const ext = file?.type.split("/")
+      console.log(file.type)
       if (!format.toLowerCase().includes(ext[0]) || !format.toLowerCase().includes(ext[1])) {
         err = err + "\n No es un tipo de archivo valido"
       }

@@ -7,10 +7,10 @@ import ViewFilesMenu from '../../../components/layouts/menus/viewFilesMenu';
 
 function FileSection() {
   return (
-      <OptionMenu/>
+    <OptionMenu/>
   );
 }
-
+FileSection.key=1;
 FileSection.layout = MainMenu;
 
 export default FileSection;
