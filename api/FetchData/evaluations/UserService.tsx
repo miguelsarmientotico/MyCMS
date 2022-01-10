@@ -3,7 +3,7 @@ import evaluations from "../AxiosInstance";
 
 export const getUsersAll = async (token: any) => {
     const TYPE_USER_EVALUACIONES = 2;
-    return evaluations.get(`/user/getAll?type=${TYPE_USER_EVALUACIONES}`, {
+    return evaluations.get(`/user/getAll`, {
         headers: {  
             'Authorization': `Bearer ${token}`,
         }

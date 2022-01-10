@@ -6,6 +6,7 @@ import '../styles/text.css'
 import '../styles/DataTableDemo.css'
 import '../styles/interactivos.css'
 import '../styles/pagination.css'
+
 import 'react-multi-carousel/lib/styles.css'
 import 'primereact/resources/themes/tailwind-light/theme.css';
 import 'primereact/resources/primereact.min.css';
@@ -27,7 +28,7 @@ import '@syncfusion/ej2-lists/styles/material.css';
 import '@syncfusion/ej2-navigations/styles/material.css';
 import '@syncfusion/ej2-popups/styles/material.css';
 import '@syncfusion/ej2-richtexteditor/styles/material.css';
-
+import '../styles/DataTableUser.css'
 interface AppLayoutProps {
   Component: PageWithLayoutType,
   pageProps: any
