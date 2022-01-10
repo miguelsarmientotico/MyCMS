@@ -13,6 +13,7 @@ import Select from 'react-select';
 import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_SHARE_POINT, TIPO_SISTEMA_EVALUACION, TIPO_TROUBLESHOOTING } from 'types/FolderTypes';
 import FolderRowView from 'components/equipments/FolderRowView';
 import { Toast } from 'primereact/toast';
+import MainMenu from 'components/layouts/menus/mainMenu';
 
 const folderTypes = [
   { name: "Carpeta Contendedora de Documentos", id: TIPO_DOCUMENTO_CARPETA_CONTENEDORA },
@@ -168,7 +169,7 @@ const Equipos: React.FunctionComponent = ({ data, origin }: InferGetServerSidePr
           {
             levelData?.levels.map((level: LevelEstructure) => {
               return (
-                <div className='relative w-48 h-48 border border-gray-300 bg-gray-100 rounded-lg mx-2 my-2'
+                <div className='relative w-48 h-48 border border-gray-300 bg-gray-100 rounded-lg mx-2 my-2 active:border-blue-500'
                   onDoubleClick={() => {
                     router.push({
                       pathname: '/equipments',
@@ -214,5 +215,5 @@ const Equipos: React.FunctionComponent = ({ data, origin }: InferGetServerSidePr
 }
 
 
-(Equipos as PageWithLayoutType).layout = MainLayout;
+(Equipos as PageWithLayoutType).layout = MainMenu;
 export default Equipos;

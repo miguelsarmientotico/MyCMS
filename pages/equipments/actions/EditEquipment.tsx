@@ -9,6 +9,7 @@ import { Equipments } from 'types/EquipmentType';
 import Select from 'react-select';
 import EditVideo from 'components/equipments/edit/EditVideo';
 import EditDataEquipment from 'components/equipments/edit/EditDataEquipment';
+import MainMenu from 'components/layouts/menus/mainMenu';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -53,8 +54,8 @@ const EditEquipment: React.FunctionComponent = ({ data }: InferGetServerSideProp
 
   return (
     <div>
-      <div className='max-w-11/12 lg:max-w-9/12 2xl:max-w-7/12 mx-auto border border-gray-300 mt-10 rounded-lg p-5'>
-        <div className='text-xl font-semibold'>{`Equipo: ${equipment.name} - Editar`}</div>
+      <div className='max-w-11/12 mx-auto border border-gray-300 mt-10 rounded-lg p-5'>
+        <div className='text-xl font-semibold'>{`Equipo: ${equipment.name}`}</div>
         <div className='mt-5'>
           <Select
             className="z-20"
@@ -80,5 +81,5 @@ const EditEquipment: React.FunctionComponent = ({ data }: InferGetServerSideProp
   )
 }
 
-(EditEquipment as PageWithLayoutType).layout = MainLayout;
+(EditEquipment as PageWithLayoutType).layout = MainMenu;
 export default EditEquipment

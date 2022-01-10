@@ -5,6 +5,7 @@ import { useFormik } from 'formik';
 import DropZone from './DropZone';
 import { updateEquipoInteractivo } from 'api/FetchData/rest/InteractivosFetch';
 import { Toast } from 'primereact/toast';
+import router from 'next/router';
 
 const EditDataEquipment = ({ equipment, session }: any) => {
 
@@ -152,7 +153,7 @@ const EditDataEquipment = ({ equipment, session }: any) => {
               }
             }} >Actualizar</button>
         }
-        <button className='text-black rounded-md px-2 py-1 border border-gray-400'> Volver</button>
+        <button className='text-black rounded-md px-2 py-1 border border-gray-400' onClick={() => { router.back() }}> Volver</button>
       </div>
 
     </div>
