@@ -10,6 +10,7 @@ function FileSection() {
   );
 }
 
+FileSection.key=2;
 FileSection.layout = MainMenu;
 
 export default FileSection;

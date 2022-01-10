@@ -1,6 +1,6 @@
 module.exports = {
   purge: ['./pages/**/*.{js,ts,jsx,tsx}', './components/**/*.{js,ts,jsx,tsx}'],
-  darkMode: false, // or 'media' or 'class'
+  darkMode: 'class', // or 'media' or 'class'
   importan: true,
   theme: {
     fontFamily: {
@@ -25,6 +25,13 @@ module.exports = {
       'yellow-inco': '#eaa200',
       'onColor': '#a0c1d1',
       'important-var2': '#00758c !important',
+      'pantone-325': '#00778b',
+      'pantone-3145': '#64ccc9',
+      'pantone-124': '#eaaa00',
+      'pantone-1725': '#d22630',
+      'pantone-cool-gray-10': '#4d4d4d',
+      //'dark-option-general': '#191C24',
+      'dark-option-general': '#161C24',
 
     }),
     scale: {
@@ -33,6 +40,12 @@ module.exports = {
     textColor: {
       'colorfont': '#0f6b82',
       'yellow-inco': '#eaa200',
+      'pantone-325': '#00778b',
+      'pantone-3145': '#64ccc9',
+      'pantone-124': '#eaaa00',
+      'pantone-1725': '#d22630',
+      'pantone-cool-gray-10': '#4d4d4d',
+      'dark-text': '#919EAB',
     },
     extend: {
       maxHeight: {
