@@ -116,9 +116,9 @@ async function postFile(file:any, fileParams:AddFile, config: any){
     resumable.upload() // to actually start uploading.
   });
 
-  //resumable.on('fileProgress', function (file:any) { // trigger when file progress update
-    //updateProgress(Math.floor(file.progress() * 100));
-  //});
+  resumable.on('fileProgress', function (file:any) { // trigger when file progress update
+    console.log(Math.floor(file.progress() * 100));
+  });
 
   const PromiseSuccess = new Promise(resolve => {
     resumable.on('fileSuccess', async function (file:any, response:any) { // trigger when file upload complete

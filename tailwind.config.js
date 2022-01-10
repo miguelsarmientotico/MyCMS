@@ -1,6 +1,6 @@
 module.exports = {
   purge: ['./pages/**/*.{js,ts,jsx,tsx}', './components/**/*.{js,ts,jsx,tsx}'],
-  darkMode: false, // or 'media' or 'class'
+  darkMode: 'class', // or 'media' or 'class'
   importan: true,
   theme: {
     fontFamily: {
@@ -30,6 +30,8 @@ module.exports = {
       'pantone-124': '#eaaa00',
       'pantone-1725': '#d22630',
       'pantone-cool-gray-10': '#4d4d4d',
+      //'dark-option-general': '#191C24',
+      'dark-option-general': '#161C24',
 
     }),
     scale: {
@@ -43,6 +45,7 @@ module.exports = {
       'pantone-124': '#eaaa00',
       'pantone-1725': '#d22630',
       'pantone-cool-gray-10': '#4d4d4d',
+      'dark-text': '#919EAB',
     },
     extend: {
       maxHeight: {

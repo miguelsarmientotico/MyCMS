@@ -15,6 +15,7 @@ import NProgress from "nprogress";
 import nProgress from 'nprogress';
 import 'nprogress/nprogress.css'
 import Router from 'next/router';
+import {UpdateTheme} from 'constants/ThemeDark/Theme';
 
 interface AppLayoutProps {
   Component: PageWithLayoutType,
@@ -23,6 +24,9 @@ interface AppLayoutProps {
 }
 
 const MyApp: React.FunctionComponent<AppLayoutProps> = ({ Component, pageProps, children }) => {
+  React.useEffect(()=>{
+    UpdateTheme();
+  },[]);
   NProgress.configure({ showSpinner: false });
   const Layout = Component.layout || children;
   Router.events.on('routeChangeStart', (url) => {

@@ -74,7 +74,7 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   formData.append("level_id", '');
   //console.log("formData", formData);
   const token = await GetToken();
-  if(documentType.toString()!=='2'){
+  if(documentType.toString()!=='3'){
   try{
     //const levelsData = await fetch(process.env.RELENG_API_HOST+"createFilesStorage", settings);
     const levelsData = await axios.post(`${process.env.RELENG_API_HOST}createFilesStorage`, formData, {
@@ -99,6 +99,7 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   }
   }
   else {
+    console.log('uso de la aplicacion resumable')
     let resumable = new Resumable({
       target: `${process.env.RELENG_API_HOST}createFilesStorage`,
       query:{
@@ -128,19 +129,27 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
     });
 
     resumable.on('fileProgress', function (file:any) { // trigger when file progress update
-      //updateProgress(Math.floor(file.progress() * 100));
+      console.log(Math.floor(file.progress() * 100));
     });
 
-    resumable.on('fileSuccess', function (file:any, response:any) { // trigger when file upload complete
-      response = JSON.parse(response);
-      console.log('respppp',response);
-      //$('#videoPreview').attr('src', response.path);
-      //$('.card-footer').show();
-    });
 
     resumable.on('fileError', function (file, response) { // trigger when there is any error
       alert('file uploading error.')
     });
+
+    const PromiseSuccess = new Promise(resolve => {
+      resumable.on('fileSuccess', async function (file:any, response:any) { // trigger when file upload complete
+        response = JSON.parse(response);
+        //console.log(response);
+        resolve(response);
+        //return response;
+        //$('#videoPreview').attr('src', response.path);
+        //$('.card-footer').show();
+      });
+    });
+
+    const response = await PromiseSuccess;
+    return response;
   }
 }
 

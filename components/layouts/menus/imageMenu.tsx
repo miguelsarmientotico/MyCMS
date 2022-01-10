@@ -456,7 +456,7 @@ const ImageMenu = () => {
       {/**Tercera Columna
         * Opcion
         */}
-      <div className="flex flex-col flex-grow min-h-full bg-white">
+      <div className="flex flex-col flex-grow min-h-full bg-white dark:bg-dark-option-general">
         {/**Herramienta General de la Opcion y Cabezera General*/}
         <div className="flex flex-row items-center flex-none w-full h-24">
           {/**Herramienta General*/}
@@ -470,7 +470,7 @@ const ImageMenu = () => {
           <div className="flex flex-row items-center justify-between flex-none w-full h-28">
             <div className="flex flex-col w-full space-y-5">
               <div className="flex flex-row justify-between w-full ">
-                <p className="text-xl font-extrabold font-nunito">
+                <p className="text-xl font-extrabold font-nunito dark:text-white">
                   Imagenes
                 </p>
                 <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
@@ -484,7 +484,7 @@ const ImageMenu = () => {
                   }
                 </div>
               </div>
-              <div className="flex flex-row items-center space-x-1">
+              <div className="flex flex-row items-center space-x-1 dark:text-white">
                 {
                   enlaceHistory.map((enlace, index) => {
                     return(
@@ -515,7 +515,7 @@ const ImageMenu = () => {
         </div>
         {/**Estado de la Aplicacion*/}
         <div 
-          className="z-10 flex-grow w-full overflow-y-auto bg-white card pb-7" 
+          className="z-10 flex-grow w-full overflow-y-auto bg-white card pb-7 dark:bg-dark-option-general" 
         >
           {/**Aplicacion Vacia*/}
           <div 

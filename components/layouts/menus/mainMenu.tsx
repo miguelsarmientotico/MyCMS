@@ -116,7 +116,7 @@ const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
         {/**Primera Columna
           * Aplicacion
           */}
-        <div className="flex flex-col flex-none w-auto min-h-full border-r-2 ">
+        <div className="flex flex-col flex-none w-auto min-h-full border-r-2 dark:bg-dark-option-general">
 
           {/**Logo de la Aplicacion*/}
           {/**Secciones de la Aplicacion*/}
@@ -129,15 +129,15 @@ const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
             </div>
             {/**Admin*/}
             <div className="flex items-center flex-none w-full h-20 py-1 pl-6 pr-8 placeholder-gray-400 ">
-              <div className="flex flex-row items-center w-full h-full bg-pantone-124 bg-opacity-10 rounded-xl">
+              <div className="flex flex-row items-center w-full h-full bg-pantone-124 bg-opacity-10 rounded-xl dark:text-white dark:bg-pantone-3145 dark:bg-opacity-5">
                 <div className="flex flex-row mx-5">
                   <Avatar label="A" className="" style={{ backgroundColor: '#9c27b0', color: '#ffffff' }} shape="circle" />
                 </div>
                 <div className="flex flex-col space-y-1">
-                  <p className="text-sm font-bold">
+                  <p className="text-sm font-bold dark:text-white">
                     MLP_INCO
                   </p>
-                  <p className="text-xs">
+                  <p className="text-xs dark:text-dark-text">
                     Admin
                   </p>
                 </div>
@@ -150,13 +150,13 @@ const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
                   {
                     ElementsMenu.map((element:any, index:number)=> (
                       !element.href?
-                        <span className="flex items-center w-full h-8 pl-4 font-semibold text-nunito">
+                        <span className="flex items-center w-full h-8 pl-4 font-semibold text-nunito dark:text-white">
                           {element.name}
                         </span>
                         :
                         <Link href={element.href}>
                           <button 
-                            className={`${option === index ? 'bg-pantone-3145 bg-opacity-20 text-pantone-325':'text-pantone-cool-gray-10'} flex flex-row items-center w-11/12 h-12 pl-4 py-4 rounded-xl hover:bg-black hover:bg-opacity-10 text-nunito space-x-1 focus:outline-none`}
+                            className={`${option === index ? 'bg-pantone-3145 bg-opacity-20 text-pantone-325 dark:text-pantone-3145':'text-pantone-cool-gray-10 dark:text-dark-text'} flex flex-row items-center w-11/12 h-12 pl-4 py-4 rounded-xl hover:bg-black hover:bg-opacity-10 text-nunito space-x-1 focus:outline-none dark:hover:bg-white dark:hover:bg-opacity-10`}
                             onClick={()=> setOption(index)}
                           >
                             {element.icon}

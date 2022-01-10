@@ -227,72 +227,6 @@ const DialogOpen = (dialogParams:DialogParams) => {
       />
     )
   }
-  /**
-  if(dialogParams.type === "UpdateLevel"){
-    return(
-      <DialogUpdateLevel />) } if(dialogParams.type === "UpdateFile"){
-    return(
-      <DialogUpdateFile
-      />
-    )
-  }
-  if(dialogParams.type === "OpenPDF"){
-    return(
-      <DialogOpenPDF
-      />
-    )
-  }
-  if(dialogParams.type === "OpenVideo"){
-    return(
-      <DialogOpenVideo
-      />
-    )
-  }
-  if(dialogParams.type === "ViewInfo"){
-    return(
-      <DialogViewInfo
-      />
-    )
-  }
-  if(dialogParams.type === "MoveFile"){
-    return(
-      <DialogMoveFile
-      />
-    )
-  }
-  if(dialogParams.type === "MoveLevel"){
-    return(
-      <DialogMoveLevel
-      />
-    )
-  }
-  if(dialogParams.type === "CopiarLevel"){
-    return(
-      <DialogOpenVideo
-      />
-    )
-  }
-  if(dialogParams.type === "CopiarFile"){
-    return(
-      <DialogAddLevel
-      />
-    )
-  }
-  if(dialogParams.type === "RomoveLevel"){
-    return(
-      <DialogRemoveLevel
-      />
-    )
-  }
-  if(dialogParams.type === "RemoveFile"){
-    return(
-      <RemoveFile
-      />
-    )
-  }
-  
-    */
-
   return (
     <>
     </>
@@ -356,12 +290,14 @@ const OptionMenu = () => {
    * Selecciona los datos del Objeto seleccionado
    */
   const SelectCurrentLevel = (level:Level) => {
+
     console.log("se selecciono:", level)
     setLevelCurrentSelected(level)
   }
 
   const SelectCurrentFile = (file:File) => {
     console.log("se selecciono:", file)
+    console.log("se selecciono file:", file.code_primary)
     setFileCurrentSelected(file)
   }
 
@@ -407,7 +343,7 @@ const OptionMenu = () => {
       endpoint = endpointsLevel.others;
       //}
       //if(type === "file"){
-        //endpoint = endpointsFile.others;
+      //endpoint = endpointsFile.others;
       //}
     }
     setEnlace({
@@ -431,10 +367,10 @@ const OptionMenu = () => {
     }
     if(file?.id.toString() !== ''){
       //if(type === "level"){
-        //endpoint = endpointsLevel.others;
+      //endpoint = endpointsLevel.others;
       //}
       //if(type === "file"){
-        endpoint = endpointsFile.others;
+      endpoint = endpointsFile.others;
       //}
     }
 
@@ -454,6 +390,7 @@ const OptionMenu = () => {
 
   const [visible, setVisible] = React.useState(false);
   const [nestedVisible, setNestedVisible] = React.useState(false);
+  //localStorage.theme = 'dark';
 
   return (
     <>
@@ -470,7 +407,7 @@ const OptionMenu = () => {
       {/**Tercera Columna
         * Opcion
         */}
-      <div className="flex flex-col flex-grow min-h-full bg-white">
+      <div className="flex flex-col flex-grow min-h-full bg-white dark:bg-dark-option-general">
         {/**Herramienta General de la Opcion y Cabezera General*/}
         <div className="flex flex-row items-center flex-none w-full h-24 ">
           {/**Herramienta General*/}
@@ -483,7 +420,7 @@ const OptionMenu = () => {
           <div className="flex flex-row items-center justify-between flex-none w-full h-28">
             <div className="flex flex-col w-full space-y-5">
               <div className="flex flex-row justify-between w-full ">
-                <p className="text-xl font-extrabold font-nunito">
+                <p className="text-xl font-extrabold font-nunito dark:text-white">
                   Documentos
                 </p>
                 <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
@@ -537,7 +474,7 @@ const OptionMenu = () => {
                         {
                           index!==0?
                             <span 
-                              className="text-xs"
+                              className="text-xs dark:text-white"
                             >
                               <ChevronRightIcon className="w-4 h-4" />
                             </span>
@@ -545,7 +482,7 @@ const OptionMenu = () => {
                               null
                         }
                         <span 
-                          className="pl-2 text-xs cursor-pointer"
+                          className="pl-2 text-xs cursor-pointer dark:text-white"
                           onClick={()=>changeReturnLevel(index)}
                         >
                           {enlace.name}
@@ -560,7 +497,7 @@ const OptionMenu = () => {
         </div>
         {/**Estado de la Aplicacion*/}
         <div 
-          className="z-10 flex-grow w-full overflow-y-auto bg-white card pb-7" 
+          className="z-10 flex-grow w-full overflow-y-auto bg-white dark:bg-dark-option-general card pb-7" 
         >
           {/**Aplicacion Vacia*/}
           <div 
@@ -655,181 +592,181 @@ const OptionMenu = () => {
                   DownloadFile: (()=>console.log),
                   ViewInfoFile: (()=>console.log)
                 }}
-              /> 
+                /> 
 
-            </div>
-          </div>
-          {/**list view*/}
-          <div className="flex flex-col hidden w-full">
-            {/**header*/}
-            <div className="w-full h-8 px-4 pt-3 bg-gray-400">
-              <div>
-              </div>
-              <table className="items-start h-auto max-w-full min-w-full pr-2 text-xs bg-transparent border-collapse font-nunito">
-                <thead>
-                  <tr>
-                    <th className="h-5 p-0 mx-0 bg-blue-200 border-b-2 w-3.5">
-                    </th>
-                    <th className="w-12 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2">
-                      <div className="flex flex-row items-start justify-start h-full pt-0 pl-1 bg-gray-500 space-x-0">
-                        <div className="w-2 h-4 bg-blue-700">
-                        </div>
-                        <div className="w-3.5 bg-red-700 mt-0">
-                          <HeartIcon />
-                        </div>
-                      </div>
-                    </th>
-                    <th className="p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2">
-                      <div className="flex flex-row items-start justify-start h-full pt-0 pl-1 bg-gray-500 ">
-                        <div className="flex-grow h-4 bg-blue-700">
-                          Name
-                        </div>
-                        <div className="w-3.5 h-4 bg-red-700">
-                        </div>
-                      </div>
-                    </th>
-                    <th className="w-24 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2">
-                      <div className="flex flex-row items-start justify-start h-full pt-0 pl-1 bg-red-500 ">
-                        <div className="flex justify-between flex-grow h-4 bg-blue-700">
-                          <p className="flex-grow">
-                            Size
-                          </p>
-                          <ChevronDownIcon className="w-3" />
-                        </div>
-                        <div className="w-3.5 h-4 bg-red-700">
-                        </div>
-                      </div>
-                    </th>
-                    <th className="w-32 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2">
-                      <div className="flex flex-row items-start justify-start h-full pt-0 pl-1 bg-indigo-500 ">
-                        <div className="flex-grow h-4 bg-blue-700">
-                          Type
-                        </div>
-                        <div className="w-3.5 h-4 bg-red-700">
-                        </div>
-                      </div>
-                    </th>
-                    <th className="w-32 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2">
-                      <div className="flex flex-row items-start justify-start h-full pt-0 pl-1 bg-pink-500 ">
-                        <div className="flex-grow h-4 bg-blue-700">
-                          date added
-                        </div>
-                        <div className="w-3.5 h-4 bg-red-700">
-                        </div>
-                      </div>
-                    </th>
-                    <th className="w-24 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2"> <div className="flex flex-row items-start justify-start w-full h-full pt-0 pl-1 bg-gray-500 ">
-                      <div className="flex-grow h-4 bg-blue-700">
-                        Opciones
-                      </div>
+                </div>
+                </div>
+                {/**list view*/}
+                <div className="flex flex-col hidden w-full">
+                  {/**header*/}
+                  <div className="w-full h-8 px-4 pt-3 bg-gray-400">
+                    <div>
                     </div>
-                    </th>
-                    <th className="w-5 h-5 p-0 ml-0 mr-2 bg-blue-200 border-b-2">
-                    </th>
-                    <th className="w-6 h-5 p-0 ml-0 mr-2 bg-gray-200 border-b-2">
-                    </th>
-                  </tr>
-                </thead>
-              </table>
-            </div>
-            {/**body list*/}
-            <div className="px-4">
-              <table className="items-start h-auto max-w-full min-w-full pr-2 text-xs bg-transparent border-collapse font-nunito">
-                <tbody>
-                  <tr>
-                    <th className="h-9 p-0 mx-0 bg-blue-700 border-b-2 w-3.5">
-                    </th>
-                    <th className="w-12 h-8 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2">
-                      <div className="flex flex-row items-center justify-start h-full pt-0 pl-1 bg-gray-500 space-x-0">
-                        <div className="w-2 h-4 bg-blue-700">
-                        </div>
-                        <div className="w-3.5 bg-red-700 mt-0">
-                          <HeartIcon />
-                        </div>
-                      </div>
-                    </th>
-                    <th className="p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2 h-9">
-                      <div className="flex flex-row items-center justify-start h-full px-1 bg-gray-500 ">
-                        <div className="flex items-center flex-grow h-4 text-sm bg-blue-700">
-                          <ChevronDownIcon className="w-3" />
-                          <p className="flex-grow pl-5">
-                            Name
-                          </p>
-                        </div>
-                      </div>
-                    </th>
-                    <th className="w-24 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2 h-9">
-                      <div className="flex flex-row items-center justify-start h-full px-1 bg-red-500 ">
-                        <div className="flex justify-between flex-grow h-4 bg-blue-700">
-                          Size
-                        </div>
-                      </div>
-                    </th>
-                    <th className="w-32 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2 h-9">
-                      <div className="flex flex-row items-center justify-start h-full px-1 bg-indigo-500 ">
-                        <div className="flex-grow h-4 bg-blue-700">
-                          Type
-                        </div>
-                      </div>
-                    </th>
-                    <th className="w-32 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2 h-9">
-                      <div className="flex flex-row items-center justify-start h-full px-1 bg-pink-500 ">
-                        <div className="flex-grow h-4 bg-blue-700">
-                          date added
-                        </div>
-                      </div>
-                    </th>
-                    <th className="w-24 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2 h-9"> 
-                      <div className="flex flex-row items-center justify-start w-full h-full px-1 bg-gray-500 ">
-                        <div className="flex-grow h-4 bg-blue-700">
-                          Opciones
-                        </div>
-                      </div>
-                    </th>
-                    <th className="w-5 p-0 ml-0 mr-2 bg-blue-200 border-b-2 h-9">
-                    </th>
-                    <th className="w-6 p-0 ml-0 mr-2 bg-gray-200 border-b-2 h-9">
-                    </th>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-        {/**Opciones de Heramienta General*/}
-        <div className="z-10 flex flex-row items-center justify-between flex-none hidden w-full h-16 bg-gray-200">
-          <span className="text-xs pl-7">
-            Cloud Drive
-          </span>
-          <div className="flex">
-            <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
-              <button className="flex items-center justify-center h-8 space-x-1">
-                <PlusCircleIcon className="w-6 h-6 text-green-600" />
-                <p className="text-sm">
-                  New Folder
-                </p>
-              </button>
-              <button className="flex items-center justify-center h-8 space-x-1">
-                <ArrowCircleUpIcon className="w-6 h-6 text-blue-500" />
-                <p className="text-sm">
-                  Upload...
-                </p>
-                <ChevronDownIcon className="w-4 h-4 text-green-600" />
-              </button>
-            </div>
-            <div className="flex flex-row items-center flex-none h-8 px-4 space-x-3">
-              <button className="flex items-center justify-center w-6 h-6 ">
-                <ViewListIcon className="w-6 h-6 " />
-              </button>
-              <button className="flex items-center justify-center w-6 h-6 ">
-                <ViewGridIcon className="w-6 h-6 " />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
+                    <table className="items-start h-auto max-w-full min-w-full pr-2 text-xs bg-transparent border-collapse font-nunito">
+                      <thead>
+                        <tr>
+                          <th className="h-5 p-0 mx-0 bg-blue-200 border-b-2 w-3.5">
+                          </th>
+                          <th className="w-12 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2">
+                            <div className="flex flex-row items-start justify-start h-full pt-0 pl-1 bg-gray-500 space-x-0">
+                              <div className="w-2 h-4 bg-blue-700">
+                              </div>
+                              <div className="w-3.5 bg-red-700 mt-0">
+                                <HeartIcon />
+                              </div>
+                            </div>
+                          </th>
+                          <th className="p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2">
+                            <div className="flex flex-row items-start justify-start h-full pt-0 pl-1 bg-gray-500 ">
+                              <div className="flex-grow h-4 bg-blue-700">
+                                Name
+                              </div>
+                              <div className="w-3.5 h-4 bg-red-700">
+                              </div>
+                            </div>
+                          </th>
+                          <th className="w-24 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2">
+                            <div className="flex flex-row items-start justify-start h-full pt-0 pl-1 bg-red-500 ">
+                              <div className="flex justify-between flex-grow h-4 bg-blue-700">
+                                <p className="flex-grow">
+                                  Size
+                                </p>
+                                <ChevronDownIcon className="w-3" />
+                              </div>
+                              <div className="w-3.5 h-4 bg-red-700">
+                              </div>
+                            </div>
+                          </th>
+                          <th className="w-32 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2">
+                            <div className="flex flex-row items-start justify-start h-full pt-0 pl-1 bg-indigo-500 ">
+                              <div className="flex-grow h-4 bg-blue-700">
+                                Type
+                              </div>
+                              <div className="w-3.5 h-4 bg-red-700">
+                              </div>
+                            </div>
+                          </th>
+                          <th className="w-32 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2">
+                            <div className="flex flex-row items-start justify-start h-full pt-0 pl-1 bg-pink-500 ">
+                              <div className="flex-grow h-4 bg-blue-700">
+                                date added
+                              </div>
+                              <div className="w-3.5 h-4 bg-red-700">
+                              </div>
+                            </div>
+                          </th>
+                          <th className="w-24 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2"> <div className="flex flex-row items-start justify-start w-full h-full pt-0 pl-1 bg-gray-500 ">
+                            <div className="flex-grow h-4 bg-blue-700">
+                              Opciones
+                            </div>
+                          </div>
+                          </th>
+                          <th className="w-5 h-5 p-0 ml-0 mr-2 bg-blue-200 border-b-2">
+                          </th>
+                          <th className="w-6 h-5 p-0 ml-0 mr-2 bg-gray-200 border-b-2">
+                          </th>
+                        </tr>
+                      </thead>
+                    </table>
+                  </div>
+                  {/**body list*/}
+                  <div className="px-4">
+                    <table className="items-start h-auto max-w-full min-w-full pr-2 text-xs bg-transparent border-collapse font-nunito">
+                      <tbody>
+                        <tr>
+                          <th className="h-9 p-0 mx-0 bg-blue-700 border-b-2 w-3.5">
+                          </th>
+                          <th className="w-12 h-8 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2">
+                            <div className="flex flex-row items-center justify-start h-full pt-0 pl-1 bg-gray-500 space-x-0">
+                              <div className="w-2 h-4 bg-blue-700">
+                              </div>
+                              <div className="w-3.5 bg-red-700 mt-0">
+                                <HeartIcon />
+                              </div>
+                            </div>
+                          </th>
+                          <th className="p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2 h-9">
+                            <div className="flex flex-row items-center justify-start h-full px-1 bg-gray-500 ">
+                              <div className="flex items-center flex-grow h-4 text-sm bg-blue-700">
+                                <ChevronDownIcon className="w-3" />
+                                <p className="flex-grow pl-5">
+                                  Name
+                                </p>
+                              </div>
+                            </div>
+                          </th>
+                          <th className="w-24 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2 h-9">
+                            <div className="flex flex-row items-center justify-start h-full px-1 bg-red-500 ">
+                              <div className="flex justify-between flex-grow h-4 bg-blue-700">
+                                Size
+                              </div>
+                            </div>
+                          </th>
+                          <th className="w-32 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2 h-9">
+                            <div className="flex flex-row items-center justify-start h-full px-1 bg-indigo-500 ">
+                              <div className="flex-grow h-4 bg-blue-700">
+                                Type
+                              </div>
+                            </div>
+                          </th>
+                          <th className="w-32 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2 h-9">
+                            <div className="flex flex-row items-center justify-start h-full px-1 bg-pink-500 ">
+                              <div className="flex-grow h-4 bg-blue-700">
+                                date added
+                              </div>
+                            </div>
+                          </th>
+                          <th className="w-24 p-0 text-xs font-normal text-left text-black bg-green-300 border-b-2 h-9"> 
+                            <div className="flex flex-row items-center justify-start w-full h-full px-1 bg-gray-500 ">
+                              <div className="flex-grow h-4 bg-blue-700">
+                                Opciones
+                              </div>
+                            </div>
+                          </th>
+                          <th className="w-5 p-0 ml-0 mr-2 bg-blue-200 border-b-2 h-9">
+                          </th>
+                          <th className="w-6 p-0 ml-0 mr-2 bg-gray-200 border-b-2 h-9">
+                          </th>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                </div>
+                {/**Opciones de Heramienta General*/}
+                <div className="z-10 flex flex-row items-center justify-between flex-none hidden w-full h-16 bg-gray-200">
+                  <span className="text-xs pl-7">
+                    Cloud Drive
+                  </span>
+                  <div className="flex">
+                    <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
+                      <button className="flex items-center justify-center h-8 space-x-1">
+                        <PlusCircleIcon className="w-6 h-6 text-green-600" />
+                        <p className="text-sm">
+                          New Folder
+                        </p>
+                      </button>
+                      <button className="flex items-center justify-center h-8 space-x-1">
+                        <ArrowCircleUpIcon className="w-6 h-6 text-blue-500" />
+                        <p className="text-sm">
+                          Upload...
+                        </p>
+                        <ChevronDownIcon className="w-4 h-4 text-green-600" />
+                      </button>
+                    </div>
+                    <div className="flex flex-row items-center flex-none h-8 px-4 space-x-3">
+                      <button className="flex items-center justify-center w-6 h-6 ">
+                        <ViewListIcon className="w-6 h-6 " />
+                      </button>
+                      <button className="flex items-center justify-center w-6 h-6 ">
+                        <ViewGridIcon className="w-6 h-6 " />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                </div>
+                </>
   );
-}
+                }
 
-export default OptionMenu;
+                export default OptionMenu;

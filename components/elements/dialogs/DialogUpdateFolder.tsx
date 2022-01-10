@@ -7,8 +7,10 @@ import {Dialog} from 'primereact/dialog';
 import {GetToken} from 'api/RelengAPI/RelengAPI';
 import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 import {EnlaceHistory} from 'types/fileManager';
+import { Dropdown } from 'primereact/dropdown';
 
 async function postFolder(newValues:any, addFolderParams:AddFolder){ 
+  console.log('newValues',newValues);
   const token = await GetToken();
   console.log("token", token);
   const settings = {
@@ -20,11 +22,13 @@ async function postFolder(newValues:any, addFolderParams:AddFolder){
     },
     body: JSON.stringify(newValues)
   };
+
+    console.log('respuestaaaaaaa1',settings);
   try{
     const levelsData = await fetch(`${process.env.RELENG_API_HOST}updateFile/${addFolderParams.fileParams.id}`, settings);
     const respuesta= await levelsData.json();
     console.log(levelsData);
-    console.log(respuesta);
+    console.log('respuestaaaaaaa',respuesta);
     return {
       props:{
         data: respuesta.data,
@@ -172,6 +176,7 @@ interface DataIcon{
 interface NewFolder{
   name: string;
   slug: string;
+  documentType: any;
   icon_url: string;
   is_pdf: number;
   is_video: number;
@@ -180,22 +185,52 @@ interface NewFolder{
 let empty:NewFolder = {
   name: '',
   slug: '',
+  documentType: null,
   icon_url: '#',
   is_pdf: 1,
   is_video: 1,
   have_questions: 1,
 };
+ const cities = [
+        { name: 'Folder Simple', code: 1 },
+        { name: 'Folder Icono', code: 0 },
+    ];
+
 const DialogAddFolder = (addFolderParams: AddFolder) => {
 
+  React.useEffect(()=>{
+    console.log('new1',newValues);
+    setNewValues({
+      ...empty,
+      name: addFolderParams.fileParams.name,
+      icon_url: addFolderParams.fileParams.icon_url,
+      slug: addFolderParams.fileParams.slug,
+      documentType: addFolderParams.fileParams.documentType
+    });
+    console.log('new2',newValues);
+  },[addFolderParams]);
+
+  
+  console.log('addFolderParams',addFolderParams);
   const [newValues, setNewValues] = React.useState<NewFolder>({
     ...empty,
-    name: addFolderParams.fileParams.name,
-    slug: addFolderParams.fileParams.slug,
-    icon_url: addFolderParams.fileParams.icon_url,
-
   });
+  const handleChangeDocumentType = (event:number, name:string) => {
+    try{
+      console.log(name);
+      setNewValues({
+        ...newValues,
+        documentType: event
+      })
+    }
+    catch (e){
+      console.log("no se encontro el tipoo de dato");
+    }
+    console.log('newValues',newValues)
+  }
   const handleChange = (event:any, name:string) => {
     try{
+      console.log(name);
       setNewValues({
         ...newValues,
         [name]: event.target.value
@@ -204,6 +239,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
     catch (e){
       console.log("no se encontro el tipoo de dato");
     }
+    console.log('newValues',newValues)
   }
   const actualizarIcon = () => {
     setNewValues({
@@ -272,6 +308,36 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
             >
               Selecciona otro Icono
             </button>
+          </div>
+
+          <div className="flex flex-row justify-between space-x-4">
+            <p>
+              Orden:
+            </p>
+            <input 
+              type="number" 
+              min="1"
+              value={parseInt(newValues.slug.toString())?parseInt(newValues.slug.toString()):0}
+              placeholder="" 
+              onChange={(event)=>{
+                //console.log('slug',parseInt(newValues.slug));
+                handleChange(event,'slug');
+              }}
+              className="px-2 border-2 rounded-lg" 
+            />
+          </div>
+          <div className="flex flex-row justify-between space-x-4">
+            <p>
+              Tipo de Documento:
+            </p>
+            <Dropdown 
+              value={cities.find((value)=>value.code.toString()===newValues.documentType.toString())} 
+              options={cities} 
+              onChange={(event)=>{
+                handleChangeDocumentType(parseInt(event.target.value.code.toString()),'documentType');
+              }} 
+              optionLabel="name" placeholder="Select a City" 
+            />
           </div>
         </div>
       </Dialog>
