@@ -65,7 +65,7 @@ const TestWork = () => {
   const [question, setQuestion] = useState<Question[]>([]);
   const [detailsExam, setDetailsExam] = useState<ExamDetails>();
   const [selectResp, setSelectResp] = useState<any>("");
-
+  const EXAM_TYPE_AREA = 1;
   const requestSingleTestQuestion = async (token: any) => {
     const resExamen = await axios.get(process.env.apiURL + "/exam/getQuestions/" + reqId, {
       headers: {
@@ -134,6 +134,13 @@ const TestWork = () => {
     }
   }
 
+  const areaTitulo = (question: any, exam_type: any) => {
+    if (exam_type == EXAM_TYPE_AREA) {
+      return question?.file?.name;
+    } else {
+      return question?.file?.level?.name;
+    }
+  }
   const handleOptionSelected = (e: any) => {
     setSelectResp(e.target.value);
   }
@@ -204,7 +211,7 @@ const TestWork = () => {
                           })}:
                         </span>
                         <span className="ml-6 font-medium">
-                          {"Descripcion de Equipos"}
+                          {areaTitulo(question[currentQuestion], detailsExam?.exam_type_id)}
                         </span>
                       </div>
                       <div className="text-md mt-6 font-semibold">
