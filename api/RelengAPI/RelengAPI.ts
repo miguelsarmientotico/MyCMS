@@ -5,7 +5,31 @@ import type { Response } from 'types/fileManager'
 import type { ResponseLevelImage } from 'types/fileManager'
 import type { Category } from 'types/fileManager'
 import type { CategoryCreate } from 'types/fileManager'
-import { getSession } from "next-auth/client"
+import { getSession, signOut } from "next-auth/client"
+import axios from 'axios';
+
+export const LogOut = async () => {
+  try {
+    const logOut = await axios.post(process.env.apiURL + "/logout",{
+
+    }, {
+      headers: {
+        accept: '*/*',
+        'Authorization': "Bearer " + await GetToken()
+      }
+    });
+    const resp = await logOut.data;
+    console.log(resp);
+    if (resp) {
+      const res: any = await signOut({
+        callbackUrl: `/login`,
+        redirect:true
+      });
+    }
+  } catch (err) {
+    console.log(err);
+  }
+}
 
 
 export class Releng{
