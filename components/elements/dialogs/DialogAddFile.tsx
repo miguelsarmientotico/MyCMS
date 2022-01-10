@@ -12,7 +12,7 @@ import {GetToken} from 'api/RelengAPI/RelengAPI';
 import {EnlaceHistory} from 'types/fileManager';
 import axios from 'axios';
 import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
-
+import Resumable from 'resumablejs';
 
 interface AddFile{
   levelParams: Level;
@@ -58,28 +58,101 @@ async function postFile(file:any, fileParams:AddFile, config: any){
   formData.append("level_id", '');
   //console.log("formData", formData);
   const token = await GetToken();
-  try{
-    //const levelsData = await fetch(process.env.RELENG_API_HOST+"createFilesStorage", settings);
-    const levelsData = await axios.post(`${process.env.RELENG_API_HOST}createFilesStorage`, formData, {
-      headers: {'Authorization': `Bearer ${token}`},
-      onUploadProgress: config.onUploadProgress
-      //onUploadProgress: function(progressEvent:any) {
+
+  console.log('documentType', documentType)
+  if (documentType!==3){
+    console.log('no es video');
+    try{
+      //const levelsData = await fetch(process.env.RELENG_API_HOST+"createFilesStorage", settings);
+      const levelsData = await axios.post(`${process.env.RELENG_API_HOST}createFilesStorage`, formData, {
+        headers: {'Authorization': `Bearer ${token}`},
+        onUploadProgress: config.onUploadProgress
+        //onUploadProgress: function(progressEvent:any) {
         //let percentCompleted = Math.round((progressEvent.loaded * 100)/progressEvent.total);
-     //   setProgressLoadFile(percentCompleted);
+        //   setProgressLoadFile(percentCompleted);
         //console.log(progressEvent.loaded);
-      //}
-    })
-    const respuesta= await levelsData.data
-    console.log("respuesta");
-    console.log(respuesta);
-    return {
-      props:{
-        data: respuesta.data,
-      },
-    };
+        //}
+      })
+      const respuesta= await levelsData.data
+      console.log("respuesta");
+      console.log(respuesta);
+      return {
+        props:{
+          data: respuesta.data,
+        },
+      };
+    }
+    catch(error){
+      console.log("error", error);
+    }
   }
-  catch(error){
-    console.log("error", error);
+  else {
+
+    console.log('este documento es un video');
+    let resumable = new Resumable({
+      target: `${process.env.RELENG_API_HOST}createFilesStorage`,
+      query:{
+        _token:'{{ csrf_token() }}',
+        parent_id: fileParams.history[fileParams.history.length-1].id,
+        documentType: documentType,
+        code_primary:'',
+        code_secondary:'',
+        description:''
+      } ,// CSRF token
+      fileType: ['mp4', 'pdf'],
+      headers: {
+        'Accept' : 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      testChunks: false,
+      //throttleProgressCallbacks: 1,
+    });
+
+    //resumable.assignBrowse(file,true);
+    resumable.addFile(file);
+
+  resumable.on('fileAdded', function (file:any) { // trigger when file picked
+    //showProgress();
+    resumable.upload() // to actually start uploading.
+  });
+
+  resumable.on('fileProgress', function (file:any) { // trigger when file progress update
+    console.log(Math.floor(file.progress() * 100));
+  });
+
+  const PromiseSuccess = new Promise(resolve => {
+    resumable.on('fileSuccess', async function (file:any, response:any) { // trigger when file upload complete
+      response = JSON.parse(response);
+      //console.log(response);
+      resolve(response);
+      //return response;
+      //$('#videoPreview').attr('src', response.path);
+      //$('.card-footer').show();
+    });
+  });
+
+  const response = await PromiseSuccess;
+  return response;
+    //await resumable.upload()
+    //resumable.on('fileAdded', function (file:any) { // trigger when file picked
+    //showProgress();
+    //resumable.upload() // to actually start uploading.
+    //});
+
+    //resumable.on('fileProgress', function (file:any) { // trigger when file progress update
+    //updateProgress(Math.floor(file.progress() * 100));
+    //});
+
+    //resumable.on('fileSuccess', function (file:any, response:any) { // trigger when file upload complete
+    //response = JSON.parse(response);
+    //console.log('respppp',response);
+    //$('#videoPreview').attr('src', response.path);
+    //$('.card-footer').show();
+    //});
+
+    //resumable.on('fileError', function (file:any, response:any) { // trigger when there is any error
+    //alert('file uploading error.')
+    //});
   }
 }
 
@@ -144,17 +217,15 @@ const DialogAddFile = (addFileParams: AddFile) => {
         dialogState={dialogState}
       />
     <Dialog 
-      header="Agregar Folder" 
+      header="Nuevo Archivo" 
       visible={addFileParams.estado} 
       onHide={() => addFileParams.cambioEstado(false)} 
       breakpoints={{'960px': '75vw'}} 
-      style={{width: '50vw'}} 
+      style={{width: '40vw'}} 
       baseZIndex={10}
     >
-      <div className="flex flex-col w-full space-y-8" ref={refUpdate}>
+      <div className="flex flex-col w-full " ref={refUpdate}>
         <Toast ref={toast}></Toast>
-
-
         <div className="card">
           <FileUpload 
             name="files[]" 
@@ -162,9 +233,9 @@ const DialogAddFile = (addFileParams: AddFile) => {
             mode="advanced"
             multiple 
             //onUpload={onUpload} 
-            chooseLabel="Anadir"
-            uploadLabel="Subir"
-            cancelLabel="Cancelar"
+            chooseOptions={{label:"Anadir",  style:{backgroundColor:"#4d4d4d", borderColor: "#4d4d4d"}}}
+            uploadOptions={{label:"Subir",  style:{backgroundColor:"#00778b", borderColor: "#00778b"}}}
+            cancelOptions={{label:"Cancelar",  style:{backgroundColor:"#d22630", borderColor: "#d22630"}}}
             previewWidth={100}
             customUpload={true}
             emptyTemplate={

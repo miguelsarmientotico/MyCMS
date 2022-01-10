@@ -7,14 +7,13 @@ export interface Equipments {
   cover: null | string;
   gift: null | string;
   description_1: string;
-  description_2: null | string;
+  description_2: string;
   type: string;
-  url_iteractivo: null;
-  video: null;
-  video_imagen: null;
+  url_iteractivo: string;
+  video: string | null;
+  video_imagen: string | null;
   file_id: null | string;
   parent_id: null | string;
-  deleted_at: null;
   equipments_recursive: Equipments[];
   attachments: any[];
 }

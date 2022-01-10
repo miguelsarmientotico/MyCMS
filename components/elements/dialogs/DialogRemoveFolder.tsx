@@ -69,7 +69,7 @@ const DialogRemoveFolder = (addFolderParams: AddFolder) => {
 
   return (
     <Dialog 
-      header="Agregar Folder" 
+      header="Eliminar folder" 
       visible={addFolderParams.estado} 
       onHide={() => addFolderParams.cambioEstado(false)} 
       breakpoints={{'960px': '75vw'}} 

@@ -11,7 +11,7 @@ export const ButtonImage:React.FC<ImageLevel> = (imageLevel: ImageLevel) => {
     <button 
       onClick={(event) => EventClick(event,()=>imageLevel.functionsImage.SelectImage(imageLevel),() => imageLevel.functionsImage.OpenImage.function(imageLevel.functionsImage.OpenImage.args),  ()=>{})}
       onContextMenu={(event) => EventClick(event,()=>{}, ()=>{}, ()=>{})}
-      className="flex flex-col items-center justify-center w-48 h-48 mt-6 ml-6 bg-gray-100 rounded-xl ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group"
+      className="flex flex-col items-center justify-center w-48 h-48 mt-6 ml-6 bg-gray-100 rounded-xl ring-gray-200 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none group dark:bg-opacity-5"
       ref={buttonRef}
     >
       <div className="w-full py-5 h-4/5">

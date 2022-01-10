@@ -76,13 +76,16 @@ const renderFooter = (newLevel:any, addLevelParams: any, setDialogState: any) =>
             setDialogState(false);
             addLevelParams.cambioEstado(false);
           }} 
-          className="px-3 py-1 text-white bg-indigo-500 rounded-2xl"
+          className="px-4 py-1 text-white rounded-lg bg-pantone-325"
         >
-          Agregar Nivel
+          Crear 
         </button>
-        <button onClick={()=>{
-          //props.onclose
-          }} className="px-4 py-1 text-white bg-red-500 rounded-2xl">
+        <button 
+          onClick={()=>{
+            addLevelParams.cambioEstado(false);
+          }} 
+          className="px-4 py-1 text-white rounded-lg bg-pantone-1725"
+        >
           Cerrar
         </button>
       </div>
@@ -102,16 +105,16 @@ const DialogAddLevel = (addLevelParams: AddLevel) => {
         dialogState={dialogState}
       />
       <Dialog 
-        header="Agregar Nivel" 
+        header="Nuevo Nivel" 
         visible={addLevelParams.estado} 
         onHide={() => addLevelParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
-        style={{width: '50vw'}} 
+        style={{width: '40vw'}} 
         footer={renderFooter(newLevel, addLevelParams,setDialogState)}
         baseZIndex={10}
       >
         <div className="flex flex-col w-full space-y-8">
-          <div className="flex flex-row space-x-4">
+          <div className="flex flex-row justify-between space-x-4">
             <p>
               Nombre de Nivel:
             </p>

@@ -1,0 +1,225 @@
+import Pagination from 'components/evaluations/pagination/Pagination';
+import { getSession, useSession } from 'next-auth/client';
+import { useRouter } from 'next/router';
+import { useEffect, useState } from 'react';
+import ResultDetailModal from 'components/evaluations/admin/ResultDetailModal';
+import { getExamsByUserId } from 'api/FetchData/evaluations/ExamsService';
+import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
+import LayoutUser from 'components/evaluations/layouts/LayoutUser';
+import { Badge } from 'primereact/badge';
+import PageWithLayoutType from 'types/pageWithLayout';
+
+
+
+export const getServerSideProps: GetServerSideProps = async (context) => {
+  const session = await getSession(context);
+
+  const esExamenPasado = (examItem: any) => {
+    return (Date.now() > Date.parse(examItem.end_date));
+  }
+  const filtrarExamenesResueltos = (data: any[]) => {
+    data = data.filter(item => esExamenPasado(item))
+    return data;
+  }
+
+  if (session) {
+    const idUser = session.id;
+    const res = await getExamsByUserId(idUser, session.accessToken);
+    const payload = await res.data;
+    let data = filtrarExamenesResueltos(payload.data);
+    return {
+      props: {
+        dataExams: data
+      }
+    }
+  }
+  else {
+    return {
+      redirect: {
+        destination: '/login',
+        permanent: false,
+      },
+    }
+  }
+}
+
+const EvaluacionResultados = ({ dataExams }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+  const Router = useRouter();
+  const [session, loading] = useSession();
+  const [exams, setExams] = useState<any[]>(dataExams);
+  const [stateDetail, setStateDetail] = useState(false);
+  const [currentResult, setCurrentResult] = useState<any>();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [currentTableData, setCurrentTableData] = useState<any>([]);
+  const PageSize = 20;
+
+
+  const openDetail = (result: any) => {
+    setCurrentResult(result);
+    setStateDetail(true);
+  }
+  const pagination = () => {
+    const firstPageIndex = (currentPage - 1) * PageSize;
+    const lastPageIndex = firstPageIndex + PageSize;
+    exams.slice(firstPageIndex, lastPageIndex);
+
+    let data = exams.slice(firstPageIndex, lastPageIndex);
+    setCurrentTableData(data);
+  }
+
+  useEffect(() => {
+    pagination();
+  }, [currentPage, exams])
+ 
+  useEffect(() => {
+    setExams(dataExams);
+  }, [dataExams])
+
+  const valuesDefaultNoResuelto = () => {
+    return <>  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+      -
+    </td>
+      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+        -
+      </td>
+      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+        -
+      </td>
+      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+        <Badge value={"NO RESUELTO"} className="mr-2" severity="danger"></Badge>
+      </td>
+      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+        <button className="disabled:text-gray-300 disabled:opacity-50 cursor-not-allowed" >
+          Mostrar
+        </button>
+      </td>
+    </>
+  }
+  return (
+    <div className="max-w-5xl mx-auto">
+      <div className="grid grid-flow-col justify-items-end mb-1">
+        <div className="justify-self-start">
+          <div className="font-bold text-2xl text-mainfontcolor mb-5">
+            Resultados
+          </div>
+        </div>
+      </div>
+      <div>
+        <div className="flex flex-col">
+          <div className=" overflow-x-auto">
+            <div className="py-2 align-middle inline-block min-w-full px-1">
+              <div className="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+
+                    <tr>
+                      <th
+                        scope="col"
+                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-5/12"
+                      >
+                        Examen
+                      </th>
+                      <th
+                        scope="col"
+                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-1/12"
+                      >
+                        Tipo
+                      </th>
+                      <th
+                        scope="col"
+                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-1/12"
+                      >
+
+                        Correctas
+                      </th>
+                      <th
+                        scope="col"
+                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12"
+                      >
+                        Incorrectas
+                      </th>
+                      <th
+                        scope="col"
+                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12"
+                      >
+                        Puntaje
+                      </th>
+                      <th
+                        scope="col"
+                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12"
+                      >
+                        Resuelto
+                      </th>
+                      <th
+                        scope="col"
+                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12"
+                      >
+                        Acciones
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {currentTableData && currentTableData.length == 0 && <tr>
+                      <td colSpan={6} className='text-center  text-gray-500 p-3'>No hay resultados que mostrar</td>
+                    </tr>}
+                    {currentTableData.map((examItem: any) => (
+
+                      <tr key={examItem.id}>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                          {examItem?.title}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                          {examItem.exam_type?.title}
+                        </td>
+
+
+                        {examItem?.results[0] ?
+                          <><td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {examItem?.results[0]?.correct}
+                          </td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                              {examItem?.results[0]?.incorrect}
+                            </td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                              {examItem?.results[0]?.score}
+                            </td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                              <Badge value={"RESUELTO"} className="mr-2" severity="primary"></Badge>
+                            </td>
+
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                              <button className="text-indigo-600 hover:text-indigo-900 " onClick={() => openDetail(examItem?.results[0])}>
+                                Mostrar
+                              </button>
+                            </td>
+                          </>
+                          : valuesDefaultNoResuelto()
+                         
+                        }
+
+
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="flex flex-wrap justify-center flex-1 mt-3">
+        <Pagination
+          className="pagination-bar"
+          currentPage={currentPage}
+          totalCount={exams.length}
+          pageSize={PageSize}
+          onPageChange={(page: any) => setCurrentPage(page)}
+        />
+      </div>
+
+      <ResultDetailModal data={currentResult} visible={stateDetail} close={() => setStateDetail(false)} />
+    </div >
+  )
+}
+(EvaluacionResultados as PageWithLayoutType).layout = LayoutUser;
+export default EvaluacionResultados

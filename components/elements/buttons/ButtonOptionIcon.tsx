@@ -24,21 +24,21 @@ const ButtonOptionIcon = (props: PropsButton) => {
       items: [
         {
           label: 'Abrir',
-          icon: 'pi pi-refresh',
+          icon: 'pi pi-folder-open',
           command: () => {
             props.level?.functionsLevel?.OpenLevel.function(props.level)
           }
         },
         {
           label: 'Actualizar',
-          icon: 'pi pi-refresh',
+          icon: 'pi pi-pencil',
           command: () => {
             props.level?.functionsLevel?.UpdateLevel.function(props.level?.functionsLevel?.UpdateLevel.args)
           }
         },
         {
           label: 'Remover',
-          icon: 'pi pi-refresh',
+          icon: 'pi pi-trash',
           command: () => {
             props.level?.functionsLevel?.DeleteLevel.function(props.level?.functionsLevel?.DeleteLevel.args)
           }
@@ -53,7 +53,7 @@ const ButtonOptionIcon = (props: PropsButton) => {
         items: [
           {
             label: 'Abrir',
-            icon: 'pi pi-refresh',
+            icon: 'pi pi-folder-open',
             command: () => {
               switch(props.file?.documentType){
                 //0: carpeta iconos
@@ -90,7 +90,7 @@ const ButtonOptionIcon = (props: PropsButton) => {
           },
           {
             label: 'Actualizar',
-            icon: 'pi pi-refresh',
+            icon: 'pi pi-pencil',
             command: () => {
               console.log("props",parseInt(props.file!.documentType.toString())===1)
               //if(props.file?.documentType===1){
@@ -105,7 +105,7 @@ const ButtonOptionIcon = (props: PropsButton) => {
           },
           {
             label: 'Remover',
-            icon: 'pi pi-refresh',
+            icon: 'pi pi-trash',
             command: () => {
               props.file?.functionsFile?.DeleteFile.function(props.file?.functionsFile?.DeleteFile.args)
             }

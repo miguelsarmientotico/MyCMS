@@ -7,10 +7,9 @@ import { useSession, signOut } from 'next-auth/client';
 import axios from 'axios';
 
 const navigation = [
-  { name: 'Dashboard', href: '#', current: false },
   { name: 'Documentos', href: '/admin/files/FileSection', current: false },
   { name: 'Imagen Nivel', href: '/admin/imagelevel/ImageSection', current: false },
-  { name: 'Evaluaciones', href: '/admin/test/TestManager', current: false },
+  { name: 'Evaluaciones', href: '/evaluacion/admin/QuestionManager', current: false },
 ]
 function classNames(...classes: any) {
   return classes.filter(Boolean).join(' ')
@@ -42,8 +41,8 @@ export default function AdminTopBanner() {
       console.log(resp);
       if (resp) {
         const res: any = await signOut({
-          callbackUrl: `${window.location.origin}/login`,
-          redirect:false
+          callbackUrl: `/login`,
+          redirect: true
         });
       }
     } catch (err) {
@@ -84,7 +83,17 @@ export default function AdminTopBanner() {
                 </div>
                 <div className="hidden sm:block sm:ml-6">
                   <div className="flex space-x-4">
-                    {navigation.map((item) => (
+                    <Link href="/main">
+                      <button
+                        className={classNames(false ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
+                          'px-3 py-2 rounded-md text-sm font-medium'
+                        )}
+                        aria-current={false ? 'page' : undefined}
+                      >
+                        Inicio
+                      </button>
+                    </Link>
+                    {session?.rol == 'admin' && navigation.map((item) => (
                       <Link href={item.href}>
                         <button
                           key={item.name}
@@ -156,17 +165,7 @@ export default function AdminTopBanner() {
                       </Menu.Item>
                       <Menu.Item>
                         {({ active }) => (
-                          <a
-                            href="#"
-                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
-                          >
-                            Settings
-                          </a>
-                        )}
-                      </Menu.Item>
-                      <Menu.Item>
-                        {({ active }) => (
-                          <a
+                          <a href="#"
                             onClick={() => handleSignOut(session)}
                             className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
                           >
