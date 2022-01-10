@@ -18,7 +18,7 @@ const DialogViewDocument = (propsFile:PropsFile) =>{
   return(
     <>
       <Dialog 
-        header="Agregar Folder" 
+        header={propsFile.fileParams.name} 
         visible={propsFile.estado} 
         onHide={() => propsFile.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 

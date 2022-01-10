@@ -4,9 +4,12 @@ import useSWR from 'swr';
 import {Level} from 'types/fileManager'
 import {File} from 'types/fileManager'
 import {Dialog} from 'primereact/dialog';
+import {FileUpload} from 'primereact/fileupload';
+import {Checkbox} from 'primereact/checkbox';
 import {GetToken} from 'api/RelengAPI/RelengAPI';
 import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 import {EnlaceHistory} from 'types/fileManager';
+import { ProgressBar } from 'primereact/progressbar';
 
 async function postFolder(newLevel:NewFile, addFolderParams:AddFolder){ 
   let levelId: string|null = null;
@@ -125,7 +128,22 @@ interface NewFile{
     code_secondary: "",
     tag: "",
   };
+
+const cancelOptions = {label: ' ', icon: ' ', className: 'invisible '};
+const uploadOptions = {label: ' ', icon: ' ', className: 'invisible '};
+
+async function selectFile({files}:any, element:any){
+  let sizeFiles = element.current.files;
+  sizeFiles.length>1?sizeFiles.shift():null;
+  console.log("size conpleted",sizeFiles)
+  console.log(element.current.files);
+
+
+}
 const DialogAddFolder = (addFolderParams: AddFolder) => {
+
+
+  const refUploadFile = React.useRef<any|null>(null);
 
   const [newValues, setNewValues] = React.useState<NewFile>({
     ...empty,
@@ -147,6 +165,8 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
   console.log(addFolderParams.history);
 
   const [dialogState, setDialogState] =React.useState<boolean>(false); 
+  const [checked, setChecked] = React.useState<boolean>(false);
+
   return (
     <>
       <DialogLoading
@@ -158,12 +178,12 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
         visible={addFolderParams.estado} 
         onHide={() => addFolderParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
-        style={{width: '50vw'}} 
+        style={{width: '40vw'}} 
         footer={renderFooter(newValues, addFolderParams, setDialogState)}
         baseZIndex={10}
       >
         <div className="flex flex-col w-full space-y-8">
-          <div className="flex flex-row space-x-4">
+          <div className="flex flex-row justify-between space-x-4">
             <p>
               Nombre del Archivo:
             </p>
@@ -175,7 +195,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
               className="px-2 border-2 rounded-lg" 
             />
           </div>
-          <div className="flex flex-row space-x-4">
+          <div className="flex flex-row justify-between space-x-4">
             <p>
               Codigo Primario:
             </p>
@@ -187,9 +207,9 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
               className="px-2 border-2 rounded-lg" 
             />
           </div>
-          <div className="flex flex-row space-x-4">
+          <div className="flex flex-row justify-between space-x-4">
             <p>
-              CodigoSecundario:
+              Codigo Secundario:
             </p>
             <input 
               type="text" 
@@ -199,6 +219,40 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
               className="px-2 border-2 rounded-lg" 
             />
           </div>
+          <div className="flex flex-row items-center space-x-4">
+            <Checkbox inputId="binary" checked={checked} onChange={e => setChecked(e.checked)} />
+            <label htmlFor="binary">Actualizar Archivo</label>
+          </div>
+          {
+          checked && <div className="card">
+            <FileUpload 
+              name="files[]" 
+              url="https://primefaces.org/primereact/showcase/upload.php" 
+              mode="advanced"
+              multiple 
+              //onUpload={onUpload} 
+              chooseOptions={{style:{backgroundColor:"#4d4d4d", borderColor:"#4d4d4d"}}}
+              cancelOptions={cancelOptions}
+              uploadOptions={uploadOptions}
+              chooseLabel="Anadir"
+              uploadLabel="Subir"
+              cancelLabel="Cancelar"
+              previewWidth={100}
+              customUpload={true}
+              emptyTemplate={
+                <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
+              }
+              progressBarTemplate={
+                <ProgressBar mode="indeterminate" style={{ height: '6px' }}></ProgressBar>
+              }
+              itemTemplate={null}
+              headerTemplate={null}
+              onSelect={(e)=>selectFile(e, refUploadFile)}
+              //uploadHandler={(e)=>uploadFile(e, addFileParams)}
+              ref={refUploadFile}
+            />
+          </div>
+          }
         </div>
       </Dialog>
     </>
