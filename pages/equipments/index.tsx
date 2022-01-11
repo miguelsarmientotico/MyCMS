@@ -14,6 +14,8 @@ import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PI
 import FolderRowView from 'components/equipments/FolderRowView';
 import { Toast } from 'primereact/toast';
 import MainMenu from 'components/layouts/menus/mainMenu';
+import SearchAdmin from 'components/elements/searchs/searchAdmin';
+import HeaderAdmin from 'components/elements/headers/headerAdmin';
 
 const folderTypes = [
   { name: "Carpeta Contendedora de Documentos", id: TIPO_DOCUMENTO_CARPETA_CONTENEDORA },
@@ -119,7 +121,11 @@ const Equipos: React.FunctionComponent = ({ data, origin }: InferGetServerSidePr
 
 
   return (
-    <div>
+    <div className="bg-white dark:bg-dark-option-general">
+       <div className="flex flex-row items-center flex-none w-full h-24 ">
+          <SearchAdmin/>
+          <HeaderAdmin />
+        </div>
       <Toast ref={toastOk} position="top-right" />
       <Dialog header="Actualizar Tipo de Carpeta" visible={displayUpdate} className='w-11/12 md:w-3/6 xl:2/5 h-4/6 m-5' onHide={() => setDisplayUpdate(false)}>
         <div className='space-y-3'>
