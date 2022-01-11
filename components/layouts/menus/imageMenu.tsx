@@ -445,12 +445,13 @@ const ImageMenu = () => {
   const [nestedVisible, setNestedVisible] = React.useState(false);
 
   const items = [
-    enlaceHistory.length > 1 && {
+    {
       label: 'Nuevo Nivel',
       icon: 'pi pi-plus',
       command: () => {
         openDialog("AddImageLevel")
-      }
+      },
+      validate: enlaceHistory.length > 1
     },
   ];
 
@@ -543,7 +544,7 @@ const ImageMenu = () => {
           >
             <div className="absolute z-50 bottom-8 right-8 lg:hidden">
               <Menu 
-                model={items.filter((value:any)=>value!==false)} 
+                model={items.filter((value:any)=>value.validate)} 
                 popup 
                 ref={menu} 
                 id="popup_menu" 

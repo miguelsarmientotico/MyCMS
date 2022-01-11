@@ -393,33 +393,37 @@ const OptionMenu = () => {
   const [nestedVisible, setNestedVisible] = React.useState(false);
   //localStorage.theme = 'dark';
   const items = [
-    isLevel && {
+    {
       label: 'Nuevo Nivel',
       icon: 'pi pi-plus',
       command: () => {
         openDialog("AddLevel")
-      }
+      },
+      validate: isLevel
     },
-    isFolder && {
+    {
       label: 'Nuevo Folder',
       icon: 'pi pi-plus',
       command: () => {
         openDialog("AddFolder")
-      }
+      },
+      validate: isFolder
     },
-    isFile && {
+    {
       label: 'Nuevo Archivo',
       icon: 'pi pi-plus',
       command: () => {
         openDialog("AddFile")
-      }
+      },
+      validate: isFile
     },
-    isFile && {
+    {
       label: 'Nuevo Archivo Especifico',
       icon: 'pi pi-plus',
       command: () => {
         openDialog("AddFileEspecific")
-      }
+      },
+      validate: isFile
     },
   ];
   console.log('items', items);
@@ -548,7 +552,7 @@ const OptionMenu = () => {
           >
             <div className="absolute z-50 bottom-8 right-8 lg:hidden">
               <Menu 
-                model={items.filter((value:any)=>value!==false)} 
+                model={items.filter((value:any)=>value.validate)} 
                 popup 
                 ref={menu} 
                 id="popup_menu" 
