@@ -21,7 +21,7 @@ export const ButtonImage:React.FC<ImageLevel> = (imageLevel: ImageLevel) => {
         </div>
       </div>
       <button 
-        className="lg:hidden absolute w-8 h-8 bg-white rounded-full bg-opacity-50 top-1/4 right-1"
+        className="absolute w-8 h-8 bg-white rounded-full lg:hidden bg-opacity-50 top-1/4 right-1"
         onClick={() => imageLevel.functionsImage.OpenImage.function(imageLevel.functionsImage.OpenImage.args)}
       >
         <ArrowCircleRightIcon className="w-8 h-8 text-black" />
