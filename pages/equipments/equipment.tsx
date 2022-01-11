@@ -10,6 +10,7 @@ import { Equipments } from 'types/EquipmentType';
 import { Dialog } from 'primereact/dialog';
 import { Accordion, AccordionTab } from 'primereact/accordion';
 import ReactPlayer from 'react-player';
+import MainMenu from 'components/layouts/menus/mainMenu';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -185,58 +186,60 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
         </div>
       </Dialog >
       <div className='max-w-md mx-auto'>Equipos en File</div>
-      <div className="flex flex-col mx-auto max-w-full md:max-w-10/12 2xl:max-w-8/12">
-        <div className="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
-          <div className="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
-            <div className="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" >
-                      Nombre del Equipo
-                    </th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" >
-                      Nombre en Ingles
-                    </th>
-                    <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" >
-                      Codigo
-                    </th>
-                    <th scope="col" className="relative px-6 py-3 w-2/12">
-                      <span className="sr-only">Acciones</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
-                  {
-                    equipmentsList?.map((entry: Equipments, index: any) => (
-                      <tr key={index}>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <div className=" text-gray-900">{entry.name}</div>
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <div className=" text-gray-900">{entry?.name_english}</div>
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <div className=" text-gray-900">{entry.code}</div>
-                        </td>
-                        <td>
-                          <div className="flex space-x-2 items-center">
-                            <button onClick={() => {
-                              setCurrentEquipment(entry);
-                              setDisplayView(true);
-                            }}>
-                              <i className='bg-green-500 pi pi-eye text-white rounded-sm p-2' />
-                            </button>
-                            <Link href={{ pathname: '/equipments/actions/EditEquipment', query: { id: entry.id } }} passHref>
-                              <EditButton />
-                            </Link>
-                          </div>
-                        </td>
-                      </tr>
-                    ))
-                  }
-                </tbody>
-              </table>
+      <div className='w-full'>
+        <div className="flex flex-col mx-auto">
+          <div className="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+            <div className="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
+              <div className="overflow-hidden border-b border-gray-200">
+                <table className="min-w-full divide-y divide-gray-200">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12" >
+                        Nombre del Equipo
+                      </th>
+                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-3/12" >
+                        Nombre en Ingles
+                      </th>
+                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-3/12" >
+                        Codigo
+                      </th>
+                      <th scope="col" className="relative px-6 py-3 w-2/12">
+                        <span className="sr-only">Acciones</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {
+                      equipmentsList?.map((entry: Equipments, index: any) => (
+                        <tr key={index}>
+                          <td className="px-6 py-4 whitespace-nowrap">
+                            <div className=" text-gray-900">{entry.name}</div>
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap">
+                            <div className=" text-gray-900">{entry?.name_english}</div>
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap">
+                            <div className=" text-gray-900">{entry.code}</div>
+                          </td>
+                          <td>
+                            <div className="flex space-x-2 items-center">
+                              <button onClick={() => {
+                                setCurrentEquipment(entry);
+                                setDisplayView(true);
+                              }}>
+                                <i className='bg-green-500 pi pi-eye text-white rounded-sm p-2' />
+                              </button>
+                              <Link href={{ pathname: '/equipments/actions/EditEquipment', query: { id: entry.id } }} passHref>
+                                <EditButton />
+                              </Link>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -245,5 +248,5 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
   )
 }
 
-(equipment as PageWithLayoutType).layout = MainLayout;
+(equipment as PageWithLayoutType).layout = MainMenu;
 export default equipment

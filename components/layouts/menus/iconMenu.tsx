@@ -1,6 +1,6 @@
 import React, {useState, useRef} from 'react';
 import useSWR from 'swr';
-import SearchAdmin from '../../elements/searchs/searchAdmin';
+import IconAdmin from '../../elements/headers/iconAdmin';
 import HeaderAdmin from '../../elements/headers/headerAdmin';
 import { DatasIcon } from '../../elements/views/ViewIcons';
 import { useSession } from "next-auth/client"
@@ -25,6 +25,8 @@ import type { ResponseLevelImage } from 'types/fileManager'
 import type { EnlaceHistory } from 'types/fileManager'
 import type { Enlace } from 'types/fileManager'
 import {fetchericons} from 'api/RelengAPI/RelengAPI';
+import { Menu } from 'primereact/menu';
+
 
 declare module "primereact/dialog";
 import DialogAddIcon from 'components/elements/dialogs/DialogAddIcon';
@@ -170,6 +172,17 @@ const ImageMenu = () => {
     setDialogState(true);
     setDialogType(dialogType)
   }
+  const menu = useRef<any>(null);
+
+  const items = [
+    {
+      label: 'Nuevo Icono',
+      icon: 'pi pi-plus',
+      command: () => {
+        openDialog("AddIcon")
+      }
+    },
+  ];
 
   return (
     <>
@@ -182,17 +195,7 @@ const ImageMenu = () => {
         cambioHistory={setEnlaceHistory}
         actualizar={mutate}
       />
-      {/**Tercera Columna
-        * Opcion
-        */}
-      <div className="flex flex-col flex-grow min-h-full bg-white dark:bg-dark-option-general">
-        {/**Herramienta General de la Opcion y Cabezera General*/}
-        <div className="flex flex-row items-center flex-none w-full h-24 ">
-          {/**Herramienta General*/}
-          <SearchAdmin/>
-          {/**Cabezera General*/}
-          <HeaderAdmin />
-        </div>
+
         <div className="px-8 ">
           <div className="flex flex-row items-center justify-between flex-none w-full h-28">
             <div className="flex flex-col w-full space-y-5">
@@ -200,7 +203,7 @@ const ImageMenu = () => {
                 <p className="text-xl font-extrabold font-nunito dark:text-white">
                   Iconos
                 </p>
-                <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
+                <div className="flex flex-row items-center flex-none invisible h-8 px-2 lg:visible space-x-6">
                   {
                     //isLevel && <button onClick={openAddLevel} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
                     <button onClick={()=>openDialog("AddIcon")} className="flex items-center justify-center px-3 bg-gray-700 rounded-lg h-9 space-x-1">
@@ -234,6 +237,23 @@ const ImageMenu = () => {
           <div 
             className="flex flex-row justify-between w-full min-w-full px-6"
           >
+            <div className="absolute z-50 bottom-8 right-8 lg:hidden">
+              <Menu 
+                model={items.filter((value:any)=>value!==false)} 
+                popup 
+                ref={menu} 
+                id="popup_menu" 
+                style={{width:'180px'}}
+              />
+
+              <button 
+                className="flex items-center justify-center w-12 h-12 rounded-full bg-pantone-325 dark:bg-button-option"
+                onClick={(event) => menu.current.toggle(event)}
+              >
+                <PlusIcon className="text-white dark:text-black w-7 h-7" />
+              </button>
+            </div>
+
             <div 
               className="flex flex-row flex-wrap w-full pb-8 overflow-y-auto border-t-2"
             >
@@ -398,7 +418,6 @@ const ImageMenu = () => {
             </div>
           </div>
         </div>
-      </div>
     </>
   );
 }

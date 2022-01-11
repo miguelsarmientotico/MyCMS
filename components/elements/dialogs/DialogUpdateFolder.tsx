@@ -326,12 +326,13 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
               className="px-2 border-2 rounded-lg" 
             />
           </div>
+          {/*
           <div className="flex flex-row justify-between space-x-4">
             <p>
               Tipo de Documento:
             </p>
             <Dropdown 
-              value={cities.find((value)=>value.code.toString()===newValues.documentType.toString())} 
+              value={cities.find((value)=>value.code===newValues.documentType)} 
               options={cities} 
               onChange={(event)=>{
                 handleChangeDocumentType(parseInt(event.target.value.code.toString()),'documentType');
@@ -339,6 +340,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
               optionLabel="name" placeholder="Select a City" 
             />
           </div>
+            */}
         </div>
       </Dialog>
       <Dialog 

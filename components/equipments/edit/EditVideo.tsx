@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react'
 import FileToUpload from '../utilities/FileToUpload';
 import DropZone from './DropZone';
 import { Toast } from 'primereact/toast';
+import router from 'next/router';
 
 const EditVideo = ({ equipment, session }: any) => {
   const [file, setFile] = useState<File | null>();
@@ -44,7 +45,7 @@ const EditVideo = ({ equipment, session }: any) => {
               }
             }} >Actualizar</button>
         }
-        <button className='text-black rounded-md px-2 py-1 border border-gray-400'> Volver</button>
+        <button className='text-black rounded-md px-2 py-1 border border-gray-400' onClick={() => { router.back() }}> Volver</button>
       </div>
 
     </div>
