@@ -181,10 +181,7 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
 
   return (
     <div className="w-full  bg-white dark:bg-dark-option-general">
-       <div className="flex flex-row items-center flex-none w-full h-24 ">
-          <SearchAdmin/>
-          <HeaderAdmin />
-        </div>
+      
       <div className="max-w-5xl mx-auto mt-4">
 
         <div className="grid grid-flow-col justify-items-end mb-1 mx-4">
