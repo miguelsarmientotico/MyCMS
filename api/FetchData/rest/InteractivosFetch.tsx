@@ -11,7 +11,7 @@ export const getEquipoInteractivoById = async (id: any, token: any) => {
 export const getEquiposInteractivos = async (file_id: any, token: any) => {
     let url = '/equipments/getAll';
     if (file_id) {
-       url = `/equipments/getFileEquipment/${file_id}`;
+        url = `/equipments/getFileEquipment/${file_id}`;
     }
     return apiRest.get(url, {
         headers: {
@@ -19,5 +19,14 @@ export const getEquiposInteractivos = async (file_id: any, token: any) => {
         }
     })
 }
+
+export const updateEquipoInteractivo = async (id: any, body: any, token: any) => {
+    return apiRest.post(`/equipments/update/${id}`, body, {
+        headers: {
+            'Authorization': `Bearer ${token}`,
+        }
+    })
+}
+
 
 

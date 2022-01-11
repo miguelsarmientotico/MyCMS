@@ -5,7 +5,31 @@ import type { Response } from 'types/fileManager'
 import type { ResponseLevelImage } from 'types/fileManager'
 import type { Category } from 'types/fileManager'
 import type { CategoryCreate } from 'types/fileManager'
-import { getSession } from "next-auth/client"
+import { getSession, signOut } from "next-auth/client"
+import axios from 'axios';
+
+export const LogOut = async () => {
+  try {
+    const logOut = await axios.post(process.env.apiURL + "/logout",{
+
+    }, {
+      headers: {
+        accept: '*/*',
+        'Authorization': "Bearer " + await GetToken()
+      }
+    });
+    const resp = await logOut.data;
+    console.log(resp);
+    if (resp) {
+      const res: any = await signOut({
+        callbackUrl: `/login`,
+        redirect:true
+      });
+    }
+  } catch (err) {
+    console.log(err);
+  }
+}
 
 
 export class Releng{
@@ -178,6 +202,35 @@ export async function fetcher(url:string, idFile:string, type:"level"|"file", to
 }
 
 
+export async function fetchericons(url:string):Promise<any>{
+  const token = await GetToken();
+  const settings = {
+    method: "GET",
+    headers: {
+      Authorization: "Bearer "+token,
+    },
+  };
+  try{
+    console.log('se hiso un fetch')
+    const levelsData = await fetch(url, settings);
+    const respuesta= await levelsData.json();
+    const response:any = {
+      status: respuesta.status,
+      message: respuesta.message,
+      data: respuesta.data
+    }
+    console.log(response);
+    return response;
+  }
+  catch(error){
+    console.log(error);
+    return {
+      status: "error",
+      message: error,
+      images: [],
+    };
+  }
+}
 export async function fetcher2(url:string, idFile:string, type:"level"|"file", token:any):Promise<ResponseLevelImage>{
   const settings = {
     method: "GET",

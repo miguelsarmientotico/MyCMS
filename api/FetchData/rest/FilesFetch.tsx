@@ -44,3 +44,13 @@ export const getFilesByIdRecursisve = async (id: any, token: any) => {
     }
   })
 }
+
+export const updateTypeFolder = async (id: any, newType: any, token: any) => {
+  return apiRest.put(`/updateFile/${id}`, newType, {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      accept: 'application/json',
+    }
+  })
+}

@@ -22,7 +22,10 @@ module.exports = function (...args) {
 }
 
 module.exports = {
-    target: 'serverless'
+    //target: 'serverless',
+  images: {
+    formats: ['image/webp', 'image/png', 'image/jpg', 'image/jpeg']
+  },
 };
 
 const {

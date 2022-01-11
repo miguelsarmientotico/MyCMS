@@ -13,7 +13,7 @@ import {GetToken} from 'api/RelengAPI/RelengAPI';
 import {EnlaceHistory} from 'types/fileManager';
 import axios from 'axios';
 import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
-
+import Resumable from 'resumablejs';
 
 interface AddFile{
   levelParams: Level;
@@ -74,6 +74,7 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   formData.append("level_id", '');
   //console.log("formData", formData);
   const token = await GetToken();
+  if(documentType.toString()!=='3'){
   try{
     //const levelsData = await fetch(process.env.RELENG_API_HOST+"createFilesStorage", settings);
     const levelsData = await axios.post(`${process.env.RELENG_API_HOST}createFilesStorage`, formData, {
@@ -95,6 +96,60 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   }
   catch(error){
     console.log("error", error);
+  }
+  }
+  else {
+    console.log('uso de la aplicacion resumable')
+    let resumable = new Resumable({
+      target: `${process.env.RELENG_API_HOST}createFilesStorage`,
+      query:{
+        _token:'{{ csrf_token() }}',
+        parent_id: fileParams.history[fileParams.history.length-1].id,
+        documentType: documentType,
+        level_id: '',
+        code_primary: fileParamsEspecific.primaryCode,
+        code_secondary: fileParamsEspecific.secondaryCode,
+        description: fileParamsEspecific.name
+      } ,// CSRF token
+      fileType: ['mp4', 'pdf'],
+      headers: {
+        'Accept' : 'application/json',
+        'Authorization': `Bearer ${token}`
+      },
+      testChunks: false,
+      //throttleProgressCallbacks: 1,
+    });
+
+    //resumable.assignBrowse(file,true);
+    resumable.addFile(file);
+
+    resumable.on('fileAdded', function (file:any) { // trigger when file picked
+      //showProgress();
+      resumable.upload() // to actually start uploading.
+    });
+
+    resumable.on('fileProgress', function (file:any) { // trigger when file progress update
+      console.log(Math.floor(file.progress() * 100));
+    });
+
+
+    resumable.on('fileError', function (file, response) { // trigger when there is any error
+      alert('file uploading error.')
+    });
+
+    const PromiseSuccess = new Promise(resolve => {
+      resumable.on('fileSuccess', async function (file:any, response:any) { // trigger when file upload complete
+        response = JSON.parse(response);
+        //console.log(response);
+        resolve(response);
+        //return response;
+        //$('#videoPreview').attr('src', response.path);
+        //$('.card-footer').show();
+      });
+    });
+
+    const response = await PromiseSuccess;
+    return response;
   }
 }
 
@@ -135,15 +190,15 @@ const renderFooter = (addFile: any, addFileEspecific:any, setDialogState:any) =>
             setDialogState(false);
             addFile.cambioEstado(false);
           }} 
-          className="px-4 py-2 text-white bg-indigo-600 rounded-xl"
+          className="px-5 py-2 text-white rounded-lg bg-pantone-325"
         >
-          Agregar 
+          Crear 
         </button>
         <button 
           onClick={()=>{
-            //props.onclose
+            addFile.cambioEstado(false);
           }} 
-          className="px-4 py-2 text-white bg-red-500 rounded-xl"
+          className="px-4 py-2 text-white rounded-lg bg-pantone-1725"
         >
           Cerrar
         </button>
@@ -199,11 +254,11 @@ const DialogAddFile = (addFileParams: AddFile) => {
         dialogState={dialogState}
       />
       <Dialog 
-        header="Agregar Documento" 
+        header="Nuevo Archivo" 
         visible={addFileParams.estado} 
         onHide={() => addFileParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
-        style={{width: '50vw'}} 
+        style={{width: '40vw'}} 
         footer={()=>renderFooter(addFileParams,infoFile, setDialogState)}
         baseZIndex={10}
       >
@@ -228,6 +283,7 @@ const DialogAddFile = (addFileParams: AddFile) => {
               mode="advanced"
               multiple 
               //onUpload={onUpload} 
+              chooseOptions={{style:{backgroundColor:"#4d4d4d", borderColor:"#4d4d4d"}}}
               cancelOptions={cancelOptions}
               uploadOptions={uploadOptions}
               chooseLabel="Anadir"
