@@ -95,10 +95,11 @@ const ButtonOptionIcon = (props: PropsButton) => {
               console.log("props",parseInt(props.file!.documentType.toString())===1)
               //if(props.file?.documentType===1){
               console.log("props function", props);
-              if(parseInt(props.file!.documentType.toString())===1){
+              const propsDocumentType = parseInt(props.file!.documentType.toString()); 
+              if(propsDocumentType===1||propsDocumentType===0){
                 props.file?.functionsFile?.UpdateFolder.function(props.file?.functionsFile?.UpdateFolder.args)
               }
-              if(parseInt(props.file!.documentType.toString())===2){
+              if(propsDocumentType===2||propsDocumentType===3||propsDocumentType===5){
                 props.file?.functionsFile?.UpdateFile.function(props.file?.functionsFile?.UpdateFile.args)
               }
             }
