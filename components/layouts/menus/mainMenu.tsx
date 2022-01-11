@@ -1,4 +1,6 @@
 import React, {useState} from 'react';
+import IconAdmin from '../../elements/headers/iconAdmin';
+import HeaderAdmin from '../../elements/headers/headerAdmin';
 import Image from 'next/image';
 import {Avatar} from 'primereact/avatar';
 import HeaderMenu from 'components/elements/headers/headerMenu';
@@ -171,9 +173,16 @@ const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
             />
           </HeaderMenu>
         </div>
-        <>
+      <div className="flex flex-col flex-grow min-h-full bg-white dark:bg-dark-option-general">
+        {/**Herramienta General de la Opcion y Cabezera General*/}
+        <div className="flex flex-row items-center flex-none w-full h-20 lg:h-24 bg-menu-light dark:bg-menu-dark lg:dark:bg-dark-option-general lg:bg-white">
+          {/**Herramienta General*/}
+          <IconAdmin/>
+          {/**Cabezera General*/}
+          <HeaderAdmin />
+        </div>
           {children}
-        </>
+      </div>
       </div>
     </div>
   );

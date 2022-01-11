@@ -195,17 +195,6 @@ const ImageMenu = () => {
         cambioHistory={setEnlaceHistory}
         actualizar={mutate}
       />
-      {/**Tercera Columna
-        * Opcion
-        */}
-      <div className="flex flex-col flex-grow min-h-full bg-white dark:bg-dark-option-general">
-        {/**Herramienta General de la Opcion y Cabezera General*/}
-        <div className="flex flex-row items-center flex-none w-full h-20 lg:h-24 bg-menu-light dark:bg-menu-dark lg:dark:bg-dark-option-general lg:bg-white">
-          {/**Herramienta General*/}
-          <IconAdmin/>
-          {/**Cabezera General*/}
-          <HeaderAdmin />
-        </div>
 
         <div className="px-8 ">
           <div className="flex flex-row items-center justify-between flex-none w-full h-28">
@@ -429,7 +418,6 @@ const ImageMenu = () => {
             </div>
           </div>
         </div>
-      </div>
     </>
   );
 }
