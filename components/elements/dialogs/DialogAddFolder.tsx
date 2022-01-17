@@ -57,11 +57,15 @@ interface AddFolder{
 }
 
 
-const renderFooter = (newFolder:any, addFolderParams: any, setDialogState: any) => {
+const renderFooter = (newFolder:any, addFolderParams: any, setDialogState: any, SetError: any) => {
   return (
     <div className="flex flex-row justify-end space-x-4">
       <button 
         onClick={async () => {
+          if(!newFolder.name) {
+            SetError('errorNameFolder');
+            return ;
+          }
           setDialogState(true);
           const response = await postFolder(newFolder, addFolderParams);
           console.log("response",response);
@@ -98,14 +102,23 @@ const tipos = [
 
 const DialogAddFolder = (addFolderParams: AddFolder) => {
 
-  console.log(addFolderParams.history);
+  const initialError: any = {
+    errorNameFolder: {
+      message: "Ingrese el nuevo Folder",
+      state: false
+    },
+  };
+  const [error, setError] = React.useState<any>(initialError);
   const [newFolder, setNewFolder] = React.useState<FolderCreate>({
     name: "",
-    orden: 1,
-    documentType: 0
+    orden: 0,
+    documentType: 1
   });
   const inputHandler = (event: React.ChangeEvent<HTMLInputElement>, name: string) => {
-    const inputLevel = event.target.value;
+    let inputLevel = event.target.value;
+    if(name==='orden' && inputLevel ===  ""){
+      inputLevel='0';
+    }
     setNewFolder({
       ...newFolder,
       [name]: inputLevel
@@ -124,6 +137,15 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
       console.log("no se encontro el tipoo de dato");
     }
   }
+  const SetError = (name: string) => {
+    setError({
+      ...error,
+      [name]:{
+        message: error[name].message,
+        state: true
+      }
+    });
+  }
   return (
     <>
       <DialogLoading
@@ -135,21 +157,24 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
         onHide={() => addFolderParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
         style={{width: '40vw'}} 
-        footer={renderFooter(newFolder, addFolderParams, setDialogState)}
+        footer={renderFooter(newFolder, addFolderParams, setDialogState, SetError)}
         baseZIndex={10}
       >
         <div className="flex flex-col w-full space-y-8">
-          <div className="flex flex-row justify-between space-x-4">
-            <p>
-              Nombre del Folder:
-            </p>
-            <input 
-              type="text" 
-              placeholder="" 
-              value={newFolder.name}
-              onChange={(event)=>inputHandler(event,"name")}
-              className="px-2 border-2 rounded-lg" 
-            />
+          <div className="flex flex-col w-full space-y-1">
+            <div className="flex flex-row justify-between space-x-4">
+              <p>
+                Nombre del Folder:
+              </p>
+              <input 
+                type="text" 
+                placeholder="" 
+                value={newFolder.name}
+                onChange={(event)=>inputHandler(event,"name")}
+                className="px-2 border-2 rounded-lg" 
+              />
+            </div>
+            {error['errorNameFolder'].state &&<span className="text-xs text-right text-red-500">* {error['errorNameFolder'].message}</span>}
           </div>
           <div className="flex flex-row justify-between space-x-4">
             <p>
@@ -157,9 +182,9 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
             </p>
             <input 
               type="number" 
-              min="1"
+              min="0"
               value={newFolder.orden}
-              placeholder="" 
+              placeholder="0" 
               onChange={(event)=>inputHandler(event,"orden")}
               className="px-2 border-2 rounded-lg" 
             />

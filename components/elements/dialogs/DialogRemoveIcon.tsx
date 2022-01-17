@@ -70,7 +70,7 @@ const DialogRemoveImageLevel = (addFolderParams: AddFolder) => {
         dialogState={dialogState}
       />
       <Dialog 
-        header="Agregar Folder" 
+        header="Eliminar Icono" 
         visible={addFolderParams.estado} 
         onHide={() => addFolderParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
