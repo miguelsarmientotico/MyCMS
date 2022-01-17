@@ -67,11 +67,15 @@ interface ResponseIcon{
   data: Icon[]
 }
 
-const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any) => {
+const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any, SetError: any) => {
   return (
     <div className="flex flex-row justify-end space-x-4">
       <button 
         onClick={async() => {
+          if(!newValues.name) {
+            SetError('errorNameLevel');
+            return ;
+          }
           setDialogState(true);
           await postFolder(newValues, addFolderParams);
           await addFolderParams.actualizar();
@@ -80,7 +84,7 @@ const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any) 
         }} 
         className="px-4 py-1 text-white rounded-lg bg-pantone-325"
       >
-        Actualizar 
+        Actualizar
       </button>
       <button 
         onClick={()=>{
@@ -135,6 +139,15 @@ interface NewLevel{
   };
 const DialogAddFolder = (addFolderParams: AddFolder) => {
 
+  const initialError: any = {
+    errorNameLevel: {
+      message: "Ingrese el nuevo Nivel",
+      state: false
+    }
+  };
+
+  const [error, setError] = React.useState<any>(initialError);
+
   const [newValues, setNewValues] = React.useState<NewLevel>({
     ...empty,
     name: addFolderParams.levelParams.name
@@ -156,12 +169,18 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
     const inputLevel = event.target.value;
     setNewFolder(inputLevel);
   }
-  const [dialogIcons, setDialogIcons] = React.useState<boolean>(false)
 
-  const { data, error, mutate, isValidating } = useSWR(["https://relengapiv1.relengcorp.com/api/icons"], fetcher);
-  const isRefreshing = isValidating && (typeof data !== 'undefined');
-  const issues:ResponseIcon|null = data ? data : null; 
   const [dialogState, setDialogState] =React.useState<boolean>(false); 
+
+  const SetError = (name: string) => {
+    setError({
+      ...error,
+      [name]:{
+        message: error[name].message,
+        state: true
+      }
+    });
+  }
   return (
     <>
       <DialogLoading
@@ -174,21 +193,24 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
         onHide={() => addFolderParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
         style={{width: '40vw'}} 
-        footer={renderFooter(newValues, addFolderParams, setDialogState)}
+        footer={renderFooter(newValues, addFolderParams, setDialogState, SetError)}
         baseZIndex={10}
       >
         <div className="flex flex-col w-full space-y-8">
-          <div className="flex flex-row justify-between space-x-4">
-            <p>
-              Nombre de Level:
-            </p>
-            <input 
-              type="text" 
-              placeholder="" 
-              value={newValues.name}
-              onChange={(event)=>handleChange(event,'name')}
-              className="px-2 border-2 rounded-lg" 
-            />
+          <div className="flex flex-col w-full space-y-1">
+            <div className="flex flex-row justify-between space-x-4">
+              <p>
+                Nombre de Level:
+              </p>
+              <input 
+                type="text" 
+                placeholder="" 
+                value={newValues.name}
+                onChange={(event)=>handleChange(event,'name')}
+                className="px-2 border-2 rounded-lg" 
+              />
+            </div>
+            {error['errorNameLevel'].state &&<span className="text-xs text-right text-red-500">* {error['errorNameLevel'].message}</span>}
           </div>
         </div>
       </Dialog>

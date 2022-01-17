@@ -67,11 +67,36 @@ interface ResponseIcon{
   data: Icon[]
 }
 
-const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any) => {
+const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any, SetError: any) => {
   return (
     <div className="flex flex-row justify-end space-x-4">
       <button 
         onClick={async() => {
+          console.log('values', newValues);
+          //if(!newValues.name){
+            //SetError('errorNameFile');
+            //return ;
+          //}
+          //else 
+          if(!newValues.description){
+              console.log("error 1");
+            SetError('errorDescriptionFile');
+            return ;
+          }
+          else if(!newValues.primaryCode){
+              console.log("error 2");
+            SetError('errorPrimaryCodeFile');
+            return ;
+          }
+          else if(!newValues.secondaryCode){
+              console.log("error 3");
+            SetError('errorSecondaryCodeFile');
+            return ;
+          }
+          //else if(!newValues.file.current.state.files.length){
+            //SetError('errorFileFile');
+            //return ;
+          //}
           setDialogState(true);
           await postFolder(newValues, addFolderParams);
           await addFolderParams.actualizar();
@@ -119,14 +144,14 @@ export async function fetcher(url:string):Promise<ResponseIcon>{
 }
 
 interface NewFile{
-  code_primary: string;
-  code_secondary: string;
-  tag: string;
+  description: string;
+  primaryCode: string;
+  secondaryCode: string;
 }
   let empty:NewFile = {
-    code_primary: "",
-    code_secondary: "",
-    tag: "",
+    description: "",
+    primaryCode: "",
+    secondaryCode: "",
   };
 
 const cancelOptions = {label: ' ', icon: ' ', className: 'invisible '};
@@ -141,15 +166,37 @@ async function selectFile({files}:any, element:any){
 
 }
 const DialogAddFolder = (addFolderParams: AddFolder) => {
-
+  const initialError: any = {
+    errorNameFile: {
+      message: "Ingrese el nombre del Folder",
+      state: false
+    },
+    errorDescriptionFile: {
+      message: "Ingrese la descripcion del Folder",
+      state: false
+    },
+    errorPrimaryCodeFile: {
+      message: "Ingrese el Codigo Primario",
+      state: false
+    },
+    errorSecondaryCodeFile: {
+      message: "Ingrese el Codigo Secundario",
+      state: false
+    },
+    errorFileFile: {
+      message: "Ingrese el Archivo",
+      state: false
+    },
+  };
+  const [errors, setErrors] = React.useState<any>(initialError);
 
   const refUploadFile = React.useRef<any|null>(null);
 
   const [newValues, setNewValues] = React.useState<NewFile>({
     ...empty,
-    code_primary: addFolderParams.fileParams.code_primary,
-    code_secondary: addFolderParams.fileParams.code_secondary,
-    tag: addFolderParams.fileParams.tag,
+    description: addFolderParams.fileParams.description,
+    primaryCode: addFolderParams.fileParams.code_primary,
+    secondaryCode: addFolderParams.fileParams.code_secondary,
   });
   const handleChange = (event:any, name:string) => {
     try{
@@ -166,6 +213,17 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
 
   const [dialogState, setDialogState] =React.useState<boolean>(false); 
   const [checked, setChecked] = React.useState<boolean>(false);
+  const SetError = (name: string) => {
+    console.log('error',name);
+    setErrors({
+      ...errors,
+      [name]:{
+        message: errors[name].message,
+        state: true
+      }
+    });
+    console.log("errorsssss", errors);
+  }
 
   return (
     <>
@@ -179,47 +237,56 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
         onHide={() => addFolderParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
         style={{width: '40vw'}} 
-        footer={renderFooter(newValues, addFolderParams, setDialogState)}
+        footer={renderFooter(newValues, addFolderParams, setDialogState, SetError)}
         baseZIndex={10}
       >
         <div className="flex flex-col w-full space-y-8">
-          <div className="flex flex-row justify-between space-x-4">
-            <p>
-              Nombre del Archivo:
-            </p>
-            <input 
-              type="text" 
-              placeholder="" 
-              value={newValues.tag}
-              onChange={(event)=>handleChange(event,'name')}
-              className="px-2 border-2 rounded-lg" 
-            />
+          <div className="flex flex-col w-full space-y-1">
+            <div className="flex flex-row justify-between space-x-4">
+              <p>
+                Nombre del Archivo:
+              </p>
+              <input 
+                type="text" 
+                placeholder="" 
+                value={newValues.description}
+                onChange={(event)=>handleChange(event,'description')}
+                className="px-2 border-2 rounded-lg" 
+              />
+            </div>
+            {errors['errorDescriptionFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorDescriptionFile'].message}</span>}
           </div>
-          <div className="flex flex-row justify-between space-x-4">
-            <p>
-              Codigo Primario:
-            </p>
-            <input 
-              type="text" 
-              placeholder="" 
-              value={newValues.code_primary}
-              onChange={(event)=>handleChange(event,'code_primary')}
-              className="px-2 border-2 rounded-lg" 
-            />
+          <div className="flex flex-col w-full space-y-1">
+            <div className="flex flex-row justify-between space-x-4">
+              <p>
+                Codigo Primario:
+              </p>
+              <input 
+                type="text" 
+                placeholder="" 
+                value={newValues.primaryCode}
+                onChange={(event)=>handleChange(event,'primaryCode')}
+                className="px-2 border-2 rounded-lg" 
+              />
+            </div>
+            {errors['errorPrimaryCodeFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorPrimaryCodeFile'].message}</span>}
           </div>
-          <div className="flex flex-row justify-between space-x-4">
-            <p>
-              Codigo Secundario:
-            </p>
-            <input 
-              type="text" 
-              placeholder="" 
-              value={newValues.code_secondary}
-              onChange={(event)=>handleChange(event,'code_secondary')}
-              className="px-2 border-2 rounded-lg" 
-            />
+          <div className="flex flex-col w-full space-y-1">
+            <div className="flex flex-row justify-between space-x-4">
+              <p>
+                Codigo Secundario:
+              </p>
+              <input 
+                type="text" 
+                placeholder="" 
+                value={newValues.secondaryCode}
+                onChange={(event)=>handleChange(event,'secondaryCode')}
+                className="px-2 border-2 rounded-lg" 
+              />
+            </div>
+            {errors['errorSecondaryCodeFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorSecondaryCodeFile'].message}</span>}
           </div>
-          <div className="flex flex-row items-center space-x-4">
+          <div className="flex flex-row items-center hidden space-x-4">
             <Checkbox inputId="binary" checked={checked} onChange={e => setChecked(e.checked)} />
             <label htmlFor="binary">Actualizar Archivo</label>
           </div>
