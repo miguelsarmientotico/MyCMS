@@ -1,4 +1,13 @@
 import React, { ReactNode } from 'react';
+import PageWithLayoutType from '../types/pageWithLayout';
+import { Provider } from "next-auth/client"
+import NProgress from "nprogress";
+import nProgress from 'nprogress';
+import 'nprogress/nprogress.css'
+import Router from 'next/router';
+import { UpdateTheme } from 'constants/ThemeDark/Theme';
+import Head from 'next/head'
+
 import '../styles/globals.css'
 import '../styles/index.css'
 import '../styles/customRadio.css'
@@ -11,13 +20,6 @@ import 'react-multi-carousel/lib/styles.css'
 import 'primereact/resources/themes/tailwind-light/theme.css';
 import 'primereact/resources/primereact.min.css';
 import 'primeicons/primeicons.css';
-import PageWithLayoutType from '../types/pageWithLayout';
-import { Provider } from "next-auth/client"
-import NProgress from "nprogress";
-import nProgress from 'nprogress';
-import 'nprogress/nprogress.css'
-import Router from 'next/router';
-import {UpdateTheme} from 'constants/ThemeDark/Theme';
 
 import '@syncfusion/ej2-base/styles/material.css';
 import '@syncfusion/ej2-icons/styles/material.css';
@@ -29,6 +31,9 @@ import '@syncfusion/ej2-navigations/styles/material.css';
 import '@syncfusion/ej2-popups/styles/material.css';
 import '@syncfusion/ej2-richtexteditor/styles/material.css';
 import '../styles/DataTableUser.css'
+import 'leaflet-draw/dist/leaflet.draw.css'
+import 'leaflet/dist/leaflet.css'
+
 interface AppLayoutProps {
   Component: PageWithLayoutType,
   pageProps: any
@@ -36,9 +41,9 @@ interface AppLayoutProps {
 }
 
 const MyApp: React.FunctionComponent<AppLayoutProps> = ({ Component, pageProps, children }) => {
-  React.useEffect(()=>{
+  React.useEffect(() => {
     UpdateTheme();
-  },[]);
+  }, []);
   NProgress.configure({ showSpinner: false });
   const Layout = Component.layout || children;
   Router.events.on('routeChangeStart', (url) => {
@@ -53,6 +58,15 @@ const MyApp: React.FunctionComponent<AppLayoutProps> = ({ Component, pageProps, 
     <Provider session={pageProps.session} options={
       { clientMaxAge: 60 * 55 }
     }>
+      <Head>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
+          integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
+          crossOrigin="" />
+        <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
+          integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
+          crossOrigin="">
+        </script>
+      </Head>
       <Layout><Component {...pageProps} /></Layout>
     </Provider>
   )
