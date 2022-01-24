@@ -61,11 +61,15 @@ interface ResponseIcon{
   data: Icon[]
 }
 
-const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any) => {
+const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any, SetErrors: any) => {
   return (
     <div className="flex flex-row justify-end space-x-4">
       <button 
         onClick={async() => {
+          if(!newValues.name) {
+            SetErrors('errorNameFolder');
+            return ;
+          }
           setDialogState(true);
           await postFolder(newValues, addFolderParams);
           await addFolderParams.actualizar();
@@ -198,6 +202,13 @@ let empty:NewFolder = {
 
 const DialogAddFolder = (addFolderParams: AddFolder) => {
 
+  const initialErrors: any = {
+    errorNameFolder: {
+      message: "Ingrese el nuevo Folder",
+      state: false
+    },
+  };
+  const [errors, setErrors] = React.useState<any>(initialErrors);
   React.useEffect(()=>{
     console.log('new1',newValues);
     setNewValues({
@@ -229,11 +240,16 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
     console.log('newValues',newValues)
   }
   const handleChange = (event:any, name:string) => {
+    let value = event.target.value;
+    if(name==='orden' && value ===  ""){
+      value='0';
+    }
+
     try{
       console.log(name);
       setNewValues({
         ...newValues,
-        [name]: event.target.value
+        [name]: value
       })
     }
     catch (e){
@@ -259,6 +275,15 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
   const [dialogStateAllIcons, setDialogStateAllIcons] = React.useState<boolean>(false);
 
   const [newIcon, setNewIcon] = React.useState<string>('');
+  const SetErrors = (name: string) => {
+    setErrors({
+      ...errors,
+      [name]:{
+        message: errors[name].message,
+        state: true
+      }
+    });
+  }
 
   return (
     <>
@@ -273,21 +298,24 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
         }} 
         breakpoints={{'960px': '75vw'}} 
         style={{width: '40vw'}} 
-        footer={renderFooter(newValues, addFolderParams, setDialogState)}
+        footer={renderFooter(newValues, addFolderParams, setDialogState, SetErrors)}
         baseZIndex={10}
       >
         <div className="flex flex-col w-full mb-6 space-y-8">
-          <div className="flex flex-row justify-between space-x-4">
-            <p>
-              Nombre del Folder:
-            </p>
-            <input 
-              type="text" 
-              placeholder="" 
-              value={newValues!.name}
-              onChange={(event)=>handleChange(event,'name')}
-              className="px-2 border-2 rounded-lg" 
-            />
+          <div className="flex flex-col w-full space-y-1">
+            <div className="flex flex-row justify-between space-x-4">
+              <p>
+                Nombre del Folder:
+              </p>
+              <input 
+                type="text" 
+                placeholder="" 
+                value={newValues!.name}
+                onChange={(event)=>handleChange(event,'name')}
+                className="px-2 border-2 rounded-lg" 
+              />
+            </div>
+            {errors['errorNameFolder'].state &&<span className="text-xs text-right text-red-500">* {errors['errorNameFolder'].message}</span>}
           </div>
         </div>
         <div className="flex flex-col w-full space-y-8">
@@ -316,22 +344,22 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
             </p>
             <input 
               type="number" 
-              min="1"
+              min="0"
               value={parseInt(newValues.slug.toString())?parseInt(newValues.slug.toString()):0}
               placeholder="" 
               onChange={(event)=>{
-                //console.log('slug',parseInt(newValues.slug));
                 handleChange(event,'slug');
               }}
               className="px-2 border-2 rounded-lg" 
             />
           </div>
+          {/*
           <div className="flex flex-row justify-between space-x-4">
             <p>
               Tipo de Documento:
             </p>
             <Dropdown 
-              value={cities.find((value)=>value.code.toString()===newValues.documentType.toString())} 
+              value={cities.find((value)=>value.code===newValues.documentType)} 
               options={cities} 
               onChange={(event)=>{
                 handleChangeDocumentType(parseInt(event.target.value.code.toString()),'documentType');
@@ -339,6 +367,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
               optionLabel="name" placeholder="Select a City" 
             />
           </div>
+            */}
         </div>
       </Dialog>
       <Dialog 

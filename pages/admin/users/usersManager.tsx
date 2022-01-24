@@ -4,6 +4,9 @@ import MainMenu from '../../../components/layouts/menus/mainMenu';
 import Pagination from 'components/evaluations/pagination/Pagination';
 import { getSession, useSession } from 'next-auth/client';
 import { useRouter } from 'next/router';
+import SearchAdmin from 'components/elements/searchs/searchAdmin';
+import HeaderAdmin from 'components/elements/headers/headerAdmin'; 
+
 
 import { Button } from 'primereact/button';
 import { confirmDialog } from 'primereact/confirmdialog';
@@ -17,6 +20,8 @@ import UserCreateModal from 'components/users/UserCreateModal';
 import UserEditModal from 'components/users/UserEditModal';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { deleteUsersById, getUsersAll } from 'api/FetchData/evaluations/UserService';
+import searchAdmin from 'components/elements/searchs/searchAdmin';
+import headerAdmin from 'components/elements/headers/headerAdmin';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
@@ -116,15 +121,27 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
   }
 
   const pagination = () => {
-    const firstPageIndex = (currentPage - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    users.slice(firstPageIndex, lastPageIndex);
+    if (validarPaginacion()) {
+      const firstPageIndex = (currentPage - 1) * PageSize;
+      const lastPageIndex = firstPageIndex + PageSize;
+      users.slice(firstPageIndex, lastPageIndex);
 
-    let data = users.slice(firstPageIndex, lastPageIndex);
-    setCurrentTableData(data);
+      let data = users.slice(firstPageIndex, lastPageIndex);
+      setCurrentTableData(data);
+    } else {
+      setCurrentPage(1);
+    }
   }
 
+  const validarPaginacion = () => {
+    const firstPageIndex = (currentPage - 1) * PageSize;
 
+    if (users.length > firstPageIndex) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 
 
   const onSuccessSave = () => {
@@ -157,18 +174,19 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
       :
       (
         <button className="text-red-600 hover:text-red-800" onClick={() => confirm2(userItem.id)}>
-        Eliminar
-      </button>
+          Eliminar
+        </button>
       )
   }
 
   return (
-    <div className="w-full">
+    <div className="w-full  bg-white dark:bg-dark-option-general">
+      
       <div className="max-w-5xl mx-auto mt-4">
 
-        <div className="grid grid-flow-col justify-items-end mb-1">
+        <div className="grid grid-flow-col justify-items-end mb-1 mx-4">
           <div className="justify-self-start">
-            <div className="font-bold text-2xl text-mainfontcolor mb-5">
+            <div className="font-bold text-2xl text-mainfontcolor mb-5 dark:text-white">
               Usuarios
             </div>
           </div>
@@ -184,74 +202,74 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
               <div className="py-2 align-middle inline-block min-w-full px-1">
                 <div className="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
                   <table className="min-w-full divide-y divide-gray-200">
-                    <thead className="bg-gray-50">
-                      <tr>
+                    <thead className="bg-gray-50 dark:bg-dark-option-general">
+                      <tr className='text-gray-500 dark:text-white'>
                         <th
                           scope="col"
-                          className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-5/12"
+                          className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-5/12"
                         >
                           Nombres Completos
                         </th>
-                      
+
 
                         <th
                           scope="col"
-                          className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12"
+                          className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-4/12"
                         >
                           Email
                         </th>
                         <th
                           scope="col"
-                          className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12"
+                          className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-4/12"
                         >
                           Rol
                         </th>
                         <th
                           scope="col"
-                          className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12"
+                          className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-4/12"
                         >
                           Autenticación
                         </th>
                         <th
                           scope="col"
-                          className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12"
+                          className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-4/12"
                         >
                           Acciones
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="bg-white divide-y divide-gray-200">
+                    <tbody className="bg-white divide-y divide-gray-200 dark:bg-dark-option-general">
 
-                      {currentTableData && currentTableData.length == 0 && <tr>
+                      {currentTableData && users.length == 0 && <tr>
                         <td colSpan={5} className='text-center  text-gray-500 p-3'>No hay usuarios que mostrar</td>
                       </tr>}
                       {currentTableData.map((userItem: any) => (
 
-                        <tr key={userItem.id}>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <tr key={userItem.id} className='text-gray-500 dark:text-white'>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm ">
                             {userItem?.name} {userItem?.surname}
                           </td>
-                          
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+
+                          <td className="px-6 py-4 whitespace-nowrap text-sm ">
                             {userItem.email}
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                          <td className="px-6 py-4 whitespace-nowrap text-sm ">
                             {userItem?.roles[0]?.name}
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                          {userItem?.sso === 1 ? 
-                            <Badge value={"Azure"} className="mr-2" severity="info"></Badge>
-                            :
-                            <Badge value={"Correo"} className="mr-2" severity="success"></Badge>
-                          }
+                          <td className="px-6 py-4 whitespace-nowrap text-sm ">
+                            {userItem?.sso === 1 ?
+                              <Badge value={"Azure"} className="mr-2" severity="info"></Badge>
+                              :
+                              <Badge value={"Correo"} className="mr-2" severity="success"></Badge>
+                            }
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                          <td className="px-6 py-4 whitespace-nowrap text-sm ">
                             <button className="text-indigo-600 hover:text-indigo-900 " onClick={() => onClick(userItem)}>
                               Mostrar
                             </button>
                             {ButtonEditar(userItem)}
                             {ButtonEliminar(userItem)}
-                           
+
                           </td>
                         </tr>
                       ))}

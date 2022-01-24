@@ -1,6 +1,6 @@
 import React, {useState, useRef} from 'react';
-import useSWR from 'swr';
-import SearchAdmin from '../../elements/searchs/searchAdmin';
+import useSWR from 'swr'; 
+import IconAdmin from '../../elements/headers/iconAdmin';
 import HeaderAdmin from '../../elements/headers/headerAdmin';
 import { DatasImage } from '../../elements/views/ViewLevelsAndImages';
 import { useSession } from "next-auth/client"
@@ -38,6 +38,8 @@ import DialogViewVideo from 'components/elements/dialogs/DialogViewVideo';
 import DialogViewImage from 'components/elements/dialogs/DialogViewImage';
 import DialogViewImageLevel from 'components/elements/dialogs/DialogViewImageLevel';
 import DialogRemoveImageLevel from 'components/elements/dialogs/DialogRemoveImageLevel';
+import { Menu } from 'primereact/menu';
+
 
 const endpointsLevel = {
   init: `${process.env.RELENG_API_HOST}levels`,
@@ -291,6 +293,7 @@ const DialogOpen = (dialogParams:DialogParams) => {
 
 const ImageMenu = () => {
 
+  const menu = useRef<any>(null);
   const [token, setToken] = useState<UserToken|null>(null);
   const [session, loading] = useSession();
   const [endpoint, setEndpoint] = useState(endpointsLevel.init);
@@ -441,6 +444,18 @@ const ImageMenu = () => {
   const [visible, setVisible] = React.useState(false);
   const [nestedVisible, setNestedVisible] = React.useState(false);
 
+  const items = [
+    {
+      label: 'Nuevo Nivel',
+      icon: 'pi pi-plus',
+      command: () => {
+        openDialog("AddImageLevel")
+      },
+      validate: enlaceHistory.length > 1
+    },
+  ];
+
+
   return (
     <>
       <DialogOpen
@@ -453,19 +468,6 @@ const ImageMenu = () => {
         cambioHistory={setEnlaceHistory}
         actualizar={mutate}
       />
-      {/**Tercera Columna
-        * Opcion
-        */}
-      <div className="flex flex-col flex-grow min-h-full bg-white dark:bg-dark-option-general">
-        {/**Herramienta General de la Opcion y Cabezera General*/}
-        <div className="flex flex-row items-center flex-none w-full h-24">
-          {/**Herramienta General*/}
-          <SearchAdmin/>
-          {/**Cabezera General*/}
-          <HeaderAdmin />
-        </div>
-        {/**Herramientas de la opcion*/}
-
         <div className="px-8 ">
           <div className="flex flex-row items-center justify-between flex-none w-full h-28">
             <div className="flex flex-col w-full space-y-5">
@@ -473,7 +475,7 @@ const ImageMenu = () => {
                 <p className="text-xl font-extrabold font-nunito dark:text-white">
                   Imagenes
                 </p>
-                <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
+                <div className="flex flex-row items-center flex-none invisible h-8 px-2 lg:visible space-x-6">
                   {
                 enlaceHistory.length > 1 && <button onClick={()=>openDialog("AddImageLevel")} className="flex items-center justify-center px-3 bg-gray-700 rounded-lg h-9 space-x-2" >
                       <PlusIcon className="w-4 h-4 text-white" />
@@ -532,6 +534,23 @@ const ImageMenu = () => {
           <div 
             className="flex flex-row justify-between w-full min-w-full px-6"
           >
+            <div className="absolute z-50 bottom-20 right-16 lg:hidden">
+              <Menu 
+                model={items.filter((value:any)=>value.validate)} 
+                popup 
+                ref={menu} 
+                id="popup_menu" 
+                style={{width:'180px'}}
+              />
+
+              <button 
+                className="flex items-center justify-center w-12 h-12 rounded-full bg-pantone-325 dark:bg-button-option"
+                onClick={(event) => menu.current.toggle(event)}
+              >
+                <PlusIcon className="text-white dark:text-black w-7 h-7" />
+              </button>
+            </div>
+
             <div 
               className="flex flex-row flex-wrap w-full pb-8 overflow-y-auto border-t-2"
             >
@@ -727,7 +746,6 @@ const ImageMenu = () => {
             </div>
           </div>
         </div>
-      </div>
     </>
   );
 }

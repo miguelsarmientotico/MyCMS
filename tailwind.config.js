@@ -32,6 +32,9 @@ module.exports = {
       'pantone-cool-gray-10': '#4d4d4d',
       //'dark-option-general': '#191C24',
       'dark-option-general': '#161C24',
+      'menu-light': '#031926',
+      'menu-dark': '#3066BE',
+      'button-option': '#59C3C3',
 
     }),
     textColor: {

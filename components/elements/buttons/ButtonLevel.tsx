@@ -4,6 +4,7 @@ import {EventClick} from 'components/elements/common/EventClick';
 import Image from 'next/image';
 import type { Level } from 'types/fileManager'
 import { ContextMenu } from 'primereact/contextmenu';
+import {ArrowCircleRightIcon} from '@heroicons/react/outline';
 
 interface ButtonLevel {
   level:Level
@@ -22,6 +23,12 @@ export const ButtonLevel:React.FC<ButtonLevel> = ({level}) => {
           <Image src="/folder/fDarkGray.svg" alt="Folder logo" layout="fill" objectFit="contain" />
         </div>
       </div>
+      <button 
+        className="absolute w-8 h-8 bg-white rounded-full bg-opacity-50 top-1/4 right-1 lg:hidden"
+        onClick={() => level.functionsLevel!.OpenLevel.function(level)}
+      >
+        <ArrowCircleRightIcon className="w-8 h-8 text-black" />
+      </button>
       <div className="relative flex items-center justify-center w-11/12 rounded-xl h-1/5">
         <p className="text-xs font-medium text-center text-gray-600 truncate dark:text-white">
           {level.name} 
