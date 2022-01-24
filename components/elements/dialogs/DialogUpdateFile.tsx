@@ -10,6 +10,7 @@ import {GetToken} from 'api/RelengAPI/RelengAPI';
 import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 import {EnlaceHistory} from 'types/fileManager';
 import { ProgressBar } from 'primereact/progressbar';
+import axios from 'axios';
 
 async function postFolder(newLevel:NewFile, addFolderParams:AddFolder){ 
   let levelId: string|null = null;
@@ -46,6 +47,39 @@ async function postFolder(newLevel:NewFile, addFolderParams:AddFolder){
   }
 }
 
+async function postFile(newFile:any, addFolderParams:AddFolder){ 
+  const formData = new FormData();
+  formData.append("file",newFile.current.files[0]);
+  formData.append("file_id", addFolderParams.fileParams.id);
+  //console.log("formData",formData.get('file_id'));
+  const token = await GetToken();
+  const settings = {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(formData)
+  };
+  console.log("settings", settings);
+  try{
+    const levelsData = await axios.post(`${process.env.RELENG_API_HOST}historical/store`, formData, {
+      headers: {'Authorization': `Bearer ${token}`}
+    });
+    const respuesta= await levelsData.data;
+    console.log(respuesta);
+    return {
+      props:{
+        data: respuesta.data,
+      },
+    };
+  }
+  catch(error){
+    console.log("error");
+  }
+}
+
 interface AddFolder{
   levelParams: any;
   fileParams: any;
@@ -67,12 +101,13 @@ interface ResponseIcon{
   data: Icon[]
 }
 
-const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any, SetError: any) => {
+const renderFooter = (newValues:any, newFile: any, addFolderParams: any, setDialogState: any, SetError: any) => {
   return (
     <div className="flex flex-row justify-end space-x-4">
       <button 
         onClick={async() => {
-          console.log('values', newValues);
+          //console.log('values', newFile.current);
+          //console.log("vacio",newFile.current.state.files.length);
           //if(!newValues.name){
             //SetError('errorNameFile');
             //return ;
@@ -93,12 +128,13 @@ const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any, 
             SetError('errorSecondaryCodeFile');
             return ;
           }
-          //else if(!newValues.file.current.state.files.length){
-            //SetError('errorFileFile');
-            //return ;
-          //}
+          else if(newFile.current && newFile.current.state.files.length===0){
+            SetError('errorFileFile');
+            return ;
+          }
           setDialogState(true);
           await postFolder(newValues, addFolderParams);
+          newFile.current && await postFile(newFile, addFolderParams);
           await addFolderParams.actualizar();
           setDialogState(false);
           addFolderParams.cambioEstado(false);
@@ -237,7 +273,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
         onHide={() => addFolderParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
         style={{width: '40vw'}} 
-        footer={renderFooter(newValues, addFolderParams, setDialogState, SetError)}
+        footer={renderFooter(newValues, refUploadFile, addFolderParams, setDialogState, SetError)}
         baseZIndex={10}
       >
         <div className="flex flex-col w-full space-y-8">
@@ -286,7 +322,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
             </div>
             {errors['errorSecondaryCodeFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorSecondaryCodeFile'].message}</span>}
           </div>
-          <div className="flex flex-row items-center hidden space-x-4">
+          <div className="flex flex-row items-center space-x-4">
             <Checkbox inputId="binary" checked={checked} onChange={e => setChecked(e.checked)} />
             <label htmlFor="binary">Actualizar Archivo</label>
           </div>
@@ -318,6 +354,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
               //uploadHandler={(e)=>uploadFile(e, addFileParams)}
               ref={refUploadFile}
             />
+            {errors['errorFileFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorFileFile'].message}</span>}
           </div>
           }
         </div>
