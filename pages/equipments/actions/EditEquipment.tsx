@@ -54,8 +54,8 @@ const EditEquipment: React.FunctionComponent = ({ data }: InferGetServerSideProp
 
   return (
     <div>
-      <div className='max-w-11/12 mx-auto border border-gray-300 mt-10 rounded-lg p-5'>
-        <div className='text-xl font-semibold'>{`Equipo: ${equipment.name}`}</div>
+      <div className='w-11/12 mx-auto mt-10 rounded-lg p-5'>
+        <div className='text-xl font-semibold dark:text-white'>{`Equipo: ${equipment.name}`}</div>
         <div className='mt-5'>
           <Select
             className="z-20"
@@ -68,6 +68,7 @@ const EditEquipment: React.FunctionComponent = ({ data }: InferGetServerSideProp
             noOptionsMessage={() => (<div> No se encontraro resultados </div>)} />
         </div>
         <div>
+          <div className='w-full h-1 bg-white my-2 transform scale-y-50'></div>
           {
             editType.id == 0 ?
               <EditVideo equipment={equipment} session={session} />

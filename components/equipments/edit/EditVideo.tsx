@@ -22,7 +22,7 @@ const EditVideo = ({ equipment, session }: any) => {
   return (
     <div className='mt-10'>
       <Toast ref={toast} position="top-right" />
-      <div className='text-lg text-black font-semibold'>Actualizar Video del Interactivo</div>
+      <div className='text-lg text-black dark:text-white font-semibold'>Actualizar Video del Interactivo</div>
       <div>
         <DropZone files={file} setFiles={setFile} format={".mp4, |video/*"} size={1228800000} />
       </div>
@@ -45,7 +45,7 @@ const EditVideo = ({ equipment, session }: any) => {
               }
             }} >Actualizar</button>
         }
-        <button className='text-black rounded-md px-2 py-1 border border-gray-400' onClick={() => { router.back() }}> Volver</button>
+        <button className='text-black rounded-md px-2 py-1 border border-gray-400 dark:text-gray-200' onClick={() => { router.back() }}> Volver</button>
       </div>
 
     </div>

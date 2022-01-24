@@ -62,61 +62,61 @@ const EditDataEquipment = ({ equipment, session }: any) => {
 
 
   return (
-    <div className='mt-5'>
+    <div className='mt-7 overflow-y-auto'>
       <Toast ref={toast} position="top-right" />
       <div className='space-y-7'>
         <div>
           <span className="p-float-label">
             <InputText id="name" value={formik.values.name} onChange={formik.handleChange} className='h-10' size={50} />
-            <label htmlFor="name">Nombre</label>
+            <label className="dark:text-white" htmlFor="name">Nombre</label>
           </span>
         </div>
         <div>
           <span className="p-float-label">
-            <InputText id="name_eng" value={formik.values.name_eng} onChange={formik.handleChange} className='h-10' size={50} />
-            <label htmlFor="name_eng">Nombre en Ingles</label>
+            <InputText id="name_eng" value={formik.values.name_eng} onChange={formik.handleChange} className='h-10 text-gray-200' size={50} />
+            <label className="dark:text-white" htmlFor="name_eng">Nombre en Ingles</label>
           </span>
         </div>
         <div>
           <span className="p-float-label">
             <InputText id="code" value={formik.values.code} onChange={formik.handleChange} className='h-10' size={50} />
-            <label htmlFor="code">Código</label>
+            <label className="dark:text-white" htmlFor="code">Código</label>
           </span>
         </div>
         <div>
           <span className="p-float-label">
             <InputText id="pathInteractivo" value={formik.values.pathInteractivo} onChange={formik.handleChange} className='h-10' size={50} />
-            <label htmlFor="pathInteractivo">Dirección del Interactivo</label>
+            <label className="dark:text-white" htmlFor="pathInteractivo">Dirección del Interactivo</label>
           </span>
         </div>
         <div>
           <span className="p-float-label">
-            <InputText id="fileID" value={formik.values.fileID} onChange={formik.handleChange} className='h-10' size={50} />
-            <label htmlFor="fileID">Folder Padre</label>
+            <InputText id="fileID" value={formik.values.fileID} onChange={formik.handleChange} className='h-10 ' size={50} />
+            <label className="dark:text-white" htmlFor="fileID">Folder Padre</label>
           </span>
         </div>
         <div className='flex flex-col'>
-          <label htmlFor="desc1" className='font-semibold'>Descripción Primaria del Equipo</label>
+          <label className="dark:text-white font-semibold" htmlFor="desc1" >Descripción Primaria del Equipo</label>
           <InputTextarea id={'desc1'} name='desc1' rows={2} cols={60} value={formik.values.desc1} onChange={formik.handleChange} autoResize />
         </div>
         <div className='flex flex-col'>
-          <label htmlFor="desc2" className='font-semibold'>Descripción Secundaria del Equipo</label>
+          <label className="dark:text-white font-semibold" htmlFor="desc2" >Descripción Secundaria del Equipo</label>
           <InputTextarea id={'desc2'} name='desc2' rows={2} cols={60} value={formik.values.desc2} onChange={formik.handleChange} autoResize />
         </div>
         <div>
-          <div className='flex-row flex items-center space-x-4'>
+          <div className='flex-row flex items-center space-x-4 dark:text-white'>
             <div className='w-40'>
               Imagen Principal
             </div>
             <DropZone files={imagenMain} setFiles={setImagenMain} format={".jpg, .png, .jpeg, .gif |image/*"} size={12288000} />
           </div>
-          <div className='flex-row flex items-center space-x-4'>
+          <div className='flex-row flex items-center space-x-4 dark:text-white'>
             <div className='w-40'>
               Imagen Pre-visualización
             </div>
             <DropZone files={imagenCover} setFiles={setImagenCover} format={".jpg, .png, .jpeg, .gif |image/*"} size={12288000} />
           </div>
-          <div className='flex-row flex items-center space-x-4'>
+          <div className='flex-row flex items-center space-x-4 dark:text-white'>
             <div className='w-40'>
               Imagen Gif Animada
             </div>
@@ -153,7 +153,7 @@ const EditDataEquipment = ({ equipment, session }: any) => {
               }
             }} >Actualizar</button>
         }
-        <button className='text-black rounded-md px-2 py-1 border border-gray-400' onClick={() => { router.back() }}> Volver</button>
+        <button className='text-black rounded-md px-2 py-1 border border-gray-400 dark:text-gray-200' onClick={() => { router.back() }}> Volver</button>
       </div>
 
     </div>
