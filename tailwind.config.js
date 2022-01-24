@@ -33,7 +33,7 @@ module.exports = {
       //'dark-option-general': '#191C24',
       'dark-option-general': '#161C24',
       'menu-light': '#031926',
-      'menu-dark': '#03B5AA',
+      'menu-dark': '#3066BE',
       'button-option': '#59C3C3',
 
     }),

@@ -237,7 +237,7 @@ const ImageMenu = () => {
           <div 
             className="flex flex-row justify-between w-full min-w-full px-6"
           >
-            <div className="absolute z-50 bottom-8 right-8 lg:hidden">
+            <div className="absolute z-50 bottom-20 right-16 lg:hidden">
               <Menu 
                 model={items.filter((value:any)=>value!==false)} 
                 popup 
