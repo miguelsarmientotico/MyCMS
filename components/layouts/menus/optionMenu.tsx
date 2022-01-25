@@ -1,7 +1,8 @@
 import React, {useState, useRef} from 'react';
 import useSWR from 'swr';
-import SearchAdmin from '../../elements/searchs/searchAdmin';
+import IconAdmin from '../../elements/headers/iconAdmin';
 import HeaderAdmin from '../../elements/headers/headerAdmin';
+import HeaderMenu from '../../elements/headers/headerMenu';
 import { Datas } from '../../elements/views/ViewLevelsAndFiles';
 import { useSession } from "next-auth/client"
 import type {UserToken} from '../../../services/auth-header';
@@ -39,7 +40,7 @@ import DialogUpdateFile from 'components/elements/dialogs/DialogUpdateFile';
 import DialogUpdateFolder from 'components/elements/dialogs/DialogUpdateFolder';
 import DialogUpdateLevel from 'components/elements/dialogs/DialogUpdateLevel';
 
-import { ContextMenu } from 'primereact/contextmenu';
+import { Menu } from 'primereact/menu';
 
 
 const endpointsLevel = {
@@ -236,7 +237,7 @@ const DialogOpen = (dialogParams:DialogParams) => {
 
 const OptionMenu = () => {
 
-  const cm = useRef<any>(null);
+  const menu = useRef<any>(null);
   const cm2 = useRef<any>(null);
 
   const [token, setToken] = useState<UserToken|null>(null);
@@ -391,6 +392,41 @@ const OptionMenu = () => {
   const [visible, setVisible] = React.useState(false);
   const [nestedVisible, setNestedVisible] = React.useState(false);
   //localStorage.theme = 'dark';
+  const items = [
+    {
+      label: 'Nuevo Nivel',
+      icon: 'pi pi-plus',
+      command: () => {
+        openDialog("AddLevel")
+      },
+      validate: isLevel
+    },
+    {
+      label: 'Nuevo Folder',
+      icon: 'pi pi-plus',
+      command: () => {
+        openDialog("AddFolder")
+      },
+      validate: isFolder
+    },
+    {
+      label: 'Nuevo Archivo',
+      icon: 'pi pi-plus',
+      command: () => {
+        openDialog("AddFile")
+      },
+      validate: isFile
+    },
+    {
+      label: 'Nuevo Archivo Especifico',
+      icon: 'pi pi-plus',
+      command: () => {
+        openDialog("AddFileEspecific")
+      },
+      validate: isFile
+    },
+  ];
+  console.log('items', items);
 
   return (
     <>
@@ -407,14 +443,6 @@ const OptionMenu = () => {
       {/**Tercera Columna
         * Opcion
         */}
-      <div className="flex flex-col flex-grow min-h-full bg-white dark:bg-dark-option-general">
-        {/**Herramienta General de la Opcion y Cabezera General*/}
-        <div className="flex flex-row items-center flex-none w-full h-24 ">
-          {/**Herramienta General*/}
-          <SearchAdmin/>
-          {/**Cabezera General*/}
-          <HeaderAdmin />
-        </div>
         {/**Herramientas de la opcion*/}
         <div className="px-8 ">
           <div className="flex flex-row items-center justify-between flex-none w-full h-28">
@@ -423,7 +451,7 @@ const OptionMenu = () => {
                 <p className="text-xl font-extrabold font-nunito dark:text-white">
                   Documentos
                 </p>
-                <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
+                <div className="flex flex-row items-center flex-none invisible h-8 px-2 space-x-6 lg:visible">
                   {
                     //isLevel && <button onClick={openAddLevel} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
                     isLevel && <button onClick={()=>openDialog("AddLevel")} className="flex items-center justify-center px-3 bg-gray-700 rounded-lg h-9 space-x-1">
@@ -514,6 +542,22 @@ const OptionMenu = () => {
           <div 
             className="flex flex-row justify-between w-full min-w-full px-6"
           >
+            <div className="absolute z-50 bottom-20 right-16 lg:hidden">
+              <Menu 
+                model={items.filter((value:any)=>value.validate)} 
+                popup 
+                ref={menu} 
+                id="popup_menu" 
+                style={{width:'180px'}}
+              />
+
+              <button 
+                className="flex items-center justify-center w-12 h-12 rounded-full bg-pantone-325 dark:bg-button-option"
+                onClick={(event) => menu.current.toggle(event)}
+              >
+                <PlusIcon className="text-white dark:text-black w-7 h-7" />
+              </button>
+            </div>
             <div 
               className="flex flex-row flex-wrap w-full pb-8 overflow-y-auto border-t-4"
             >
@@ -763,7 +807,6 @@ const OptionMenu = () => {
                       </button>
                     </div>
                   </div>
-                </div>
                 </div>
                 </>
   );

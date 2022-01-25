@@ -185,7 +185,7 @@ const DialogAddIcon = (addIcon: AddIcons) => {
         dialogState={dialogState}
       />
     <Dialog 
-      header="Agregar Folder" 
+      header="Nuevo Icono" 
       visible={addIcon.estado} 
       onHide={() => addIcon.cambioEstado(false)} 
       breakpoints={{'960px': '75vw'}} 

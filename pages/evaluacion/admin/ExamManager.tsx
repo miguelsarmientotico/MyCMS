@@ -85,12 +85,16 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
     });
   }
   const pagination = () => {
-    const firstPageIndex = (currentPage - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    exams.slice(firstPageIndex, lastPageIndex);
+    if (validarPaginacion()) {
+      const firstPageIndex = (currentPage - 1) * PageSize;
+      const lastPageIndex = firstPageIndex + PageSize;
+      exams.slice(firstPageIndex, lastPageIndex);
 
-    let data = exams.slice(firstPageIndex, lastPageIndex);
-    setCurrentTableData(data);
+      let data = exams.slice(firstPageIndex, lastPageIndex);
+      setCurrentTableData(data);
+    } else {
+      setCurrentPage(1);
+    }
   }
 
   const openModalDetail = (examItem: any) => {
@@ -135,7 +139,15 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
     }).catch(errorResponse);
 
   }
+  const validarPaginacion = () => {
+    const firstPageIndex = (currentPage - 1) * PageSize;
 
+    if (exams.length > firstPageIndex) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 
   const confirm2 = (id: any) => {
     confirmDialog({
@@ -206,7 +218,7 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
-                    {currentTableData && currentTableData.length == 0 && <tr>
+                    {currentTableData && exams.length == 0 && <tr>
                       <td colSpan={6} className='text-center  text-gray-500 p-3'>No hay examenes que mostrar</td>
                     </tr>}
                     {currentTableData.map((examItem: any) => (

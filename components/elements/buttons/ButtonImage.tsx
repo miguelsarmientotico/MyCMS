@@ -3,6 +3,7 @@ import ButtonOptionIconImage from '../../elements/buttons/ButtonOptionIconImage'
 import {EventClick} from 'components/elements/common/EventClick';
 import Image from 'next/image';
 import type { ImageLevel } from 'types/fileManager'
+import {ArrowCircleRightIcon} from '@heroicons/react/outline';
 
 export const ButtonImage:React.FC<ImageLevel> = (imageLevel: ImageLevel) => {
 
@@ -19,6 +20,12 @@ export const ButtonImage:React.FC<ImageLevel> = (imageLevel: ImageLevel) => {
           <Image src={imageLevel.url} alt="Folder logo" layout="fill" objectFit="contain" />
         </div>
       </div>
+      <button 
+        className="absolute w-8 h-8 bg-white rounded-full lg:hidden bg-opacity-50 top-1/4 right-1"
+        onClick={() => imageLevel.functionsImage.OpenImage.function(imageLevel.functionsImage.OpenImage.args)}
+      >
+        <ArrowCircleRightIcon className="w-8 h-8 text-black" />
+      </button>
       <div className="relative flex items-center justify-center w-11/12 rounded-xl h-1/5">
         <p className="text-xs font-medium text-center text-gray-600 truncate">
           {""}

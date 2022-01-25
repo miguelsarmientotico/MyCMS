@@ -42,7 +42,7 @@ export const Footer = () => {
         <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1 md:space-x-10">
           <div className="flex flex-col justify-center w-56 space-y-4">
             <div className="w-40 mx-auto h-auto">
-              <img src="/img/logo2.png" alt="" />
+              <img src="/img/logo.png" alt="" />
             </div>
           </div>
           <div className="flex flex-col justify-center px-2 ">

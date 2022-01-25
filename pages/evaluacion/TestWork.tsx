@@ -4,10 +4,11 @@ import { MenuIcon, XIcon } from '@heroicons/react/outline';
 import { useSession } from 'next-auth/client';
 import { useRouter } from 'next/router';
 import axios from 'axios';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link'
 import LayoutUser from 'components/evaluations/layouts/LayoutUser';
 import PageWithLayoutType from 'types/pageWithLayout';
+import { Toast } from 'primereact/toast';
 
 type ExamDetails = {
   id: number,
@@ -66,6 +67,7 @@ const TestWork = () => {
   const [detailsExam, setDetailsExam] = useState<ExamDetails>();
   const [selectResp, setSelectResp] = useState<any>("");
   const EXAM_TYPE_AREA = 1;
+  const toast = useRef<any>(null);
   const requestSingleTestQuestion = async (token: any) => {
     const resExamen = await axios.get(process.env.apiURL + "/exam/getQuestions/" + reqId, {
       headers: {
@@ -88,7 +90,19 @@ const TestWork = () => {
       console.log(err);
     }
   }
+  const errorToast = (message: any = "Ocurrio un error") => {
+    toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
+  }
 
+  const errorResponse = ({ response }: any) => {
+    console.log(response);
+    if (response.status == 501) {
+      let message = response.data.message;
+      errorToast(message);
+    } else {
+      errorToast();
+    }
+  }
   useEffect(() => {
     if (session) {
       requestSingleTestQuestion(session.accessToken);
@@ -131,6 +145,7 @@ const TestWork = () => {
       }
     } catch (err) {
       console.log(err);
+      errorResponse(err);
     }
   }
 
@@ -148,6 +163,7 @@ const TestWork = () => {
 
   return (
     <div>
+       <Toast ref={toast} />
       <div className="flex mx-0 max-w-8xl sm:mx-6 xl:mx-72 justify-center items-center text-2xl font-bold text-mainfontcolor">
         <p>{detailsExam?.title}</p>
       </div>

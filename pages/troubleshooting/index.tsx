@@ -75,7 +75,7 @@ const Troubleshooting: React.FunctionComponent = ({ data }: InferGetServerSidePr
   return (
     <div>
       <Head>
-        <title>Main</title>
+        <title>Troubleshooting</title>
         <meta name="description" content="TrobuleShooting" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -156,11 +156,11 @@ const Troubleshooting: React.FunctionComponent = ({ data }: InferGetServerSidePr
               </div>
               <div>
                 <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-30 space-y-2">
-                  <p className="px-3 text-base font-semibold text-green-500">
-                    <span><i className="pi pi-home" />HOME</span>
+                  <p className="px-3 text-base font-semibold text-ant-blue-500">
+                    <span><i className="pi pi-home" /> Inicio</span>
                     <span><i className="pi pi-chevron-right" />{'Troubleshooting'}</span>
                   </p>
-                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{'Troubleshooting'} </p>
+                  <p className="px-3 font-sans text-3xl font-bold text-ant-blue-600">{'Troubleshooting'} </p>
                 </div>
 
                 <div className="flex-1">

@@ -188,10 +188,10 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
       <div className='max-w-md mx-auto'>Equipos en File</div>
       <div className='w-full'>
         <div className="flex flex-col mx-auto">
-          <div className="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+          <div className="overflow-x-auto">
             <div className="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
               <div className="overflow-hidden border-b border-gray-200">
-                <table className="min-w-full divide-y divide-gray-200">
+                <table className="divide-y divide-gray-200 w-full">
                   <thead className="bg-gray-50">
                     <tr>
                       <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12" >
@@ -208,18 +208,18 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
+                  <tbody className="bg-white divide-y divide-gray-200 dark:bg-gray-800">
                     {
                       equipmentsList?.map((entry: Equipments, index: any) => (
                         <tr key={index}>
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <div className=" text-gray-900">{entry.name}</div>
+                            <div className=" text-gray-900 dark:text-white">{entry.name}</div>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <div className=" text-gray-900">{entry?.name_english}</div>
+                            <div className=" text-gray-900 dark:text-white">{entry?.name_english}</div>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <div className=" text-gray-900">{entry.code}</div>
+                            <div className=" text-gray-900 dark:text-white">{entry.code}</div>
                           </td>
                           <td>
                             <div className="flex space-x-2 items-center">

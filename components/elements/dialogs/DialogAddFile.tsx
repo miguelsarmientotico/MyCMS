@@ -44,7 +44,7 @@ const IdTypeDocument = (typefile:string):number => {
   return 0;
 }
 
-async function postFile(file:any, fileParams:AddFile, config: any){ 
+async function postFile(file:any, fileParams:AddFile, config: any, addLoading: any, numFiles: number){ 
   const formData = new FormData();
   const documentType:number = IdTypeDocument(file.type);
   //console.log("tipo de documento: "+files[0].type);
@@ -66,12 +66,11 @@ async function postFile(file:any, fileParams:AddFile, config: any){
       //const levelsData = await fetch(process.env.RELENG_API_HOST+"createFilesStorage", settings);
       const levelsData = await axios.post(`${process.env.RELENG_API_HOST}createFilesStorage`, formData, {
         headers: {'Authorization': `Bearer ${token}`},
-        onUploadProgress: config.onUploadProgress
-        //onUploadProgress: function(progressEvent:any) {
+        //onUploadProgress: config.onUploadProgress
+        onUploadProgress: function(progressEvent:any) {
         //let percentCompleted = Math.round((progressEvent.loaded * 100)/progressEvent.total);
-        //   setProgressLoadFile(percentCompleted);
-        //console.log(progressEvent.loaded);
-        //}
+          addLoading(Math.floor(((progressEvent.loaded/progressEvent.total)*100)));
+        }
       })
       const respuesta= await levelsData.data
       console.log("respuesta");
@@ -117,7 +116,7 @@ async function postFile(file:any, fileParams:AddFile, config: any){
   });
 
   resumable.on('fileProgress', function (file:any) { // trigger when file progress update
-    console.log(Math.floor(file.progress() * 100));
+    addLoading((Math.floor(file.progress() * 100)));
   });
 
   const PromiseSuccess = new Promise(resolve => {
@@ -156,7 +155,7 @@ async function postFile(file:any, fileParams:AddFile, config: any){
   }
 }
 
-async function uploadFile({files}:any,fileParams:AddFile){
+async function uploadFile({files}:any,fileParams:AddFile, addLoading: any){
   let sizeFiles = files.length;
   let sizeCompleted = 0;
   const config = {
@@ -167,8 +166,9 @@ async function uploadFile({files}:any,fileParams:AddFile){
   }
   console.log("size conpleted",sizeCompleted)
 
+  let numFiles = files.length;
   return Promise.all(files.map(async(file:any)=>{
-    await postFile(file, fileParams, config);
+    await postFile(file, fileParams, config, addLoading, numFiles);
   }));
 }
 
@@ -211,10 +211,15 @@ const DialogAddFile = (addFileParams: AddFile) => {
 
     const refUpdate = React.useRef<HTMLDivElement>(null);
   const [dialogState, setDialogState] = React.useState<boolean>(false);
+  const [loading, setLoading] = React.useState<number|null>(null);
+  const addLoading = (num:number) =>{
+    setLoading(loading! + num);
+  }
   return (
     <>
       <DialogLoading
         dialogState={dialogState}
+        loading={loading}
       />
     <Dialog 
       header="Nuevo Archivo" 
@@ -248,7 +253,7 @@ const DialogAddFile = (addFileParams: AddFile) => {
             headerTemplate={null}
             uploadHandler={async(e)=>{
               setDialogState(true);
-              const res = await uploadFile(e, addFileParams)
+              const res = await uploadFile(e, addFileParams,addLoading)
               await addFileParams.actualizar();
               console.log("addFileParams",addFileParams);
               setDialogState(false);
