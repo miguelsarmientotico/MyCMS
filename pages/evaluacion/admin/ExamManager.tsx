@@ -15,6 +15,7 @@ import ExamEditModal from 'components/evaluations/admin/ExamEditModal';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getExamsAll, changeStateExamById, deleteExamById } from 'api/FetchData/evaluations/ExamsService';
 import PageWithLayoutType from 'types/pageWithLayout';
+import DateExam from 'components/evaluations/admin/common/DateExam';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
@@ -233,8 +234,7 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
                           </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="text-sm text-gray-900">Inicio: {examItem.begind_date}</div>
-                          <div className="text-sm text-gray-500">Fin: {examItem.end_date}</div>
+                          <DateExam exam={examItem}></DateExam>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                           {examItem.exam_type?.title}
