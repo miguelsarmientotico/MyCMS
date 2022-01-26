@@ -2,12 +2,24 @@ import React from 'react'
 import { FilesStructure } from 'types/UsefullTypes'
 import Link from 'next/link'
 import Image from 'next/image'
-import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER } from 'types/FolderTypes';
+import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION } from 'types/FolderTypes';
+import { useSession } from 'next-auth/client';
 
 const Bullets = ({ files }: any) => {
+  const [session, loading] = useSession();
+
+  const link_sistema_evaluacion = () => {
+    if (session?.rol == 'admin') {
+      return { path: "/evaluacion/admin/QuestionManager", query: {} }
+    } else {
+      return { path: "/evaluacion/EvaluacionExamenes", query: {} }
+    }
+  }
   const link_tipo_documento = (documentType: any, file: FilesStructure) => {
 
     switch (parseInt(documentType)) {
+      case TIPO_SISTEMA_EVALUACION:
+        return link_sistema_evaluacion();
       case TIPO_INTERACTIVO:
         return { path: "/interactivo", query: { id: file.id } }
       case TIPO_PFD:
