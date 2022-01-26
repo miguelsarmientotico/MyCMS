@@ -93,7 +93,7 @@ const Detalle: React.FunctionComponent = ({ origin, breadcrum, equipo }: InferGe
                       bread.map((step: BreadcrumbStructure, index: number) => {
                         if (index == 0) {
                           return (
-                            <span><i className="pi pi-home" />Tintaya</span>
+                            <span><i className="pi pi-home" />TINTAYA</span>
                           )
                         } else {
                           return (

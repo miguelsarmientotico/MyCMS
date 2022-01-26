@@ -112,7 +112,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
                       bread.map((step: BreadcrumbStructure, index: number) => {
                         if (index == 0) {
                           return (
-                            <span><i className="pi pi-home" />Tintaya</span>
+                            <span className='font-bold'><i className="pi pi-home text" /> TINTAYA</span>
                           )
                         } else {
                           return (
