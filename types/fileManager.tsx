@@ -128,7 +128,10 @@ export interface File{
   level_id: number;
   name: string;
   description: null;
-  tag: null;
+  code_primary: string|null;
+  code_secondary: string|null;
+  tag: string|null;
+  slug: string|null;
   icon_url: string;
   cover_url: null;
   documentType: number;
@@ -136,8 +139,6 @@ export interface File{
   status: boolean;
   files: [];
   functionsFile: FunctionsFile
-  code_primary?: string;
-  code_secondary?: string;
 };
 
 export interface SelectLevelTemp{
@@ -220,4 +221,23 @@ export interface Category{
 export interface CategoryCreate{
   name: string;
   code: string;
+}
+
+export interface Icon{
+  id: number;
+  name: string;
+  tag: string | null;
+  url: string;
+  created_at?: string;
+  updated_at?: string
+}
+
+export interface DataIcon{
+  response: any,
+  functionsIcon: any
+}
+
+export interface IconFunction {
+  icon: Icon;
+  functionsIcon: any;
 }

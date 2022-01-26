@@ -44,4 +44,4 @@ yarn-error.log*
 # package
 /package-lock.json
 /public/build/
-/public/compilados/
+/public/compilados

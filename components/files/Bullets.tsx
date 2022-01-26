@@ -2,35 +2,35 @@ import React from 'react'
 import { FilesStructure } from 'types/UsefullTypes'
 import Link from 'next/link'
 import Image from 'next/image'
-const TIPO_INTERACTIVO = 10;
-const TIPO_PFD = 12;
-const TIPO_PIDS = 11;
-const TIPO_INTERATIVO_PROCEDIMIENTO = 9;
-const TIPO_TROUBLESHOOTING = 13;
+import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER } from 'types/FolderTypes';
 
 const Bullets = ({ files }: any) => {
   const link_tipo_documento = (documentType: any, file: FilesStructure) => {
+
     switch (parseInt(documentType)) {
       case TIPO_INTERACTIVO:
-        return "/interactivo"
+        return { path: "/interactivo", query: { id: file.id } }
       case TIPO_PFD:
-        return ""
+        return { path: "", query: { id: file.id } }
       case TIPO_PIDS:
-        return ""
-      case TIPO_INTERATIVO_PROCEDIMIENTO:
-        return ""
+        return { path: "", query: { id: file.id } }
+      case TIPO_INTERACTIVO_DE_PROCEDIMIENTO:
+        return { path: "", query: { id: file.id } }
       case TIPO_TROUBLESHOOTING:
-        return "/troubleshooting"
+        return { path: "/troubleshooting", query: { id: file.id } }
+      case TIPO_BUILDER:
+        return { path: "/build/BuildContainer", query: { id: file.id, type: 1 } }
       default: {
         if (file.is_pdf && !file.is_video)
-          return "/document";
+          return { path: "/document", query: { id: file.id } }
         else if (!file.is_pdf && file.is_video)
-          return "/video/multimedia"
+          return { path: "/video/multimedia", query: { id: file.id } }
         else
-          return "/document"
+          return { path: "/document", query: { id: file.id } }
       }
     }
   }
+
   if (!files) {
     return (
       <div className="w-full">
@@ -47,11 +47,12 @@ const Bullets = ({ files }: any) => {
       <div className="flex flex-wrap justify-center h-full px-4 pt-2 overflow-y-auto border border-gray-200 rounded-lg shadow-xl lg:pt-12">
         {
           files.map((file: FilesStructure) => {
-            if (file.documentType == 1 || file.documentType == 0 || file.documentType >= 7)
+            if (file.documentType == 1 || file.documentType == 0 || file.documentType >= 7) {
+              const resp = link_tipo_documento(file.documentType, file);
               return (
                 <Link href={{
-                  pathname: link_tipo_documento(file.documentType, file),
-                  query: { id: file.id }
+                  pathname: resp.path,
+                  query: resp.query
                 }}>
                   <button
                     key={file.id}
@@ -59,9 +60,9 @@ const Bullets = ({ files }: any) => {
                     <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                       {
                         file.icon_url ? (
-                          <Image src={file.icon_url} alt="Logo" layout="fill" objectFit="contain" className="" />
+                          <Image src={file.icon_url} alt="Logo" loader={() => { return file.icon_url }} layout="fill" objectFit="contain" className="" />
                         ) : (
-                          <Image src="/icon-temp/desc_equi.png" alt="Logo" layout="fill" objectFit="contain" className="" />
+                          <Image src="/icon-temp/desc_equi.png" loader={() => { return '/icon-temp/desc_equi.png' }} alt="Logo" layout="fill" objectFit="contain" className="" />
                         )
                       }
                     </div>
@@ -80,8 +81,8 @@ const Bullets = ({ files }: any) => {
                   </button>
                 </Link>
               )
-          }
-          )
+            }
+          })
         }
       </div>
     </div>

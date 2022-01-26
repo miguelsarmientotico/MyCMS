@@ -64,11 +64,15 @@ interface AddLevel{
 }
 
 //postLevel(newLevel, addLevelParams.levelParams.parent_id.toString());
-const renderFooter = (newLevel:any, addLevelParams: any, setDialogState: any) => {
+const renderFooter = (newLevel:any, addLevelParams: any, setDialogState: any, SetError:any) => {
   return (
       <div className="flex flex-row justify-end space-x-4">
         <button 
           onClick={async() => {
+            if(!newLevel) {
+              SetError('errorNameLevel');
+              return ;
+            }
             setDialogState(true);
             const response = await postLevel(newLevel, addLevelParams);
             console.log("response",response);
@@ -76,13 +80,16 @@ const renderFooter = (newLevel:any, addLevelParams: any, setDialogState: any) =>
             setDialogState(false);
             addLevelParams.cambioEstado(false);
           }} 
-          className="px-3 py-1 text-white bg-indigo-500 rounded-2xl"
+          className="px-4 py-1 text-white rounded-lg bg-pantone-325"
         >
-          Agregar Nivel
+          Crear 
         </button>
-        <button onClick={()=>{
-          //props.onclose
-          }} className="px-4 py-1 text-white bg-red-500 rounded-2xl">
+        <button 
+          onClick={()=>{
+            addLevelParams.cambioEstado(false);
+          }} 
+          className="px-4 py-1 text-white rounded-lg bg-pantone-1725"
+        >
           Cerrar
         </button>
       </div>
@@ -90,37 +97,58 @@ const renderFooter = (newLevel:any, addLevelParams: any, setDialogState: any) =>
 }
 
 const DialogAddLevel = (addLevelParams: AddLevel) => {
+  const initialError: any = {
+    errorNameLevel: {
+      message: "Ingrese el nuevo Nivel",
+      state: false
+    }
+  };
+  const [error, setError] = React.useState<any>(initialError);
+
   const [newLevel, setNewLevel] = React.useState<string>("");
   const inputHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
     const inputLevel = event.target.value;
     setNewLevel(inputLevel);
   }
   const [dialogState, setDialogState] = React.useState<boolean>(false);
+
+  const SetError = (name: string) => {
+    setError({
+      ...error,
+      [name]:{
+        message: error[name].message,
+        state: true
+      }
+    });
+  }
   return (
     <>
       <DialogLoading
         dialogState={dialogState}
       />
       <Dialog 
-        header="Agregar Nivel" 
+        header="Nuevo Nivel" 
         visible={addLevelParams.estado} 
         onHide={() => addLevelParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
-        style={{width: '50vw'}} 
-        footer={renderFooter(newLevel, addLevelParams,setDialogState)}
+        style={{width: '40vw'}} 
+        footer={renderFooter(newLevel, addLevelParams, setDialogState, SetError)}
         baseZIndex={10}
       >
         <div className="flex flex-col w-full space-y-8">
-          <div className="flex flex-row space-x-4">
-            <p>
-              Nombre de Nivel:
-            </p>
-            <input 
-              type="text" 
-              placeholder="" 
-              onChange={(event)=>inputHandler(event)}
-              className="px-2 border-2 rounded-lg" 
-            />
+          <div className="flex flex-col w-full space-y-1">
+            <div className="flex flex-row justify-between space-x-4">
+              <p>
+                Nombre de Nivel:
+              </p>
+              <input 
+                type="text" 
+                placeholder="" 
+                onChange={(event)=>inputHandler(event)}
+                className="px-2 border-2 rounded-lg" 
+              />
+            </div>
+            {error['errorNameLevel'].state &&<span className="text-xs text-right text-red-500">* {error['errorNameLevel'].message}</span>}
           </div>
         </div>
 

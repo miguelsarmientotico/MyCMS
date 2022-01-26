@@ -1,12 +1,13 @@
 import React, {useState, useRef} from 'react';
-import useSWR from 'swr';
-import SearchAdmin from '../../elements/searchs/searchAdmin';
+import useSWR from 'swr'; 
+import IconAdmin from '../../elements/headers/iconAdmin';
 import HeaderAdmin from '../../elements/headers/headerAdmin';
 import { DatasImage } from '../../elements/views/ViewLevelsAndImages';
 import { useSession } from "next-auth/client"
 import type {UserToken} from '../../../services/auth-header';
 import {
   PlusCircleIcon,
+  PlusIcon,
   ArrowCircleUpIcon,
 } from '@heroicons/react/outline';
 import { 
@@ -37,6 +38,8 @@ import DialogViewVideo from 'components/elements/dialogs/DialogViewVideo';
 import DialogViewImage from 'components/elements/dialogs/DialogViewImage';
 import DialogViewImageLevel from 'components/elements/dialogs/DialogViewImageLevel';
 import DialogRemoveImageLevel from 'components/elements/dialogs/DialogRemoveImageLevel';
+import { Menu } from 'primereact/menu';
+
 
 const endpointsLevel = {
   init: `${process.env.RELENG_API_HOST}levels`,
@@ -290,6 +293,7 @@ const DialogOpen = (dialogParams:DialogParams) => {
 
 const ImageMenu = () => {
 
+  const menu = useRef<any>(null);
   const [token, setToken] = useState<UserToken|null>(null);
   const [session, loading] = useSession();
   const [endpoint, setEndpoint] = useState(endpointsLevel.init);
@@ -440,6 +444,18 @@ const ImageMenu = () => {
   const [visible, setVisible] = React.useState(false);
   const [nestedVisible, setNestedVisible] = React.useState(false);
 
+  const items = [
+    {
+      label: 'Nuevo Nivel',
+      icon: 'pi pi-plus',
+      command: () => {
+        openDialog("AddImageLevel")
+      },
+      validate: enlaceHistory.length > 1
+    },
+  ];
+
+
   return (
     <>
       <DialogOpen
@@ -452,77 +468,56 @@ const ImageMenu = () => {
         cambioHistory={setEnlaceHistory}
         actualizar={mutate}
       />
-      {/**Tercera Columna
-        * Opcion
-        */}
-      <div className="flex flex-col flex-grow min-h-full bg-white">
-        {/**Herramienta General de la Opcion y Cabezera General*/}
-        <div className="flex flex-row items-end flex-none w-full h-12 ">
-          {/**Herramienta General*/}
-          <SearchAdmin/>
-          {/**Cabezera General*/}
-          <HeaderAdmin />
-        </div>
-        {/**Herramientas de la opcion*/}
-        <div className="flex flex-row items-center justify-between flex-none w-full h-12 ">
-          <div className="flex flex-row items-center space-x-1">
-            {
-              enlaceHistory.map((enlace, index) => {
-                return(
-                  <div key={index} className="flex flex-row items-center space-x-1">
-                    {
-                      index!==0?
-                        <span 
-                          className="text-xs"
-                        >
-                          <ChevronRightIcon className="w-4 h-4" />
-                        </span>
-                        :
-                          null
-                    }
-                    <span 
-                      className="pl-2 text-xs cursor-pointer"
-                      onClick={()=>changeReturnLevel(index)}
-                    >
-                      {enlace.name}
-                    </span>
-                  </div>
-                );
-              })
-            }
-          </div>
-          <div className="flex">
-            <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
-              {
-                enlaceHistory.length > 1 && <button onClick={()=>openDialog("AddImageLevel")} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
-                  <PlusCircleIcon className="w-6 h-6 text-green-600" />
-                  <p className="text-sm">
-                    New Image
-                  </p>
-                </button>
-              }
-              <button className="flex items-center justify-center hidden h-8 bg-opacity-30 space-x-1">
-                <ArrowCircleUpIcon className="w-6 h-6 text-blue-500" />
-                <p className="text-sm">
-                  Upload...
+        <div className="px-8 ">
+          <div className="flex flex-row items-center justify-between flex-none w-full h-28">
+            <div className="flex flex-col w-full space-y-5">
+              <div className="flex flex-row justify-between w-full ">
+                <p className="text-xl font-extrabold font-nunito dark:text-white">
+                  Imagenes
                 </p>
-                <ChevronDownIcon className="w-4 h-4 text-green-600" />
-              </button>
+                <div className="flex flex-row items-center flex-none invisible h-8 px-2 lg:visible space-x-6">
+                  {
+                enlaceHistory.length > 1 && <button onClick={()=>openDialog("AddImageLevel")} className="flex items-center justify-center px-3 bg-gray-700 rounded-lg h-9 space-x-2" >
+                      <PlusIcon className="w-4 h-4 text-white" />
+                      <p className="text-sm font-medium text-white">
+                        Nueva Imagen
+                      </p>
+                    </button>
+                  }
+                </div>
+              </div>
+              <div className="flex flex-row items-center space-x-1 dark:text-white">
+                {
+                  enlaceHistory.map((enlace, index) => {
+                    return(
+                      <div key={index} className="flex flex-row items-center space-x-1">
+                        {
+                          index!==0?
+                            <span 
+                              className="text-xs"
+                            >
+                              <ChevronRightIcon className="w-4 h-4" />
+                            </span>
+                            :
+                              null
+                        }
+                        <span 
+                          className="pl-2 text-xs cursor-pointer"
+                          onClick={()=>changeReturnLevel(index)}
+                        >
+                          {enlace.name}
+                        </span>
+                      </div>
+                    );
+                  })
+                }
+              </div>
             </div>
-            <div className="flex flex-row items-center flex-none hidden h-8 px-4 space-x-3">
-              <button className="flex items-center justify-center w-6 h-6 bg-opacity-30">
-                <ViewListIcon className="w-6 h-6 " />
-              </button>
-              <button className="flex items-center justify-center w-6 h-6 bg-opacity-30">
-                <ViewGridIcon className="w-6 h-6 " />
-              </button>
-            </div>
-            <div className="w-4 h-8"/>
           </div>
         </div>
         {/**Estado de la Aplicacion*/}
         <div 
-          className="z-10 flex-grow w-full overflow-y-auto bg-white card pb-7" 
+          className="z-10 flex-grow w-full overflow-y-auto bg-white card pb-7 dark:bg-dark-option-general" 
         >
           {/**Aplicacion Vacia*/}
           <div 
@@ -537,10 +532,27 @@ const ImageMenu = () => {
           </div>
           {/**thumbnail view*/}
           <div 
-            className="flex flex-row justify-between w-full min-w-full "
+            className="flex flex-row justify-between w-full min-w-full px-6"
           >
+            <div className="absolute z-50 bottom-20 right-16 lg:hidden">
+              <Menu 
+                model={items.filter((value:any)=>value.validate)} 
+                popup 
+                ref={menu} 
+                id="popup_menu" 
+                style={{width:'180px'}}
+              />
+
+              <button 
+                className="flex items-center justify-center w-12 h-12 rounded-full bg-pantone-325 dark:bg-button-option"
+                onClick={(event) => menu.current.toggle(event)}
+              >
+                <PlusIcon className="text-white dark:text-black w-7 h-7" />
+              </button>
+            </div>
+
             <div 
-              className="flex flex-row flex-wrap w-10/12 pb-8 overflow-y-auto border-t-2"
+              className="flex flex-row flex-wrap w-full pb-8 overflow-y-auto border-t-2"
             >
 
 
@@ -595,44 +607,6 @@ const ImageMenu = () => {
                   ViewInfoImage: (()=>console.log)
                 }}
               /> 
-
-            </div>
-
-            <div className="relative w-2/12 content">
-              <div className="fixed flex flex-col min-h-full px-10 pt-5 border-2 space-y-4">
-                <div className="flex flex-row items-center justify-start w-full space-x-4">
-                  <div className="w-6 h-6 text-center align-middle border-2 border-black rounded-md"> 
-
-                  </div> 
-                  <div className="w-auto text-center align-middle "> 
-                    Documentos
-                  </div> 
-                </div>
-                <div className="flex flex-row items-center justify-start w-full space-x-4">
-                  <div className="w-6 h-6 text-center align-middle border-2 border-black rounded-md"> 
-
-                  </div> 
-                  <div className="w-auto text-center align-middle "> 
-                    Videos
-                  </div> 
-                </div>
-                <div className="flex flex-row items-center justify-start w-full space-x-4">
-                  <div className="w-6 h-6 text-center align-middle border-2 border-black rounded-md"> 
-
-                  </div> 
-                  <div className="w-auto text-center align-middle "> 
-                    Imagenes
-                  </div> 
-                </div>
-                <div className="flex flex-row items-center justify-start w-full space-x-4">
-                  <div className="w-6 h-6 text-center align-middle border-2 border-black rounded-md"> 
-
-                  </div> 
-                  <div className="w-auto text-center align-middle "> 
-                    Iconos
-                  </div> 
-                </div>
-              </div>
             </div>
           </div>
           {/**list view*/}
@@ -772,38 +746,6 @@ const ImageMenu = () => {
             </div>
           </div>
         </div>
-        {/**Opciones de Heramienta General*/}
-        <div className="z-10 flex flex-row items-center justify-between flex-none w-full h-16 bg-gray-200">
-          <span className="text-xs pl-7">
-            Cloud Drive
-          </span>
-          <div className="flex">
-            <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
-              <button className="flex items-center justify-center h-8 space-x-1">
-                <PlusCircleIcon className="w-6 h-6 text-green-600" />
-                <p className="text-sm">
-                  New Folder
-                </p>
-              </button>
-              <button className="flex items-center justify-center h-8 space-x-1">
-                <ArrowCircleUpIcon className="w-6 h-6 text-blue-500" />
-                <p className="text-sm">
-                  Upload...
-                </p>
-                <ChevronDownIcon className="w-4 h-4 text-green-600" />
-              </button>
-            </div>
-            <div className="flex flex-row items-center flex-none h-8 px-4 space-x-3">
-              <button className="flex items-center justify-center w-6 h-6 ">
-                <ViewListIcon className="w-6 h-6 " />
-              </button>
-              <button className="flex items-center justify-center w-6 h-6 ">
-                <ViewGridIcon className="w-6 h-6 " />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
     </>
   );
 }

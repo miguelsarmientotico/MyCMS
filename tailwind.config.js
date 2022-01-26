@@ -1,6 +1,7 @@
 module.exports = {
   purge: ['./pages/**/*.{js,ts,jsx,tsx}', './components/**/*.{js,ts,jsx,tsx}'],
-  darkMode: false, // or 'media' or 'class'
+  darkMode: 'class', // or 'media' or 'class'
+  importan: true,
   theme: {
     fontFamily: {
       'nunito': ['Helvetica'],
@@ -24,19 +25,70 @@ module.exports = {
       'yellow-inco': '#eaa200',
       'onColor': '#a0c1d1',
       'important-var2': '#00758c !important',
+      'pantone-325': '#00778b',
+      'pantone-3145': '#64ccc9',
+      'pantone-124': '#eaaa00',
+      'pantone-1725': '#d22630',
+      'pantone-cool-gray-10': '#4d4d4d',
+      //'dark-option-general': '#191C24',
+      'dark-option-general': '#161C24',
+      'menu-light': '#031926',
+      'menu-dark': '#3066BE',
+      'button-option': '#59C3C3',
 
     }),
     textColor: {
       'colorfont': '#0f6b82',
       'yellow-inco': '#eaa200',
+      'pantone-325': '#00778b',
+      'pantone-3145': '#64ccc9',
+      'pantone-124': '#eaaa00',
+      'pantone-1725': '#d22630',
+      'pantone-cool-gray-10': '#4d4d4d',
+      'dark-text': '#919EAB',
     },
     extend: {
-      scale: theme => ({
-        '102': '1.02',
-      }),
+      maxHeight: {
+        '0': '0',
+        '1/4': '25%',
+        '1/2': '50%',
+        '3/4': '75%',
+        '5/6': '83.3%',
+        '1/12': '8.3%',
+        '2/12': '16.6%',
+        '3/12': '24.9%',
+        '4/12': '33.2%',
+        '5/12': '41.5%',
+        '6/12': '49.8%',
+        '7/12': '58.3%',
+        '8/12': '66.6%',
+        '9/12': '74.9%',
+        '10/12': '83.1%',
+        '11/12': '91.3%',
+        '12/12': '100%',
+      },
+      maxWidth: {
+        '0': '0',
+        '1/4': '25%',
+        '1/2': '50%',
+        '3/4': '75%',
+        '5/6': '83.3%',
+        '1/12': '8.3%',
+        '2/12': '16.6%',
+        '3/12': '24.9%',
+        '4/12': '33.2%',
+        '5/12': '41.5%',
+        '6/12': '49.8%',
+        '7/12': '58.3%',
+        '8/12': '66.6%',
+        '9/12': '74.9%',
+        '10/12': '83.1%',
+        '11/12': '91.3%',
+        '12/12': '100%',
+      },
       textColor: theme => ({
         ...theme('colors'),
-        'mainfontcolor': '#0f6b82',
+        'mainfontcolor': '#000e7c',
         'greenINCO': '#53c2be'
       }),
       borderColor: theme => ({
@@ -102,6 +154,7 @@ module.exports = {
       ringWidth: ['hover', 'active'],
       ringColor: ['hover', 'active'],
       visibility: ['hover', 'focus', 'group-hover'],
+      borderColor: ['hover', 'focus', 'active'],
       backgroundColor: ['checked']
     },
     plugins: [

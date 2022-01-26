@@ -1,11 +1,23 @@
-import React, { useState } from "react";
-import Image from "next/image";
-import { ChevronRightIcon, CloudIcon } from "@heroicons/react/solid";
-import { FolderIcon } from "@heroicons/react/solid";
-import Link from "next/link";
+import React, {useState} from 'react';
+import IconAdmin from '../../elements/headers/iconAdmin';
+import HeaderAdmin from '../../elements/headers/headerAdmin';
+import Image from 'next/image';
+import {Avatar} from 'primereact/avatar';
+import HeaderMenu from 'components/elements/headers/headerMenu';
+import { 
+  ChevronRightIcon,
+  CloudIcon,
+} from '@heroicons/react/solid';
+import { 
+  FolderIcon,
+} from '@heroicons/react/solid';
+import {MenuIcon} from '@heroicons/react/outline';
+import Link from 'next/link';
+import SidebarMenu from 'components/elements/sidebar/sidebarMenu';
+import { useRouter } from 'next/router'; import { getSession, useSession } from "next-auth/client"
 
-interface LayoutProps {
-  children: React.ReactNode;
+interface LayoutProps{
+  children: React.ReactNode|any
 }
 const LogoMain = () => {
   return (
@@ -42,6 +54,11 @@ const ElementsMenu = [
     name: "Gestion de Imagenes por Nivel",
     href: "/admin/imagelevel/ImageSection",
     icon: <CloudIcon className="h-6 " />,
+  },
+  {
+    name: "Gestion de Iconos",
+    href: "/admin/icons/IconSection",
+    icon: <CloudIcon className="h-6 "/>
   },
   {
     name: "PROCEDIMIENTOS",
@@ -83,65 +100,98 @@ const ElementsMenu = [
     href: "/admin/registroplanos/registerSection",
     icon: <CloudIcon className="h-6 " />,
   },
-];
+  {
+    name: "USUARIOS",
+    href: null,
+    icon: null,
+  },
+  {
+    name: "Registrar Usuarios",
+    href: "/admin/users/usersManager",
+    icon: <CloudIcon className="h-6 "/>
+  },
+  {
+    name: "EQUIPOS INTERACTIVOS",
+    href: null,
+    icon: null,
+  },
+  {
+    name: "Equipos Interactivos",
+    href: "/equipments",
+    icon: <CloudIcon className="h-6 "/>
+  },
+]
 
-const MainMenu: React.FunctionComponent<LayoutProps> = ({ children }) => {
-  const [option, setOption] = useState<number>(1);
+const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
+  const router = useRouter();
+  let session;
+  React.useEffect(()=>{
+    const Getsession = async () =>{
+      session = await getSession();
+      !session? router.push("/login"):null 
+    }
+    Getsession();
+
+  },[]);
+  
+  const [option, setOption] = useState<number>(children.type.key?children.type.key:1)
+
+  const [visible, setVisible] = useState<boolean>(false);
   return (
     <div className="relative">
-      <div className="flex flex-row max-h-screen min-w-full min-h-screen ">
+      {
+        /*
+      <div className="absolute w-screen h-screen">
+        <Image src="/templates/minimal3.jpg" alt="Logo" layout="fill" objectFit="contain" />
+      </div>
+         */
+      }
+      <div className="flex flex-row  min-w-full min-h-screen ">
         {/**Primera Columna
-         * Aplicacion
-         */}
-        <div className="flex flex-col flex-none w-auto min-h-full border-r-2 ">
+          * Aplicacion
+          */}
+
+        <div className="flex flex-col flex-none hidden w-auto max-h-screen min-h-full overflow-y-auto border-r-2 lg:block dark:bg-dark-option-general">
+
           {/**Logo de la Aplicacion*/}
           {/**Secciones de la Aplicacion*/}
 
-          <div className="flex flex-col flex-none w-64 min-h-full bg-white">
-            <div className="relative flex-none w-full h-14">
-              <button>
-                <a href="/main">
-                  <div className="absolute h-10 mx-1 ml-3 w-36 lg:ml-8 lg:mx-3 lg:my-2 lg:h-12 lg:w-44">
-                    <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain"/>
-                  </div>
-                </a>
-              </button>
-            </div>
-            {/**Nombre de la Seccion*/}
-            <div className="flex items-center flex-none w-full h-16 pl-3 placeholder-gray-400 ">
-              <span className="text-lg antialiased font-semibold tracking-wider font-nunito">
-                Menu
-              </span>
-            </div>
-            {/**Opciones de la Seccion*/}
-            <div className="flex-grow w-full px-2 text-xs uppercase space-y-1">
-              <div>
-                <nav className="w-full pl-1 space-y-1">
-                  {ElementsMenu.map((element: any, index: number) =>
-                    !element.href ? (
-                      <span className="flex items-center w-full h-8 text-nunito">
-                        {element.name}
-                      </span>
-                    ) : (
-                      <Link href={element.href}>
-                        <button
-                          className={`${
-                            option === index ? "bg-black bg-opacity-30" : ""
-                          } flex flex-row items-center w-full h-8 pl-2 rounded hover:bg-black hover:bg-opacity-30 text-nunito space-x-1`}
-                          onClick={() => setOption(index)}
-                        >
-                          {element.icon}
-                          <span>{element.name}</span>
-                        </button>
-                      </Link>
-                    )
-                  )}
-                </nav>
-              </div>
-            </div>
-          </div>
+          <SidebarMenu 
+            option={option} 
+            setOption={setOption} 
+            elementsMenu={ElementsMenu} 
+          />
         </div>
-        <>{children}</>
+        <div className="absolute lg:hidden left-6 top-6">
+          <button className="flex items-center justify-center rounded-full hover:bg-gray-50 hover:bg-opacity-30 dark:hover:bg-button-option w-9 h-9 focus:outline-none " onClick={()=>setVisible(true)}>
+            <MenuIcon className="w-6 h-6 text-white dark:text-black" />
+          </button>
+        </div>
+        <div className="lg:hidden">
+          <HeaderMenu 
+            props={{
+              visible:visible, 
+              setVisible:setVisible
+            }}
+          >
+            <SidebarMenu 
+              option={option} 
+              setOption={setOption} 
+              elementsMenu={ElementsMenu} 
+              onHide={setVisible}
+            />
+          </HeaderMenu>
+        </div>
+      <div className="flex flex-col flex-grow min-h-full bg-white dark:bg-dark-option-general">
+        {/**Herramienta General de la Opcion y Cabezera General*/}
+        <div className="flex flex-row items-center flex-none w-full h-20 lg:h-24 bg-menu-light dark:bg-menu-dark lg:dark:bg-dark-option-general lg:bg-white">
+          {/**Herramienta General*/}
+          <IconAdmin/>
+          {/**Cabezera General*/}
+          <HeaderAdmin />
+        </div>
+          {children}
+      </div>
       </div>
     </div>
   );

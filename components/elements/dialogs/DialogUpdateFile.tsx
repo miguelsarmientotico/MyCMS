@@ -4,9 +4,13 @@ import useSWR from 'swr';
 import {Level} from 'types/fileManager'
 import {File} from 'types/fileManager'
 import {Dialog} from 'primereact/dialog';
+import {FileUpload} from 'primereact/fileupload';
+import {Checkbox} from 'primereact/checkbox';
 import {GetToken} from 'api/RelengAPI/RelengAPI';
 import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 import {EnlaceHistory} from 'types/fileManager';
+import { ProgressBar } from 'primereact/progressbar';
+import axios from 'axios';
 
 async function postFolder(newLevel:NewFile, addFolderParams:AddFolder){ 
   let levelId: string|null = null;
@@ -43,6 +47,39 @@ async function postFolder(newLevel:NewFile, addFolderParams:AddFolder){
   }
 }
 
+async function postFile(newFile:any, addFolderParams:AddFolder){ 
+  const formData = new FormData();
+  formData.append("file",newFile.current.files[0]);
+  formData.append("file_id", addFolderParams.fileParams.id);
+  //console.log("formData",formData.get('file_id'));
+  const token = await GetToken();
+  const settings = {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(formData)
+  };
+  console.log("settings", settings);
+  try{
+    const levelsData = await axios.post(`${process.env.RELENG_API_HOST}historical/store`, formData, {
+      headers: {'Authorization': `Bearer ${token}`}
+    });
+    const respuesta= await levelsData.data;
+    console.log(respuesta);
+    return {
+      props:{
+        data: respuesta.data,
+      },
+    };
+  }
+  catch(error){
+    console.log("error");
+  }
+}
+
 interface AddFolder{
   levelParams: any;
   fileParams: any;
@@ -64,13 +101,40 @@ interface ResponseIcon{
   data: Icon[]
 }
 
-const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any) => {
+const renderFooter = (newValues:any, newFile: any, addFolderParams: any, setDialogState: any, SetError: any) => {
   return (
     <div className="flex flex-row justify-end space-x-4">
       <button 
         onClick={async() => {
+          //console.log('values', newFile.current);
+          //console.log("vacio",newFile.current.state.files.length);
+          //if(!newValues.name){
+            //SetError('errorNameFile');
+            //return ;
+          //}
+          //else 
+          if(!newValues.description){
+              console.log("error 1");
+            SetError('errorDescriptionFile');
+            return ;
+          }
+          else if(!newValues.primaryCode){
+              console.log("error 2");
+            SetError('errorPrimaryCodeFile');
+            return ;
+          }
+          else if(!newValues.secondaryCode){
+              console.log("error 3");
+            SetError('errorSecondaryCodeFile');
+            return ;
+          }
+          else if(newFile.current && newFile.current.state.files.length===0){
+            SetError('errorFileFile');
+            return ;
+          }
           setDialogState(true);
           await postFolder(newValues, addFolderParams);
+          newFile.current && await postFile(newFile, addFolderParams);
           await addFolderParams.actualizar();
           setDialogState(false);
           addFolderParams.cambioEstado(false);
@@ -116,22 +180,59 @@ export async function fetcher(url:string):Promise<ResponseIcon>{
 }
 
 interface NewFile{
-  code_primary: string;
-  code_secondary: string;
-  tag: string;
+  description: string;
+  primaryCode: string;
+  secondaryCode: string;
 }
   let empty:NewFile = {
-    code_primary: "",
-    code_secondary: "",
-    tag: "",
+    description: "",
+    primaryCode: "",
+    secondaryCode: "",
   };
+
+const cancelOptions = {label: ' ', icon: ' ', className: 'invisible '};
+const uploadOptions = {label: ' ', icon: ' ', className: 'invisible '};
+
+async function selectFile({files}:any, element:any){
+  let sizeFiles = element.current.files;
+  sizeFiles.length>1?sizeFiles.shift():null;
+  console.log("size conpleted",sizeFiles)
+  console.log(element.current.files);
+
+
+}
 const DialogAddFolder = (addFolderParams: AddFolder) => {
+  const initialError: any = {
+    errorNameFile: {
+      message: "Ingrese el nombre del Folder",
+      state: false
+    },
+    errorDescriptionFile: {
+      message: "Ingrese la descripcion del Folder",
+      state: false
+    },
+    errorPrimaryCodeFile: {
+      message: "Ingrese el Codigo Primario",
+      state: false
+    },
+    errorSecondaryCodeFile: {
+      message: "Ingrese el Codigo Secundario",
+      state: false
+    },
+    errorFileFile: {
+      message: "Ingrese el Archivo",
+      state: false
+    },
+  };
+  const [errors, setErrors] = React.useState<any>(initialError);
+
+  const refUploadFile = React.useRef<any|null>(null);
 
   const [newValues, setNewValues] = React.useState<NewFile>({
     ...empty,
-    code_primary: addFolderParams.fileParams.code_primary,
-    code_secondary: addFolderParams.fileParams.code_secondary,
-    tag: addFolderParams.fileParams.tag,
+    description: addFolderParams.fileParams.description,
+    primaryCode: addFolderParams.fileParams.code_primary,
+    secondaryCode: addFolderParams.fileParams.code_secondary,
   });
   const handleChange = (event:any, name:string) => {
     try{
@@ -147,6 +248,19 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
   console.log(addFolderParams.history);
 
   const [dialogState, setDialogState] =React.useState<boolean>(false); 
+  const [checked, setChecked] = React.useState<boolean>(false);
+  const SetError = (name: string) => {
+    console.log('error',name);
+    setErrors({
+      ...errors,
+      [name]:{
+        message: errors[name].message,
+        state: true
+      }
+    });
+    console.log("errorsssss", errors);
+  }
+
   return (
     <>
       <DialogLoading
@@ -158,47 +272,91 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
         visible={addFolderParams.estado} 
         onHide={() => addFolderParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
-        style={{width: '50vw'}} 
-        footer={renderFooter(newValues, addFolderParams, setDialogState)}
+        style={{width: '40vw'}} 
+        footer={renderFooter(newValues, refUploadFile, addFolderParams, setDialogState, SetError)}
         baseZIndex={10}
       >
         <div className="flex flex-col w-full space-y-8">
-          <div className="flex flex-row space-x-4">
-            <p>
-              Nombre del Archivo:
-            </p>
-            <input 
-              type="text" 
-              placeholder="" 
-              value={newValues.tag}
-              onChange={(event)=>handleChange(event,'name')}
-              className="px-2 border-2 rounded-lg" 
-            />
+          <div className="flex flex-col w-full space-y-1">
+            <div className="flex flex-row justify-between space-x-4">
+              <p>
+                Nombre del Archivo:
+              </p>
+              <input 
+                type="text" 
+                placeholder="" 
+                value={newValues.description}
+                onChange={(event)=>handleChange(event,'description')}
+                className="px-2 border-2 rounded-lg" 
+              />
+            </div>
+            {errors['errorDescriptionFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorDescriptionFile'].message}</span>}
           </div>
-          <div className="flex flex-row space-x-4">
-            <p>
-              Codigo Primario:
-            </p>
-            <input 
-              type="text" 
-              placeholder="" 
-              value={newValues.code_primary}
-              onChange={(event)=>handleChange(event,'code_primary')}
-              className="px-2 border-2 rounded-lg" 
-            />
+          <div className="flex flex-col w-full space-y-1">
+            <div className="flex flex-row justify-between space-x-4">
+              <p>
+                Codigo Primario:
+              </p>
+              <input 
+                type="text" 
+                placeholder="" 
+                value={newValues.primaryCode}
+                onChange={(event)=>handleChange(event,'primaryCode')}
+                className="px-2 border-2 rounded-lg" 
+              />
+            </div>
+            {errors['errorPrimaryCodeFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorPrimaryCodeFile'].message}</span>}
           </div>
-          <div className="flex flex-row space-x-4">
-            <p>
-              CodigoSecundario:
-            </p>
-            <input 
-              type="text" 
-              placeholder="" 
-              value={newValues.code_secondary}
-              onChange={(event)=>handleChange(event,'code_secondary')}
-              className="px-2 border-2 rounded-lg" 
-            />
+          <div className="flex flex-col w-full space-y-1">
+            <div className="flex flex-row justify-between space-x-4">
+              <p>
+                Codigo Secundario:
+              </p>
+              <input 
+                type="text" 
+                placeholder="" 
+                value={newValues.secondaryCode}
+                onChange={(event)=>handleChange(event,'secondaryCode')}
+                className="px-2 border-2 rounded-lg" 
+              />
+            </div>
+            {errors['errorSecondaryCodeFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorSecondaryCodeFile'].message}</span>}
           </div>
+          <div className="flex flex-row items-center space-x-4">
+            <Checkbox inputId="binary" checked={checked} onChange={e => setChecked(e.checked)} />
+            <label htmlFor="binary">Actualizar Archivo</label>
+          </div>
+          {
+          checked && <div className="card">
+            <FileUpload 
+              name="files[]" 
+              url="https://primefaces.org/primereact/showcase/upload.php" 
+              mode="advanced"
+              multiple 
+              //onUpload={onUpload} 
+              chooseOptions={{style:{backgroundColor:"#4d4d4d", borderColor:"#4d4d4d"}}}
+              cancelOptions={cancelOptions}
+              uploadOptions={uploadOptions}
+              chooseLabel="Anadir"
+              uploadLabel="Subir"
+              cancelLabel="Cancelar"
+              previewWidth={100}
+              customUpload={true}
+              emptyTemplate={
+                <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
+              }
+              progressBarTemplate={
+                <ProgressBar mode="indeterminate" style={{ height: '6px' }}></ProgressBar>
+              }
+              itemTemplate={null}
+              headerTemplate={null}
+              onSelect={(e)=>selectFile(e, refUploadFile)}
+              //uploadHandler={(e)=>uploadFile(e, addFileParams)}
+              ref={refUploadFile}
+            />
+            {errors['errorFileFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorFileFile'].message}</span>}
+          </div>
+          }
         </div>
       </Dialog>
     </>
