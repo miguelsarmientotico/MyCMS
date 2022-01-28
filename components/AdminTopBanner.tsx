@@ -5,6 +5,7 @@ import { MenuIcon, XIcon } from '@heroicons/react/outline'
 import Link from 'next/link';
 import { useSession, signOut } from 'next-auth/client';
 import axios from 'axios';
+import UserPasswordModal from './users/UserPasswordModal';
 
 const navigation = [
   { name: 'Documentos', href: '/admin/files/FileSection', current: false },
@@ -19,6 +20,7 @@ export default function AdminTopBanner() {
   const [session, loading] = useSession();
   const [name, setName] = useState<any>();
   const [email, setEmail] = useState<any>();
+  const [statePerfil, setStatePerfil] = useState(false);
   useEffect(() => {
     if (session) {
       setName(session.user);
@@ -53,6 +55,7 @@ export default function AdminTopBanner() {
     <Disclosure as="nav" className="bg-black">
       {({ open }) => (
         <>
+         <UserPasswordModal visible={statePerfil} close={() => { setStatePerfil(false) }} ></UserPasswordModal>
           <div className="px-2 mx-auto max-w-8xl sm:px-6 lg:px-8">
             <div className="relative flex items-center justify-between h-10">
               <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
@@ -128,7 +131,7 @@ export default function AdminTopBanner() {
                     leaveFrom="transform opacity-100 scale-100"
                     leaveTo="transform opacity-0 scale-95"
                   >
-                    <Menu.Items className="absolute right-0 w-48 py-1 mt-2 bg-white shadow-lg origin-top-right rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none z-20">
+                    <Menu.Items className="absolute right-0 min-w-48 py-1 mt-2 bg-white shadow-lg origin-top-right rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none z-20">
                       <Menu.Item>
                         {({ active }) => (
                           <a
@@ -146,6 +149,16 @@ export default function AdminTopBanner() {
                             className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
                           >
                             {email}
+                          </a>
+                        )}
+                      </Menu.Item>
+                      <Menu.Item>
+                        {({ active }) => (
+                          <a href="#"
+                            onClick={() => { setStatePerfil(true) }}
+                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
+                          >
+                            Cambiar Contraseña
                           </a>
                         )}
                       </Menu.Item>

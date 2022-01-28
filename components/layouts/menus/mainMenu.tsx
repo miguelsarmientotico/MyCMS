@@ -14,6 +14,7 @@ import {
 import {MenuIcon} from '@heroicons/react/outline';
 import Link from 'next/link';
 import SidebarMenu from 'components/elements/sidebar/sidebarMenu';
+import { useRouter } from 'next/router'; import { getSession, useSession } from "next-auth/client"
 
 interface LayoutProps{
   children: React.ReactNode|any
@@ -125,6 +126,17 @@ const ElementsMenu = [
 ]
 
 const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
+  const router = useRouter();
+  let session;
+  React.useEffect(()=>{
+    const Getsession = async () =>{
+      session = await getSession();
+      !session? router.push("/login"):null 
+    }
+    Getsession();
+
+  },[]);
+  
   const [option, setOption] = useState<number>(children.type.key?children.type.key:1)
 
   const [visible, setVisible] = useState<boolean>(false);
@@ -137,7 +149,7 @@ const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
       </div>
          */
       }
-      <div className="flex flex-row max-h-screen min-w-full min-h-screen ">
+      <div className="flex flex-row  min-w-full min-h-screen ">
         {/**Primera Columna
           * Aplicacion
           */}

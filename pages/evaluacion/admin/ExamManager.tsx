@@ -15,6 +15,7 @@ import ExamEditModal from 'components/evaluations/admin/ExamEditModal';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getExamsAll, changeStateExamById, deleteExamById } from 'api/FetchData/evaluations/ExamsService';
 import PageWithLayoutType from 'types/pageWithLayout';
+import DateExam from 'components/evaluations/admin/common/DateExam';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
@@ -85,12 +86,16 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
     });
   }
   const pagination = () => {
-    const firstPageIndex = (currentPage - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
-    exams.slice(firstPageIndex, lastPageIndex);
+    if (validarPaginacion()) {
+      const firstPageIndex = (currentPage - 1) * PageSize;
+      const lastPageIndex = firstPageIndex + PageSize;
+      exams.slice(firstPageIndex, lastPageIndex);
 
-    let data = exams.slice(firstPageIndex, lastPageIndex);
-    setCurrentTableData(data);
+      let data = exams.slice(firstPageIndex, lastPageIndex);
+      setCurrentTableData(data);
+    } else {
+      setCurrentPage(1);
+    }
   }
 
   const openModalDetail = (examItem: any) => {
@@ -135,7 +140,15 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
     }).catch(errorResponse);
 
   }
+  const validarPaginacion = () => {
+    const firstPageIndex = (currentPage - 1) * PageSize;
 
+    if (exams.length > firstPageIndex) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 
   const confirm2 = (id: any) => {
     confirmDialog({
@@ -206,7 +219,7 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
-                    {currentTableData && currentTableData.length == 0 && <tr>
+                    {currentTableData && exams.length == 0 && <tr>
                       <td colSpan={6} className='text-center  text-gray-500 p-3'>No hay examenes que mostrar</td>
                     </tr>}
                     {currentTableData.map((examItem: any) => (
@@ -221,8 +234,7 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
                           </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="text-sm text-gray-900">Inicio: {examItem.begind_date}</div>
-                          <div className="text-sm text-gray-500">Fin: {examItem.end_date}</div>
+                          <DateExam exam={examItem}></DateExam>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                           {examItem.exam_type?.title}
