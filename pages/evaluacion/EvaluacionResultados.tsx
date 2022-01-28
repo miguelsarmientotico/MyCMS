@@ -8,6 +8,8 @@ import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import LayoutUser from 'components/evaluations/layouts/LayoutUser';
 import { Badge } from 'primereact/badge';
 import PageWithLayoutType from 'types/pageWithLayout';
+import DateExam from 'components/evaluations/admin/common/DateExam';
+import { endDateExamLocal } from 'api/FetchData/evaluations/UtilDate';
 
 
 
@@ -15,13 +17,15 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
 
   const esExamenPasado = (examItem: any) => {
-    return (Date.now() > Date.parse(examItem.end_date));
+    
+    let end_date_local = endDateExamLocal(examItem);
+    console.log(Date.now() > Date.parse(end_date_local), Date.now(), Date.parse(end_date_local))
+    return (Date.now() > Date.parse(end_date_local));
   }
   const filtrarExamenesResueltos = (data: any[]) => {
     data = data.filter(item => esExamenPasado(item))
     return data;
   }
-
   if (session) {
     const idUser = session.id;
     const res = await getExamsByUserId(idUser, session.accessToken);
@@ -96,7 +100,7 @@ const EvaluacionResultados = ({ dataExams }: InferGetServerSidePropsType<typeof 
     </>
   }
   return (
-    <div className="max-w-5xl mx-auto">
+    <div className="max-w-6xl mx-auto">
       <div className="grid grid-flow-col justify-items-end mb-1">
         <div className="justify-self-start">
           <div className="font-bold text-2xl text-mainfontcolor mb-5">
@@ -106,7 +110,7 @@ const EvaluacionResultados = ({ dataExams }: InferGetServerSidePropsType<typeof 
       </div>
       <div>
         <div className="flex flex-col">
-          <div className=" overflow-x-auto">
+          <div className="overflow-x-auto">
             <div className="py-2 align-middle inline-block min-w-full px-1">
               <div className="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
                 <table className="min-w-full divide-y divide-gray-200">
@@ -124,6 +128,12 @@ const EvaluacionResultados = ({ dataExams }: InferGetServerSidePropsType<typeof 
                         className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-1/12"
                       >
                         Tipo
+                      </th>
+                      <th
+                        scope="col"
+                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12"
+                      >
+                        Fechas
                       </th>
                       <th
                         scope="col"
@@ -160,7 +170,7 @@ const EvaluacionResultados = ({ dataExams }: InferGetServerSidePropsType<typeof 
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
                     {currentTableData && currentTableData.length == 0 && <tr>
-                      <td colSpan={6} className='text-center  text-gray-500 p-3'>No hay resultados que mostrar</td>
+                      <td colSpan={7} className='text-center  text-gray-500 p-3'>No hay resultados que mostrar</td>
                     </tr>}
                     {currentTableData.map((examItem: any) => (
 
@@ -171,7 +181,9 @@ const EvaluacionResultados = ({ dataExams }: InferGetServerSidePropsType<typeof 
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                           {examItem.exam_type?.title}
                         </td>
-
+                        <td className="px-6 py-4 whitespace-nowrap">
+                          <DateExam exam={examItem}></DateExam>
+                        </td>
 
                         {examItem?.results[0] ?
                           <><td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">

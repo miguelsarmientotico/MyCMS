@@ -10,6 +10,8 @@ import moment from "moment";
 import { useSession } from "next-auth/client";
 import { createExam, getAreaQuestionById, getGeneralQuestions, getLevelsExam } from "api/FetchData/evaluations/ExamsService";
 import { getTypeExamAll } from "api/FetchData/evaluations/TypeExamsService";
+import { getTimeZone } from "api/FetchData/evaluations/UtilDate";
+
 const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
   const EXAM_TYPE_AREA = "1";
   const [session, loading] = useSession();
@@ -48,8 +50,8 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
   }
 
   const validarQuestions = () => {
-    
-    const isValid = questions.every((item)=>{
+
+    const isValid = questions.every((item) => {
       return item.cantidad >= 0 && item.cantidad <= item.questions_count_max;
     });
     return isValid;
@@ -59,24 +61,23 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
   }
   const onSubmit = async (formulario: any) => {
 
-    if(validarQuestions()){
+    if (validarQuestions()) {
       let begind_date = moment(formulario.begind_date).format("DD/MM/YYYY HH:mm");
       let end_date = moment(formulario.end_date).format("DD/MM/YYYY HH:mm");
       let questions = procesarQuestions();
-      let data = { ...formulario, parents: [...questions], begind_date, end_date };
-  
+      let data = { ...formulario, parents: [...questions], begind_date, end_date, time_zone: getTimeZone() };
+
       if (formulario.exam_type_id == EXAM_TYPE_AREA) {
-      
-        if(!formulario.level_id){
+        if (!formulario.level_id) {
           setErrorArea("Seleccione un área");
           return
-        }     
+        }
       } else {
         data = { ...data, level_id: "" }
       }
-      console.log("Creando un examen...",data);
+      console.log("Creando un examen...", data);
 
-      createExam(data, session?.accessToken).then(()=>{
+      createExam(data, session?.accessToken).then(() => {
         onSuccess();
         closeModal();
       }).catch(errorResponse);
@@ -85,7 +86,7 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
     } else {
       console.log("Numero de Preguntas no valido o Area no seleccionada");
     }
-  
+
   }
 
   const resetForm = () => {
@@ -111,15 +112,15 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
     const payloadLevelData = await res.data;
     setLevels(payloadLevelData.data);
   }
-  const questionsClear = (data:any[]) => {
-    
-    let questions = data.map((item)=> {
+  const questionsClear = (data: any[]) => {
+
+    let questions = data.map((item) => {
       return {
         id: item.id,
         name: item.name,
         cantidad: 0,
         questions_count_max: item.questions_count,
-        errorMessage:"",
+        errorMessage: "",
       }
     });
     return questions;
@@ -138,7 +139,7 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
   }
 
   const handleChangeArea = (e: any) => {
-    if(errorArea){
+    if (errorArea) {
       setErrorArea("");
     }
     setQuestions([]);
@@ -148,9 +149,9 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
     }
     formik.handleChange(e);
   }
-  
+
   const handleChangeTypeExam = (e: any) => {
-    if(errorArea){
+    if (errorArea) {
       setErrorArea("");
     }
     setQuestions([]);
@@ -170,20 +171,30 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
 
   useEffect(() => {
     if (visible) {
-      formik.values.begind_date = moment(new Date()).format('YYYY-MM-DDTHH:mm')
+
+      /*
+      var newYork = momentZone.tz("01/06/2014 12:00", "DD/MM/YYYY HH:mm" , "America/New_York");
+      var losAngeles = newYork.clone().tz("America/Los_Angeles");
+      var london = newYork.clone().tz("Europe/London");
+
+      console.log(newYork.format("DD/MM/YYYY HH:mm"));    // 2014-06-01T12:00:00-04:00
+      console.log(losAngeles.format("DD/MM/YYYY HH:mm")); // 2014-06-01T09:00:00-07:00
+      console.log(london.format("DD/MM/YYYY HH:mm"));     // 2014-06-01T17:00:00+01:00
+      */
+
       getExamTypes();
       getLevels();
     }
 
   }, [visible])
 
-  
-  const handleChangeQuestion = (e:any, index:any)=>{
+
+  const handleChangeQuestion = (e: any, index: any) => {
     let cantidad = e.target.value;
     let data = [...questions];
-    data[index].cantidad = cantidad ;
-    if(cantidad >=0 && cantidad <= data[index].questions_count_max){
-      data[index].errorMessage = ""    
+    data[index].cantidad = cantidad;
+    if (cantidad >= 0 && cantidad <= data[index].questions_count_max) {
+      data[index].errorMessage = ""
     } else {
       data[index].errorMessage = "Numero de Preguntas no valido"
     }
@@ -258,12 +269,12 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
             <small className="p-error p-d-block">{item.errorMessage}</small>
           </div>
           <div className="md:w-1/3 w-full text-right">
-            <input required type="number"  max={item.questions_count_max} value={item.cantidad} onChange={(e) => handleChangeQuestion(e, index)} className="w-12  border focus:outline-none focus:text-gray-600  p-1" />
-          
+            <input required type="number" max={item.questions_count_max} value={item.cantidad} onChange={(e) => handleChangeQuestion(e, index)} className="w-12  border focus:outline-none focus:text-gray-600  p-1" />
+
           </div>
         </div>))}
 
-       
+
       </div>
 
 
@@ -296,5 +307,4 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
     </Dialog>
   )
 }
-
 export default ExamCreateModal
