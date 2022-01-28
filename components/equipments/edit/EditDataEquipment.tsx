@@ -53,6 +53,8 @@ const EditDataEquipment = ({ equipment, session }: any) => {
       fullData.append("image_main", imagenMain,);
     if (imagenCover)
       fullData.append("image_cover", imagenCover);
+    if (imagenVideo)
+      fullData.append("video_imagen", imagenVideo);
 
     const requestUpdate = await updateEquipoInteractivo(equipment.id, fullData, session.accessToken);
     console.log(requestUpdate);
@@ -122,16 +124,12 @@ const EditDataEquipment = ({ equipment, session }: any) => {
             </div>
             <DropZone files={imagenGif} setFiles={setImagenGif} format={".jpg, .png, .jpeg, .gif |image/*"} size={12288000} />
           </div>
-          {
-            /*
-            <div className='flex-row flex items-center space-x-4'>
-              <div className='w-40'>
-                Imagen de Video
-              </div>
-              <DropZone files={imagenVideo} setFiles={setImagenVideo} format={".jpg, .png, .jpeg, .gif |image/*"} />
+          <div className='flex-row flex items-center space-x-4'>
+            <div className='w-40'>
+              Imagen de Video
             </div>
-            */
-          }
+            <DropZone files={imagenVideo} setFiles={setImagenVideo} format={".jpg, .png, .jpeg, .gif |image/*"} />
+          </div>
         </div>
       </div>
 
