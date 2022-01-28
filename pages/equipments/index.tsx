@@ -174,7 +174,7 @@ const Equipos: React.FunctionComponent = ({ data, breadcrumb }: InferGetServerSi
                 <i className='pi pi-chevron-left text-white' /><span className='text-white'>Atras</span>
               </button>
           }
-          <div className='text-white mt-2'>
+          <div className='text-black dark:text-white mt-2'>
             {
               breadcrumLvel?.map((step: BreadcrumbStructure) => {
                 return (

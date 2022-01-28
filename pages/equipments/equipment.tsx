@@ -211,7 +211,7 @@ const equipment: React.FunctionComponent = ({ data, breadcrumb }: InferGetServer
           <button className='bg-blue-700 p-1 rounded-md' onClick={router.back}>
             <i className='pi pi-chevron-left text-white' /><span className='text-white'>Atras</span>
           </button>
-          <div className='text-white mt-2'>
+          <div className='text-black dark:text-white mt-2'>
             {
               breadcrumLvel?.map((step: BreadcrumbStructure) => {
                 return (
