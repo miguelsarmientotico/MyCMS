@@ -178,7 +178,12 @@ const Equipos: React.FunctionComponent = ({ data, breadcrumb }: InferGetServerSi
             {
               breadcrumLvel?.map((step: BreadcrumbStructure) => {
                 return (
-                  <span>{step.name} <i className='pi pi-chevron-right'></i></span>
+                  <span className='hover:bg-gray-300' onClick={() => {
+                    router.push({
+                      pathname: '/equipments',
+                      query: { id: step.id }
+                    })
+                  }}>{step.name} <i className='pi pi-chevron-right'></i></span>
                 )
               })
             }

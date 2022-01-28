@@ -54,7 +54,7 @@ const EditDataEquipment = ({ equipment, session }: any) => {
     if (imagenCover)
       fullData.append("image_cover", imagenCover);
     if (imagenVideo)
-      fullData.append("video_imagen", imagenVideo);
+      fullData.append("video_imagen_new", imagenVideo);
 
     const requestUpdate = await updateEquipoInteractivo(equipment.id, fullData, session.accessToken);
     console.log(requestUpdate);
@@ -148,6 +148,7 @@ const EditDataEquipment = ({ equipment, session }: any) => {
                 setWaitUpdate(false);
               } catch (err) {
                 toast.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
+                setWaitUpdate(false);
               }
             }} >Actualizar</button>
         }
