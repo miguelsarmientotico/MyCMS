@@ -11,6 +11,7 @@ import { useSession } from "next-auth/client";
 import { createExam, getAreaQuestionById, getGeneralQuestions, getLevelsExam } from "api/FetchData/evaluations/ExamsService";
 import { getTypeExamAll } from "api/FetchData/evaluations/TypeExamsService";
 import { getTimeZone } from "api/FetchData/evaluations/UtilDate";
+import { NUMBER_QUESTIONS_DEFAULT } from "constants/Constantes";
 
 const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
   const EXAM_TYPE_AREA = "1";
@@ -58,6 +59,9 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
   }
   const errorResponse = () => {
     onError();
+  }
+  const defaultQuestionCount=(maxQuestionCount:any)=>{
+    return Math.min(maxQuestionCount, NUMBER_QUESTIONS_DEFAULT);
   }
   const onSubmit = async (formulario: any) => {
 
@@ -118,7 +122,7 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
       return {
         id: item.id,
         name: item.name,
-        cantidad: 0,
+        cantidad: defaultQuestionCount(item.questions_count),
         questions_count_max: item.questions_count,
         errorMessage: "",
       }

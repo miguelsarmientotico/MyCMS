@@ -216,7 +216,7 @@ const TestWork = () => {
                     {/** Cuerpo de la Pregunta (Enunciado y Alternativas) */}
                     <div className="col-span-5 md:col-span-4 border-2 col-span-5 shadow-lg p-9 grid grid-flow-row">
                       <div className="flex items-center">
-                        <span className="tracking-wide text-md text-white rounded-lg bg-secondcolor p-2 ">
+                        <span className="tracking-wide text-md text-white rounded-lg bg-colorbottom1 p-2 ">
                           PREGUNTA N° {currentQuestion + 1}
                         </span>
                         <span className="ml-6 font-semibold ">
