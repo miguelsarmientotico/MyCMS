@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useSession, signOut } from 'next-auth/client';
 import axios from 'axios';
 import UserPasswordModal from './users/UserPasswordModal';
+import router from 'next/router';
 
 const navigation = [
   { name: 'Documentos', href: '/admin/files/FileSection', current: false },
@@ -25,6 +26,8 @@ export default function AdminTopBanner() {
     if (session) {
       setName(session.user);
       setEmail(session.email)
+    } else {
+      router.push("/login");
     }
   }, [session]);
 
@@ -44,7 +47,7 @@ export default function AdminTopBanner() {
       if (resp) {
         const res: any = await signOut({
           callbackUrl: `/login`,
-          redirect: true
+          redirect: false
         });
       }
     } catch (err) {
