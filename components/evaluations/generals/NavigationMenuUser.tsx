@@ -23,19 +23,6 @@ const NavigationMenuUser: React.FunctionComponent = () => {
     return classes.filter(Boolean).join(' ')
   }
 
-  const handleSignOut = async () => {
-    try {
-      const resp = await logoutService(session?.accessToken);
-      if (resp) {
-        const res: any = await signOut({
-          callbackUrl: `/login`,
-          redirect: true
-        });
-      }
-    } catch (err) {
-      console.log(err);
-    }
-  }
 
   const isCurrentNav = (e: any) => {
     if (e.path == Router.pathname) {
