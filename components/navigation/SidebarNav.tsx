@@ -3,7 +3,7 @@ import { Sidebar } from 'primereact/sidebar';
 import { Accordion, AccordionTab } from 'primereact/accordion';
 import HeaderNav from './HeaderNav';
 import { getNavigationData } from 'api/FetchData/rest/LevelsFetch';
-import { Navigation, FileFolder } from 'types/NavigationTypes';
+import { Navigation, FileFolder, FilesChild } from 'types/NavigationTypes';
 import { useRouter } from 'next/router';
 
 const SidebarNav = ({ session, origin, bread }: any) => {
@@ -28,13 +28,13 @@ const SidebarNav = ({ session, origin, bread }: any) => {
   }, [])
   useEffect(() => {
     if (origin.from == 0 && navigationData) {
-      navigationData.level_recursivo_navigation.map((elem: Navigation, index: number) => {
+      navigationData.children.map((elem: Navigation, index: number) => {
         if (origin.id == elem.id)
           setFirstLevel(index)
       })
     } else if (origin.from == 1 && navigationData) {
-      navigationData.level_recursivo_navigation.map((elem: Navigation, index: number) => {
-        elem.level_recursivo_navigation.map((sub_elem: Navigation, index2: number) => {
+      navigationData.children.map((elem: Navigation, index: number) => {
+        elem.children.map((sub_elem: Navigation, index2: number) => {
           if (origin.id == sub_elem.id) {
             setFirstLevel(index);
             setSecondLevel(index2);
@@ -42,22 +42,22 @@ const SidebarNav = ({ session, origin, bread }: any) => {
         })
       })
     } else {
-      navigationData?.files.map((file: FileFolder) => {
+      navigationData?.files_childs.map((file: FilesChild) => {
         if (file.id == origin.id) {
           setIndexFile(file.id)
           return;
         }
       })
       if (!indexFile) {
-        navigationData?.level_recursivo_navigation.map((elem: Navigation, index: number) => {
-          elem.files.map((file: FileFolder, index2: number) => {
+        navigationData?.children.map((elem: Navigation, index: number) => {
+          elem.files_childs.map((file: FilesChild, index2: number) => {
             if (file.id == origin.id) {
               setIndexFile(file.id);
               setFirstLevel(index)
             }
           })
-          elem.level_recursivo_navigation.map((subElem: Navigation, index3: number) => {
-            subElem.files.map((sbFile: FileFolder, index4) => {
+          elem.children.map((subElem: Navigation, index3: number) => {
+            subElem.files_childs.map((sbFile: FilesChild, index4) => {
               if (sbFile.id == origin.id) {
                 setIndexFile(sbFile.id);
                 setFirstLevel(index);
@@ -97,17 +97,17 @@ const SidebarNav = ({ session, origin, bread }: any) => {
         >
           <Accordion activeIndex={firstLevel}>
             {
-              navigationData?.level_recursivo_navigation.map((nav: Navigation, index: number) => {
+              navigationData?.children.map((nav: Navigation, index: number) => {
                 return (
                   <AccordionTab header={<HeaderNav nombre={nav.name} nivel={0} id={nav.id} />} headerClassName={`${index == firstLevel ? 'activeNavigation' : ''} w-full`}>
                     <Accordion activeIndex={secondLevel}>
                       {
-                        nav.level_recursivo_navigation?.map((subNav: Navigation, index2: number) => {
+                        nav.children?.map((subNav: Navigation, index2: number) => {
                           return (
                             <AccordionTab header={<HeaderNav nombre={subNav.name} nivel={1} id={subNav.id} />} headerClassName={`${index2 == secondLevel ? 'activeNavigation' : ''}`}>
                               <div className="mt-2 flex flex-col space-y-1">
                                 {
-                                  subNav?.files.map((file: FileFolder, index: number) => {
+                                  subNav?.files_childs.map((file: FilesChild, index: number) => {
                                     if (file.id == indexFile)
                                       return (
                                         <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
@@ -135,7 +135,7 @@ const SidebarNav = ({ session, origin, bread }: any) => {
 
                     <div className="mt-2 flex flex-col space-y-1">
                       {
-                        nav?.files.map((file: FileFolder, index: number) => {
+                        nav?.files_childs.map((file: FilesChild, index: number) => {
                           if (file.id == indexFile)
                             return (
                               <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
@@ -162,7 +162,7 @@ const SidebarNav = ({ session, origin, bread }: any) => {
           </Accordion>
           <div className="mt-2 flex flex-col space-y-1">
             {
-              navigationData?.files.map((file: FileFolder, index: number) => {
+              navigationData?.files_childs.map((file: FilesChild, index: number) => {
                 if (file.id == indexFile)
                   return (
                     <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
