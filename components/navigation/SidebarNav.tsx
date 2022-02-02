@@ -24,15 +24,16 @@ const SidebarNav = ({ session, origin, bread }: any) => {
     }
 
     request();
-
   }, [])
+
   useEffect(() => {
     if (origin.from == 0 && navigationData) {
       navigationData.children.map((elem: Navigation, index: number) => {
         if (origin.id == elem.id)
           setFirstLevel(index)
       })
-    } else if (origin.from == 1 && navigationData) {
+    }
+    else if (origin.from == 1 && navigationData) {
       navigationData.children.map((elem: Navigation, index: number) => {
         elem.children.map((sub_elem: Navigation, index2: number) => {
           if (origin.id == sub_elem.id) {
@@ -41,7 +42,8 @@ const SidebarNav = ({ session, origin, bread }: any) => {
           }
         })
       })
-    } else {
+    }
+    else {
       navigationData?.files_childs.map((file: FilesChild) => {
         if (file.id == origin.id) {
           setIndexFile(file.id)
@@ -72,6 +74,15 @@ const SidebarNav = ({ session, origin, bread }: any) => {
     }
   }, [navigationData, origin])
 
+  const getTotalRecentDocuments = (files: any) => {
+    let amount = 0;
+    files.map((file: FilesChild) => {
+      amount = file.count_documents_recent + file.count_equipments_recent;
+    })
+    return amount;
+  };
+
+
   return (
     <div>
       <div className="fixed top-1/2 left-5" onClick={() => { setVisible(true) }}>
@@ -79,7 +90,6 @@ const SidebarNav = ({ session, origin, bread }: any) => {
           style={{ 'fontSize': '1.5em' }}
         />
       </div>
-      {console.log(firstLevel)}
       <div className="side-acordion-bar">
         <Sidebar
           icons={() => (
@@ -98,26 +108,31 @@ const SidebarNav = ({ session, origin, bread }: any) => {
           <Accordion activeIndex={firstLevel}>
             {
               navigationData?.children.map((nav: Navigation, index: number) => {
+                let amountLevel = getTotalRecentDocuments(nav.files_childs);
                 return (
-                  <AccordionTab header={<HeaderNav nombre={nav.name} nivel={0} id={nav.id} />} headerClassName={`${index == firstLevel ? 'activeNavigation' : ''} w-full`}>
+                  <AccordionTab header={<HeaderNav nombre={nav.name} nivel={0} id={nav.id} amount={amountLevel} />} headerClassName={`${index == firstLevel ? 'activeNavigation' : ''} w-full`}>
                     <Accordion activeIndex={secondLevel}>
                       {
                         nav.children?.map((subNav: Navigation, index2: number) => {
+                          let amountLvl2 = getTotalRecentDocuments(subNav.files_childs)
                           return (
-                            <AccordionTab header={<HeaderNav nombre={subNav.name} nivel={1} id={subNav.id} />} headerClassName={`${index2 == secondLevel ? 'activeNavigation' : ''}`}>
+                            <AccordionTab header={<HeaderNav nombre={subNav.name} nivel={1} id={subNav.id} amount={amountLvl2} />} headerClassName={`${index2 == secondLevel ? 'activeNavigation' : ''}`}>
                               <div className="mt-2 flex flex-col space-y-1">
                                 {
                                   subNav?.files_childs.map((file: FilesChild, index: number) => {
+                                    let recentDocs = file.count_documents_recent + file.count_equipments_recent;
                                     if (file.id == indexFile)
                                       return (
                                         <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
                                           <i className="pi pi-folder mr-2" />{file.name}
+                                          {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
                                         </div>
                                       )
                                     else
                                       return (
                                         <div className="p-3 text-black bg-gray-300 border-l-2 border-gray-900 flex text-sm">
                                           <i className="pi pi-folder mr-2" />{file.name}
+                                          {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
                                           <div className='flex justify-end ml-6'>
                                             <button className='text-white hover:shadow-side-folder-link' onClick={() => { goToPage(file.id, '/document') }}>
                                               <i className='pi pi-external-link p-1 rounded-xl' />
@@ -136,16 +151,19 @@ const SidebarNav = ({ session, origin, bread }: any) => {
                     <div className="mt-2 flex flex-col space-y-1">
                       {
                         nav?.files_childs.map((file: FilesChild, index: number) => {
+                          let recentDocs = file.count_documents_recent + file.count_equipments_recent;
                           if (file.id == indexFile)
                             return (
                               <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
                                 <i className="pi pi-folder mr-2" />{file.name}
+                                {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
                               </div>
                             )
                           else
                             return (
                               <div className="p-3 text-black bg-gray-300 border-l-2 border-gray-900 flex text-sm">
                                 <i className="pi pi-folder mr-2" />{file.name}
+                                {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
                                 <div className='flex justify-end ml-6'>
                                   <button className='text-white hover:shadow-side-folder-link' onClick={() => { goToPage(file.id, '/document') }}>
                                     <i className='pi pi-external-link p-1 rounded-xl' />
@@ -163,17 +181,20 @@ const SidebarNav = ({ session, origin, bread }: any) => {
           <div className="mt-2 flex flex-col space-y-1">
             {
               navigationData?.files_childs.map((file: FilesChild, index: number) => {
+                let recentDocs = file.count_documents_recent + file.count_equipments_recent;
                 if (file.id == indexFile)
                   return (
                     <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
                       <i className="pi pi-folder mr-2" />{file.name}
+                      {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
                     </div>
                   )
                 else
                   return (
                     <div className="p-3 text-black bg-gray-300 border-l-2 border-gray-900 flex text-sm">
                       <i className="pi pi-folder mr-2" />{file.name}
-                      <div className='flex justify-end ml-6'>
+                      {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
+                      <div className='flex justify-end ml-8'>
                         <div className='text-white hover:shadow-side-folder-link' onClick={() => { goToPage(file.id, '/document') }}>
                           <i className='pi pi-external-link p-1 rounded-xl' />
                         </div>
