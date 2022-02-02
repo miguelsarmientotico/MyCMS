@@ -7,7 +7,7 @@ import { Navigation, FileFolder, FilesChild } from 'types/NavigationTypes';
 import { useRouter } from 'next/router';
 import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION } from 'types/FolderTypes';
 
-const SidebarNav = ({ session, origin, bread }: any) => {
+const SidebarNav = ({ session, origin, reload }: any) => {
   const router = useRouter();
   const [visible, setVisible] = useState(false)
   const [firstLevel, setFirstLevel] = useState<any>(null);
@@ -16,7 +16,7 @@ const SidebarNav = ({ session, origin, bread }: any) => {
   const [indexFile, setIndexFile] = useState<any>(null);
 
   const goToPage = (id: any, route: any) => { router.push({ pathname: `/${route}`, query: { id: id } }) }
-
+  console.log(reload);
   useEffect(() => {
     const request = async () => {
       const resp = await getNavigationData(session?.accessToken);
@@ -73,7 +73,7 @@ const SidebarNav = ({ session, origin, bread }: any) => {
       }
 
     }
-  }, [navigationData, origin])
+  }, [navigationData, origin, reload])
 
   const getTotalRecentDocuments = (files: any) => {
     let amount = 0;
