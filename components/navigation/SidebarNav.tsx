@@ -5,6 +5,7 @@ import HeaderNav from './HeaderNav';
 import { getNavigationData } from 'api/FetchData/rest/LevelsFetch';
 import { Navigation, FileFolder, FilesChild } from 'types/NavigationTypes';
 import { useRouter } from 'next/router';
+import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION } from 'types/FolderTypes';
 
 const SidebarNav = ({ session, origin, bread }: any) => {
   const router = useRouter();
@@ -77,10 +78,45 @@ const SidebarNav = ({ session, origin, bread }: any) => {
   const getTotalRecentDocuments = (files: any) => {
     let amount = 0;
     files.map((file: FilesChild) => {
-      amount = file.count_documents_recent + file.count_equipments_recent;
+      amount = amount + file?.count_documents_recent + file?.count_equipments_recent;
     })
     return amount;
   };
+
+  const link_sistema_evaluacion = () => {
+    if (session?.rol == 'admin') {
+      return { path: "/evaluacion/admin/QuestionManager", query: {} }
+    } else {
+      return { path: "/evaluacion/EvaluacionExamenes", query: {} }
+    }
+  }
+  const link_tipo_documento = (documentType: any, file: any) => {
+
+    switch (parseInt(documentType)) {
+      case TIPO_SISTEMA_EVALUACION:
+        return link_sistema_evaluacion();
+      case TIPO_INTERACTIVO:
+        return { path: "/interactivo", query: { id: file.id } }
+      case TIPO_PFD:
+        return { path: file.description, query: { id: file.id } }
+      case TIPO_PIDS:
+        return { path: "", query: { id: file.id } }
+      case TIPO_INTERACTIVO_DE_PROCEDIMIENTO:
+        return { path: "", query: { id: file.id } }
+      case TIPO_TROUBLESHOOTING:
+        return { path: "/troubleshooting", query: { id: file.id } }
+      case TIPO_BUILDER:
+        return { path: "/build/BuildContainer", query: { id: file.id, type: 1 } }
+      default: {
+        if (file.is_pdf && !file.is_video)
+          return { path: "/document", query: { id: file.id } }
+        else if (!file.is_pdf && file.is_video)
+          return { path: "/video/multimedia", query: { id: file.id } }
+        else
+          return { path: "/document", query: { id: file.id } }
+      }
+    }
+  }
 
 
   return (
@@ -134,7 +170,13 @@ const SidebarNav = ({ session, origin, bread }: any) => {
                                           <i className="pi pi-folder mr-2" />{file.name}
                                           {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
                                           <div className='flex justify-end ml-6'>
-                                            <button className='text-white hover:shadow-side-folder-link' onClick={() => { goToPage(file.id, '/document') }}>
+                                            <button className='text-white hover:shadow-side-folder-link' onClick={() => {
+                                              const resp = link_tipo_documento(file.documentType, file);
+                                              router.push({
+                                                pathname: resp.path,
+                                                query: resp.query
+                                              })
+                                            }}>
                                               <i className='pi pi-external-link p-1 rounded-xl' />
                                             </button>
                                           </div></div>
@@ -165,7 +207,13 @@ const SidebarNav = ({ session, origin, bread }: any) => {
                                 <i className="pi pi-folder mr-2" />{file.name}
                                 {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
                                 <div className='flex justify-end ml-6'>
-                                  <button className='text-white hover:shadow-side-folder-link' onClick={() => { goToPage(file.id, '/document') }}>
+                                  <button className='text-white hover:shadow-side-folder-link' onClick={() => {
+                                    const resp = link_tipo_documento(file.documentType, file);
+                                    router.push({
+                                      pathname: resp.path,
+                                      query: resp.query
+                                    })
+                                  }}>
                                     <i className='pi pi-external-link p-1 rounded-xl' />
                                   </button>
                                 </div></div>
@@ -195,7 +243,13 @@ const SidebarNav = ({ session, origin, bread }: any) => {
                       <i className="pi pi-folder mr-2" />{file.name}
                       {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
                       <div className='flex justify-end ml-8'>
-                        <div className='text-white hover:shadow-side-folder-link' onClick={() => { goToPage(file.id, '/document') }}>
+                        <div className='text-white hover:shadow-side-folder-link' onClick={() => {
+                          const resp = link_tipo_documento(file.documentType, file);
+                          router.push({
+                            pathname: resp.path,
+                            query: resp.query
+                          })
+                        }}>
                           <i className='pi pi-external-link p-1 rounded-xl' />
                         </div>
                       </div>
