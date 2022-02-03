@@ -5,7 +5,7 @@ import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { getLevelById, getMainLevelData, mainLevel } from '../../api/FetchData/rest/LevelsFetch'
+import { getLevelById, getMainLevelData } from '../../api/FetchData/rest/LevelsFetch'
 import { FileRecursiveStructure, FilesStructure, LevelEstructure } from 'types/UsefullTypes';
 import { getFilesById, updateTypeFolder } from 'api/FetchData/rest/FilesFetch';
 import { Dialog } from 'primereact/dialog';

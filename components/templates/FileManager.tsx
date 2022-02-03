@@ -114,7 +114,7 @@ export const getServerSideProps: GetServerSideProps<{
     },
   };
   try{
-    const levelsData = await fetch('https://tintaya.relengcorp.com/api/levels', settings);
+    const levelsData = await fetch('https://services-mlptintaya.manualinteractivo.com/api/levels', settings);
     const respuesta= await levelsData.json();
     return {
       props:{
@@ -132,14 +132,14 @@ export const getServerSideProps: GetServerSideProps<{
 };
 
 const endpointsLevel = {
-  init: 'https://tintaya.relengcorp.com/api/levels',
-  others: 'https://tintaya.relengcorp.com/api/levelEspecific/',
-  post: 'https://tintaya.relengcorp.com/api/createLevel'
+  init: 'https://services-mlptintaya.manualinteractivo.com/api/levels',
+  others: 'https://services-mlptintaya.manualinteractivo.com/api/levelEspecific/',
+  post: 'https://services-mlptintaya.manualinteractivo.com/api/createLevel'
 };
 const endpointsFile = {
-  init: 'https://tintaya.relengcorp.com/api/levels',
-  others: 'https://tintaya.relengcorp.com/api/levelEspecific/',
-  post: 'https://tintaya.relengcorp.com/api/createLevel'
+  init: 'https://services-mlptintaya.manualinteractivo.com/api/levels',
+  others: 'https://services-mlptintaya.manualinteractivo.com/api/levelEspecific/',
+  post: 'https://services-mlptintaya.manualinteractivo.com/api/createLevel'
 };
 
 interface Response{

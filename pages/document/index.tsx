@@ -59,15 +59,12 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
   }
   console.log(dataFile)
 
-
-
   //View PDF Modal
   const [openModal, setOpenModal] = useState(false);
   //Data
   const [myFile, setMyFile] = useState<any>();
   const [fileFolder, setFileFolder] = useState<FileRecursiveStructure>(dataFile);
   const [bread, setBread] = useState<BreadcrumbStructure[]>(breadcrum);
-
 
   //React Reendering
   useEffect(() => {
@@ -86,15 +83,16 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
       {openModal && <PDFViewer closeModal={setOpenModal} fileInfo={myFile} />}
 
       <Head>
-        <title>Documentos</title>
-        <meta name="description" content="Login de la aplicacion" />
+        <title> Tintaya - {fileFolder.name} </title>
+        <meta name="description" content="Docuemntos de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
+      <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
 
           <TopBanner />
+
           <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col flex-grow min-h-full space-y-3">
               <div className="flex ">
