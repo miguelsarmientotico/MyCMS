@@ -44,5 +44,9 @@ yarn-error.log*
 # package
 /package-lock.json
 /public/build/
+<<<<<<< HEAD
 /public/despieces
 /public/compilados
+=======
+/public/compilados
+>>>>>>> ivan
