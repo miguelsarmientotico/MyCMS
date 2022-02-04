@@ -66,11 +66,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
   const [myFile, setMyFile] = useState<any>();
   const [fileFolder, setFileFolder] = useState<FileRecursiveStructure>(dataFile);
   const [bread, setBread] = useState<BreadcrumbStructure[]>(breadcrum);
-  const [reload, setReload] = useState(false);
-  const setReloadAtChange = () => {
-    setReload(!reload);
-  };
-
+  const [origen, setOrigen] = useState(origin);
 
   //React Reendering
   useEffect(() => {
@@ -79,9 +75,9 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
         router.push('/login');
       }
     }
-    setFileFolder(dataFile)
-    setReloadAtChange();
-  }, [loading, dataFile])
+    setFileFolder(dataFile);
+    setOrigen(origin)
+  }, [loading, session, dataFile])
 
   if (typeof window !== "undefined" && loading) return null;
 
@@ -94,7 +90,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <SidebarNav session={session} origin={origin} reload={reload} />
+      <SidebarNav session={session} origin={origen} />
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">

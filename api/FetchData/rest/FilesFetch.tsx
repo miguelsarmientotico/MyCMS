@@ -40,7 +40,7 @@ export const getBreadCrumByFileID = async (id: any, token: any) => {
 
 export const getBreadCrum = async (id: any, param: any, token: any) => {
   let sid = id == null ? mainLevel : id;
-  return apiRest.get(`/levelAndFile/breadcrumb/${sid}`, {
+  return apiRest.get(`/levelAndFile/levelWithFileBreadcrumb/${sid}`, {
     headers: {
       'Authorization': `Bearer ${token}`
     },

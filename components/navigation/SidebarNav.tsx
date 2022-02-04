@@ -6,74 +6,42 @@ import { getNavigationData } from 'api/FetchData/rest/LevelsFetch';
 import { Navigation, FileFolder, FilesChild } from 'types/NavigationTypes';
 import { useRouter } from 'next/router';
 import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION } from 'types/FolderTypes';
+import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 
-const SidebarNav = ({ session, origin, reload }: any) => {
+const SidebarNav = ({ session, origin }: any) => {
   const router = useRouter();
   const [visible, setVisible] = useState(false)
-  const [firstLevel, setFirstLevel] = useState<any>(null);
-  const [secondLevel, setSecondLevel] = useState<any>(null);
   const [navigationData, setNavigationData] = useState<Navigation>();
-  const [indexFile, setIndexFile] = useState<any>(null);
+  const [breadcrum, setBreadcrum] = useState<any[]>([]);
 
-  const goToPage = (id: any, route: any) => { router.push({ pathname: `/${route}`, query: { id: id } }) }
-  console.log(reload);
+
   useEffect(() => {
-    const request = async () => {
-      const resp = await getNavigationData(session?.accessToken);
-      const data = await resp.data;
-      setNavigationData(data[0])
-    }
-
+    requestBreadOrder();
     request();
-  }, [])
+  }, [origin])
+
+  const request = async () => {
+    const resp = await getNavigationData(session?.accessToken);
+    const data = await resp.data;
+    setNavigationData(data[0]);
+  }
+
+  const requestBreadOrder = async () => {
+    if (origin.from == 2) {
+      const requestBread = await getBreadCrum(origin.id, 2, session.accessToken);
+      const payload = await requestBread.data;
+      setBreadcrum(payload.data);
+    } else {
+      const requestBread = await getBreadCrum(origin.id, 1, session.accessToken);
+      const payload = await requestBread.data;
+      setBreadcrum(payload.data);
+    }
+  };
+
 
   useEffect(() => {
-    if (origin.from == 0 && navigationData) {
-      navigationData.children.map((elem: Navigation, index: number) => {
-        if (origin.id == elem.id)
-          setFirstLevel(index)
-      })
-    }
-    else if (origin.from == 1 && navigationData) {
-      navigationData.children.map((elem: Navigation, index: number) => {
-        elem.children.map((sub_elem: Navigation, index2: number) => {
-          if (origin.id == sub_elem.id) {
-            setFirstLevel(index);
-            setSecondLevel(index2);
-          }
-        })
-      })
-    }
-    else {
-      navigationData?.files_childs.map((file: FilesChild) => {
-        if (file.id == origin.id) {
-          setIndexFile(file.id)
-          return;
-        }
-      })
-      if (!indexFile) {
-        navigationData?.children.map((elem: Navigation, index: number) => {
-          elem.files_childs.map((file: FilesChild, index2: number) => {
-            if (file.id == origin.id) {
-              setIndexFile(file.id);
-              setFirstLevel(index)
-            }
-          })
-          elem.children.map((subElem: Navigation, index3: number) => {
-            subElem.files_childs.map((sbFile: FilesChild, index4) => {
-              if (sbFile.id == origin.id) {
-                setIndexFile(sbFile.id);
-                setFirstLevel(index);
-                setSecondLevel(index3);
-              }
-            })
-
-          })
-        })
-      }
-
-    }
-  }, [navigationData, origin, reload])
+    requestBreadOrder();
+  }, [navigationData, origin])
 
   const getTotalRecentDocuments = (files: any) => {
     let amount = 0;
@@ -141,23 +109,23 @@ const SidebarNav = ({ session, origin, reload }: any) => {
           onHide={() => setVisible(false)}
           style={{ height: '90%', 'box-shadow': '0 0 6px 2px rgba(92, 195, 192)', 'border-radius': '10px' }}
         >
-          <Accordion activeIndex={firstLevel}>
+          <Accordion activeIndex={1}>
             {
               navigationData?.children.map((nav: Navigation, index: number) => {
                 let amountLevel = getTotalRecentDocuments(nav.files_childs);
                 return (
-                  <AccordionTab header={<HeaderNav nombre={nav.name} nivel={0} id={nav.id} amount={amountLevel} />} headerClassName={`${index == firstLevel ? 'activeNavigation' : ''} w-full`}>
-                    <Accordion activeIndex={secondLevel}>
+                  <AccordionTab header={<HeaderNav nombre={nav.name} nivel={0} id={nav.id} amount={amountLevel} />} headerClassName={`${(breadcrum[1] && nav.id == breadcrum[1]?.id) ? 'activeNavigation' : ''} w-full`}>
+                    <Accordion activeIndex={1}>
                       {
                         nav.children?.map((subNav: Navigation, index2: number) => {
                           let amountLvl2 = getTotalRecentDocuments(subNav.files_childs)
                           return (
-                            <AccordionTab header={<HeaderNav nombre={subNav.name} nivel={1} id={subNav.id} amount={amountLvl2} />} headerClassName={`${index2 == secondLevel ? 'activeNavigation' : ''}`}>
+                            <AccordionTab header={<HeaderNav nombre={subNav.name} nivel={1} id={subNav.id} amount={amountLvl2} />} headerClassName={`${(breadcrum[2] && breadcrum[2].id == subNav.id) ? 'activeNavigation' : ''}`}>
                               <div className="mt-2 flex flex-col space-y-1">
                                 {
                                   subNav?.files_childs.map((file: FilesChild, index: number) => {
                                     let recentDocs = file.count_documents_recent + file.count_equipments_recent;
-                                    if (file.id == indexFile)
+                                    if (origin.from == 2 && breadcrum[3] && file.id == breadcrum[3].id)
                                       return (
                                         <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
                                           <i className="pi pi-folder mr-2" />{file.name}
@@ -194,7 +162,7 @@ const SidebarNav = ({ session, origin, reload }: any) => {
                       {
                         nav?.files_childs.map((file: FilesChild, index: number) => {
                           let recentDocs = file.count_documents_recent + file.count_equipments_recent;
-                          if (file.id == indexFile)
+                          if (origin.from == 2 && breadcrum[2] && file.id == breadcrum[2].id)
                             return (
                               <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
                                 <i className="pi pi-folder mr-2" />{file.name}
@@ -230,7 +198,7 @@ const SidebarNav = ({ session, origin, reload }: any) => {
             {
               navigationData?.files_childs.map((file: FilesChild, index: number) => {
                 let recentDocs = file.count_documents_recent + file.count_equipments_recent;
-                if (file.id == indexFile)
+                if (origin.from == 2 && breadcrum[1] && file.id == breadcrum[1].id)
                   return (
                     <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
                       <i className="pi pi-folder mr-2" />{file.name}
