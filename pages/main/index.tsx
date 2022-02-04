@@ -14,6 +14,7 @@ import { LevelEstructure, FilesStructure, ImagesEstructure } from 'types/Usefull
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getMainLevelData } from '../../api/FetchData/rest/LevelsFetch'
 import Bullets from 'components/files/Bullets';
+import TopBanner from 'components/TopBanner';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
@@ -114,64 +115,7 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
         {/* body */}
         <div className="absolute flex flex-col order-1 min-w-full lg:min-h-screen">
           {/* Header Menu */}
-          <AdminTopBanner />
-          <div className="flex items-center justify-between h-20 bg-white shadow-2xl ">
-            <div className="relative h-10 mx-1 ml-3 w-36 lg:ml-8 lg:mx-3 lg:my-2 lg:h-12 lg:w-44">
-              <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
-            </div>
-            <div className="hidden items-center justify-end h-full py-2 mr-10 font-semibold tracking-tighter text-blue-900 lg:flex cursor-pointer">
-              {
-                levelData?.levels.map((level: LevelEstructure, index: number) => {
-                  return (
-                    <Link
-                      key={index}
-                      href={{
-                        pathname: '/especifico',
-                        query: { id: level.id }
-                      }}
-                    >
-                      <a className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
-                        <p className="text-sm font-normal">{level.name}</p>
-                      </a>
-                    </Link>
-                  )
-                })
-              }
-            </div>
-            <div className='relative pr-1 lg:pr-8 lg:hidden'>
-              <Menu as="div" className="relative inline-block text-left">
-                <div className="mr-2">
-                  <Menu.Button className="inline-flex justify-center w-full px-1 py-1 text-sm font-medium lg:px-4 lg:py-2 rounded-md hover:bg-opacity-30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75">
-                    <MenuIcon className='w-8 h-8' />
-                  </Menu.Button>
-                </div>
-                <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
-                  <div className="px-1 py-1">
-                    {
-                      levelData?.levels.map((level: LevelEstructure, index: number) => {
-                        return (
-                          <Menu.Item>
-                            <Link
-                              key={index}
-
-                              href={{
-                                pathname: '/especifico',
-                                query: { id: level.id }
-                              }}
-                            >
-                              <a className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md cursor-pointer">
-                                {level.name}
-                              </a>
-                            </Link>
-                          </Menu.Item>
-                        )
-                      })
-                    }
-                  </div>
-                </Menu.Items>
-              </Menu>
-            </div>
-          </div>
+          <TopBanner />
           <div className="flex flex-col-reverse flex-1 order-1 w-auto min-w-full lg:flex-row">
 
             {/* Primera Columna  */}
