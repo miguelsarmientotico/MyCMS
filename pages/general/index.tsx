@@ -43,6 +43,10 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
   const router = useRouter();
   const [session, loading] = useSession();
   const [data, setData] = useState<LevelEstructure>(levelData)
+  const [reload, setReload] = useState(false);
+  const setReloadAtChange = () => {
+    setReload(!reload);
+  };
 
   useEffect(() => {
     if (!session) {
@@ -51,6 +55,7 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
       }
     }
     setData(levelData);
+    setReloadAtChange();
   }, [loading, session, levelData])
 
 
@@ -62,7 +67,7 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <SidebarNav session={session} origin={origin} />
+      <SidebarNav session={session} origin={origin} reload={reload} />
       <main>
         {/* body */}
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white">

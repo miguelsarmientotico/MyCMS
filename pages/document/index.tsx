@@ -47,12 +47,10 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
     let check = false;
     if (files) {
       for (let element of files) {
-        console.log("outside", element)
         let doc = parseInt(element.documentType)
         console.log(doc)
-        if (doc > 1 && doc < 7) {
+        if (doc >= 1 && doc < 7) {
           check = true;
-          console.log("insiede", element)
           break
         }
       }
@@ -68,7 +66,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
   const [myFile, setMyFile] = useState<any>();
   const [fileFolder, setFileFolder] = useState<FileRecursiveStructure>(dataFile);
   const [bread, setBread] = useState<BreadcrumbStructure[]>(breadcrum);
-
+  const [origen, setOrigen] = useState(origin);
 
   //React Reendering
   useEffect(() => {
@@ -77,8 +75,9 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
         router.push('/login');
       }
     }
-    setFileFolder(dataFile)
-  }, [loading, dataFile])
+    setFileFolder(dataFile);
+    setOrigen(origin)
+  }, [loading, session, dataFile])
 
   if (typeof window !== "undefined" && loading) return null;
 
@@ -91,7 +90,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <SidebarNav session={session} origin={origin} bread={breadcrum} />
+      <SidebarNav session={session} origin={origen} />
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
@@ -123,7 +122,6 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
                         }
                       })
                     }
-                    <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
                   </p>
                   <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
                 </div>

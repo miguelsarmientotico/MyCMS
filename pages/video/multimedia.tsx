@@ -127,7 +127,7 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum }: In
                                 }
                                 <div className='absolute bottom-2 right-2 text-white'>{"Multimedia"}</div>
                               </div>
-                              <div className='text-4xl text-yellow-500 font-semibold ml-6 w-2/3'>{sfile.description}</div>
+                              <div className='text-4xl text-yellow-500 font-semibold ml-6 w-2/3'>{sfile.tag}</div>
                             </div>
                             <div className='space-x-5 border-b-2 border-gray-200 w-full h-2'></div>
                           </>
