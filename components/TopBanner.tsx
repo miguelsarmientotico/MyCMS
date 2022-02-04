@@ -92,18 +92,21 @@ export const TopBanner = () => {
             </Menu.Items>
           </Menu>
         </div>
-        <div className="flex items-center justify-start h-full uppercase space-x-6">
-          <Link href="/main">
-            <button className="block h-full px-2 font-semibold bg-none hover:bg-gray-500 hover:bg-opacity-25">
-              <div className="flex flex-col items-center justify-center">
-                <HomeIcon className="w-8 h-8 text-gray-600" />
-                <p className="hidden text-xs text-gray-600 uppercase lg:flex">
-                  Menu Principal
-                </p>
-              </div>
-            </button>
-          </Link>
-        </div>
+        {
+          Router.pathname == "/main" ? null :
+            <div className="flex items-center justify-start h-full uppercase space-x-6">
+              <Link href="/main">
+                <button className="block h-full px-2 font-semibold bg-none hover:bg-gray-500 hover:bg-opacity-25">
+                  <div className="flex flex-col items-center justify-center">
+                    <HomeIcon className="w-8 h-8 text-gray-600" />
+                    <p className="hidden text-xs text-gray-600 uppercase lg:flex">
+                      Menu Principal
+                    </p>
+                  </div>
+                </button>
+              </Link>
+            </div>
+        }
       </div>
     </div>
   )
