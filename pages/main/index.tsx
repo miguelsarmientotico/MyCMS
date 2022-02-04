@@ -130,9 +130,9 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
                         query: { id: level.id }
                       }}
                     >
-                      <div className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
+                      <a className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
                         <p className="text-sm font-normal">{level.name}</p>
-                      </div>
+                      </a>
                     </Link>
                   )
                 })
@@ -151,16 +151,18 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
                       levelData?.levels.map((level: LevelEstructure, index: number) => {
                         return (
                           <Menu.Item>
-                            <MyLink
+                            <Link
                               key={index}
-                              className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md cursor-pointer"
+
                               href={{
                                 pathname: '/especifico',
                                 query: { id: level.id }
                               }}
                             >
-                              {level.name}
-                            </MyLink>
+                              <a className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md cursor-pointer">
+                                {level.name}
+                              </a>
+                            </Link>
                           </Menu.Item>
                         )
                       })

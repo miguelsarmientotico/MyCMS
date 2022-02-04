@@ -28,7 +28,7 @@ export const getAllPath = async (id: any, token: any) => {
 }
 
 export const getBreadCrumByFileID = async (id: any, token: any) => {
-  return apiRest.get(`/levelAndFile/breadcrumb/${id}`, {
+  return apiRest.get(`/levelAndFile/levelWithFileBreadcrumb/${id}`, {
     headers: {
       'Authorization': `Bearer ${token}`
     },
