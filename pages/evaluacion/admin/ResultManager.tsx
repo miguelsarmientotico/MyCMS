@@ -8,6 +8,7 @@ import React, { useEffect, useState } from 'react'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getResultExams } from 'api/FetchData/evaluations/ExamResultsService';
 import PageWithLayoutType from 'types/pageWithLayout';
+import DateExam from 'components/evaluations/admin/common/DateExam';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
@@ -73,7 +74,7 @@ const ResultManager = ({ examResults }: InferGetServerSidePropsType<typeof getSe
   }, [currentPage, results])
 
   return (
-    <div className="mt-10 max-w-5xl mx-auto">
+    <div className="mt-10 max-w-6xl mx-auto">
       <div className="font-bold text-2xl text-mainfontcolor mb-5">
         Resultados de los Examenes
       </div>
@@ -90,6 +91,12 @@ const ResultManager = ({ examResults }: InferGetServerSidePropsType<typeof getSe
                         className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-5/12"
                       >
                         Examen
+                      </th>
+                      <th
+                        scope="col"
+                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-5/12"
+                      >
+                        Fechas
                       </th>
                       <th
                         scope="col"
@@ -124,14 +131,17 @@ const ResultManager = ({ examResults }: InferGetServerSidePropsType<typeof getSe
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
-                    {currentTableData && currentTableData.length == 0 && <tr>
-                      <td colSpan={6} className='text-center  text-gray-500 p-3'>No hay resultados que mostrar</td>
+                    {currentTableData && results.length == 0 && <tr>
+                      <td colSpan={7} className='text-center  text-gray-500 p-3'>No hay resultados que mostrar</td>
                     </tr>}
                     {currentTableData.map((resultItem: any) => (
 
                       <tr key={resultItem.id}>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                           {resultItem.exam?.title}
+                        </td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                          <DateExam exam={resultItem.exam}></DateExam>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                           {resultItem.user?.name} {resultItem.user?.surname}

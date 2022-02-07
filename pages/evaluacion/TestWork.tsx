@@ -160,7 +160,7 @@ const TestWork = () => {
     setSelectResp(e.target.value);
   }
 
-
+  console.log("Question", question);
   return (
     <div>
        <Toast ref={toast} />

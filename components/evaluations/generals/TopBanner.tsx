@@ -1,7 +1,7 @@
 import { Fragment, useState, useEffect } from 'react'
 import { Disclosure, Transition, Menu } from '@headlessui/react';
 import { LogoutIcon, MenuIcon, XIcon } from '@heroicons/react/outline';
-import { useRouter } from 'next/router';
+import router, { useRouter } from 'next/router';
 import { useSession, signOut } from 'next-auth/client';
 import axios from 'axios';
 import { logoutService } from 'api/FetchData/evaluations/Evaluations';
@@ -35,7 +35,7 @@ const TopBanner: React.FunctionComponent = () => {
       if (resp) {
         const res: any = await signOut({
           callbackUrl: process.env.apiURL + `/login`,
-          redirect: false
+          redirect: false,
         });
       }
     } catch (err) {
@@ -47,6 +47,8 @@ const TopBanner: React.FunctionComponent = () => {
     if (session) {
       setName(session.user);
       setEmail(session.email)
+    } else {
+      router.push("/login");
     }
   }, [session]);
 

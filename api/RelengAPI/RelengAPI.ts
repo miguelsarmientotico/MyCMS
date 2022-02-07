@@ -23,7 +23,7 @@ export const LogOut = async () => {
     if (resp) {
       const res: any = await signOut({
         callbackUrl: `/login`,
-        redirect:true
+        redirect:false
       });
     }
   } catch (err) {

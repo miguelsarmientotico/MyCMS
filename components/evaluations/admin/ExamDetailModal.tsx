@@ -1,5 +1,6 @@
 
 import { getExamById } from "api/FetchData/evaluations/ExamsService";
+import { toStringBegindDateExamLocal, toStringEndDateExamLocal } from "api/FetchData/evaluations/UtilDate";
 import { useSession } from "next-auth/client";
 import { Badge } from "primereact/badge";
 import { Button } from "primereact/button";
@@ -102,7 +103,7 @@ const ExamDetailModal = ({ exam, visible, close }: any) => {
       <div className="grid  md:grid-cols-4 mx-1 text-sm ">
         <div className="font-medium ">Fecha de Inicio</div>
         <div className="col-span-3 text-gray-500">
-          {exam?.begind_date}
+        {exam && toStringBegindDateExamLocal(exam)}
         </div>
       </div>
 
@@ -110,7 +111,7 @@ const ExamDetailModal = ({ exam, visible, close }: any) => {
       <div className="grid  md:grid-cols-4 mx-1 text-sm ">
         <div className="font-medium ">Fecha de Fin</div>
         <div className="col-span-3 text-gray-500">
-          {exam?.end_date}
+        {exam && toStringEndDateExamLocal(exam)}
         </div>
       </div>
       <hr className="my-4"></hr>

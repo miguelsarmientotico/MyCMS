@@ -5,7 +5,6 @@ import Image from 'next/image'
 import React, { useState } from 'react';
 import { useRouter } from 'next/router';
 import { ChevronLeftIcon } from '@heroicons/react/solid';
-import PDFViewer from "../../components/PDFViewer";
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
 import { useEffect } from 'react';
@@ -13,8 +12,6 @@ import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getBreadCrumByFileID, getFilesById, getFilesByIdRecursisve } from 'api/FetchData/rest/FilesFetch';
 import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from 'types/UsefullTypes';
-
-import DocumentRow from 'components/DocumentRow';
 import { getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import Link from 'next/link';
 export const getServerSideProps: GetServerSideProps = async (context) => {
@@ -47,6 +44,11 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
   const router = useRouter();
   const [session, loading] = useSession();
   const [equipos, setEquipos] = useState<any>(equiposData);
+  const [reload, setReload] = useState(false);
+  const setReloadAtChange = () => {
+    setReload(!reload);
+  };
+
   //Check Type
   let type = false;
   dataFile?.files.forEach((element: FilesStructure) => {
@@ -86,7 +88,10 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
         router.push('/login');
       }
     }
-  }, [loading])
+    setEquipos(equiposData);
+    setBread(breadcrum);
+    setReloadAtChange();
+  }, [loading, dataFile, equiposData, breadcrum])
 
   if (typeof window !== "undefined" && loading) return null;
 
