@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import Link from 'next/link'
@@ -11,6 +11,9 @@ import { Dialog } from 'primereact/dialog';
 import { Accordion, AccordionTab } from 'primereact/accordion';
 import ReactPlayer from 'react-player';
 import MainMenu from 'components/layouts/menus/mainMenu';
+import { getBreadCrum } from 'api/FetchData/levelfile/LevelFilesService';
+import { useRouter } from 'next/router';
+import { BreadcrumbStructure } from 'types/UsefullTypes';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -20,9 +23,14 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       const request = await getEquiposInteractivos(queryID, session.accessToken);
       const response = await request.data;
       const dataSend = response.data;
+
+      const requestBread = await getBreadCrum(queryID, 2, session.accessToken)
+      const breadcrumb = await requestBread.data;
+
       return {
         props: {
           data: dataSend,
+          breadcrumb: breadcrumb.data,
           session,
           origin: 1
         }
@@ -46,13 +54,15 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const equipment: React.FunctionComponent = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const [session, loading] = useSession();
+  const router = useRouter();
   const [equipmentsList, setEquipmentsList] = useState<Equipments[]>(data);
   const [currentEquipment, setCurrentEquipment] = useState<Equipments>();
   const [displayView, setDisplayView] = useState(false);
   const [displayMultimedia, setDisplayMultimedia] = useState(false);
   const [multimedia, setMultimedia] = useState({ link: '', tipo: 0 })
+  const [breadcrumLvel, setBreadcrumLvel] = useState<BreadcrumbStructure[]>(breadcrumb);
 
 
 
@@ -75,6 +85,15 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
     return active ? "cursor-pointer" : "cursor-not-allowed";
   }
 
+  useEffect(() => {
+    if (!session) {
+      if (!loading) {
+        router.push('/login');
+      }
+    }
+    setEquipmentsList(data);
+    setBreadcrumLvel(breadcrumb)
+  }, [loading, data])
 
 
 
@@ -104,7 +123,7 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
         <div className='space-y-3 p-5'>
           <div><span className='font-bold'>Equipo Seleccionado: </span><span className='font-medium'> {currentEquipment?.name}</span></div>
           <div><span className='font-bold'>Nombre Ingles </span><span className='font-medium'> {currentEquipment?.name_english}</span></div>
-          <div><span className='font-bold'>Codigo </span><span className='font-medium'> {currentEquipment?.name_english}</span></div>
+          <div><span className='font-bold'>Codigo </span><span className='font-medium'> {currentEquipment?.code}</span></div>
           <div>
             <span className='font-bold'>URL Interactivo </span>
             <span className='font-medium'> {checkValidDate(currentEquipment?.url_iteractivo) ? currentEquipment?.url_iteractivo : "No tiene una URL agregada"}</span>
@@ -114,13 +133,13 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
             <Accordion multiple>
               {
                 currentEquipment?.description_1 &&
-                <AccordionTab header={<div className='text-white'>Descripción 1</div>}>
+                <AccordionTab header={<div className='text-black'>Descripción 1</div>}>
                   <div dangerouslySetInnerHTML={{ __html: currentEquipment?.description_1 }} />
                 </AccordionTab>
               }
               {
                 currentEquipment?.description_2 &&
-                <AccordionTab header={<div className='text-white'>Descripción 2</div>}>
+                <AccordionTab header={<div className='text-black'>Descripción 2</div>}>
                   <div dangerouslySetInnerHTML={{ __html: currentEquipment?.description_2 + "" }} />
                 </AccordionTab>
               }
@@ -185,7 +204,30 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
           </div>
         </div>
       </Dialog >
-      <div className='max-w-md mx-auto'>Equipos en File</div>
+      <div className='p-5 mx-5'>
+        <div className='text-3xl dark:text-white text-black font-bold'>Lista de Equipos</div>
+        <div className='w-full h-1 dark:bg-white bg-gray-900'></div>
+        <div className='my-2'>
+          <button className='bg-blue-700 p-1 rounded-md' onClick={router.back}>
+            <i className='pi pi-chevron-left text-white' /><span className='text-white'>Atras</span>
+          </button>
+          <div className='text-black dark:text-white mt-2'>
+            {
+              breadcrumLvel?.map((step: BreadcrumbStructure) => {
+                return (
+                  <span className='hover:bg-gray-300' onClick={() => {
+                    router.push({
+                      pathname: '/equipments',
+                      query: { id: step.id }
+                    })
+                  }}>{step.name} <i className='pi pi-chevron-right'></i></span>
+                )
+              })
+            }
+            <span>{"Equipos Interactivos"} <i className='pi pi-chevron-right'></i></span>
+          </div>
+        </div>
+      </div>
       <div className='w-full'>
         <div className="flex flex-col mx-auto">
           <div className="overflow-x-auto">
@@ -194,13 +236,13 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
                 <table className="divide-y divide-gray-200 w-full">
                   <thead className="bg-gray-50">
                     <tr>
-                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12" >
+                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider " >
                         Nombre del Equipo
                       </th>
-                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-3/12" >
+                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" >
                         Nombre en Ingles
                       </th>
-                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-3/12" >
+                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" >
                         Codigo
                       </th>
                       <th scope="col" className="relative px-6 py-3 w-2/12">
@@ -212,14 +254,14 @@ const equipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsTyp
                     {
                       equipmentsList?.map((entry: Equipments, index: any) => (
                         <tr key={index}>
-                          <td className="px-6 py-4 whitespace-nowrap">
+                          <td className="px-6 py-4">
                             <div className=" text-gray-900 dark:text-white">{entry.name}</div>
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap">
+                          <td className="px-6 py-4">
                             <div className=" text-gray-900 dark:text-white">{entry?.name_english}</div>
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap">
-                            <div className=" text-gray-900 dark:text-white">{entry.code}</div>
+                          <td className="px-6 py-4">
+                            <div className=" text-gray-900 dark:text-white truncate">{entry.code}</div>
                           </td>
                           <td>
                             <div className="flex space-x-2 items-center">

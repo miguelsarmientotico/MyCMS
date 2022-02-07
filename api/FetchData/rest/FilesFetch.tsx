@@ -1,4 +1,5 @@
 import apiRest from "../AxiosInstance";
+import { mainLevel } from "./LevelsFetch";
 
 export const getFilesById = async (id: any, token: any) => {
   return apiRest.get(`/fileEspecific/${id}`, {
@@ -27,12 +28,24 @@ export const getAllPath = async (id: any, token: any) => {
 }
 
 export const getBreadCrumByFileID = async (id: any, token: any) => {
-  return apiRest.get(`/levelAndFile/breadcrumb/${id}`, {
+  return apiRest.get(`/levelAndFile/levelWithFileBreadcrumb/${id}`, {
     headers: {
       'Authorization': `Bearer ${token}`
     },
     params: {
       tipo: 2
+    }
+  })
+}
+
+export const getBreadCrum = async (id: any, param: any, token: any) => {
+  let sid = id == null ? mainLevel : id;
+  return apiRest.get(`/levelAndFile/levelWithFileBreadcrumb/${sid}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    },
+    params: {
+      tipo: param
     }
   })
 }

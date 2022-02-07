@@ -3,28 +3,21 @@ import { getSession, useSession } from 'next-auth/client';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { getExamsByUserId } from 'api/FetchData/evaluations/ExamsService';
+import { getExamsByUserId, getExamsByUserIdPendientes } from 'api/FetchData/evaluations/ExamsService';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import LayoutUser from 'components/evaluations/layouts/LayoutUser';
 import PageWithLayoutType from 'types/pageWithLayout';
+import DateExam from 'components/evaluations/admin/common/DateExam';
+import { begindDateExamLocal, endDateExamLocal } from 'api/FetchData/evaluations/UtilDate';
+import { FilterExam } from 'components/evaluations/FilterExams';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
 
-
-  const esExamenPasado = (examItem: any) => {
-    return (Date.now() > Date.parse(examItem.end_date));
-  }
-  const filtrarExamenesPendientes = (data: any[]) => {
-    data = data.filter(item => !esExamenPasado(item))
-    return data;
-  }
-
   if (session) {
     const idUser = session.id;
-    const res = await getExamsByUserId(idUser, session.accessToken);
-    const payload = await res.data;
-    let data = filtrarExamenesPendientes(payload.data);
+    const idArea = context.query.id;
+    const data = await getExamsByUserIdPendientes(idUser, session.accessToken, idArea);
     return {
       props: {
         dataExams: data
@@ -44,11 +37,10 @@ const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof ge
 
   const Router = useRouter();
   const [session, loading] = useSession();
-
   const [exams, setExams] = useState<any[]>(dataExams);
-
   const [currentPage, setCurrentPage] = useState(1);
   const [currentTableData, setCurrentTableData] = useState<any>([]);
+  const [filtroCurrent, setFiltroCurrent] = useState<any>([]);
   const PageSize = 20;
 
   const pagination = () => {
@@ -60,6 +52,19 @@ const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof ge
     setCurrentTableData(data);
   }
 
+
+  const handleChange = (e:any)=>{
+    let idArea = e.value;
+    setFiltroCurrent(e);
+    getExamenesFiltro(idArea);
+  }
+
+  const getExamenesFiltro = async (idArea:any) =>{
+    const data = await getExamsByUserIdPendientes(session?.id, session?.accessToken, idArea);
+    setExams(data)
+  }
+
+
   useEffect(() => {
     pagination();
   }, [currentPage, exams])
@@ -67,6 +72,12 @@ const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof ge
   useEffect(() => {
     setExams(dataExams);
   }, [dataExams])
+
+  const fechaValidaParaResolverExamen = (examItem: any) => {
+    let begind_date_local = begindDateExamLocal(examItem);
+    let end_date_local = endDateExamLocal(examItem);
+    return Date.now() > Date.parse(begind_date_local) && Date.now() < Date.parse(end_date_local);
+  }
   return (
     <div className="max-w-4xl mx-auto">
       <div className="grid grid-flow-col justify-items-end mb-1">
@@ -74,6 +85,11 @@ const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof ge
           <div className="font-bold text-2xl text-mainfontcolor mb-5">
             Exámenes
           </div>
+          <div className='w-80'>
+            <FilterExam handleChange={handleChange} filterCurrent={filtroCurrent} handleFilterDefault={setFiltroCurrent}></FilterExam>
+
+          </div>
+
         </div>
       </div>
       <div>
@@ -126,15 +142,14 @@ const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof ge
                       <tr>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div className="flex items-center">
-                            <div className="ml-4">
+                            <div className="">
                               <div className="text-sm font-medium text-gray-900">{examItem.title}</div>
                               <div className="text-sm text-gray-500"></div>
                             </div>
                           </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="text-sm text-gray-900">Inicio: {examItem.begind_date}</div>
-                          <div className="text-sm text-gray-500">Fin: {examItem.end_date}</div>
+                          <DateExam exam={examItem}></DateExam>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                           {examItem.exam_type?.title}
@@ -152,8 +167,7 @@ const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof ge
                               query: { idExam: examItem.id }
                             }}>
                               {
-
-                                (Date.now() > Date.parse(examItem.begind_date) && Date.now() < Date.parse(examItem.end_date)) ?
+                                fechaValidaParaResolverExamen(examItem) ?
                                   (
                                     <button className="text-indigo-600 hover:text-indigo-900">
                                       Resolver
