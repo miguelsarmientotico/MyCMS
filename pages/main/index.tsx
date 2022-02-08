@@ -150,14 +150,14 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
               <div className="flex flex-row items-center justify-end flex-1 min-w-full py-2">
                 <div className={`${active ? 'md:w-2/3' : 'md:w-full mx-8'} flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
                   <p className="pb-4 text-lg font-semibold border-b-4 lg:text-2xl">Planta Concentradora</p>
-                  <div className="flex-1">
-                    <div
-                      className={`${active ? 'line-clamp overflow-hidden' : 'max-h-36 lg:max-h-72 overflow-auto'}   text-sm lg:text-lg`}
-                    >
-                      El Proyecto consiste en reforzar la capacidad de procesamiento de mineral mediante la instalacion de una nueva línea de molienda y una nueva línea de flotación, para alcanzar la tasa de procesamiento de mineral máxima ambientalmente aprobada. Además, contempla la instalación de una planta desalinizadora de osmosis inversa, obras marinas de captación de agua de mar y descarga de salmuera, y un sistema de impulsión-conducción del agua desalinizada entre la estación de bombeo ubicada en las instalaciones industriales de Minera Los Pelambres en Puerto Punta Chungo y la estación de recirculación existente en el área industrial El Mauro. La planta desalinizadora tendrá una capacidad de producción de 400 1/s de agua desalada de calidad industrial, proyectándose su uso como respaldo en períodos de escasez hídrica.
+                    <div className="flex-1">
+                      <div className={`${active ? 'line-clamp overflow-hidden' : 'max-h-36 lg:max-h-72 overflow-auto'}   text-sm lg:text-lg`}>
+                        La planta concentradora de Antapaccay se encuentra ubicada en la provincia cusqueña de Espinar a 4,100 m.s.n.m. cuyo concentrado de cobre es transportado casi 400 km hasta llegar al puerto de Matarani, en la costa de Arequipa. Compañía Minera Antapaccay es una de las empresas mineras más modernas del Perú. Las operaciones iniciaron en el año 2012 para dar continuidad a la operación minera en la zona, dado que la mina Tintaya inició un proceso de cierre desde este mismo año. La planta concentradora recibe el mineral procedente de mina (mineral ROM), para reducirlo y concentrarlo, a fin de obtener un producto final comercializable, llamado “Concentrado”.
+                        <br/>
+                        En el presente Manual Interactivo de Operación de Minera Antapaccay, se incluye el desarrollo descriptivo y técnico de los procesos, equipos, instrumentación y operaciones de las áreas de: Chancado y Transporte de Mineral Grueso, Molienda, Chancado Pebbles, Flotación y Remolienda, Espesamiento de Concentrado, Filtrado y Despacho de Concentrado, Relaves y Recuperación de Agua y Reactivos.
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex justify-center">
+                <div className="flex justify-center">
                     <button
                       onMouseDown={() => setActive(!active)}
                       className="px-4 py-1 text-base text-white border-2 border-solid lg:border-4 border-colorcard2 lg:text-lg rounded-3xl lg:px-6 lg:py-2"
