@@ -1,4 +1,4 @@
-import evaluations from "../AxiosInstance";
+import evaluations from "./AxiosInstance";
 
 import CryptoJS, { AES, } from 'crypto-js';
 import sha256 from 'crypto-js/sha256';

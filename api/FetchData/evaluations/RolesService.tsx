@@ -1,4 +1,4 @@
-import evaluations from "../AxiosInstance";
+import evaluations from "./AxiosInstance";
 
 
 export const getUsersRoles = async (token: any) => {

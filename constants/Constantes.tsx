@@ -1,2 +1,0 @@
-
-export const NUMBER_QUESTIONS_DEFAULT = 4;

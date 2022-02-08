@@ -15,6 +15,7 @@ import { getBreadCrumByFileID, getFilesById, getFilesByIdRecursisve } from 'api/
 import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from 'types/UsefullTypes';
 import SidebarNav from 'components/navigation/SidebarNav';
 import DocumentRow from 'components/DocumentRow';
+import BreadManual from 'components/elements/common/BreadManual';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -108,21 +109,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
               </div>
               <div>
                 <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                  <p className="px-3 text-base font-semibold text-green-500">
-                    {
-                      bread.map((step: BreadcrumbStructure, index: number) => {
-                        if (index == 0) {
-                          return (
-                            <span><i className="pi pi-home" />INCO</span>
-                          )
-                        } else {
-                          return (
-                            <span><i className="pi pi-chevron-right" />{step.name}</span>
-                          )
-                        }
-                      })
-                    }
-                  </p>
+                  <BreadManual bread={bread}></BreadManual>
                   <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
                 </div>
 

@@ -2,10 +2,6 @@ import { Fragment, useState, useEffect } from 'react'
 import { Disclosure, Transition, Menu } from '@headlessui/react';
 import { LogoutIcon, MenuIcon, XIcon } from '@heroicons/react/outline';
 import { useRouter } from 'next/router';
-import { useSession, signOut } from 'next-auth/client';
-import axios from 'axios';
-import { logoutService } from 'api/FetchData/evaluations/Evaluations';
-import Link from 'next/link';
 import TopBanner from 'components/evaluations/generals/TopBanner';
 
 const navigationUser = [
@@ -15,15 +11,9 @@ const navigationUser = [
 
 const NavigationMenuUser: React.FunctionComponent = () => {
   const Router = useRouter();
-  const [session, loading] = useSession();
   const [currentNav, setCurrentNav] = useState<any>(navigationUser);
 
-  function classNames(...classes: any) {
-
-    return classes.filter(Boolean).join(' ')
-  }
-
-
+ 
   const isCurrentNav = (e: any) => {
     if (e.path == Router.pathname) {
       return true

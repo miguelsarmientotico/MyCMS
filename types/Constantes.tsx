@@ -14,3 +14,7 @@ export const PAGE_HOME_USER = "/evaluacion/EvaluacionExamenes";
 
 export const NUMBER_QUESTIONS_DEFAULT = 4;
 
+export const IMG_LOADER_GIF = "/img/ajax-loader.gif"
+
+export const BREADCRUMB_TYPE_LEVEL = 1;
+export const BREADCRUMB_TYPE_FILE = 2;
