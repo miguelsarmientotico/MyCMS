@@ -106,7 +106,7 @@ const EvaluacionResultados = ({ dataExams}: InferGetServerSidePropsType<typeof g
       <div className="grid grid-flow-col justify-items-end mb-1">
         <div className="justify-self-start">
           <div className="font-bold text-2xl text-mainfontcolor mb-5">
-            Resultados dsadsadsadsa dsa
+            Resultados
           </div>
         </div>
       </div>
