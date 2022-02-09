@@ -44,10 +44,10 @@ const TopBanner: React.FunctionComponent = () => {
   }
 
   useEffect(() => {
-    if (session) {
+    if (session && !loading) {
       setName(session.user);
       setEmail(session.email)
-    } else {
+    } else if(!session && !loading){
       router.push("/login");
     }
   }, [session]);

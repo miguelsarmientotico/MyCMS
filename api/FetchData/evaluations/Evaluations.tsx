@@ -1,5 +1,5 @@
 import { Question } from "types/EvaluationType";
-import evaluations from "../AxiosInstance";
+import evaluations from "./AxiosInstance";
 
 
 export const getQuestionInFile = async (id: any, token: any) => {
@@ -51,7 +51,7 @@ export const logoutService = async (token:any) => {
     });
 }
 
-export const addQuestionToFile = async (question: Question, token: any) => {
+export const addQuestionToFile = async (question: any, token: any) => {
   return evaluations.post("/question/create", question,
     {
       headers: {

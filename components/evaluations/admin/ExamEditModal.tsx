@@ -11,13 +11,15 @@ import { useSession } from "next-auth/client";
 import { editExam, getAreaQuestionById, getExamById, getGeneralQuestions, getLevelsExam } from "api/FetchData/evaluations/ExamsService";
 import { getTypeExamAll } from "api/FetchData/evaluations/TypeExamsService";
 import { begindDateExamLocal, endDateExamLocal, getTimeZone } from "api/FetchData/evaluations/UtilDate";
+import { EXAM_TYPE_AREA } from "types/Constantes";
+import CustomSpinner from "./utilities/CustomSpinner";
 const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
-  const [session, loading] = useSession();
-  const EXAM_TYPE_AREA = "1";
+  const [session] = useSession();
   const [examTypes, setExamTypes] = useState<any[]>([]);
   const [levels, setLevels] = useState<any[]>([]);
   const [questions, setQuestions] = useState<any[]>([]);
   const [errorArea, setErrorArea] = useState<String>("");
+  const [loading, setLoading] = useState<any>(false);
   const formik = useFormik({
     initialValues: {
       title: "",
@@ -47,6 +49,12 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
     })
     return data;
   }
+  const preguntasMinimasExamen = () => {
+    const isValid = questions.some((item) => {
+      return item.cantidad > 0;
+    });
+    return isValid;
+  };
 
   const validarQuestions = () => {
 
@@ -55,19 +63,15 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
     });
     return isValid;
   }
-  const errorResponse = ({ response }: any) => {
-    console.log(response);
-    if (response.status == 501) {
-      let message = response.data.message;
-      onError(message);
-    } else {
-      onError();
-    }
-
+  const errorResponse = (errorMessage: any) => {
+    setLoading(false);
+    onError(errorMessage);
   }
   const onSubmit = async (formulario: any) => {
 
-    if (validarQuestions()) {
+    let preguntasValidas = validarQuestions();
+    let preguntasMinimas = preguntasMinimasExamen();
+    if (preguntasValidas && preguntasMinimas) {
       let begind_date = moment(formulario.begind_date).format("DD/MM/YYYY HH:mm");
       let end_date = moment(formulario.end_date).format("DD/MM/YYYY HH:mm");
       let questions = procesarQuestions();
@@ -83,11 +87,15 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
         data = { ...data, level_id: "" }
       }
       console.log("Editando un examen...", data);
+      setLoading(true);
       editExam(exam.id, data, session?.accessToken).then(() => {
+        setLoading(false);
         onSuccess();
         closeModal();
       }).catch(errorResponse);
 
+    } else if (!preguntasMinimas) {
+      onError("El examen debe contener al menos una pregunta")
     } else {
       console.log("Numero de Preguntas no valido o Area no seleccionada");
     }
@@ -104,6 +112,7 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
 
       setQuestions([]);
     setErrorArea("");
+    setLoading(false);
   }
 
 
@@ -213,7 +222,7 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
     }
     setQuestions([]);
     let level_id = e.target.value;
-    if (formik.values.exam_type_id == EXAM_TYPE_AREA) {
+    if (formik.values.exam_type_id == EXAM_TYPE_AREA.toString()) {
       getArea(level_id);
     }
     formik.handleChange(e);
@@ -283,7 +292,8 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
   }
 
   return (
-    <Dialog header="Examen" visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
+    <Dialog header="Examen" draggable={false} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
+      <CustomSpinner state={loading}></CustomSpinner>
       <div className="flex flex-wrap w-full">
         <div className=" md:w-2/3 w-full">
           <div className="md:mr-3">
@@ -317,7 +327,7 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
         </div>
 
       </div>
-      <div className={formik.values.exam_type_id == EXAM_TYPE_AREA ? "" : "hidden"}>
+      <div className={formik.values.exam_type_id == EXAM_TYPE_AREA.toString() ? "" : "hidden"}>
         <CustomDropdown
           label="Área"
           name="level_id"
@@ -381,5 +391,6 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
     </Dialog>
   )
 }
+
 
 export default ExamEditModal

@@ -10,6 +10,9 @@ import PageWithLayoutType from 'types/pageWithLayout';
 import DateExam from 'components/evaluations/admin/common/DateExam';
 import { begindDateExamLocal, endDateExamLocal } from 'api/FetchData/evaluations/UtilDate';
 import { FilterExam } from 'components/evaluations/FilterExams';
+import { ExamUserResult } from 'types/evaluations/ExamUserResult';
+import { PAGE_SIZE } from 'types/Constantes';
+import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
@@ -35,33 +38,37 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
-  const Router = useRouter();
-  const [session, loading] = useSession();
+  const [session] = useSession();
   const [exams, setExams] = useState<any[]>(dataExams);
   const [currentPage, setCurrentPage] = useState(1);
-  const [currentTableData, setCurrentTableData] = useState<any>([]);
+  const [currentTableData, setCurrentTableData] = useState<ExamUserResult[]>([]);
   const [filtroCurrent, setFiltroCurrent] = useState<any>([]);
-  const PageSize = 20;
-
+  const [loading, setLoading] = useState<any>(false);
   const pagination = () => {
-    const firstPageIndex = (currentPage - 1) * PageSize;
-    const lastPageIndex = firstPageIndex + PageSize;
+    const firstPageIndex = (currentPage - 1) * PAGE_SIZE;
+    const lastPageIndex = firstPageIndex + PAGE_SIZE;
     exams.slice(firstPageIndex, lastPageIndex);
 
     let data = exams.slice(firstPageIndex, lastPageIndex);
     setCurrentTableData(data);
   }
 
-
-  const handleChange = (e:any)=>{
+  const handleChange = (e: any) => {
     let idArea = e.value;
     setFiltroCurrent(e);
     getExamenesFiltro(idArea);
   }
 
-  const getExamenesFiltro = async (idArea:any) =>{
-    const data = await getExamsByUserIdPendientes(session?.id, session?.accessToken, idArea);
-    setExams(data)
+  const getExamenesFiltro = async (idArea: any) => {
+    setLoading(true)
+    getExamsByUserIdPendientes(session?.id, session?.accessToken, idArea).then(data => {
+      setLoading(false);
+      setExams(data)
+      setCurrentPage(1);
+    }).catch(errorMessage => {
+      setLoading(false);
+    });
+
   }
 
 
@@ -80,6 +87,7 @@ const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof ge
   }
   return (
     <div className="max-w-4xl mx-auto">
+      <CustomSpinner state={loading}></CustomSpinner>
       <div className="grid grid-flow-col justify-items-end mb-1">
         <div className="justify-self-start">
           <div className="font-bold text-2xl text-mainfontcolor mb-5">
@@ -138,7 +146,7 @@ const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof ge
                     {currentTableData && currentTableData.length == 0 && <tr>
                       <td colSpan={5} className='text-center  text-gray-500 p-3'>No hay examenes pendientes para resolver</td>
                     </tr>}
-                    {currentTableData.map((examItem: any) => (
+                    {currentTableData.map((examItem) => (
                       <tr>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div className="flex items-center">
@@ -198,7 +206,7 @@ const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof ge
           className="pagination-bar"
           currentPage={currentPage}
           totalCount={exams.length}
-          pageSize={PageSize}
+          pageSize={PAGE_SIZE}
           onPageChange={(page: any) => setCurrentPage(page)}
         />
       </div>

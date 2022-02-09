@@ -11,6 +11,7 @@ import TopBanner from "components/TopBanner";
 import { ChevronLeftIcon } from "@heroicons/react/outline";
 import Image from 'next/image'
 import Footer from "components/Footer";
+import BreadManual from "components/elements/common/BreadManual";
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -91,23 +92,8 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum }: In
                 </button>
               </div>
               <div>
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-30 space-y-2">
-                  <p className="px-3 text-base font-semibold text-ant-blue-600">
-                    {
-                      bread.map((step: BreadcrumbStructure, index: number) => {
-                        if (index == 0) {
-                          return (
-                            <span><i className="pi pi-home" />ANTAPACCAY</span>
-                          )
-                        } else {
-                          return (
-                            <span><i className="pi pi-chevron-right" />{step.name}</span>
-                          )
-                        }
-                      })
-                    }
-                    <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
-                  </p>
+                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                  <BreadManual bread={bread}></BreadManual>
                   <p className="px-3 font-sans text-3xl font-bold text-ant-blue-600">{fileFolder.name} </p>
                 </div><div className='border-2 border-gray-400 shadow-md p-5 rounded-lg flex flex-col  space-y-5'>
 

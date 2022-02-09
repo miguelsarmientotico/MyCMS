@@ -1,4 +1,4 @@
-import evaluations from "../AxiosInstance";
+import evaluations from "./AxiosInstance";
 import { endDateExamLocal } from "./UtilDate";
 
 export const createExam = async (exam: any, token: any) => {

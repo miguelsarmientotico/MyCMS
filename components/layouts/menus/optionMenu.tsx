@@ -490,7 +490,7 @@ const OptionMenu = () => {
                     <p className="text-sm">
                       Upload...
                     </p>
-                    <ChevronDownIcon className="w-4 h-4 text-green-600" />
+                    <ChevronDownIcon className="w-4 h-4 text-ant-blue-600" />
                   </button>
                 </div>
               </div>
@@ -785,7 +785,7 @@ const OptionMenu = () => {
                   <div className="flex">
                     <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
                       <button className="flex items-center justify-center h-8 space-x-1">
-                        <PlusCircleIcon className="w-6 h-6 text-green-600" />
+                        <PlusCircleIcon className="w-6 h-6 text-ant-blue-600" />
                         <p className="text-sm">
                           New Folder
                         </p>
@@ -795,7 +795,7 @@ const OptionMenu = () => {
                         <p className="text-sm">
                           Upload...
                         </p>
-                        <ChevronDownIcon className="w-4 h-4 text-green-600" />
+                        <ChevronDownIcon className="w-4 h-4 text-ant-blue-600" />
                       </button>
                     </div>
                     <div className="flex flex-row items-center flex-none h-8 px-4 space-x-3">
