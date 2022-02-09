@@ -18,6 +18,7 @@ import DocumentRow from 'components/DocumentRow';
 import { getEquipoInteractivoById, getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import Link from 'next/link';
 import ReactPlayer from 'react-player';
+import BreadManual from 'components/elements/common/BreadManual';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -102,71 +103,10 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
                   </div>
                 </button>
               </div>
-              {
-                type ? (
+               
                   <div>
                     <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                      <p className="px-3 text-base font-semibold text-green-500">
-                        {
-                          bread.map((step: BreadcrumbStructure, index: number) => {
-                            if (index == 0) {
-                              return (
-                                <span><i className="pi pi-home" />INCO</span>
-                              )
-                            } else {
-                              return (
-                                <span><i className="pi pi-chevron-right" />{step.name}</span>
-                              )
-                            }
-                          })
-                        }
-                        <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
-                      </p>
-                      <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
-                    </div><div className='border-2 border-gray-400 shadow-md p-5 rounded-lg flex flex-col  space-y-5'>
-
-                      {
-                        fileFolder.files.map((sfile: FilesStructure) => {
-                          if (sfile.documentType == 3)
-                            return (
-                              <>
-                                <div className='flex p-3 hover:scale-102 transition transform duration-200 cursor-pointer hover:bg-gray-200'
-                                  onClick={() => { router.push({ pathname: '/video', query: { id: sfile.id } }) }}>
-                                  <div className='relative w-1/3 h-64'>
-                                    {sfile.cover_url ?
-                                      <Image src={sfile.cover_url} layout='fill' /> :
-                                      <Image src="/banner/banner8.jpg" layout='fill' />
-                                    }
-                                    <div className='absolute bottom-2 right-2 text-white'>{"Multimedia"}</div>
-                                  </div>
-                                  <div className='text-4xl text-yellow-500 font-semibold w-2/3'>{sfile.description}</div>
-                                </div>
-                                <div className='space-x-5 border-b-2 border-gray-200 w-full h-2'></div>
-                              </>
-                            )
-                        })
-                      }
-                    </div>
-                  </div>
-                ) : (
-                  <div>
-                    <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                      <p className="px-3 text-base font-semibold text-green-500">
-                        {
-                          bread.map((step: BreadcrumbStructure, index: number) => {
-                            if (index == 0) {
-                              return (
-                                <span><i className="pi pi-home" />INCO</span>
-                              )
-                            } else {
-                              return (
-                                <span><i className="pi pi-chevron-right" />{step.name}</span>
-                              )
-                            }
-                          })
-                        }
-                        <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
-                      </p>
+                     <BreadManual bread={bread}></BreadManual>
                       <p className="px-3 font-sans text-2xl font-bold text-green-600"> {equipo.name} </p>
                     </div>
 
@@ -180,8 +120,7 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
 
 
                   </div>
-                )
-              }
+            
 
             </div>
           </section>

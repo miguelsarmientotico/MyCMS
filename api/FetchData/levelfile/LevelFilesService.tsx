@@ -24,3 +24,19 @@ export const getBreadCrum = (id: any, params: any, token: any) => {
     }
   );
 }
+
+export const getBreadCrumEvaluations = (id: any, params: any, token: any) => {
+  return filesLevelsInstance.get("/levelAndFile/levelWithFileBreadcrumb/" + id,
+    {
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+        accept: 'application/json',
+      },
+      params: {
+        tipo: params
+      }
+    }
+  );
+}
+

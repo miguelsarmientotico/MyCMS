@@ -17,6 +17,7 @@ import SidebarNav from 'components/navigation/SidebarNav';
 import DocumentRow from 'components/DocumentRow';
 import { getEquipoInteractivoById, getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import Link from 'next/link';
+import BreadManual from 'components/elements/common/BreadManual';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -95,22 +96,7 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
               {
                 <div>
                   <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                    <p className="px-3 text-base font-semibold text-green-500">
-                      {
-                        bread.map((step: BreadcrumbStructure, index: number) => {
-                          if (index == 0) {
-                            return (
-                              <span><i className="pi pi-home" />INCO</span>
-                            )
-                          } else {
-                            return (
-                              <span><i className="pi pi-chevron-right" />{step.name}</span>
-                            )
-                          }
-                        })
-                      }
-                      <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
-                    </p>
+                    <BreadManual bread={bread}></BreadManual>
                     <p className="px-3 font-sans text-2xl font-bold text-green-600"> {equipo.name} </p>
                   </div>
 

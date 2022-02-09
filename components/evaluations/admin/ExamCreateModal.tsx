@@ -11,14 +11,19 @@ import { useSession } from "next-auth/client";
 import { createExam, getAreaQuestionById, getGeneralQuestions, getLevelsExam } from "api/FetchData/evaluations/ExamsService";
 import { getTypeExamAll } from "api/FetchData/evaluations/TypeExamsService";
 import { getTimeZone } from "api/FetchData/evaluations/UtilDate";
+import { EXAM_TYPE_AREA, NUMBER_QUESTIONS_DEFAULT } from "types/Constantes";
+import CustomSpinner from "./utilities/CustomSpinner";
+
 
 const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
-  const EXAM_TYPE_AREA = "1";
-  const [session, loading] = useSession();
+
+  const [session] = useSession();
   const [examTypes, setExamTypes] = useState<any[]>([]);
   const [levels, setLevels] = useState<any[]>([]);
   const [questions, setQuestions] = useState<any[]>([]);
   const [errorArea, setErrorArea] = useState<String>("");
+  const [loading, setLoading] = useState<any>(false);
+
   const formik = useFormik({
     initialValues: {
       title: "",
@@ -56,12 +61,21 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
     });
     return isValid;
   }
+  const preguntasMinimasExamen = () => {
+    const isValid = questions.some((item) => {
+      return item.cantidad > 0;
+    });
+    return isValid;
+  }
   const errorResponse = () => {
+    setLoading(false);
     onError();
   }
   const onSubmit = async (formulario: any) => {
 
-    if (validarQuestions()) {
+    let preguntasValidas = validarQuestions();
+    let preguntasMinimas = preguntasMinimasExamen();
+    if (preguntasValidas && preguntasMinimas) {
       let begind_date = moment(formulario.begind_date).format("DD/MM/YYYY HH:mm");
       let end_date = moment(formulario.end_date).format("DD/MM/YYYY HH:mm");
       let questions = procesarQuestions();
@@ -76,13 +90,16 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
         data = { ...data, level_id: "" }
       }
       console.log("Creando un examen...", data);
-
+      setLoading(true);
       createExam(data, session?.accessToken).then(() => {
+        setLoading(false);
         onSuccess();
         closeModal();
       }).catch(errorResponse);
 
 
+    } else if (!preguntasMinimas) {
+      onError("El examen debe contener al menos una pregunta")
     } else {
       console.log("Numero de Preguntas no valido o Area no seleccionada");
     }
@@ -93,6 +110,7 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
     formik.resetForm();
     setQuestions([]);
     setErrorArea("");
+    setLoading(false);
   }
 
 
@@ -112,13 +130,17 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
     const payloadLevelData = await res.data;
     setLevels(payloadLevelData.data);
   }
+
+  const defaultQuestionCount = (maxQuestionCount: any) => {
+    return Math.min(maxQuestionCount, NUMBER_QUESTIONS_DEFAULT);
+  }
   const questionsClear = (data: any[]) => {
 
     let questions = data.map((item) => {
       return {
         id: item.id,
         name: item.name,
-        cantidad: 0,
+        cantidad: defaultQuestionCount(item.questions_count),
         questions_count_max: item.questions_count,
         errorMessage: "",
       }
@@ -144,7 +166,7 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
     }
     setQuestions([]);
     let level_id = e.target.value;
-    if (formik.values.exam_type_id == EXAM_TYPE_AREA) {
+    if (formik.values.exam_type_id == EXAM_TYPE_AREA.toString()) {
       getArea(level_id);
     }
     formik.handleChange(e);
@@ -171,17 +193,7 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
 
   useEffect(() => {
     if (visible) {
-
-      /*
-      var newYork = momentZone.tz("01/06/2014 12:00", "DD/MM/YYYY HH:mm" , "America/New_York");
-      var losAngeles = newYork.clone().tz("America/Los_Angeles");
-      var london = newYork.clone().tz("Europe/London");
-
-      console.log(newYork.format("DD/MM/YYYY HH:mm"));    // 2014-06-01T12:00:00-04:00
-      console.log(losAngeles.format("DD/MM/YYYY HH:mm")); // 2014-06-01T09:00:00-07:00
-      console.log(london.format("DD/MM/YYYY HH:mm"));     // 2014-06-01T17:00:00+01:00
-      */
-
+      setLoading(false);
       getExamTypes();
       getLevels();
     }
@@ -210,7 +222,8 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
   }
 
   return (
-    <Dialog header="Examen" visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
+    <Dialog header="Examen" draggable={false} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
+      <CustomSpinner state={loading}></CustomSpinner>
       <div className="flex flex-wrap w-full">
         <div className=" md:w-2/3 w-full">
           <div className="md:mr-3">
@@ -243,7 +256,7 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
         </div>
 
       </div>
-      <div className={formik.values.exam_type_id == EXAM_TYPE_AREA ? "" : "hidden"}>
+      <div className={formik.values.exam_type_id == EXAM_TYPE_AREA.toString() ? "" : "hidden"}>
         <CustomDropdown
           label="Área"
           name="level_id"
@@ -307,4 +320,5 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
     </Dialog>
   )
 }
+
 export default ExamCreateModal

@@ -6,6 +6,7 @@ import '../styles/text.css'
 import '../styles/DataTableDemo.css'
 import '../styles/interactivos.css'
 import '../styles/pagination.css'
+import '../styles/evaluations.css'
 
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';

@@ -6,11 +6,11 @@ import { Badge } from "primereact/badge";
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
+import { EXAM_TYPE_AREA } from "types/Constantes";
 
-const ExamDetailModal = ({ exam, visible, close }: any) => {
+const ExamDetailModal = ({ exam, visible, close }: { exam: any, visible: any, close: any }) => {
   const [session, loading] = useSession();
   const [examDetail, setExamDetail] = useState<any>(null);
-  const EXAM_TYPE_AREA = 1;
   const closeModal = () => {
     close();
     setExamDetail(null);
@@ -48,20 +48,16 @@ const ExamDetailModal = ({ exam, visible, close }: any) => {
     return (<><div className="grid  md:grid-cols-4 mx-1 text-sm ">
       <div className="font-medium ">Área</div>
       <div className="col-span-3 text-gray-500">
-        {examDetail?.questions_quantity_file?<Badge value={levelAreaName(examDetail?.questions_quantity_file)} severity="info" className="mr-1"></Badge>:""}
-        
-
+        {examDetail?.questions_quantity_file ? <Badge value={levelAreaName(examDetail?.questions_quantity_file)} severity="info" className="mr-1"></Badge> : ""}
       </div>
     </div>
       <hr className="my-4"></hr>
       <div className="grid  md:grid-cols-4 mx-1 text-sm ">
         <div className="font-medium ">Preguntas</div>
         <div className="col-span-3 text-gray-500">
-          {examDetail?.questions_quantity_file.map((fileItem: any) => (
-            <p key={fileItem.id} className="mb-1"><Badge value={fileItem?.number_questions+""} severity="warning" className="mr-1"></Badge >{fileItem?.name}</p>
+          {examDetail?.questions_quantity_file.filter((fileItem:any) => fileItem.number_questions).map((fileItem: any) => (
+            <p key={fileItem.id} className="mb-1"><Badge value={fileItem?.number_questions + ""} severity="warning" className="mr-1"></Badge >{fileItem?.name}</p>
           ))}
-
-
         </div>
       </div> </>)
   }
@@ -69,7 +65,7 @@ const ExamDetailModal = ({ exam, visible, close }: any) => {
     return (<><div className="grid  md:grid-cols-4 mx-1 text-sm ">
       <div className="font-medium ">Áreas</div>
       <div className="col-span-3 text-gray-500">
-        {examDetail?.questions_quantity_level?.map((fileItem: any) => (
+        {examDetail?.questions_quantity_level?.filter((fileItem:any) => fileItem.number_questions).map((fileItem: any) => (
           <span key={fileItem.id} className="mb-1"><Badge value={fileItem?.name} severity="info" className="mr-1"></Badge ></span>
         ))}
       </div>
@@ -78,15 +74,15 @@ const ExamDetailModal = ({ exam, visible, close }: any) => {
       <div className="grid  md:grid-cols-4 mx-1 text-sm ">
         <div className="font-medium ">Preguntas</div>
         <div className="col-span-3 text-gray-500">
-          {examDetail?.questions_quantity_level?.map((fileItem: any) => (
-            <p key={fileItem.id} className="mb-1"><Badge value={fileItem?.number_questions+""} severity="warning" className="mr-1"></Badge >{fileItem?.name}</p>
+          {examDetail?.questions_quantity_level?.filter((fileItem:any) => fileItem.number_questions).map((fileItem: any) => (
+            <p key={fileItem.id} className="mb-1"><Badge value={fileItem?.number_questions + ""} severity="warning" className="mr-1"></Badge >{fileItem?.name}</p>
           ))}
         </div>
       </div> </>)
   }
 
   return (
-    <Dialog dismissableMask={true} header="Examen" visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
+    <Dialog draggable={false} dismissableMask={true} header="Examen" visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
 
       <div className="grid  md:grid-cols-4 mx-1 text-sm ">
         <div className="font-medium ">Titulo</div>
@@ -103,7 +99,7 @@ const ExamDetailModal = ({ exam, visible, close }: any) => {
       <div className="grid  md:grid-cols-4 mx-1 text-sm ">
         <div className="font-medium ">Fecha de Inicio</div>
         <div className="col-span-3 text-gray-500">
-        {exam && toStringBegindDateExamLocal(exam)}
+          {exam && toStringBegindDateExamLocal(exam)}
         </div>
       </div>
 
@@ -111,12 +107,13 @@ const ExamDetailModal = ({ exam, visible, close }: any) => {
       <div className="grid  md:grid-cols-4 mx-1 text-sm ">
         <div className="font-medium ">Fecha de Fin</div>
         <div className="col-span-3 text-gray-500">
-        {exam && toStringEndDateExamLocal(exam)}
+          {exam && toStringEndDateExamLocal(exam)}
         </div>
       </div>
       <hr className="my-4"></hr>
     </Dialog>
   )
 }
+
 
 export default ExamDetailModal
