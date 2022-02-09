@@ -25,7 +25,6 @@ export const Reporte = ({ data }: any) => {
 
   const generatePDF = () => {
     let doc = new jsPDF('p', 'pt', 'a4');
-    doc.text("Troubleshooting", 40, 15, { baseline: 'top' });
     doc.setFontSize(12);
     let elementHtml: any = document.querySelector('#contenido_pdf');
     doc.html(elementHtml, {
@@ -35,6 +34,11 @@ export const Reporte = ({ data }: any) => {
 
       }
     })
+  }
+  const textHtml = (text:any) => {
+    text = text?.replaceAll('\\n', '<br>');
+    text = text?.replaceAll('\n', '<br>')
+    return text;
   }
 
 
@@ -48,10 +52,10 @@ export const Reporte = ({ data }: any) => {
           <p className="pdf_p"><strong className='mr-1'>Supervisor</strong><br></br> {data?.supervisor}</p>
           <p className="pdf_p"><strong className='mr-1'>Operador</strong><br></br>{data?.operators}</p>
           <p className="pdf_p"><strong className='mr-1'>Tiempo de Parada</strong><br></br> {data?.downtime}</p>
-          <p className="pdf_p"><strong className='mr-1'>Causa</strong><span dangerouslySetInnerHTML={{ __html: "<br>" + data?.attributed_cause.replaceAll('\n', '<br>') }} /></p>
-          <p className="pdf_p"><strong className='mr-1'>Detalle</strong><span dangerouslySetInnerHTML={{ __html: "<br>" + data?.details.replaceAll('\n', '<br>') }} /></p>
-          <p className="pdf_p"><strong className='mr-1'>Acciones Tomadas</strong><span dangerouslySetInnerHTML={{ __html: "<br>" + data?.take_actions.replaceAll('\n', '<br>') }} /></p>
-          <p className="pdf_p"><strong className='mr-1'>Resultados</strong><span dangerouslySetInnerHTML={{ __html: "<br>" + data?.results.replaceAll('\n', '<br>') }} /></p>
+          <p className="pdf_p"><strong className='mr-1'>Causa</strong><span dangerouslySetInnerHTML={{ __html: "<br>" + textHtml(data?.attributed_cause) }} /></p>
+          <p className="pdf_p"><strong className='mr-1'>Detalle</strong><span dangerouslySetInnerHTML={{ __html: "<br>" + textHtml(data?.details) }} /></p>
+          <p className="pdf_p"><strong className='mr-1'>Acciones Tomadas</strong><span dangerouslySetInnerHTML={{ __html: "<br>" + textHtml(data?.take_actions) }} /></p>
+          <p className="pdf_p"><strong className='mr-1'>Resultados</strong><span dangerouslySetInnerHTML={{ __html: "<br>" + textHtml(data?.results) }} /></p>
 
           {data?.equipment &&
             <p className="pdf_p"><strong className='mr-1'>Equipo </strong><br></br>
