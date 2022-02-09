@@ -154,7 +154,10 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
                     <div
                       className={`${active ? 'line-clamp overflow-hidden' : 'max-h-36 lg:max-h-72 overflow-auto'}   text-sm lg:text-lg`}
                     >
-                      El Proyecto consiste en reforzar la capacidad de procesamiento de mineral mediante la instalacion de una nueva línea de molienda y una nueva línea de flotación, para alcanzar la tasa de procesamiento de mineral máxima ambientalmente aprobada. Además, contempla la instalación de una planta desalinizadora de osmosis inversa, obras marinas de captación de agua de mar y descarga de salmuera, y un sistema de impulsión-conducción del agua desalinizada entre la estación de bombeo ubicada en las instalaciones industriales de Minera Los Pelambres en Puerto Punta Chungo y la estación de recirculación existente en el área industrial El Mauro. La planta desalinizadora tendrá una capacidad de producción de 400 1/s de agua desalada de calidad industrial, proyectándose su uso como respaldo en períodos de escasez hídrica.
+                      La planta concentradora de Tintaya se encuentra ubicada en la provincia cusqueña de Espinar, a 4,100 m.s.n.m. cuyo producto obtenido es denominado “Concentrado de Cobre”, el cual es comercializable. La mina Tintaya entró en proceso de cierre desde el año 2012, por ello es que se implementó una expansión llamada Antapaccay, ubicada en la misma zona. Con Antapaccay se logró prolongar la vida de la planta concentradora Tintaya que actualmente continúa operando.
+                      <br></br>
+                      En el presente Manual Interactivo de Operación de Minera Tintaya, se incluye el desarrollo descriptivo y técnico de los procesos, equipos, instrumentación y operaciones de las áreas de: Chancado Sulfuros (primario, secundario y terciario), Molienda Sulfuros (primaria y secundaria), Flotación Sulfuros, Espesamiento y Filtración de Concentrado, Espesamiento y Disposición de Relaves y Tratamiento de Agua Potable y Aguas Residuales.
+
                     </div>
                   </div>
                   <div className="flex justify-center">
