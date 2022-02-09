@@ -89,7 +89,7 @@ const SidebarNav = ({ session, origin }: any) => {
 
   return (
     <div>
-      <div className="fixed top-1/2 left-5" onClick={() => { setVisible(true) }}>
+      <div className="fixed top-1/2 left-5 z-100" onClick={() => { setVisible(true) }}>
         <i className="pi pi-th-large text-white bg-var2-pantone-inco p-2 rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer"
           style={{ 'fontSize': '1.5em' }}
         />
