@@ -182,7 +182,7 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
   return (
     <div className="w-full  bg-white dark:bg-dark-option-general">
       
-      <div className="max-w-5xl mx-auto mt-4">
+      <div className="max-w-7xl mt-4">
 
         <div className="grid grid-flow-col justify-items-end mb-1 mx-4">
           <div className="justify-self-start">
@@ -196,7 +196,7 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
         </div>
         <Toast ref={toast} />
 
-        <div>
+        <div className="mx-2">
           <div className="flex flex-col">
             <div className="overflow-x-auto">
               <div className="py-2 align-middle inline-block min-w-full px-1">
