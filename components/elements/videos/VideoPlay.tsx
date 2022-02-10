@@ -16,7 +16,11 @@ const VideoPlay = (videoprops: VideoProps) => {
     sources: [{
       src: videoprops.src,
       type: 'video/mp4'
-    }]
+    }],
+    controlBar: {
+      fullscreenToggle: false,
+      PictureInPictureToggle: false,
+    }
   }
 
   const handlePlayerReady = (player:any) => {
