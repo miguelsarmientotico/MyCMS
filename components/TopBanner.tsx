@@ -52,7 +52,7 @@ export const TopBanner = () => {
                   }}
                 >
                   <a className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
-                    <p className="text-sm font-normal">{level.name}</p>
+                    <p className="text-sm font-semibold">{level.name}</p>
                   </a>
                 </Link>
               )

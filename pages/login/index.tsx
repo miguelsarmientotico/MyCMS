@@ -6,13 +6,12 @@ import { UserIcon, LockClosedIcon } from '@heroicons/react/solid';
 import { signIn, useSession } from 'next-auth/client';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
-import CryptoJS, { AES, } from 'crypto-js';
+import { AES, } from 'crypto-js';
 import sha256 from 'crypto-js/sha256';
-import hmacSHA512 from 'crypto-js/hmac-sha512';
 import Base64 from 'crypto-js/enc-base64';
 import Utf8 from 'crypto-js/enc-utf8';
 import Hex from 'crypto-js/enc-hex';
-import axios from 'axios';
+
 const Login: React.FunctionComponent = () => {
   const [email, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -55,9 +54,9 @@ const Login: React.FunctionComponent = () => {
    */
   const handleLogin = async (e: any) => {
     e.preventDefault();
-    console.log("handleLogin");
-    console.log(password);
-    console.log(email);
+    //console.log("handleLogin");
+    //console.log(password);
+    //console.log(email);
     const res: any = await signIn('credentials',
       {
         password: encryptar(password),
@@ -80,27 +79,19 @@ const Login: React.FunctionComponent = () => {
   };
 
   /**
-   * * Función para procesar la Autenticación mediante OAuth Azure Active Directory
-   */
-  const handleLoginAzure = async (e:any) => {
+     * * Función para procesar la Autenticación mediante OAuth Azure Active Directory
+     */
+  const handleLoginAzure = async (e: any) => {
     e.preventDefault();
     const res: any = await signIn('azure-ad-b2c', {
       callbackUrl: `${window.location.origin}/main`,
     })
   }
 
-  const handleKeypress = (e:React.KeyboardEvent<HTMLInputElement>) =>{
-    console.log(e.key);
-    if(e.key === "Enter") {
-      console.log("hola");
-      handleLogin(e);
-    }
-  }
-
   return (
     <div>
       <Head>
-        <title>Login</title>
+        <title>Antapaccay - Login</title>
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -156,7 +147,6 @@ const Login: React.FunctionComponent = () => {
                     placeholder="Ingresa tu contraseña"
                     value={password}
                     onChange={onChangePassword}
-                    onKeyDown={(e)=>handleKeypress(e)}
                   >
                   </input>
                 </div>
