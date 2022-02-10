@@ -45,3 +45,4 @@ yarn-error.log*
 #builds
 /public/IncoOffline/
 /public/despieces/
+/build
