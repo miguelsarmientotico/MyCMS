@@ -17,6 +17,7 @@ import SidebarNav from 'components/navigation/SidebarNav';
 import DocumentRow from 'components/DocumentRow';
 import { getEquipoInteractivoById, getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import Link from 'next/link';
+import BreadManual from 'components/elements/common/BreadManual';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -54,6 +55,7 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
   const [bread, setBread] = useState<BreadcrumbStructure[]>(breadcrum);
 
   const IMAGEN_DAFULT = "/banner/3dModel.png";
+  const IMAGEN_DAFULT_VIDEO = "/img/generalvideoinco.jpg";
 
   console.log(equipo);
   //React Reendering
@@ -94,64 +96,56 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
               {
                 <div>
                   <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                    <p className="px-3 text-base font-semibold text-green-500">
-                      {
-                        bread.map((step: BreadcrumbStructure, index: number) => {
-                          if (index == 0) {
-                            return (
-                              <span><i className="pi pi-home" />INCO</span>
-                            )
-                          } else {
-                            return (
-                              <span><i className="pi pi-chevron-right" />{step.name}</span>
-                            )
-                          }
-                        })
-                      }
-                      <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
-                    </p>
+                    <BreadManual bread={bread}></BreadManual>
                     <p className="px-3 font-sans text-2xl font-bold text-green-600"> {equipo.name} </p>
                   </div>
 
                   <div className="flex-1 mt-5">
                     <div className="flex flex-wrap justify-center flex-1 px-4 pt-4">
-                      <div className="mx-3">
-                        <Link href={{
-                          pathname: "/interactivo/video",
-                          query: { id: origin.id, equipo_id: equipo.id }
-                        }}>
-                          <button className="">
-                            <div className="flex flex-col w-60 h-64 my-4 rounded-lg shadow-2xl  lg:w-80 lg:h-96  text-cyan-600 hover:text-yellow-500 transform hover:scale-105 duration-100 ">
-                              <div className='h-4/5'>
-                                <img className="relative flex items-center justify-center flex-1 w-full h-full " src={equipo.video_imagen ? equipo.video_imagen : IMAGEN_DAFULT}></img>
-                              </div>
-                              <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
+                      {
+                        equipo.video ?
+                          <div className="mx-3">
+                            <Link href={{
+                              pathname: "/interactivo/video",
+                              query: { id: origin.id, equipo_id: equipo.id }
+                            }}>
+                              <button className="">
+                                <div className="flex flex-col w-60 h-64 my-4 rounded-lg shadow-2xl  lg:w-80 lg:h-96  text-cyan-600 hover:text-yellow-500 transform hover:scale-105 duration-100 ">
+                                  <div className='h-4/5'>
+                                    <img className="relative flex items-center justify-center flex-1 w-full h-full " src={equipo.video_imagen ? equipo.video_imagen : IMAGEN_DAFULT_VIDEO}></img>
+                                  </div>
+                                  <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
 
-                                <p className=" font-semibold flex items-center justify-center text-center text-xl">
-                                  <span className="icon-funcionamiento icono mx-1"></span>
-                                  FUNCIONAMIENTO
-                                </p>
-                              </div>
-                            </div>
-                          </button>
-                        </Link>
-                      </div>
-                      <div className="mx-3">
-                        <div className="cursor-pointer" onClick={() => { router.push({ pathname: '/interactivo/despiece', query: { equipo_id: equipo.id } }) }}>
-                          <div className="flex flex-col w-60 h-64 my-4 rounded-lg shadow-2xl  lg:w-80 lg:h-96  text-cyan-600 hover:text-yellow-500 transform hover:scale-105 duration-100 ">
-                            <div className='h-4/5'>
-                              <img className="relative flex items-center justify-center flex-1 w-full h-full " src={equipo.main ? equipo.main : IMAGEN_DAFULT}></img>
-                            </div>
-                            <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
-
-                              <p className=" font-semibold flex items-center justify-center text-center text-xl" >
-                                <span className="icon-partes icono mx-1"></span>
-                                PARTES
-                              </p>
-                            </div>
+                                    <p className=" font-semibold flex items-center justify-center text-center text-xl">
+                                      <span className="icon-funcionamiento icono mx-1"></span>
+                                      FUNCIONAMIENTO
+                                    </p>
+                                  </div>
+                                </div>
+                              </button>
+                            </Link>
                           </div>
-                        </div>
-                      </div>
+                          : null
+                      }
+                      {
+                        equipo.url_iteractivo ?
+                          <div className="mx-3">
+                            <div className="cursor-pointer" onClick={() => { router.push({ pathname: '/interactivo/despiece', query: { equipo_id: equipo.id } }) }}>
+                              <div className="flex flex-col w-60 h-64 my-4 rounded-lg shadow-2xl  lg:w-80 lg:h-96  text-cyan-600 hover:text-yellow-500 transform hover:scale-105 duration-100 ">
+                                <div className='h-4/5'>
+                                  <img className="relative flex items-center justify-center flex-1 w-full h-full " src={equipo.main ? equipo.main : IMAGEN_DAFULT}></img>
+                                </div>
+                                <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
+
+                                  <p className=" font-semibold flex items-center justify-center text-center text-xl" >
+                                    <span className="icon-partes icono mx-1"></span>
+                                    PARTES
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+                          </div> : null
+                      }
                     </div>
                   </div>
                 </div>

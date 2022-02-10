@@ -2,16 +2,28 @@ import React from 'react'
 import { FilesStructure } from 'types/UsefullTypes'
 import Link from 'next/link'
 import Image from 'next/image'
-import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER } from 'types/FolderTypes';
+import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION } from 'types/FolderTypes';
+import { useSession } from 'next-auth/client';
 
 const Bullets = ({ files }: any) => {
+  const [session, loading] = useSession();
+
+  const link_sistema_evaluacion = () => {
+    if (session?.rol == 'admin') {
+      return { path: "/evaluacion/admin/QuestionManager", query: {} }
+    } else {
+      return { path: "/evaluacion/EvaluacionExamenes", query: {} }
+    }
+  }
   const link_tipo_documento = (documentType: any, file: FilesStructure) => {
 
     switch (parseInt(documentType)) {
+      case TIPO_SISTEMA_EVALUACION:
+        return link_sistema_evaluacion();
       case TIPO_INTERACTIVO:
         return { path: "/interactivo", query: { id: file.id } }
       case TIPO_PFD:
-        return { path: "", query: { id: file.id } }
+        return { path: file.description, query: { id: file.id } }
       case TIPO_PIDS:
         return { path: "", query: { id: file.id } }
       case TIPO_INTERACTIVO_DE_PROCEDIMIENTO:
@@ -54,7 +66,7 @@ const Bullets = ({ files }: any) => {
                   pathname: resp.path,
                   query: resp.query
                 }}>
-                  <button
+                  <a
                     key={file.id}
                     className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 lg:w-44 lg:h-60 duration-500 hover:z-100">
                     <div className="relative flex items-center justify-center flex-1 w-full h-full ">
@@ -78,7 +90,7 @@ const Bullets = ({ files }: any) => {
                         </p>
                       </div>
                     </div>
-                  </button>
+                  </a>
                 </Link>
               )
             }

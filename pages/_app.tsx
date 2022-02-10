@@ -6,6 +6,11 @@ import '../styles/text.css'
 import '../styles/DataTableDemo.css'
 import '../styles/interactivos.css'
 import '../styles/pagination.css'
+import '../styles/evaluations.css'
+
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import 'swiper/css';
 
 import 'react-multi-carousel/lib/styles.css'
 import 'primereact/resources/themes/tailwind-light/theme.css';
@@ -17,7 +22,7 @@ import NProgress from "nprogress";
 import nProgress from 'nprogress';
 import 'nprogress/nprogress.css'
 import Router from 'next/router';
-import {UpdateTheme} from 'constants/ThemeDark/Theme';
+import { UpdateTheme } from 'constants/ThemeDark/Theme';
 
 import '@syncfusion/ej2-base/styles/material.css';
 import '@syncfusion/ej2-icons/styles/material.css';
@@ -36,9 +41,9 @@ interface AppLayoutProps {
 }
 
 const MyApp: React.FunctionComponent<AppLayoutProps> = ({ Component, pageProps, children }) => {
-  React.useEffect(()=>{
+  React.useEffect(() => {
     UpdateTheme();
-  },[]);
+  }, []);
   NProgress.configure({ showSpinner: false });
   const Layout = Component.layout || children;
   Router.events.on('routeChangeStart', (url) => {

@@ -15,6 +15,7 @@ import { getBreadCrumByFileID, getFilesById, getFilesByIdRecursisve } from 'api/
 import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from 'types/UsefullTypes';
 import SidebarNav from 'components/navigation/SidebarNav';
 import DocumentRow from 'components/DocumentRow';
+import BreadManual from 'components/elements/common/BreadManual';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -47,12 +48,10 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
     let check = false;
     if (files) {
       for (let element of files) {
-        console.log("outside", element)
         let doc = parseInt(element.documentType)
         console.log(doc)
-        if (doc > 1 && doc < 7) {
+        if (doc >= 1 && doc < 7) {
           check = true;
-          console.log("insiede", element)
           break
         }
       }
@@ -68,7 +67,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
   const [myFile, setMyFile] = useState<any>();
   const [fileFolder, setFileFolder] = useState<FileRecursiveStructure>(dataFile);
   const [bread, setBread] = useState<BreadcrumbStructure[]>(breadcrum);
-
+  const [origen, setOrigen] = useState(origin);
 
   //React Reendering
   useEffect(() => {
@@ -77,8 +76,9 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
         router.push('/login');
       }
     }
-    setFileFolder(dataFile)
-  }, [loading, dataFile])
+    setFileFolder(dataFile);
+    setOrigen(origin)
+  }, [loading, session, dataFile])
 
   if (typeof window !== "undefined" && loading) return null;
 
@@ -91,7 +91,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <SidebarNav session={session} origin={origin} bread={breadcrum} />
+      <SidebarNav session={session} origin={origen} />
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
@@ -109,22 +109,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
               </div>
               <div>
                 <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                  <p className="px-3 text-base font-semibold text-green-500">
-                    {
-                      bread.map((step: BreadcrumbStructure, index: number) => {
-                        if (index == 0) {
-                          return (
-                            <span><i className="pi pi-home" />INCO</span>
-                          )
-                        } else {
-                          return (
-                            <span><i className="pi pi-chevron-right" />{step.name}</span>
-                          )
-                        }
-                      })
-                    }
-                    <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
-                  </p>
+                  <BreadManual bread={bread}></BreadManual>
                   <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
                 </div>
 

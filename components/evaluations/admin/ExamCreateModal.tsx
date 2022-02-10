@@ -10,13 +10,20 @@ import moment from "moment";
 import { useSession } from "next-auth/client";
 import { createExam, getAreaQuestionById, getGeneralQuestions, getLevelsExam } from "api/FetchData/evaluations/ExamsService";
 import { getTypeExamAll } from "api/FetchData/evaluations/TypeExamsService";
+import { getTimeZone } from "api/FetchData/evaluations/UtilDate";
+import { EXAM_TYPE_AREA, NUMBER_QUESTIONS_DEFAULT } from "types/Constantes";
+import CustomSpinner from "./utilities/CustomSpinner";
+
+
 const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
-  const EXAM_TYPE_AREA = "1";
-  const [session, loading] = useSession();
+
+  const [session] = useSession();
   const [examTypes, setExamTypes] = useState<any[]>([]);
   const [levels, setLevels] = useState<any[]>([]);
   const [questions, setQuestions] = useState<any[]>([]);
   const [errorArea, setErrorArea] = useState<String>("");
+  const [loading, setLoading] = useState<any>(false);
+
   const formik = useFormik({
     initialValues: {
       title: "",
@@ -48,50 +55,62 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
   }
 
   const validarQuestions = () => {
-    
-    const isValid = questions.every((item)=>{
+
+    const isValid = questions.every((item) => {
       return item.cantidad >= 0 && item.cantidad <= item.questions_count_max;
     });
     return isValid;
   }
+  const preguntasMinimasExamen = () => {
+    const isValid = questions.some((item) => {
+      return item.cantidad > 0;
+    });
+    return isValid;
+  }
   const errorResponse = () => {
+    setLoading(false);
     onError();
   }
   const onSubmit = async (formulario: any) => {
 
-    if(validarQuestions()){
+    let preguntasValidas = validarQuestions();
+    let preguntasMinimas = preguntasMinimasExamen();
+    if (preguntasValidas && preguntasMinimas) {
       let begind_date = moment(formulario.begind_date).format("DD/MM/YYYY HH:mm");
       let end_date = moment(formulario.end_date).format("DD/MM/YYYY HH:mm");
       let questions = procesarQuestions();
-      let data = { ...formulario, parents: [...questions], begind_date, end_date };
-  
+      let data = { ...formulario, parents: [...questions], begind_date, end_date, time_zone: getTimeZone() };
+
       if (formulario.exam_type_id == EXAM_TYPE_AREA) {
-      
-        if(!formulario.level_id){
+        if (!formulario.level_id) {
           setErrorArea("Seleccione un área");
           return
-        }     
+        }
       } else {
         data = { ...data, level_id: "" }
       }
-      console.log("Creando un examen...",data);
-
-      createExam(data, session?.accessToken).then(()=>{
+      console.log("Creando un examen...", data);
+      setLoading(true);
+      createExam(data, session?.accessToken).then(() => {
+        setLoading(false);
         onSuccess();
         closeModal();
       }).catch(errorResponse);
 
 
+    } else if (!preguntasMinimas) {
+      onError("El examen debe contener al menos una pregunta")
     } else {
       console.log("Numero de Preguntas no valido o Area no seleccionada");
     }
-  
+
   }
 
   const resetForm = () => {
     formik.resetForm();
     setQuestions([]);
     setErrorArea("");
+    setLoading(false);
   }
 
 
@@ -111,15 +130,19 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
     const payloadLevelData = await res.data;
     setLevels(payloadLevelData.data);
   }
-  const questionsClear = (data:any[]) => {
-    
-    let questions = data.map((item)=> {
+
+  const defaultQuestionCount = (maxQuestionCount: any) => {
+    return Math.min(maxQuestionCount, NUMBER_QUESTIONS_DEFAULT);
+  }
+  const questionsClear = (data: any[]) => {
+
+    let questions = data.map((item) => {
       return {
         id: item.id,
         name: item.name,
-        cantidad: 0,
+        cantidad: defaultQuestionCount(item.questions_count),
         questions_count_max: item.questions_count,
-        errorMessage:"",
+        errorMessage: "",
       }
     });
     return questions;
@@ -138,19 +161,19 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
   }
 
   const handleChangeArea = (e: any) => {
-    if(errorArea){
+    if (errorArea) {
       setErrorArea("");
     }
     setQuestions([]);
     let level_id = e.target.value;
-    if (formik.values.exam_type_id == EXAM_TYPE_AREA) {
+    if (formik.values.exam_type_id == EXAM_TYPE_AREA.toString()) {
       getArea(level_id);
     }
     formik.handleChange(e);
   }
-  
+
   const handleChangeTypeExam = (e: any) => {
-    if(errorArea){
+    if (errorArea) {
       setErrorArea("");
     }
     setQuestions([]);
@@ -170,20 +193,20 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
 
   useEffect(() => {
     if (visible) {
-      formik.values.begind_date = moment(new Date()).format('YYYY-MM-DDTHH:mm')
+      setLoading(false);
       getExamTypes();
       getLevels();
     }
 
   }, [visible])
 
-  
-  const handleChangeQuestion = (e:any, index:any)=>{
+
+  const handleChangeQuestion = (e: any, index: any) => {
     let cantidad = e.target.value;
     let data = [...questions];
-    data[index].cantidad = cantidad ;
-    if(cantidad >=0 && cantidad <= data[index].questions_count_max){
-      data[index].errorMessage = ""    
+    data[index].cantidad = cantidad;
+    if (cantidad >= 0 && cantidad <= data[index].questions_count_max) {
+      data[index].errorMessage = ""
     } else {
       data[index].errorMessage = "Numero de Preguntas no valido"
     }
@@ -199,7 +222,8 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
   }
 
   return (
-    <Dialog header="Examen" visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
+    <Dialog header="Examen" draggable={false} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
+      <CustomSpinner state={loading}></CustomSpinner>
       <div className="flex flex-wrap w-full">
         <div className=" md:w-2/3 w-full">
           <div className="md:mr-3">
@@ -232,7 +256,7 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
         </div>
 
       </div>
-      <div className={formik.values.exam_type_id == EXAM_TYPE_AREA ? "" : "hidden"}>
+      <div className={formik.values.exam_type_id == EXAM_TYPE_AREA.toString() ? "" : "hidden"}>
         <CustomDropdown
           label="Área"
           name="level_id"
@@ -258,12 +282,12 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
             <small className="p-error p-d-block">{item.errorMessage}</small>
           </div>
           <div className="md:w-1/3 w-full text-right">
-            <input required type="number"  max={item.questions_count_max} value={item.cantidad} onChange={(e) => handleChangeQuestion(e, index)} className="w-12  border focus:outline-none focus:text-gray-600  p-1" />
-          
+            <input required type="number" max={item.questions_count_max} value={item.cantidad} onChange={(e) => handleChangeQuestion(e, index)} className="w-12  border focus:outline-none focus:text-gray-600  p-1" />
+
           </div>
         </div>))}
 
-       
+
       </div>
 
 

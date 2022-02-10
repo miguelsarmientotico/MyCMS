@@ -1,4 +1,5 @@
-import evaluations from "../AxiosInstance";
+import evaluations from "./AxiosInstance";
+
 
 
 export const getCapsulesAll = async (token: any) => {

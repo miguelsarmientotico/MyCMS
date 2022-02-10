@@ -124,3 +124,28 @@ export type BreadcrumbStructure = {
   id: number,
   name: string
 }
+
+export interface BreadCrumFull {
+  id: number;
+  type_data: number;
+  name: string;
+  description: null | string;
+  imgUrl: null | string;
+  tag: null | string;
+  icon_url: null | string;
+  cover_url: null | string;
+  documentType: number | null;
+  file_url: null | string;
+  slug: null | string;
+  code_primary: null | string;
+  code_secondary: null | string;
+  parent_id: number | null;
+  level_id: number | null;
+  is_pdf: boolean | null;
+  is_video: boolean | null;
+  have_questions: boolean | null;
+  depth: number;
+  path: number | string;
+  status: boolean;
+  icon_url_offline: null | string;
+}

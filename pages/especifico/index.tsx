@@ -2,11 +2,9 @@ import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/solid';
-
+import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
-import axios from 'axios';
 import Link from 'next/link';
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
@@ -17,6 +15,8 @@ import { getLevelById } from '../../api/FetchData/rest/LevelsFetch'
 import { LevelEstructure } from 'types/UsefullTypes';
 import SidebarNav from 'components/navigation/SidebarNav';
 import Bullets from 'components/files/Bullets';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination, Autoplay } from 'swiper';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -66,6 +66,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
   const router = useRouter();
   const [session, loading] = useSession();
   const [data, setData] = useState<LevelEstructure>(levelData)
+  const [origen, setOrigen] = useState(origin);
 
 
   useEffect(() => {
@@ -75,6 +76,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
       }
     }
     setData(levelData);
+    setOrigen(origin)
   }, [loading, session, levelData])
 
 
@@ -84,84 +86,105 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
 
     <div>
       <Head>
-        <title>Main</title>
+        <title>Area</title>
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <SidebarNav session={session} origin={origin} />
+      <SidebarNav session={session} origin={origen} />
       <main>
-        {/* body */}
-        <div className="flex flex-col justify-start min-h-screen bg-white">
-          {/* Header Menu */}
-          <div className="flex flex-col bg-black bg-center bg-no-repeat bg-cover bg-opacity-80" style={{ backgroundImage: `url(${data?.images.length > 0 && data?.images[0].url})` }}>
-            <TopBanner />
-            <div className="flex mt-4 ml-8">
-              <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={() => { router.back() }}>
-                <div className="flex items-center">
-                  <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-black" />
-                  <p className="text-black">Atras</p>
-                </div>
-              </button>
-            </div>
-            <div className="flex items-center justify-center h-full py-56">
-              <p className="px-2 py-4 text-5xl font-semibold text-center text-white bg-black rounded-lg bg-opacity-40">
+        <div className="static w-full h-screen">
+          <div className="relative w-full h-4/5">
+            <div className='absolute top-0 w-full z-50'><TopBanner /></div>
+            <div className='absolute w-full z-50 top-96 flex'>
+              <p className="px-2 py-4 text-5xl font-semibold m-auto text-center text-white bg-black rounded-lg bg-opacity-40">
                 {data?.name}<br></br>
                 {data?.description}
               </p>
             </div>
-          </div>
-          {/* Seccion Intemedia */}
-          <section className="container h-full px-0 py-8 mx-auto bg-white bg-opacity-80">
-            <div className="flex flex-col justify-between max-h-full min-h-full">
-              <div className="flex items-center justify-between py-4 -mt-44">
-                <div className="flex flex-row items-center justify-around flex-1 w-full h-full overflow-x-auto ">
-                  <Carousel responsive={responsive} className="w-10/12 h-full px-8 py-2 bg-white border-2 shadow-2xl lg:p-4 border-gray-50 rounded-xl bg-opacity-90">
-                    {
-                      data?.levels.map((elem: any) => {
-                        return (
-                          <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl lg:w-72 bg-colorbottom1 lg:h-96 w-44 h-72">
-                            <div className="relative flex items-center justify-center flex-1 w-full h-full">
-                              {
-                                elem.images.length > 0 ?
-                                  (<Image src={elem.images[0].url} alt="Logo" layout="fill" objectFit="cover" />) :
-                                  (<Image src="/banner/banner-3.jpg" alt="Logo" layout="fill" objectFit="cover" />)
-                              }
-                            </div>
-                            <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                              <div className="flex items-center justify-center h-1/2 ">
-                                <p className="text-xs font-semibold text-center text-white uppercase lg:text-xl">
-                                  {elem.name}
-                                </p>
-                              </div>
-                              <div className="flex items-center justify-center px-4 py-2 h-1/2">
-                                <Link href={{
-                                  pathname: '/general',
-                                  query: { id: elem.id }
-                                }}>
-                                  <button className="px-2 py-1 text-sm font-medium text-black bg-white rounded-full lg:px-8 lg:py-4">
-                                    Entrar
-                                  </button>
-                                </Link>
-                              </div>
-                            </div>
+            <div className='absolute w-full z-50 top-540 flex'>
+              <Carousel responsive={responsive} className="w-8/12 m-auto h-full px-8 py-2 bg-white border-2 shadow-2xl lg:p-4 border-gray-50 rounded-xl bg-opacity-90">
+                {
+                  data?.levels.map((elem: any) => {
+                    return (
+                      <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl lg:w-72 bg-colorbottom1 lg:h-96 w-44 h-72">
+                        <div className="relative flex items-center justify-center flex-1 w-full h-full">
+                          {
+                            elem.images.length > 0 ?
+                              (<Image src={elem.images[0].url} alt="Logo" layout="fill" objectFit="cover" />) :
+                              (<Image src="/banner/banner-3.jpg" alt="Logo" layout="fill" objectFit="cover" />)
+                          }
+                        </div>
+                        <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                          <div className="flex items-center justify-center h-1/2 ">
+                            <p className="text-xs font-semibold text-center text-white uppercase lg:text-xl">
+                              {elem.name}
+                            </p>
                           </div>
-                        )
-                      })
-                    }
-                  </Carousel>
-                </div>
-              </div>
-              <div className="w-full h-auto p-3 mt-32 rounded-lg bg-e-200 bg-opacity-40 space-y-2">
-                <p className="px-3 font-sans text-3xl font-bold text-center text-yellow-500 uppercase"> Información General</p>
-              </div>
-              <Bullets files={data?.files} ></Bullets>
+                          <div className="flex items-center justify-center px-4 py-2 h-1/2">
+                            <Link href={{
+                              pathname: '/general',
+                              query: { id: elem.id }
+                            }}>
+                              <button className="px-2 py-1 text-sm font-medium text-black bg-white rounded-full lg:px-8 lg:py-4">
+                                Entrar
+                              </button>
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  })
+                }
+              </Carousel>
             </div>
-          </section>
-          {/* Seccion Final */}
-          <Footer ></Footer>
+            <div className="absolute top-0 w-full h-full z-0">
+              <Swiper
+                modules={[Navigation, Pagination, Autoplay]}
+                autoplay={{ delay: 30000 }}
+                slidesPerView={1}
+                spaceBetween={10}
+                loop={true}
+                pagination={{ clickable: true }}
+                navigation
+                className='h-full relative'
+              >
+                {
+                  data?.images.map((elem: any, index: any) => {
+                    return (
+                      <SwiperSlide>
+                        <div className="w-full h-full">
+                          {
+                            elem.url ? (
+                              <Image src={elem.url} layout="fill" />
+                            ) : (
+                              <Image src="/banner/Banner11.png}" layout="fill" />
+                            )
+                          }
+                        </div>
+                      </SwiperSlide>
+                    )
+                  })
+                }
+              </Swiper>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+        <section className="container w-full h-full mt-56 px-0 py-8 mx-auto bg-white bg-opacity-80">
+          <div className="flex flex-col justify-between max-h-full min-h-full">
+            <div className="flex items-center justify-between py-4 -mt-44">
+              <div className="flex flex-row items-center justify-around flex-1 w-full h-full overflow-x-auto ">
+
+              </div>
+            </div>
+            <div className="w-full h-auto p-3 rounded-lg bg-e-200 bg-opacity-40 space-y-2">
+              <p className="px-3 font-sans text-3xl font-bold text-center text-yellow-500 uppercase"> Información General</p>
+            </div>
+            <Bullets files={data?.files} ></Bullets>
+          </div>
+        </section>
+        <Footer ></Footer>
+      </main >
+    </div >
   )
 }
 

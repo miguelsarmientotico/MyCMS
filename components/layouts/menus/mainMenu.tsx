@@ -159,7 +159,7 @@ const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
       </div>
          */
       }
-      <div className="flex flex-row max-h-screen min-w-full min-h-screen ">
+      <div className="flex flex-row  min-w-full min-h-screen ">
         {/**Primera Columna
           * Aplicacion
           */}

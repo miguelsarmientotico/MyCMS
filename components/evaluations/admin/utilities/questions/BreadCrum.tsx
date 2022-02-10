@@ -1,29 +1,42 @@
 import { BreadcrumbStructure } from "../../../../../types/UsefullTypes"
-import Link from 'next/link'
 import { useRouter } from "next/router"
+import { BREADCRUMB_TYPE_LEVEL } from "types/Constantes";
 
 function BreadCrum({ current, breadCrum }: any) {
   const router = useRouter();
+  const navigationClick = (item: any) => {
+    let props = {}
+    console.log(breadCrum);
+    if (item.type_data == BREADCRUMB_TYPE_LEVEL) {
+      props = {
+        pathname: '/evaluacion/admin/QuestionManager',
+        query: { level: item.id }
+      }
+    }
+    else {
+      props = {
+        pathname: '/evaluacion/admin/QuestionManager',
+        query: { file: item.id }
+      };
+    }
+    router.push(props)
+  }
   return (
     <div className="m-5 flex flex-wrap items-center">
       {
-        breadCrum?.map((slice: BreadcrumbStructure) => {
+        breadCrum?.map((slice: BreadcrumbStructure, index: any) => {
           return (
-            <button className="flex items-center" onClick={() => {
-              router.push({
-                pathname: '/evaluacion/admin/QuestionManager',
-                query: { level: slice.id }
-              });
-            }}>
+            <button className="flex items-center" onClick={() => navigationClick(slice)}>
               <span className="flex-initial pb-1 px-2 hover:bg-gray-200 rounded-md">{slice.name}</span>
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 flex-initial" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+              {(index + 1) != breadCrum.length && <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 flex-initial" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
-              </svg>
+              </svg>}
             </button>
           )
         })
       }
-      <span className="flex-initial pb-1 font-bold px-2">{current?.name}</span>
+
     </div>
   )
 }

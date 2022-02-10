@@ -3,83 +3,97 @@ import { Sidebar } from 'primereact/sidebar';
 import { Accordion, AccordionTab } from 'primereact/accordion';
 import HeaderNav from './HeaderNav';
 import { getNavigationData } from 'api/FetchData/rest/LevelsFetch';
-import { Navigation, FileFolder } from 'types/NavigationTypes';
+import { Navigation, FileFolder, FilesChild } from 'types/NavigationTypes';
 import { useRouter } from 'next/router';
+import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION } from 'types/FolderTypes';
+import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 
-const SidebarNav = ({ session, origin, bread }: any) => {
+const SidebarNav = ({ session, origin }: any) => {
   const router = useRouter();
   const [visible, setVisible] = useState(false)
-  const [firstLevel, setFirstLevel] = useState<any>(null);
-  const [secondLevel, setSecondLevel] = useState<any>(null);
   const [navigationData, setNavigationData] = useState<Navigation>();
-  const [indexFile, setIndexFile] = useState<any>(null);
+  const [breadcrum, setBreadcrum] = useState<any[]>([]);
 
-  const goToPage = (id: any, route: any) => { router.push({ pathname: `/${route}`, query: { id: id } }) }
 
   useEffect(() => {
-    const request = async () => {
-      const resp = await getNavigationData(session?.accessToken);
-      const data = await resp.data;
-      setNavigationData(data[0])
-    }
-
+    requestBreadOrder();
     request();
+  }, [origin])
 
-  }, [])
-  useEffect(() => {
-    if (origin.from == 0 && navigationData) {
-      navigationData.level_recursivo_navigation.map((elem: Navigation, index: number) => {
-        if (origin.id == elem.id)
-          setFirstLevel(index)
-      })
-    } else if (origin.from == 1 && navigationData) {
-      navigationData.level_recursivo_navigation.map((elem: Navigation, index: number) => {
-        elem.level_recursivo_navigation.map((sub_elem: Navigation, index2: number) => {
-          if (origin.id == sub_elem.id) {
-            setFirstLevel(index);
-            setSecondLevel(index2);
-          }
-        })
-      })
+  const request = async () => {
+    const resp = await getNavigationData(session?.accessToken);
+    const data = await resp.data;
+    setNavigationData(data[0]);
+  }
+
+  const requestBreadOrder = async () => {
+    if (origin.from == 2) {
+      const requestBread = await getBreadCrum(origin.id, 2, session.accessToken);
+      const payload = await requestBread.data;
+      setBreadcrum(payload.data);
     } else {
-      navigationData?.files.map((file: FileFolder) => {
-        if (file.id == origin.id) {
-          setIndexFile(file.id)
-          return;
-        }
-      })
-      if (!indexFile) {
-        navigationData?.level_recursivo_navigation.map((elem: Navigation, index: number) => {
-          elem.files.map((file: FileFolder, index2: number) => {
-            if (file.id == origin.id) {
-              setIndexFile(file.id);
-              setFirstLevel(index)
-            }
-          })
-          elem.level_recursivo_navigation.map((subElem: Navigation, index3: number) => {
-            subElem.files.map((sbFile: FileFolder, index4) => {
-              if (sbFile.id == origin.id) {
-                setIndexFile(sbFile.id);
-                setFirstLevel(index);
-                setSecondLevel(index3);
-              }
-            })
-
-          })
-        })
-      }
-
+      const requestBread = await getBreadCrum(origin.id, 1, session.accessToken);
+      const payload = await requestBread.data;
+      setBreadcrum(payload.data);
     }
+  };
+
+
+  useEffect(() => {
+    requestBreadOrder();
   }, [navigationData, origin])
+
+  const getTotalRecentDocuments = (files: any) => {
+    let amount = 0;
+    files.map((file: FilesChild) => {
+      amount = amount + file?.count_documents_recent + file?.count_equipments_recent;
+    })
+    return amount;
+  };
+
+  const link_sistema_evaluacion = () => {
+    if (session?.rol == 'admin') {
+      return { path: "/evaluacion/admin/QuestionManager", query: {} }
+    } else {
+      return { path: "/evaluacion/EvaluacionExamenes", query: {} }
+    }
+  }
+  const link_tipo_documento = (documentType: any, file: any) => {
+
+    switch (parseInt(documentType)) {
+      case TIPO_SISTEMA_EVALUACION:
+        return link_sistema_evaluacion();
+      case TIPO_INTERACTIVO:
+        return { path: "/interactivo", query: { id: file.id } }
+      case TIPO_PFD:
+        return { path: file.description, query: { id: file.id } }
+      case TIPO_PIDS:
+        return { path: "", query: { id: file.id } }
+      case TIPO_INTERACTIVO_DE_PROCEDIMIENTO:
+        return { path: "", query: { id: file.id } }
+      case TIPO_TROUBLESHOOTING:
+        return { path: "/troubleshooting", query: { id: file.id } }
+      case TIPO_BUILDER:
+        return { path: "/build/BuildContainer", query: { id: file.id, type: 1 } }
+      default: {
+        if (file.is_pdf && !file.is_video)
+          return { path: "/document", query: { id: file.id } }
+        else if (!file.is_pdf && file.is_video)
+          return { path: "/video/multimedia", query: { id: file.id } }
+        else
+          return { path: "/document", query: { id: file.id } }
+      }
+    }
+  }
+
 
   return (
     <div>
-      <div className="fixed top-1/2 left-5" onClick={() => { setVisible(true) }}>
+      <div className="fixed top-1/2 left-5 z-100" onClick={() => { setVisible(true) }}>
         <i className="pi pi-th-large text-white bg-var2-pantone-inco p-2 rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer"
           style={{ 'fontSize': '1.5em' }}
         />
       </div>
-      {console.log(firstLevel)}
       <div className="side-acordion-bar">
         <Sidebar
           icons={() => (
@@ -95,31 +109,42 @@ const SidebarNav = ({ session, origin, bread }: any) => {
           onHide={() => setVisible(false)}
           style={{ height: '90%', 'box-shadow': '0 0 6px 2px rgba(92, 195, 192)', 'border-radius': '10px' }}
         >
-          <Accordion activeIndex={firstLevel}>
+          <Accordion activeIndex={1}>
             {
-              navigationData?.level_recursivo_navigation.map((nav: Navigation, index: number) => {
+              navigationData?.children.map((nav: Navigation, index: number) => {
+                let amountLevel = getTotalRecentDocuments(nav.files_childs);
                 return (
-                  <AccordionTab header={<HeaderNav nombre={nav.name} nivel={0} id={nav.id} />} headerClassName={`${index == firstLevel ? 'activeNavigation' : ''} w-full`}>
-                    <Accordion activeIndex={secondLevel}>
+                  <AccordionTab header={<HeaderNav nombre={nav.name} nivel={0} id={nav.id} amount={amountLevel} />} headerClassName={`${(breadcrum[1] && nav.id == breadcrum[1]?.id) ? 'activeNavigation' : ''} w-full`}>
+                    <Accordion activeIndex={1}>
                       {
-                        nav.level_recursivo_navigation?.map((subNav: Navigation, index2: number) => {
+                        nav.children?.map((subNav: Navigation, index2: number) => {
+                          let amountLvl2 = getTotalRecentDocuments(subNav.files_childs)
                           return (
-                            <AccordionTab header={<HeaderNav nombre={subNav.name} nivel={1} id={subNav.id} />} headerClassName={`${index2 == secondLevel ? 'activeNavigation' : ''}`}>
+                            <AccordionTab header={<HeaderNav nombre={subNav.name} nivel={1} id={subNav.id} amount={amountLvl2} />} headerClassName={`${(breadcrum[2] && breadcrum[2].id == subNav.id) ? 'activeNavigation' : ''}`}>
                               <div className="mt-2 flex flex-col space-y-1">
                                 {
-                                  subNav?.files.map((file: FileFolder, index: number) => {
-                                    if (file.id == indexFile)
+                                  subNav?.files_childs.map((file: FilesChild, index: number) => {
+                                    let recentDocs = file.count_documents_recent + file.count_equipments_recent;
+                                    if (origin.from == 2 && breadcrum[3] && file.id == breadcrum[3].id)
                                       return (
                                         <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
                                           <i className="pi pi-folder mr-2" />{file.name}
+                                          {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
                                         </div>
                                       )
                                     else
                                       return (
                                         <div className="p-3 text-black bg-gray-300 border-l-2 border-gray-900 flex text-sm">
                                           <i className="pi pi-folder mr-2" />{file.name}
+                                          {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
                                           <div className='flex justify-end ml-6'>
-                                            <button className='text-white hover:shadow-side-folder-link' onClick={() => { goToPage(file.id, '/document') }}>
+                                            <button className='text-white hover:shadow-side-folder-link' onClick={() => {
+                                              const resp = link_tipo_documento(file.documentType, file);
+                                              router.push({
+                                                pathname: resp.path,
+                                                query: resp.query
+                                              })
+                                            }}>
                                               <i className='pi pi-external-link p-1 rounded-xl' />
                                             </button>
                                           </div></div>
@@ -135,19 +160,28 @@ const SidebarNav = ({ session, origin, bread }: any) => {
 
                     <div className="mt-2 flex flex-col space-y-1">
                       {
-                        nav?.files.map((file: FileFolder, index: number) => {
-                          if (file.id == indexFile)
+                        nav?.files_childs.map((file: FilesChild, index: number) => {
+                          let recentDocs = file.count_documents_recent + file.count_equipments_recent;
+                          if (origin.from == 2 && breadcrum[2] && file.id == breadcrum[2].id)
                             return (
                               <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
                                 <i className="pi pi-folder mr-2" />{file.name}
+                                {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
                               </div>
                             )
                           else
                             return (
                               <div className="p-3 text-black bg-gray-300 border-l-2 border-gray-900 flex text-sm">
                                 <i className="pi pi-folder mr-2" />{file.name}
+                                {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
                                 <div className='flex justify-end ml-6'>
-                                  <button className='text-white hover:shadow-side-folder-link' onClick={() => { goToPage(file.id, '/document') }}>
+                                  <button className='text-white hover:shadow-side-folder-link' onClick={() => {
+                                    const resp = link_tipo_documento(file.documentType, file);
+                                    router.push({
+                                      pathname: resp.path,
+                                      query: resp.query
+                                    })
+                                  }}>
                                     <i className='pi pi-external-link p-1 rounded-xl' />
                                   </button>
                                 </div></div>
@@ -162,19 +196,28 @@ const SidebarNav = ({ session, origin, bread }: any) => {
           </Accordion>
           <div className="mt-2 flex flex-col space-y-1">
             {
-              navigationData?.files.map((file: FileFolder, index: number) => {
-                if (file.id == indexFile)
+              navigationData?.files_childs.map((file: FilesChild, index: number) => {
+                let recentDocs = file.count_documents_recent + file.count_equipments_recent;
+                if (origin.from == 2 && breadcrum[1] && file.id == breadcrum[1].id)
                   return (
                     <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
                       <i className="pi pi-folder mr-2" />{file.name}
+                      {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
                     </div>
                   )
                 else
                   return (
                     <div className="p-3 text-black bg-gray-300 border-l-2 border-gray-900 flex text-sm">
                       <i className="pi pi-folder mr-2" />{file.name}
-                      <div className='flex justify-end ml-6'>
-                        <div className='text-white hover:shadow-side-folder-link' onClick={() => { goToPage(file.id, '/document') }}>
+                      {recentDocs > 0 && <div className='flex ml-2 shadow-navbtn rounded-full w-6 h-6 text-white bg-yellow-inco items-center justify-center'>{recentDocs}</div>}
+                      <div className='flex justify-end ml-8'>
+                        <div className='text-white hover:shadow-side-folder-link' onClick={() => {
+                          const resp = link_tipo_documento(file.documentType, file);
+                          router.push({
+                            pathname: resp.path,
+                            query: resp.query
+                          })
+                        }}>
                           <i className='pi pi-external-link p-1 rounded-xl' />
                         </div>
                       </div>

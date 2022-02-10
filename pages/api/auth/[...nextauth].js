@@ -14,13 +14,11 @@ const providers = [
         name: 'Credentials',
         async authorize(credentials) {
             try {
-                const user = await axios.post(process.env.apiURL + "/login", {
-                    password: credentials.password,
-                    email: credentials.email
-                }, {
-                    headers: {
-                        accept: '*/*',
-                        'Content-Type': 'application/json'
+                const user = await axios.post(process.env.apiURL + "/login?system_type=1", {}, {
+                    auth: {
+                        username: credentials.email,
+                        password: credentials.password,
+
                     }
                 });
 

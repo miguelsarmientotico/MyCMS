@@ -12,10 +12,12 @@ import {MoonIcon} from '@heroicons/react/outline'
 import {UpdateTheme} from 'constants/ThemeDark/Theme'
 import { useRouter } from 'next/router';
 import {LogOut} from 'api/RelengAPI/RelengAPI';
+import { useSession } from 'next-auth/client';
 const headerAdmin = () => {
   const menu = useRef<any>(null)
 
   const Router = useRouter();
+  const [session, loading] = useSession();
   const items = [
     {
       label: 'Inicio',
@@ -36,10 +38,18 @@ const headerAdmin = () => {
     },
 
   ];
+
+
   const [darkMode, setDarkMode] = useState<boolean>(false);
   React.useEffect(()=>{
     setDarkMode(localStorage.theme==='dark');
   },[]);
+ 
+  React.useEffect(() => {
+    if (!session && !loading){
+      Router.push("/login");
+    } 
+  }, [session]);
   return (
     <>
       <div className="flex flex-row flex-none h-8 pr-4 space-x-5">
