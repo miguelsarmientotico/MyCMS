@@ -302,6 +302,6 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
   )
 }
 
-
+UsersManager.key = 13;
 UsersManager.layout = MainMenu;
 export default UsersManager;

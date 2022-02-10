@@ -67,7 +67,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const Equipos: React.FunctionComponent = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const Equipos = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const router = useRouter();
   const [session, loading] = useSession();
   const toastOk = useRef<any>(null);
@@ -240,5 +240,6 @@ const Equipos: React.FunctionComponent = ({ data, breadcrumb }: InferGetServerSi
 }
 
 
-(Equipos as PageWithLayoutType).layout = MainMenu;
+Equipos.layout = MainMenu;
+Equipos.key = 15;
 export default Equipos;
