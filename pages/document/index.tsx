@@ -52,14 +52,13 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
         if (doc > 1 && doc < 7) {
           check = true;
           break
+        } else if (doc == 1){
+          check = true;
         }
       }
     }
     return check;
   }
-  console.log(dataFile)
-
-
 
   //View PDF Modal
   const [openModal, setOpenModal] = useState(false);

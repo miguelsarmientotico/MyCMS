@@ -16,11 +16,12 @@ const DocumentRow = ({ fileFolder, setOpenModal, setMyFile }: any) => {
     let check = false;
     if (files) {
       for (let element of files) {
-        console.log("outside", element)
         let doc = parseInt(element.documentType)
         if (doc > 1 && doc < 7) {
           check = true;
-          console.log("insiede", element)
+          break
+        } else if (doc == 1) {
+          check = true;
           break
         }
       }
