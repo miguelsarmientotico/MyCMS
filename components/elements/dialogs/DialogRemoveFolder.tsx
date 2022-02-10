@@ -21,7 +21,7 @@ async function deleteFolder(addFolderParams:AddFolder){
     },
   };
   try{
-    const url = addFolderParams.fileParams.documentType === 1 ?"https://tintaya.relengcorp.com/api/deleteFile/":"https://tintaya.relengcorp.com/api/deleteFileStorage/";
+    const url = addFolderParams.fileParams.documentType === 1 ?"https://services-mlptintaya.manualinteractivo.com/api/deleteFile/":"https://services-mlptintaya.manualinteractivo.com/api/deleteFileStorage/";
     const levelsData = await fetch(`${url}${addFolderParams.fileParams.id}`, settings);
     const respuesta= await levelsData.json();
     console.log(levelsData);

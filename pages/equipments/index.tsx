@@ -2,20 +2,17 @@ import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import PageWithLayoutType from '../../types/pageWithLayout';
-import MainLayout from '../../layouts/mainLayout';
 import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getLevelById, getMainLevelData, mainLevel } from '../../api/FetchData/rest/LevelsFetch'
-import { FileRecursiveStructure, FilesStructure, LevelEstructure } from 'types/UsefullTypes';
-import { getFilesById, updateTypeFolder } from 'api/FetchData/rest/FilesFetch';
+import { BreadcrumbStructure, FilesStructure, LevelEstructure } from 'types/UsefullTypes';
+import { getBreadCrum, updateTypeFolder } from 'api/FetchData/rest/FilesFetch';
 import { Dialog } from 'primereact/dialog';
 import Select from 'react-select';
 import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_SHARE_POINT, TIPO_SISTEMA_EVALUACION, TIPO_TROUBLESHOOTING } from 'types/FolderTypes';
 import FolderRowView from 'components/equipments/FolderRowView';
 import { Toast } from 'primereact/toast';
 import MainMenu from 'components/layouts/menus/mainMenu';
-import SearchAdmin from 'components/elements/searchs/searchAdmin';
-import HeaderAdmin from 'components/elements/headers/headerAdmin';
 
 const folderTypes = [
   { name: "Carpeta Contendedora de Documentos", id: TIPO_DOCUMENTO_CARPETA_CONTENEDORA },
@@ -29,27 +26,32 @@ const folderTypes = [
 ]
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
-  const queryFile = context.query.fileID;
   const session = await getSession(context);
   if (session) {
     let dataSend;
+    let breadcrumb;
     if (!queryID) {
-      console.log("id no reconocido o de respuesta vacia, redirige al id principal");
       const res = await getMainLevelData(session.accessToken);
       dataSend = await res.data;
+      const request = await getBreadCrum(null, 1, session.accessToken)
+      breadcrumb = await request.data;
     } else {
       try {
         const res = await getLevelById(queryID, session.accessToken);
         dataSend = await res.data;
+        const request = await getBreadCrum(queryID, 1, session.accessToken)
+        breadcrumb = await request.data;
       } catch {
-        console.log("id no reconocido o de respuesta vacia, redirige al id principal");
         const res = await getMainLevelData(session.accessToken);
         dataSend = await res.data;
+        const request = await getBreadCrum(null, 1, session.accessToken)
+        breadcrumb = await request.data;
       }
     }
     return {
       props: {
         data: dataSend.data[0],
+        breadcrumb: breadcrumb.data,
         session,
         origin: 1
       }
@@ -65,7 +67,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const Equipos: React.FunctionComponent = ({ data, origin }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const Equipos: React.FunctionComponent = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const router = useRouter();
   const [session, loading] = useSession();
   const toastOk = useRef<any>(null);
@@ -73,7 +75,7 @@ const Equipos: React.FunctionComponent = ({ data, origin }: InferGetServerSidePr
   const [displayUpdate, setDisplayUpdate] = useState(false);
   const [currentFile, setCurrentFile] = useState<FilesStructure>();
   const [tipoFolder, setTipoFolder] = useState<any>();
-
+  const [breadcrumLvel, setBreadcrumLvel] = useState<BreadcrumbStructure[]>(breadcrumb);
 
   useEffect(() => {
     if (!session) {
@@ -81,6 +83,7 @@ const Equipos: React.FunctionComponent = ({ data, origin }: InferGetServerSidePr
         router.push('/login');
       }
     }
+    setBreadcrumLvel(breadcrumb)
     setLevelData(data);
   }, [loading, data])
   if (typeof window !== "undefined" && loading) return null;
@@ -171,6 +174,21 @@ const Equipos: React.FunctionComponent = ({ data, origin }: InferGetServerSidePr
                 <i className='pi pi-chevron-left text-white' /><span className='text-white'>Atras</span>
               </button>
           }
+          <div className='text-black dark:text-white mt-2'>
+            {
+              breadcrumLvel?.map((step: BreadcrumbStructure) => {
+                return (
+                  <span className='hover:bg-gray-300' onClick={() => {
+                    router.push({
+                      pathname: '/equipments',
+                      query: { id: step.id }
+                    })
+                  }}>{step.name} <i className='pi pi-chevron-right'></i></span>
+                )
+              })
+            }
+            <span>{levelData?.name} <i className='pi pi-chevron-right'></i></span>
+          </div>
         </div>
         <div className='flex flex-wrap p-1'>
           {

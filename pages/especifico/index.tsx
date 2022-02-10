@@ -2,11 +2,9 @@ import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/solid';
-
+import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
-import axios from 'axios';
 import Link from 'next/link';
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
@@ -66,6 +64,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
   const router = useRouter();
   const [session, loading] = useSession();
   const [data, setData] = useState<LevelEstructure>(levelData)
+  const [origen, setOrigen] = useState(origin);
 
 
   useEffect(() => {
@@ -75,6 +74,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
       }
     }
     setData(levelData);
+    setOrigen(origin)
   }, [loading, session, levelData])
 
 

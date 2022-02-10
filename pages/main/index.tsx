@@ -14,6 +14,7 @@ import { LevelEstructure, FilesStructure, ImagesEstructure } from 'types/Usefull
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getMainLevelData } from '../../api/FetchData/rest/LevelsFetch'
 import Bullets from 'components/files/Bullets';
+import TopBanner from 'components/TopBanner';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
@@ -114,62 +115,7 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
         {/* body */}
         <div className="absolute flex flex-col order-1 min-w-full lg:min-h-screen">
           {/* Header Menu */}
-          <AdminTopBanner />
-          <div className="flex items-center justify-between h-20 bg-white shadow-2xl ">
-            <div className="relative h-10 mx-1 ml-3 w-36 lg:ml-8 lg:mx-3 lg:my-2 lg:h-12 lg:w-44">
-              <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
-            </div>
-            <button className="hidden items-center justify-end h-full py-2 mr-10 font-semibold tracking-tighter text-blue-900 lg:flex cursor-pointer">
-              {
-                levelData?.levels.map((level: LevelEstructure, index: number) => {
-                  return (
-                    <Link
-                      key={index}
-                      href={{
-                        pathname: '/especifico',
-                        query: { id: level.id }
-                      }}
-                    >
-                      <div className="flex items-center justify-start h-full px-6 hover:bg-ant-blue-400 hover:bg-opacity-10">
-                        <p className="text-sm font-normal">{level.name}</p>
-                      </div>
-                    </Link>
-                  )
-                })
-              }
-            </button>
-            <div className='relative pr-1 lg:pr-8 lg:hidden'>
-              <Menu as="div" className="relative inline-block text-left">
-                <div className="mr-2">
-                  <Menu.Button className="inline-flex justify-center w-full px-1 py-1 text-sm font-medium lg:px-4 lg:py-2 rounded-md hover:bg-opacity-30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75">
-                    <MenuIcon className='w-8 h-8' />
-                  </Menu.Button>
-                </div>
-                <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
-                  <div className="px-1 py-1">
-                    {
-                      levelData?.levels.map((level: LevelEstructure, index: number) => {
-                        return (
-                          <Menu.Item>
-                            <MyLink
-                              key={index}
-                              className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md cursor-pointer"
-                              href={{
-                                pathname: '/especifico',
-                                query: { id: level.id }
-                              }}
-                            >
-                              {level.name}
-                            </MyLink>
-                          </Menu.Item>
-                        )
-                      })
-                    }
-                  </div>
-                </Menu.Items>
-              </Menu>
-            </div>
-          </div>
+          <TopBanner />
           <div className="flex flex-col-reverse flex-1 order-1 w-auto min-w-full lg:flex-row">
 
             {/* Primera Columna  */}
@@ -208,7 +154,10 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
                     <div
                       className={`${active ? 'line-clamp overflow-hidden' : 'max-h-36 lg:max-h-72 overflow-auto'}   text-sm lg:text-lg`}
                     >
-                      El Proyecto consiste en reforzar la capacidad de procesamiento de mineral mediante la instalacion de una nueva línea de molienda y una nueva línea de flotación, para alcanzar la tasa de procesamiento de mineral máxima ambientalmente aprobada. Además, contempla la instalación de una planta desalinizadora de osmosis inversa, obras marinas de captación de agua de mar y descarga de salmuera, y un sistema de impulsión-conducción del agua desalinizada entre la estación de bombeo ubicada en las instalaciones industriales de Minera Los Pelambres en Puerto Punta Chungo y la estación de recirculación existente en el área industrial El Mauro. La planta desalinizadora tendrá una capacidad de producción de 400 1/s de agua desalada de calidad industrial, proyectándose su uso como respaldo en períodos de escasez hídrica.
+                      La planta concentradora de Tintaya se encuentra ubicada en la provincia cusqueña de Espinar, a 4,100 m.s.n.m. cuyo producto obtenido es denominado “Concentrado de Cobre”, el cual es comercializable. La mina Tintaya entró en proceso de cierre desde el año 2012, por ello es que se implementó una expansión llamada Antapaccay, ubicada en la misma zona. Con Antapaccay se logró prolongar la vida de la planta concentradora Tintaya que actualmente continúa operando.
+                      <br></br>
+                      En el presente Manual Interactivo de Operación de Minera Tintaya, se incluye el desarrollo descriptivo y técnico de los procesos, equipos, instrumentación y operaciones de las áreas de: Chancado Sulfuros (primario, secundario y terciario), Molienda Sulfuros (primaria y secundaria), Flotación Sulfuros, Espesamiento y Filtración de Concentrado, Espesamiento y Disposición de Relaves y Tratamiento de Agua Potable y Aguas Residuales.
+
                     </div>
                   </div>
                   <div className="flex justify-center">

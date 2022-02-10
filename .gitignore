@@ -3,9 +3,7 @@
 # dependencies
 /.pnp
 .pnp.js
-!/node_modules/
-/node_modules/**
-!/node_modules/@react-pdf-viewer/
+node_modules
 # testing
 /coverage
 
@@ -14,7 +12,7 @@
 /out/
 
 # production
-/build
+public/build
 
 # misc
 .DS_Store
@@ -44,4 +42,12 @@ yarn-error.log*
 # package
 /package-lock.json
 /public/build/
+<<<<<<< HEAD
+/public/despieces
 /public/compilados
+<<<<<<< HEAD
+=======
+=======
+/public/compilados
+>>>>>>> ivan
+>>>>>>> 557c502a44d42e5843c97435dc59d51f8a36db16

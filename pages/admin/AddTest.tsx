@@ -3,15 +3,15 @@ import useSWR from 'swr';
 import adminLayout from '../../layouts/adminLayout';
 
 const endpointsLevel = {
-  init: 'https://tintaya.relengcorp.com/api/levels',
-  others: 'https://tintaya.relengcorp.com/api/levelEspecific/',
-  post: 'https://tintaya.relengcorp.com/api/createLevel'
+  init: 'https://services-mlptintaya.manualinteractivo.com/api/levels',
+  others: 'https://services-mlptintaya.manualinteractivo.com/api/levelEspecific/',
+  post: 'https://services-mlptintaya.manualinteractivo.com/api/createLevel'
 };
 
 const endpointsFile = {
-  init: 'https://tintaya.relengcorp.com/api/files',
-  others: 'https://tintaya.relengcorp.com/api/fileEspecific/',
-  post: 'https://tintaya.relengcorp.com/api/createLevel'
+  init: 'https://services-mlptintaya.manualinteractivo.com/api/files',
+  others: 'https://services-mlptintaya.manualinteractivo.com/api/fileEspecific/',
+  post: 'https://services-mlptintaya.manualinteractivo.com/api/createLevel'
 };
 
 interface Nivel{

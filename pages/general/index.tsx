@@ -43,6 +43,10 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
   const router = useRouter();
   const [session, loading] = useSession();
   const [data, setData] = useState<LevelEstructure>(levelData)
+  const [reload, setReload] = useState(false);
+  const setReloadAtChange = () => {
+    setReload(!reload);
+  };
 
   useEffect(() => {
     if (!session) {
@@ -51,6 +55,7 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
       }
     }
     setData(levelData);
+    setReloadAtChange();
   }, [loading, session, levelData])
 
 

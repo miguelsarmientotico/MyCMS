@@ -10,6 +10,7 @@ import moment from "moment";
 import { useSession } from "next-auth/client";
 import { editExam, getAreaQuestionById, getExamById, getGeneralQuestions, getLevelsExam } from "api/FetchData/evaluations/ExamsService";
 import { getTypeExamAll } from "api/FetchData/evaluations/TypeExamsService";
+import { begindDateExamLocal, endDateExamLocal, getTimeZone } from "api/FetchData/evaluations/UtilDate";
 const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
   const [session, loading] = useSession();
   const EXAM_TYPE_AREA = "1";
@@ -70,7 +71,7 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
       let begind_date = moment(formulario.begind_date).format("DD/MM/YYYY HH:mm");
       let end_date = moment(formulario.end_date).format("DD/MM/YYYY HH:mm");
       let questions = procesarQuestions();
-      let data = { ...formulario, parents: [...questions], begind_date, end_date };
+      let data = { ...formulario, parents: [...questions], begind_date, end_date, time_zone: getTimeZone() };
 
       if (formulario.exam_type_id == EXAM_TYPE_AREA) {
 
@@ -241,8 +242,10 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
   useEffect(() => {
     if (visible) {
       resetForm();
-      formik.values.begind_date = moment(exam.begind_date).format('YYYY-MM-DDTHH:mm')
-      formik.values.end_date = moment(exam.end_date).format('YYYY-MM-DDTHH:mm')
+      let begind_date_local = begindDateExamLocal(exam);
+      let end_date_local = endDateExamLocal(exam);
+      formik.values.begind_date = moment(begind_date_local).format('YYYY-MM-DDTHH:mm')
+      formik.values.end_date = moment(end_date_local).format('YYYY-MM-DDTHH:mm')
       formik.values.title = exam.title;
       formik.values.exam_type_id = exam.exam_type.id;
 
