@@ -1,0 +1,593 @@
+/******/ (function() { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ 36066:
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "getStaticProps": function() { return /* binding */ getStaticProps; }
+/* harmony export */ });
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(85893);
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(67294);
+/* harmony import */ var _layouts_adminLayout__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(32341);
+
+
+
+ // layout for page
+
+
+const getStaticProps = async () => {
+  const res = await fetch('http://relengapiv1.relengcorp.com/api/question/getAll');
+  const posts = await res.json();
+  return {
+    props: {
+      posts: posts.data
+    }
+  };
+};
+
+function Examenes({
+  posts
+}) {
+  const {
+    0: resultado,
+    1: setResultado
+  } = (0,react__WEBPACK_IMPORTED_MODULE_1__.useState)([]);
+  (0,react__WEBPACK_IMPORTED_MODULE_1__.useEffect)(() => {
+    setResultado(posts);
+  }, [posts]);
+  console.log(resultado);
+  return /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.Fragment, {
+    children: /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("div", {
+      className: "container w-full h-full ",
+      children: /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("div", {
+        className: "container flex items-center justify-center w-full h-full p-5",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+          className: "flex flex-col items-start justify-start w-full h-full p-8 mx-auto bg-white space-y-8 rounded-md",
+          children: [/*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("p", {
+            className: "w-full text-2xl text-gray-600 border-b-2 border-gray-500",
+            children: "Lista de Examenes"
+          }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("button", {
+            className: "px-4 py-2 font-medium text-white bg-indigo-600 rounded-md",
+            children: "Nuevo"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+            className: "w-full space-y-8",
+            children: [/*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("p", {
+              className: "text-lg text-gray-600",
+              children: "Home"
+            }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("div", {
+              className: "overflow-x-auto space-y-4",
+              children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("table", {
+                className: "items-center max-w-full min-w-full bg-transparent border-collapse",
+                children: [/*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("thead", {
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
+                    children: [/*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("th", {
+                      className: "px-6 py-3 text-base font-semibold text-left text-gray-500 uppercase align-middle border-b-4 whitespace-nowrap bg-gray-50",
+                      children: "Nombre"
+                    }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("th", {
+                      className: "px-6 py-3 text-base font-semibold text-left text-gray-500 uppercase align-middle border-b-4 whitespace-nowrap bg-gray-50",
+                      children: "Inicio"
+                    }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("th", {
+                      className: "px-6 py-3 text-base font-semibold text-left text-gray-500 uppercase align-middle border-b-4 whitespace-nowrap bg-gray-50",
+                      children: "Fin"
+                    }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("th", {
+                      className: "px-6 py-3 text-base font-semibold text-left text-gray-500 uppercase align-middle border-b-4 whitespace-nowrap bg-gray-50",
+                      children: "Tipo"
+                    }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("th", {
+                      className: "px-6 py-3 text-base font-semibold text-center text-gray-500 uppercase align-middle border-b-4 whitespace-nowrap bg-gray-50",
+                      children: "Estado"
+                    }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("th", {
+                      className: "px-6 py-3 text-base font-semibold text-center text-gray-500 uppercase align-middle border-b-4 whitespace-nowrap bg-gray-50",
+                      children: "Acciones"
+                    })]
+                  })
+                }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("tbody", {
+                  children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("tr", {
+                    children: [/*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("th", {
+                      className: "px-6 py-2 text-sm font-normal text-left text-black align-middle bg-white border-b-2",
+                      children: "lorem fsd f"
+                    }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("th", {
+                      className: "px-6 py-2 text-sm font-normal text-left text-black align-middle bg-white border-b-2",
+                      children: "Inicio"
+                    }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("th", {
+                      className: "px-6 py-2 text-sm font-normal text-left text-black align-middle bg-white border-b-2",
+                      children: "Fin"
+                    }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("th", {
+                      className: "px-6 py-2 text-sm font-normal text-left text-black align-middle bg-white border-b-2",
+                      children: "Tipo"
+                    }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("th", {
+                      className: "px-6 py-2 text-sm font-normal text-left text-black align-middle bg-white border-b-2",
+                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                        className: "flex flex-row items-center justify-center space-x-4",
+                        children: [/*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("p", {
+                          children: "Activado"
+                        }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("button", {
+                          className: "px-3 py-2 border-2 border-gray-300 rounded-md",
+                          children: "Desactivar"
+                        })]
+                      })
+                    }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("th", {
+                      className: "px-6 py-2 text-sm font-normal text-center text-black align-middle bg-white border-b-2",
+                      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsxs)("div", {
+                        className: "flex flex-row items-center justify-center text-sm space-x-3",
+                        children: [/*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("p", {
+                          className: "text-indigo-500",
+                          children: "Mostrar"
+                        }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("p", {
+                          className: "text-indigo-500",
+                          children: "Editar"
+                        }), /*#__PURE__*/react_jsx_runtime__WEBPACK_IMPORTED_MODULE_0__.jsx("p", {
+                          className: "text-red-500",
+                          children: "Eliminar"
+                        })]
+                      })
+                    })]
+                  })
+                })]
+              })
+            })]
+          })]
+        })
+      })
+    })
+  });
+}
+
+Examenes.layout = _layouts_adminLayout__WEBPACK_IMPORTED_MODULE_2__/* .default */ .Z;
+/* harmony default export */ __webpack_exports__["default"] = (Examenes);
+
+/***/ }),
+
+/***/ 96788:
+/***/ (function(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "getStaticProps": function() { return /* binding */ getStaticProps; },
+/* harmony export */   "getStaticPaths": function() { return /* binding */ getStaticPaths; },
+/* harmony export */   "getServerSideProps": function() { return /* binding */ getServerSideProps; },
+/* harmony export */   "unstable_getStaticParams": function() { return /* binding */ unstable_getStaticParams; },
+/* harmony export */   "unstable_getStaticProps": function() { return /* binding */ unstable_getStaticProps; },
+/* harmony export */   "unstable_getStaticPaths": function() { return /* binding */ unstable_getStaticPaths; },
+/* harmony export */   "unstable_getServerProps": function() { return /* binding */ unstable_getServerProps; },
+/* harmony export */   "config": function() { return /* binding */ config; },
+/* harmony export */   "_app": function() { return /* binding */ _app; },
+/* harmony export */   "renderReqToHTML": function() { return /* binding */ renderReqToHTML; },
+/* harmony export */   "render": function() { return /* binding */ render; }
+/* harmony export */ });
+/* harmony import */ var next_dist_next_server_server_node_polyfill_fetch__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(3660);
+/* harmony import */ var next_dist_next_server_server_node_polyfill_fetch__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(next_dist_next_server_server_node_polyfill_fetch__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var private_dot_next_routes_manifest_json__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(52227);
+/* harmony import */ var private_dot_next_build_manifest_json__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(21326);
+/* harmony import */ var private_dot_next_react_loadable_manifest_json__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(17730);
+/* harmony import */ var next_dist_build_webpack_loaders_next_serverless_loader_page_handler__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(99436);
+
+      
+      
+      
+      
+
+      
+      const { processEnv } = __webpack_require__(72333)
+      processEnv([])
+    
+      
+      const runtimeConfig = {}
+      ;
+
+      const documentModule = __webpack_require__(42400)
+
+      const appMod = __webpack_require__(87421)
+      let App = appMod.default || appMod.then && appMod.then(mod => mod.default);
+
+      const compMod = __webpack_require__(36066)
+
+      const Component = compMod.default || compMod.then && compMod.then(mod => mod.default)
+      /* harmony default export */ __webpack_exports__["default"] = (Component);
+      const getStaticProps = compMod['getStaticProp' + 's'] || compMod.then && compMod.then(mod => mod['getStaticProp' + 's'])
+      const getStaticPaths = compMod['getStaticPath' + 's'] || compMod.then && compMod.then(mod => mod['getStaticPath' + 's'])
+      const getServerSideProps = compMod['getServerSideProp' + 's'] || compMod.then && compMod.then(mod => mod['getServerSideProp' + 's'])
+
+      // kept for detecting legacy exports
+      const unstable_getStaticParams = compMod['unstable_getStaticParam' + 's'] || compMod.then && compMod.then(mod => mod['unstable_getStaticParam' + 's'])
+      const unstable_getStaticProps = compMod['unstable_getStaticProp' + 's'] || compMod.then && compMod.then(mod => mod['unstable_getStaticProp' + 's'])
+      const unstable_getStaticPaths = compMod['unstable_getStaticPath' + 's'] || compMod.then && compMod.then(mod => mod['unstable_getStaticPath' + 's'])
+      const unstable_getServerProps = compMod['unstable_getServerProp' + 's'] || compMod.then && compMod.then(mod => mod['unstable_getServerProp' + 's'])
+
+      let config = compMod['confi' + 'g'] || (compMod.then && compMod.then(mod => mod['confi' + 'g'])) || {}
+      const _app = App
+
+      const combinedRewrites = Array.isArray(private_dot_next_routes_manifest_json__WEBPACK_IMPORTED_MODULE_1__/* .rewrites */ .Dg)
+        ? private_dot_next_routes_manifest_json__WEBPACK_IMPORTED_MODULE_1__/* .rewrites */ .Dg
+        : []
+
+      if (!Array.isArray(private_dot_next_routes_manifest_json__WEBPACK_IMPORTED_MODULE_1__/* .rewrites */ .Dg)) {
+        combinedRewrites.push(...private_dot_next_routes_manifest_json__WEBPACK_IMPORTED_MODULE_1__/* .rewrites.beforeFiles */ .Dg.beforeFiles)
+        combinedRewrites.push(...private_dot_next_routes_manifest_json__WEBPACK_IMPORTED_MODULE_1__/* .rewrites.afterFiles */ .Dg.afterFiles)
+        combinedRewrites.push(...private_dot_next_routes_manifest_json__WEBPACK_IMPORTED_MODULE_1__/* .rewrites.fallback */ .Dg.fallback)
+      }
+
+      const { renderReqToHTML, render } = (0,next_dist_build_webpack_loaders_next_serverless_loader_page_handler__WEBPACK_IMPORTED_MODULE_4__/* .getPageHandler */ .u)({
+        pageModule: compMod,
+        pageComponent: Component,
+        pageConfig: config,
+        appModule: App,
+        documentModule: documentModule,
+        errorModule: __webpack_require__(83211),
+        notFoundModule: undefined,
+        pageGetStaticProps: getStaticProps,
+        pageGetStaticPaths: getStaticPaths,
+        pageGetServerSideProps: getServerSideProps,
+
+        assetPrefix: "",
+        canonicalBase: "",
+        generateEtags: true,
+        poweredByHeader: true,
+
+        runtimeConfig,
+        buildManifest: private_dot_next_build_manifest_json__WEBPACK_IMPORTED_MODULE_2__,
+        reactLoadableManifest: private_dot_next_react_loadable_manifest_json__WEBPACK_IMPORTED_MODULE_3__,
+
+        rewrites: combinedRewrites,
+        i18n: undefined,
+        page: "/admin/Examenes",
+        buildId: "jWdou_Ie8UMRz8q3BAniM",
+        escapedBuildId: "jWdou_Ie8UMRz8q3BAniM",
+        basePath: "",
+        pageIsDynamic: false,
+        encodedPreviewProps: {previewModeId:"e1c7c45445028b31d0350233651e7b5e",previewModeSigningKey:"81e884db2065d193eaeb5c15a154bfdf77065ee711fe01d0ec30e1ac501bab5d",previewModeEncryptionKey:"62df925bff7a63060ec3027f6a3a023658dd27c8a39e9961ef8811b2e7e59c92"}
+      })
+      
+    
+
+/***/ }),
+
+/***/ 67294:
+/***/ (function(module, __unused_webpack_exports, __webpack_require__) {
+
+
+
+if (true) {
+  module.exports = __webpack_require__(72408);
+} else {}
+
+
+/***/ }),
+
+/***/ 64293:
+/***/ (function(module) {
+
+module.exports = require("buffer");;
+
+/***/ }),
+
+/***/ 45532:
+/***/ (function(module) {
+
+module.exports = require("critters");;
+
+/***/ }),
+
+/***/ 76417:
+/***/ (function(module) {
+
+module.exports = require("crypto");;
+
+/***/ }),
+
+/***/ 28614:
+/***/ (function(module) {
+
+module.exports = require("events");;
+
+/***/ }),
+
+/***/ 35747:
+/***/ (function(module) {
+
+module.exports = require("fs");;
+
+/***/ }),
+
+/***/ 98605:
+/***/ (function(module) {
+
+module.exports = require("http");;
+
+/***/ }),
+
+/***/ 57211:
+/***/ (function(module) {
+
+module.exports = require("https");;
+
+/***/ }),
+
+/***/ 33700:
+/***/ (function(module) {
+
+module.exports = require("next/dist/compiled/@ampproject/toolbox-optimizer");;
+
+/***/ }),
+
+/***/ 12087:
+/***/ (function(module) {
+
+module.exports = require("os");;
+
+/***/ }),
+
+/***/ 85622:
+/***/ (function(module) {
+
+module.exports = require("path");;
+
+/***/ }),
+
+/***/ 71191:
+/***/ (function(module) {
+
+module.exports = require("querystring");;
+
+/***/ }),
+
+/***/ 92413:
+/***/ (function(module) {
+
+module.exports = require("stream");;
+
+/***/ }),
+
+/***/ 24304:
+/***/ (function(module) {
+
+module.exports = require("string_decoder");;
+
+/***/ }),
+
+/***/ 78835:
+/***/ (function(module) {
+
+module.exports = require("url");;
+
+/***/ }),
+
+/***/ 31669:
+/***/ (function(module) {
+
+module.exports = require("util");;
+
+/***/ }),
+
+/***/ 78761:
+/***/ (function(module) {
+
+module.exports = require("zlib");;
+
+/***/ })
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			id: moduleId,
+/******/ 			loaded: false,
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		var threw = true;
+/******/ 		try {
+/******/ 			__webpack_modules__[moduleId].call(module.exports, module, module.exports, __webpack_require__);
+/******/ 			threw = false;
+/******/ 		} finally {
+/******/ 			if(threw) delete __webpack_module_cache__[moduleId];
+/******/ 		}
+/******/ 	
+/******/ 		// Flag the module as loaded
+/******/ 		module.loaded = true;
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/******/ 	// expose the modules object (__webpack_modules__)
+/******/ 	__webpack_require__.m = __webpack_modules__;
+/******/ 	
+/******/ 	// the startup function
+/******/ 	__webpack_require__.x = function() {
+/******/ 		// Load entry module and return exports
+/******/ 		// This entry module depends on other loaded chunks and execution need to be delayed
+/******/ 		var __webpack_exports__ = __webpack_require__.O(undefined, [748,283,494,245,159,699,950,346], function() { return __webpack_require__(96788); })
+/******/ 		__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
+/******/ 		return __webpack_exports__;
+/******/ 	};
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/chunk loaded */
+/******/ 	!function() {
+/******/ 		var deferred = [];
+/******/ 		__webpack_require__.O = function(result, chunkIds, fn, priority) {
+/******/ 			if(chunkIds) {
+/******/ 				priority = priority || 0;
+/******/ 				for(var i = deferred.length; i > 0 && deferred[i - 1][2] > priority; i--) deferred[i] = deferred[i - 1];
+/******/ 				deferred[i] = [chunkIds, fn, priority];
+/******/ 				return;
+/******/ 			}
+/******/ 			var notFulfilled = Infinity;
+/******/ 			for (var i = 0; i < deferred.length; i++) {
+/******/ 				var chunkIds = deferred[i][0];
+/******/ 				var fn = deferred[i][1];
+/******/ 				var priority = deferred[i][2];
+/******/ 				var fulfilled = true;
+/******/ 				for (var j = 0; j < chunkIds.length; j++) {
+/******/ 					if ((priority & 1 === 0 || notFulfilled >= priority) && Object.keys(__webpack_require__.O).every(function(key) { return __webpack_require__.O[key](chunkIds[j]); })) {
+/******/ 						chunkIds.splice(j--, 1);
+/******/ 					} else {
+/******/ 						fulfilled = false;
+/******/ 						if(priority < notFulfilled) notFulfilled = priority;
+/******/ 					}
+/******/ 				}
+/******/ 				if(fulfilled) {
+/******/ 					deferred.splice(i--, 1)
+/******/ 					result = fn();
+/******/ 				}
+/******/ 			}
+/******/ 			return result;
+/******/ 		};
+/******/ 	}();
+/******/ 	
+/******/ 	/* webpack/runtime/compat get default export */
+/******/ 	!function() {
+/******/ 		// getDefaultExport function for compatibility with non-harmony modules
+/******/ 		__webpack_require__.n = function(module) {
+/******/ 			var getter = module && module.__esModule ?
+/******/ 				function() { return module['default']; } :
+/******/ 				function() { return module; };
+/******/ 			__webpack_require__.d(getter, { a: getter });
+/******/ 			return getter;
+/******/ 		};
+/******/ 	}();
+/******/ 	
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	!function() {
+/******/ 		// define getter functions for harmony exports
+/******/ 		__webpack_require__.d = function(exports, definition) {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		};
+/******/ 	}();
+/******/ 	
+/******/ 	/* webpack/runtime/ensure chunk */
+/******/ 	!function() {
+/******/ 		__webpack_require__.f = {};
+/******/ 		// This file contains only the entry chunk.
+/******/ 		// The chunk loading function for additional chunks
+/******/ 		__webpack_require__.e = function(chunkId) {
+/******/ 			return Promise.all(Object.keys(__webpack_require__.f).reduce(function(promises, key) {
+/******/ 				__webpack_require__.f[key](chunkId, promises);
+/******/ 				return promises;
+/******/ 			}, []));
+/******/ 		};
+/******/ 	}();
+/******/ 	
+/******/ 	/* webpack/runtime/get javascript chunk filename */
+/******/ 	!function() {
+/******/ 		// This function allow to reference async chunks and sibling chunks for the entrypoint
+/******/ 		__webpack_require__.u = function(chunkId) {
+/******/ 			// return url for filenames based on template
+/******/ 			return "" + chunkId + ".js";
+/******/ 		};
+/******/ 	}();
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	!function() {
+/******/ 		__webpack_require__.o = function(obj, prop) { return Object.prototype.hasOwnProperty.call(obj, prop); }
+/******/ 	}();
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	!function() {
+/******/ 		// define __esModule on exports
+/******/ 		__webpack_require__.r = function(exports) {
+/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	}();
+/******/ 	
+/******/ 	/* webpack/runtime/node module decorator */
+/******/ 	!function() {
+/******/ 		__webpack_require__.nmd = function(module) {
+/******/ 			module.paths = [];
+/******/ 			if (!module.children) module.children = [];
+/******/ 			return module;
+/******/ 		};
+/******/ 	}();
+/******/ 	
+/******/ 	/* webpack/runtime/compat */
+/******/ 	
+/******/ 	                // Font manifest declaration
+/******/ 	                __webpack_require__.__NEXT_FONT_MANIFEST__ = [];
+/******/ 	            // Enable feature:
+/******/ 	            process.env.__NEXT_OPTIMIZE_FONTS = JSON.stringify(true);/* webpack/runtime/require chunk loading */
+/******/ 	!function() {
+/******/ 		// no baseURI
+/******/ 		
+/******/ 		// object to store loaded chunks
+/******/ 		// "1" means "loaded", otherwise not loaded yet
+/******/ 		var installedChunks = {
+/******/ 			687: 1
+/******/ 		};
+/******/ 		
+/******/ 		__webpack_require__.O.require = function(chunkId) { return installedChunks[chunkId]; };
+/******/ 		
+/******/ 		var installChunk = function(chunk) {
+/******/ 			var moreModules = chunk.modules, chunkIds = chunk.ids, runtime = chunk.runtime;
+/******/ 			for(var moduleId in moreModules) {
+/******/ 				if(__webpack_require__.o(moreModules, moduleId)) {
+/******/ 					__webpack_require__.m[moduleId] = moreModules[moduleId];
+/******/ 				}
+/******/ 			}
+/******/ 			if(runtime) runtime(__webpack_require__);
+/******/ 			for(var i = 0; i < chunkIds.length; i++)
+/******/ 				installedChunks[chunkIds[i]] = 1;
+/******/ 			__webpack_require__.O();
+/******/ 		};
+/******/ 		
+/******/ 		// require() chunk loading for javascript
+/******/ 		__webpack_require__.f.require = function(chunkId, promises) {
+/******/ 			// "1" is the signal for "already loaded"
+/******/ 			if(!installedChunks[chunkId]) {
+/******/ 				if(true) { // all chunks have JS
+/******/ 					installChunk(require("../../chunks/" + __webpack_require__.u(chunkId)));
+/******/ 				} else installedChunks[chunkId] = 1;
+/******/ 			}
+/******/ 		};
+/******/ 		
+/******/ 		// no external install chunk
+/******/ 		
+/******/ 		// no HMR
+/******/ 		
+/******/ 		// no HMR manifest
+/******/ 	}();
+/******/ 	
+/******/ 	/* webpack/runtime/startup chunk dependencies */
+/******/ 	!function() {
+/******/ 		var next = __webpack_require__.x;
+/******/ 		__webpack_require__.x = function() {
+/******/ 			__webpack_require__.e(748);
+/******/ 			__webpack_require__.e(283);
+/******/ 			__webpack_require__.e(494);
+/******/ 			__webpack_require__.e(245);
+/******/ 			__webpack_require__.e(159);
+/******/ 			__webpack_require__.e(699);
+/******/ 			__webpack_require__.e(950);
+/******/ 			__webpack_require__.e(346);
+/******/ 			return next();
+/******/ 		};
+/******/ 	}();
+/******/ 	
+/************************************************************************/
+/******/ 	
+/******/ 	// run startup
+/******/ 	var __webpack_exports__ = __webpack_require__.x();
+/******/ 	module.exports = __webpack_exports__;
+/******/ 	
+/******/ })()
+;

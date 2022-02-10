@@ -1,0 +1,17 @@
+{
+  "/_error": "pages/_error.js",
+  "/admin/AddBlock": "pages/admin/AddBlock.html",
+  "/admin/AddDocument": "pages/admin/AddDocument.html",
+  "/admin/AddNivel": "pages/admin/AddNivel.html",
+  "/admin/Examenes": "pages/admin/Examenes.js",
+  "/admin/Preguntas": "pages/admin/Preguntas.html",
+  "/admin/ViewNivel": "pages/admin/ViewNivel.html",
+  "/api/hello": "pages/api/hello.js",
+  "/detalles": "pages/detalles.html",
+  "/especifico": "pages/especifico.html",
+  "/general": "pages/general.html",
+  "/": "pages/index.html",
+  "/login": "pages/login.html",
+  "/main": "pages/main.html",
+  "/video": "pages/video.html"
+}
