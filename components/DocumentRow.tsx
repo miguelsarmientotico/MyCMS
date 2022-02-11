@@ -40,12 +40,12 @@ const DocumentRow = ({ fileFolder, setOpenModal, setMyFile }: any) => {
                   fileFolder?.files?.map((file: FileRecursiveStructure) => {
                     if (file.documentType == 2) {
                       return (
-                        <button className="transform transition hover:scale-110 duration-500"
+                        <button className="transform hover:scale-110  transition duration-500 "
                           onClick={() => {
                             setOpenModal(true);
                             setMyFile(file);
                           }}>
-                          <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl bg-ant-blue-400 w-44 h-60">
+                          <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl bg-ant-blue-400 w-48 h-64 hover:bg-colorcardactivate1 duration-500">
                             <div className="relative flex items-center justify-center flex-1 h-1/2">
                               {
                                 file.cover_url ?
@@ -54,8 +54,8 @@ const DocumentRow = ({ fileFolder, setOpenModal, setMyFile }: any) => {
                               }
 
                             </div>
-                            <div className="flex flex-col items-center justify-center flex-1 h-1/2">
-                              <div className="flex items-center justify-center h-full">
+                            <div className="flex flex-col items-center justify-center flex-1 h-1/2 p-1">
+                              <div className="items-center justify-center h-full">
                                 <p className="text-sm font-semibold text-center overflow-y-auto text-white">
                                   {file.tag}
                                 </p>
@@ -80,17 +80,17 @@ const DocumentRow = ({ fileFolder, setOpenModal, setMyFile }: any) => {
                           }}>
                             <a
                               className="flex flex-col mx-2  w-48 h-48 my-4 rounded-lg shadow-2xl z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 hover:z-100">
-                              <div className="relative flex items-center justify-center flex-1 w-full h-full ">
+                              <div className="relative flex items-center justify-center flex-1 w-full h-full">
                                 {
                                   folder.icon_url ? (
                                     <Image src={folder.icon_url} alt="Logo" loader={() => { return folder.icon_url }} layout="fill" objectFit="contain" className="" />
                                   ) : (
-                                    <Image src="/icon-temp/desc_equi.png" loader={() => { return '/icon-temp/desc_equi.png' }} alt="Logo" layout="fill" objectFit="contain" className="" />
+                                    <Image src="/icon-temp/glo_term.png" loader={() => { return '/icon-temp/glo_term.png' }} alt="Logo" layout="fill" objectFit="contain" className="" />
                                   )
                                 }
                               </div>
                               <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
-                                <div className="flex items-center justify-center pb-6 h-1/5">
+                                <div className="flex items-center justify-center pb-6 h-1/5 p-0.5">
                                   <p className="text-sm font-normal text-center text-white lg:text-xl lg:font-semibold">
                                     {folder.name}
                                   </p>

@@ -8,7 +8,6 @@ import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import CryptoJS, { AES, } from 'crypto-js';
 import sha256 from 'crypto-js/sha256';
-import hmacSHA512 from 'crypto-js/hmac-sha512';
 import Base64 from 'crypto-js/enc-base64';
 import Utf8 from 'crypto-js/enc-utf8';
 import Hex from 'crypto-js/enc-hex';
@@ -56,8 +55,6 @@ const Login: React.FunctionComponent = () => {
   const handleLogin = async (e: any) => {
     e.preventDefault();
     console.log("handleLogin");
-    console.log(password);
-    console.log(email);
     const res: any = await signIn('credentials',
       {
         password: encryptar(password),
@@ -156,7 +153,6 @@ const Login: React.FunctionComponent = () => {
                     placeholder="Ingresa tu contraseña"
                     value={password}
                     onChange={onChangePassword}
-                    onKeyDown={(e)=>handleKeypress(e)}
                   >
                   </input>
                 </div>
