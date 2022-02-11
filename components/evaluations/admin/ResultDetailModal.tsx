@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import RadarChart from "./charts/RadarChart";
 import { useSession } from "next-auth/client";
 import { getResultExamById } from "api/FetchData/evaluations/ExamResultsService";
-const ResultDetailModal = ({ data, visible, close }: any) => {
+const ResultDetailModal = ({ data, visible, close, title }: any) => {
 
   const initialchartData = {
     labels: [],
@@ -19,6 +19,7 @@ const ResultDetailModal = ({ data, visible, close }: any) => {
   const EXAM_TYPE_AREA = 1;
   const closeModal = () => {
     close();
+    setExamResultDetail(null);
     setCharData(initialchartData);
   }
 
@@ -32,7 +33,7 @@ const ResultDetailModal = ({ data, visible, close }: any) => {
 
   const extraerValuesArea = (examResultDetail: any) => {
 
-    let total = examResultDetail.exam.questions_quantity_file.filter((item:any)=>item.number_questions > 0).map((file: any) => ({ file_id: file.id, number_questions: file.number_questions, number_questions_correct: 0 }));
+    let total = examResultDetail.exam.questions_quantity_file.filter((item: any) => item.number_questions > 0).map((file: any) => ({ file_id: file.id, number_questions: file.number_questions, number_questions_correct: 0 }));
 
     examResultDetail.results.forEach((result: any) => {
       let file_id = result.question.file_id;
@@ -53,7 +54,7 @@ const ResultDetailModal = ({ data, visible, close }: any) => {
 
   const extraerValuesGeneral = (examResultDetail: any) => {
 
-    let total = examResultDetail.exam.questions_quantity_level.filter((item:any)=>item.number_questions > 0).map((level: any) => ({ level_id: level.id, number_questions: level.number_questions, number_questions_correct: 0 }));
+    let total = examResultDetail.exam.questions_quantity_level.filter((item: any) => item.number_questions > 0).map((level: any) => ({ level_id: level.id, number_questions: level.number_questions, number_questions_correct: 0 }));
 
     examResultDetail.results.forEach((result: any) => {
       let level_id = result.question.file.level_id;
@@ -74,10 +75,10 @@ const ResultDetailModal = ({ data, visible, close }: any) => {
   const extraerLabels = (examResultDetail: any) => {
 
     if (examResultDetail.exam.exam_type_id == EXAM_TYPE_AREA) {
-      const labels = examResultDetail.exam.questions_quantity_file.filter((item:any)=>item.number_questions > 0).map((file: any) => file.name);
+      const labels = examResultDetail.exam.questions_quantity_file.filter((item: any) => item.number_questions > 0).map((file: any) => file.name);
       return labels;
     } else {
-      const labels = examResultDetail.exam.questions_quantity_level.filter((item:any)=>item.number_questions > 0).map((level: any) => level.name);
+      const labels = examResultDetail.exam.questions_quantity_level.filter((item: any) => item.number_questions > 0).map((level: any) => level.name);
       return labels;
     }
   }
@@ -91,12 +92,12 @@ const ResultDetailModal = ({ data, visible, close }: any) => {
     }
   }
   const getExamResult = async (id: any) => {
-  
+
     const res = await getResultExamById(id, session?.accessToken);
     const payloadLevelData = await res.data;
 
     setExamResultDetail(payloadLevelData.data);
-   
+
     const labels = extraerLabels(payloadLevelData.data);
     const values = extraerValues(payloadLevelData.data);
     console.log(labels, values, "HOLAL");
@@ -112,11 +113,10 @@ const ResultDetailModal = ({ data, visible, close }: any) => {
 
 
   return (
-    <Dialog dismissableMask={true} header="Resultado" visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
-      <div>{data?.exam?.title}</div>
-      <div className="">
+    <Dialog draggable={false} dismissableMask={true} header={title} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
+      {examResultDetail && <div className="border-2 shadow-lg p-6 ">
         <RadarChart labels={chartData.labels} title={chartData.title} data={chartData.data} />
-      </div>
+      </div>}
     </Dialog>
   )
 }

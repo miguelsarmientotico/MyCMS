@@ -58,10 +58,11 @@ const EvaluacionResultados = ({ dataExams}: InferGetServerSidePropsType<typeof g
   const [currentResult, setCurrentResult] = useState<any>();
   const [currentPage, setCurrentPage] = useState(1);
   const [currentTableData, setCurrentTableData] = useState<any[]>([]);
+  const [currentExamTitle, setCurrentExamTitle] = useState<any>();
 
-
-  const openDetail = (result: any) => {
+  const openDetail = (result: any,titleExam:any) => {
     setCurrentResult(result);
+    setCurrentExamTitle(titleExam);
     setStateDetail(true);
   }
   const pagination = () => {
@@ -202,7 +203,7 @@ const EvaluacionResultados = ({ dataExams}: InferGetServerSidePropsType<typeof g
                             </td>
 
                             <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                              <button className="text-indigo-600 hover:text-indigo-900 " onClick={() => openDetail(examItem?.results[0])}>
+                              <button className="text-indigo-600 hover:text-indigo-900 " onClick={() => openDetail(examItem?.results[0],  examItem?.title)}>
                                 Mostrar
                               </button>
                             </td>
@@ -231,7 +232,7 @@ const EvaluacionResultados = ({ dataExams}: InferGetServerSidePropsType<typeof g
         />
       </div>
 
-      <ResultDetailModal data={currentResult} visible={stateDetail} close={() => setStateDetail(false)} />
+      <ResultDetailModal data={currentResult} title={currentExamTitle} visible={stateDetail} close={() => setStateDetail(false)} />
     </div >
   )
 }
