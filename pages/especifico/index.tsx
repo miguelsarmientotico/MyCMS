@@ -126,9 +126,9 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
                                   (<Image src="/img/banner-3.jpg" alt="Logo" layout="fill" objectFit="cover" />)
                               }
                             </div>
-                            <div className="flex flex-col items-center justify-center flex-1 w-full h-full p-2">
+                            <div className="flex flex-col items-center justify-center flex-1 w-full h-full px-1">
                               <div className="flex items-center justify-center h-1/2 ">
-                                <p className="text-xs font-semibold text-center text-white uppercase lg:text-xl">
+                                <p className="text-xs font-semibold text-center text-white uppercase lg:text-xl ">
                                   {elem.name}
                                 </p>
                               </div>
@@ -137,7 +137,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
                                   pathname: '/general',
                                   query: { id: elem.id }
                                 }}>
-                                  <button className="px-3 py-2 text-base font-medium text-black bg-white rounded-full lg:px-7 lg:py-3">
+                                  <button className="px-3 py-2 text-base font-medium text-black bg-white rounded-3xl lg:px-8 lg:py-3 hover:bg-gray-200 ">
                                     Entrar
                                   </button>
                                 </Link>

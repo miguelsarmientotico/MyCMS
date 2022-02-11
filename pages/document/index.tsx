@@ -53,14 +53,13 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
         if (doc >= 1 && doc < 7) {
           check = true;
           break
+        } else if (doc == 1){
+          check = true;
         }
       }
     }
     return check;
   }
-  console.log(dataFile)
-
-
 
   //View PDF Modal
   const [openModal, setOpenModal] = useState(false);
@@ -88,15 +87,16 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
       {openModal && <PDFViewer closeModal={setOpenModal} fileInfo={myFile} />}
 
       <Head>
-        <title>Documentos</title>
-        <meta name="description" content="Login de la aplicacion" />
+        <title> Antapaccay - {fileFolder.name} </title>
+        <meta name="description" content="Docuemntos de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
+      <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
 
           <TopBanner />
+
           <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col flex-grow min-h-full space-y-3">
               <div className="flex ">
@@ -126,7 +126,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
                                   setOpenModal(true);
                                   setMyFile(file);
                                 }}>
-                                <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl bg-ant-blue-400 w-44 h-60">
+                                <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl bg-ant-blue-400 w-48 h-64 hover:bg-colorcardactivate1 duration-500">
                                   <div className="relative flex items-center justify-center flex-1 h-1/2">
                                     {
                                       file.cover_url ?

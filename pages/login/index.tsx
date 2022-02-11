@@ -54,9 +54,7 @@ const Login: React.FunctionComponent = () => {
    */
   const handleLogin = async (e: any) => {
     e.preventDefault();
-    //console.log("handleLogin");
-    //console.log(password);
-    //console.log(email);
+    console.log("handleLogin");
     const res: any = await signIn('credentials',
       {
         password: encryptar(password),

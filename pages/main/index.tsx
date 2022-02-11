@@ -89,7 +89,7 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
   return (
     <div>
       <Head>
-        <title>Página Principal</title>
+        <title>Antapaccay - Página Principal</title>
         <meta name="description" content="Página principal" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
