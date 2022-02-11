@@ -1,7 +1,7 @@
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import useSWR from 'swr';
 import { useSession } from "next-auth/client"
-import type {UserToken} from '../../../services/auth-header';
+import type { UserToken } from '../../../services/auth-header';
 import { FcDocument } from '@react-icons/all-files/fc/FcDocument';
 import { FcClapperboard } from '@react-icons/all-files/fc/FcClapperboard';
 import { FcOrgUnit } from '@react-icons/all-files/fc/FcOrgUnit';
@@ -10,7 +10,7 @@ import type { File } from 'types/fileManager'
 import type { Response } from 'types/fileManager'
 import type { EnlaceHistory } from 'types/fileManager'
 import type { Enlace } from 'types/fileManager'
-import {fetcher} from 'api/RelengAPI/RelengAPI';
+import { fetcher } from 'api/RelengAPI/RelengAPI';
 import { Chart } from 'primereact/chart';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
@@ -34,11 +34,11 @@ const DashboardInitial = () => {
   const menu = useRef<any>(null);
   const cm2 = useRef<any>(null);
 
-  const [token, setToken] = useState<UserToken|null>(null);
+  const [token, setToken] = useState<UserToken | null>(null);
   const [session, loading] = useSession();
   const [endpoint, setEndpoint] = useState(endpointsLevel.init);
   const [id, setId] = useState("");
-  const [type, setType] = useState<"level"|"file">("level");
+  const [type, setType] = useState<"level" | "file">("level");
   const [enlace, setEnlace] = useState<Enlace>({
     endpoint: endpoint,
     id: id,
@@ -49,7 +49,7 @@ const DashboardInitial = () => {
 
   /**
    * issues: concatenacion de data */
-  const issues:Response|null = data ? data : null; 
+  const issues: Response | null = data ? data : null;
   /**
    * isEmpty: 
    * si data existe y [0] existe y si su tamaño es 0 return true */
@@ -61,8 +61,8 @@ const DashboardInitial = () => {
   const isRefreshing = isValidating && (typeof data !== 'undefined');
 
   /**Funcion de Historial de Navegación*/
-  const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:'', type:"level"}]);
-  /**Funcion de Abrir Dialog*/ 
+  const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{ name: "Home", id: '', type: "level" }]);
+  /**Funcion de Abrir Dialog*/
   const [isLevel, setIsLevel] = useState<boolean>(true);
   const [isFolder, setIsFolder] = useState<boolean>(false);
   const [isFile, setIsFile] = useState<boolean>(false);
@@ -72,37 +72,37 @@ const DashboardInitial = () => {
   }, []);
 
   React.useEffect(() => {
-    setIsFolder(enlaceHistory.length!==1);
-    setIsFile(enlaceHistory[enlaceHistory.length-1].type==="file");
+    setIsFolder(enlaceHistory.length !== 1);
+    setIsFile(enlaceHistory[enlaceHistory.length - 1].type === "file");
     mutate()
     console.log("hubo una actualizacion")
   }, [enlaceHistory]);
 
-  const [fileCurrentSelected, setFileCurrentSelected] = useState<File|null>(null);
+  const [fileCurrentSelected, setFileCurrentSelected] = useState<File | null>(null);
   /**
    * Selecciona los datos del Objeto seleccionado
    */
 
-  const SelectCurrentFile = (file:File) => {
+  const SelectCurrentFile = (file: File) => {
     console.log("se selecciono:", file)
     console.log("se selecciono file:", file.code_primary)
     setFileCurrentSelected(file)
   }
 
 
-  const changeReturnLevel = (index:number) => {
-    setEnlaceHistory(enlaceHistory.slice(0,index+1));
-    let endpoint:string = endpointsLevel.init;
-    let id:string = enlaceHistory[index].id;
-    let type:"level"|"file" = enlaceHistory[index].type;
-    if(id === ''){
+  const changeReturnLevel = (index: number) => {
+    setEnlaceHistory(enlaceHistory.slice(0, index + 1));
+    let endpoint: string = endpointsLevel.init;
+    let id: string = enlaceHistory[index].id;
+    let type: "level" | "file" = enlaceHistory[index].type;
+    if (id === '') {
       endpoint = endpointsLevel.init;
     }
-    if(id !== ''){
-      if(type === "level"){
+    if (id !== '') {
+      if (type === "level") {
         endpoint = endpointsLevel.others;
       }
-      if(type === "file"){
+      if (type === "file") {
         endpoint = endpointsFile.others;
       }
     }
@@ -114,19 +114,19 @@ const DashboardInitial = () => {
   }
 
 
-  const changeFile= async(file:File)=> {
-    let endpoint:string = endpointsLevel.init;
-    let historyTemp:EnlaceHistory = {
-      name:file?.name,
-      id:file?.id!.toString(), 
-      type:"file"
+  const changeFile = async (file: File) => {
+    let endpoint: string = endpointsLevel.init;
+    let historyTemp: EnlaceHistory = {
+      name: file?.name,
+      id: file?.id!.toString(),
+      type: "file"
     }
     setEnlaceHistory([...enlaceHistory, historyTemp]);
 
-    if(file?.id.toString() === ''){
+    if (file?.id.toString() === '') {
       endpoint = endpointsLevel.init;
     }
-    if(file?.id.toString() !== ''){
+    if (file?.id.toString() !== '') {
       //if(type === "level"){
       //endpoint = endpointsLevel.others;
       //}
@@ -142,7 +142,7 @@ const DashboardInitial = () => {
     });
   }
 
-  const multiAxisOptionsInitial:any = {
+  const multiAxisOptionsInitial: any = {
     stacked: false,
     maintainAspectRatio: false,
     aspectRatio: .6,
@@ -188,32 +188,45 @@ const DashboardInitial = () => {
     }
   };
 
-  const multiAxisDataInitial:any = {
-    labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+  const multiAxisDataInitial: any = {
+    labels: ['Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre', 'Enero', 'Febrero'],
     datasets: [{
-      label: 'Dataset 1',
+      label: 'Documentos',
       fill: false,
       borderColor: '#42A5F5',
       yAxisID: 'y',
       tension: .4,
       data: [65, 59, 80, 81, 56, 55, 10]
     }, {
-      label: 'Dataset 2',
+      label: 'Interactivos',
       fill: false,
       borderColor: '#00bb7e',
       yAxisID: 'y1',
       tension: .4,
-      data: [28, 48, 40, 19, 86, 27, 90]
+      data: [0, 0, 4, 5, 12, 15, 15]
+    }, {
+      label: 'Videos',
+      fill: false,
+      borderColor: '#00bcd4',
+      yAxisID: 'y1',
+      tension: .4,
+      data: [0, 0, 0, 1, 2, 3, 4]
     }]
   };
 
   const [products, setProducts] = React.useState<any>([
-    {id: "1",  nombre: "Documento 1", tipo: "pdf"},
-    {id: "2",  nombre: "Documento 2", tipo: "mp4"},
-    {id: "3",  nombre: "Documento 3", tipo: "pdf"},
-    {id: "4",  nombre: "Documento 4", tipo: "mp4"},
-    {id: "5",  nombre: "Documento 5", tipo: "pdf"},
-    {id: "6",  nombre: "Documento 6", tipo: "pdf"},
+    { id: "1", nombre: "DESCRIPCIÓN GENERAL EN DOCUMENTOS POR PARTE DE PROCESOS", tipo: "pdf" },
+    { id: "2", nombre: "DESCRIPCIÓN GENERAL DE CONTENIDOS POR PARTE DE MECÁNICA", tipo: "pdf" },
+    { id: "3", nombre: "DESCRIPCIÓN GENERAL DE CONTROL DE PROCESOS", tipo: "pdf" },
+    { id: "4", nombre: "Criterios de Diseño en Parte Eléctrica", tipo: "pdf" },
+    { id: "5", nombre: "Balance de Materiales", tipo: "pdf" },
+    { id: "6", nombre: "Filosofia de Operacion Proyecto MLP_INCO", tipo: "pdf" },
+    { id: "1", nombre: "Criterio de Diseño de Procesos", tipo: "pdf" },
+    { id: "2", nombre: "Filosofia de Control Proyecto MLP_INCO", tipo: "pdf" },
+    { id: "3", nombre: "DESCRIPCIÓN GENERAL DE CONTROL DE PROCESOS", tipo: "pdf" },
+    { id: "4", nombre: "Criterios de Diseño en Parte Eléctrica", tipo: "pdf" },
+    { id: "5", nombre: "FUNDAMENTOS DE PROCESO EN ACOPIO Y RECUPERACIÓN DE MINERAL GRUESO", tipo: "pdf" },
+    { id: "6", nombre: "NARRATIVA DESCRIPTIVA DE LA CORREA DE ALIMENTACIÓN A STOCKPILE (120-CV-007) Y ACOPIO DE MINERAL GRUESO", tipo: "pdf" },
   ]);
 
   const [multiAxisData, setMultiAxisData] = React.useState<any>(multiAxisDataInitial);
@@ -250,10 +263,10 @@ const DashboardInitial = () => {
                 Documentos Subidos
               </p>
               <p className="w-4/5 py-2 text-base font-bold text-gray-800 align-middle min-h-8">
-                152
+                168
               </p>
               <p className="w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
-                <span className="text-green-400">24 nuevos</span> subidos esta semana
+                <span className="text-green-400">0 nuevos</span> subidos recientemente
               </p>
             </div>
           </div>
@@ -266,10 +279,10 @@ const DashboardInitial = () => {
                 Videos Subidos
               </p>
               <p className="w-4/5 py-2 text-base font-bold text-gray-800 align-middle min-h-8">
-                210
+                17
               </p>
               <p className="w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
-                <span className="text-green-400">24 nuevos</span> subidos esta semana
+                <span className="text-green-400">3 nuevos</span> subidos recientemente
               </p>
             </div>
           </div>
@@ -279,14 +292,14 @@ const DashboardInitial = () => {
                 <FcOrgUnit className="w-12 h-12" />
               </div>
               <p className="w-4/5 text-sm font-semibold text-gray-600 align-middle min-h-8">
-                Videos Subidos
+                Equipos Interactivos: 15
               </p>
               <p className="flex flex-row items-center w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
                 <p className="w-4/5">
                   Cantidad con Despiece:
                 </p>
                 <p className="w-1/5 font-semibold">
-                  12
+                  15
                 </p>
               </p>
               <p className="flex flex-row items-center w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
@@ -294,7 +307,7 @@ const DashboardInitial = () => {
                   Cantidad con Videos:
                 </p>
                 <p className="w-1/5 font-semibold">
-                  12
+                  15
                 </p>
               </p>
             </div>
@@ -308,10 +321,10 @@ const DashboardInitial = () => {
                 Planos Subidos
               </p>
               <p className="w-4/5 py-2 text-base font-bold text-gray-800 align-middle min-h-8">
-                152
+                4
               </p>
               <p className="w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
-                <span className="text-green-400">24 nuevos</span> subidos esta semana
+                <span className="text-green-400">1 nuevos</span> subidos recientemente
               </p>
             </div>
           </div>
@@ -327,14 +340,14 @@ const DashboardInitial = () => {
                   <Column field="id" header="ID" />
                   <Column field="nombre" header="Nombre" />
                   <Column field="tipo" header="Tipo" />
-                </DataTable>               
+                </DataTable>
               </div>
             </div>
           </div>
           <div className="w-full h-auto px-4 py-2 xl:w-1/2 lg:w-1/2">
             <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
               <p className="w-4/5 text-xl font-semibold text-gray-600 align-middle min-h-8">
-                Documentos-Videos-Interactivos 
+                Documentos-Videos-Interactivos
               </p>
               <div className="p-6">
                 <Chart type="line" data={multiAxisData} options={multiAxisOptions} />
