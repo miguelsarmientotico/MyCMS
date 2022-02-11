@@ -49,7 +49,7 @@ const ElementsMenu = [
     icon: null
   },
   {
-    name: "App",
+    name: "Dashboard",
     href: "/admin/Dashboard",
     icon: <CloudIcon className="h-6 " />
   },
