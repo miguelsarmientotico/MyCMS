@@ -66,6 +66,8 @@ module.exports = {
       spacing: {
         '440': '440px',
         '540': '540px',
+        '924':'924px',
+        '384':'384px'
       },
       maxHeight: {
         '0': '0',

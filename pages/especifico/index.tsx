@@ -95,18 +95,18 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
         <div className="static w-full h-screen">
           <div className="relative w-full h-4/5">
             <div className='absolute top-0 w-full z-50'><TopBanner /></div>
-            <div className='absolute w-full z-50 top-96 flex'>
+            <div className='absolute w-full z-50 md:top-32 2xl:top-96 top-32 flex'>
               <p className="px-2 py-4 text-5xl font-semibold m-auto text-center text-white bg-black rounded-lg bg-opacity-40">
                 {data?.name}<br></br>
                 {data?.description}
               </p>
             </div>
-            <div className='absolute w-full z-50 top-540 flex'>
+            <div className='absolute w-full z-50 md:top-64 2xl:top-540 top-56 flex'>
               <Carousel responsive={responsive} className="w-8/12 m-auto h-full px-8 py-2 bg-white border-2 shadow-2xl lg:p-4 border-gray-50 rounded-xl bg-opacity-90">
                 {
                   data?.levels.map((elem: any) => {
                     return (
-                      <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl lg:w-72 bg-colorbottom1 lg:h-96 w-44 h-72">
+                      <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl lg:w-72 bg-colorbottom1 xl:h-96 lg:h-72 w-44 h-32">
                         <div className="relative flex items-center justify-center flex-1 w-full h-full">
                           {
                             elem.images.length > 0 ?
@@ -169,7 +169,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
             </div>
           </div>
         </div>
-        <section className="container w-full h-full mt-56 px-0 py-8 mx-auto bg-white bg-opacity-80">
+        <section className="container w-full h-full md:mt-60 xl:mt-52 2xl:mt-72 mt-64 px-0 py-8 mx-auto bg-white bg-opacity-80">
           <div className="flex flex-col justify-between max-h-full min-h-full">
             <div className="flex items-center justify-between py-4 -mt-44">
               <div className="flex flex-row items-center justify-around flex-1 w-full h-full overflow-x-auto ">

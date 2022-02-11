@@ -74,7 +74,7 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
         <div className="static w-full h-4/5">
           <div className="relative w-full h-full">
             <div className='absolute top-0 w-full z-50'><TopBanner /></div>
-            <div className='absolute w-full z-50 top-96 flex'>
+            <div className='absolute w-full z-50 md:top-32 2xl:top-96 top-32 flex'>
               <p className="px-2 py-4 text-5xl font-semibold m-auto text-center text-white bg-black rounded-lg bg-opacity-40">
                 {data?.name}<br></br>
                 {data?.description}
