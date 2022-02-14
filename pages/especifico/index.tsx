@@ -84,7 +84,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
 
     <div>
       <Head>
-        <title>Planta Concentradora</title>
+        <title>Antapaccay - {data.name}</title>
         <meta name="description" content="" />
         <link rel="icon" href="/favicon.ico" />
       </Head>

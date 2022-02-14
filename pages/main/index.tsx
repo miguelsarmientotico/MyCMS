@@ -117,23 +117,22 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
           {/* Header Menu */}
           <TopBanner />
           <div className="flex flex-col-reverse flex-1 order-1 w-auto min-w-full lg:flex-row">
-
             {/* Primera Columna  */}
             <div className="flex flex-col justify-end flex-1 min-h-full bg-opacity-10">
               {/* Seccion Intemedia */}
               <section className="container flex flex-1 h-full px-8 py-8 ml-auto bg-white bg-opacity-80">
                 <div className="flex flex-col flex-grow h-full">
                   <div className="w-full h-auto">
-                    <p className="px-3 py-2 text-base font-semibold text-ant-orange-400">Menu Interactivo</p>
-                    <p className="px-3 py-1 font-sans text-2xl font-bold text-ant-blue-400 lg:text-4xl">Menu Principal</p>
+                    <p className="px-3 py-2 text-base font-semibold text-ant-orange-400">Manual Interactivo</p>
+                    <p className="px-3 py-1 font-sans text-2xl font-bold text-ant-blue-400 lg:text-4xl">Menú Principal</p>
                   </div>
                   <Bullets files={levelData?.files} />
                 </div>
               </section>
               {/* Seccion Final */}
               <Footer />
+              {/* Segunda Columna */}
             </div>
-            {/* Segunda Columna */}
             <div className="flex flex-col justify-between flex-1" ref={refHeight}>
               <div className="flex flex-row justify-end min-w-full">
                 <div>
@@ -150,14 +149,14 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
               <div className="flex flex-row items-center justify-end flex-1 min-w-full py-2">
                 <div className={`${active ? 'md:w-2/3' : 'md:w-full mx-8'} flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
                   <p className="pb-4 text-lg font-semibold border-b-4 lg:text-2xl">Planta Concentradora</p>
-                    <div className="flex-1">
-                      <div className={`${active ? 'line-clamp overflow-hidden' : 'max-h-36 lg:max-h-72 overflow-auto'}   text-sm lg:text-lg`}>
-                        La planta concentradora de Antapaccay se encuentra ubicada en la provincia cusqueña de Espinar a 4,100 m.s.n.m. cuyo concentrado de cobre es transportado casi 400 km hasta llegar al puerto de Matarani, en la costa de Arequipa. Compañía Minera Antapaccay es una de las empresas mineras más modernas del Perú. Las operaciones iniciaron en el año 2012 para dar continuidad a la operación minera en la zona, dado que la mina Tintaya inició un proceso de cierre desde este mismo año. La planta concentradora recibe el mineral procedente de mina (mineral ROM), para reducirlo y concentrarlo, a fin de obtener un producto final comercializable, llamado “Concentrado”.
-                        <br/>
-                        En el presente Manual Interactivo de Operación de Minera Antapaccay, se incluye el desarrollo descriptivo y técnico de los procesos, equipos, instrumentación y operaciones de las áreas de: Chancado y Transporte de Mineral Grueso, Molienda, Chancado Pebbles, Flotación y Remolienda, Espesamiento de Concentrado, Filtrado y Despacho de Concentrado, Relaves y Recuperación de Agua y Reactivos.
-                      </div>
+                  <div className="flex-1">
+                    <div className={`${active ? 'line-clamp overflow-hidden' : 'max-h-36 lg:max-h-72 overflow-auto'}   text-sm lg:text-lg`}>
+                      La planta concentradora de Antapaccay se encuentra ubicada en la provincia cusqueña de Espinar a 4,100 m.s.n.m. cuyo concentrado de cobre es transportado casi 400 km hasta llegar al puerto de Matarani, en la costa de Arequipa. Compañía Minera Antapaccay es una de las empresas mineras más modernas del Perú. Las operaciones iniciaron en el año 2012 para dar continuidad a la operación minera en la zona, dado que la mina Tintaya inició un proceso de cierre desde este mismo año. La planta concentradora recibe el mineral procedente de mina (mineral ROM), para reducirlo y concentrarlo, a fin de obtener un producto final comercializable, llamado “Concentrado”.
+                      <br />
+                      En el presente Manual Interactivo de Operación de Minera Antapaccay, se incluye el desarrollo descriptivo y técnico de los procesos, equipos, instrumentación y operaciones de las áreas de: Chancado y Transporte de Mineral Grueso, Molienda, Chancado Pebbles, Flotación y Remolienda, Espesamiento de Concentrado, Filtrado y Despacho de Concentrado, Relaves y Recuperación de Agua y Reactivos.
                     </div>
-                <div className="flex justify-center">
+                  </div>
+                  <div className="flex justify-center">
                     <button
                       onMouseDown={() => setActive(!active)}
                       className="px-4 py-1 text-base text-white border-2 border-solid lg:border-4 border-colorcard2 lg:text-lg rounded-3xl lg:px-6 lg:py-2"
@@ -222,4 +221,3 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
 (Main as PageWithLayoutType).layout = MainLayout;
 
 export default Main;
-

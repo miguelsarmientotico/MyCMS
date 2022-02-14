@@ -65,7 +65,7 @@ const General: React.FunctionComponent = ({
   return (
     <div>
       <Head>
-        <title>Pagina Principal</title>
+        <title>Antapaccay - {data.name}</title>
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicMainn.ico" />
       </Head>

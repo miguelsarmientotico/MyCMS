@@ -57,7 +57,7 @@ const playerMultimedia: React.FunctionComponent = ({ dataFile }: InferGetServerS
   return (
     <div>
       <Head>
-        <title>Main</title>
+        <title>Antapaccay - Multimedia</title>
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
