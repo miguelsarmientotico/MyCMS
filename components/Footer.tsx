@@ -48,7 +48,7 @@ export const Footer = () => {
                     </div>
                     <div className='flex justify-center'>
                         <button className="p-3 rounded-lg hover:bg-ant-orange-50 duration-300">
-                            <a href="https://antapacay.manualinteractivo.com/troubleshouting/Troubleshooting-Antapaccay.apk">
+                            <a href="https://tintaya.manualinteractivo.com/troubleshouting/Troubleshooting-Tintaya.apk">
                                 <p className="text-sm font-semibold">Descargar Aplicativo Troubleshooting</p>
                             </a>
                         </button>
