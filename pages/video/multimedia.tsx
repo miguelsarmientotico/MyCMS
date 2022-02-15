@@ -7,11 +7,11 @@ import MainLayout from '../../layouts/mainLayout';
 import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from "types/UsefullTypes";
 import { getBreadCrumByFileID, getFilesById } from "api/FetchData/rest/FilesFetch";
 import Head from 'next/head'
-import SidebarNav from "components/navigation/SidebarNav";
 import TopBanner from "components/TopBanner";
 import { ChevronLeftIcon } from "@heroicons/react/outline";
 import Image from 'next/image'
 import Footer from "components/Footer";
+import BreadManual from "components/elements/common/BreadManual";
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -72,7 +72,7 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum }: In
   return (
     <div>
       <Head>
-        <title>Main</title>
+        <title>Antapaccay - Multimedia</title>
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -92,23 +92,8 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum }: In
                 </button>
               </div>
               <div>
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-30 space-y-2">
-                  <p className="px-3 text-base font-semibold text-ant-blue-600">
-                    {
-                      bread.map((step: BreadcrumbStructure, index: number) => {
-                        if (index == 0) {
-                          return (
-                            <span><i className="pi pi-home" />ANTAPACCAY</span>
-                          )
-                        } else {
-                          return (
-                            <span><i className="pi pi-chevron-right" />{step.name}</span>
-                          )
-                        }
-                      })
-                    }
-                    <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
-                  </p>
+                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                  <BreadManual bread={bread}></BreadManual>
                   <p className="px-3 font-sans text-3xl font-bold text-ant-blue-600">{fileFolder.name} </p>
                 </div><div className='border-2 border-gray-400 shadow-md p-5 rounded-lg flex flex-col  space-y-5'>
 
@@ -126,7 +111,7 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum }: In
                                 }
                                 <div className='absolute bottom-2 right-2 text-white'>{"Multimedia"}</div>
                               </div>
-                              <div className='text-4xl text-yellow-500 font-semibold ml-6 w-2/3'>{sfile.description}</div>
+                              <div className='text-4xl text-yellow-500 font-semibold ml-6 w-2/3'>{sfile.tag}</div>
                             </div>
                             <div className='space-x-5 border-b-2 border-gray-200 w-full h-2'></div>
                           </>

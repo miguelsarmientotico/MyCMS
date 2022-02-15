@@ -114,7 +114,7 @@ export const getServerSideProps: GetServerSideProps<{
     },
   };
   try{
-    const levelsData = await fetch('https://antapaccay.relengcorp.com/api/levels', settings);
+    const levelsData = await fetch('https://services-mlpantapaccay.manualinteractivo.com/api/levels', settings);
     const respuesta= await levelsData.json();
     return {
       props:{
@@ -132,14 +132,14 @@ export const getServerSideProps: GetServerSideProps<{
 };
 
 const endpointsLevel = {
-  init: 'https://antapaccay.relengcorp.com/api/levels',
-  others: 'https://antapaccay.relengcorp.com/api/levelEspecific/',
-  post: 'https://antapaccay.relengcorp.com/api/createLevel'
+  init: 'https://services-mlpantapaccay.manualinteractivo.com/api/levels',
+  others: 'https://services-mlpantapaccay.manualinteractivo.com/api/levelEspecific/',
+  post: 'https://services-mlpantapaccay.manualinteractivo.com/api/createLevel'
 };
 const endpointsFile = {
-  init: 'https://antapaccay.relengcorp.com/api/levels',
-  others: 'https://antapaccay.relengcorp.com/api/levelEspecific/',
-  post: 'https://antapaccay.relengcorp.com/api/createLevel'
+  init: 'https://services-mlpantapaccay.manualinteractivo.com/api/levels',
+  others: 'https://services-mlpantapaccay.manualinteractivo.com/api/levelEspecific/',
+  post: 'https://services-mlpantapaccay.manualinteractivo.com/api/createLevel'
 };
 
 interface Response{

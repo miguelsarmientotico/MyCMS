@@ -1,7 +1,6 @@
 import Layout from 'components/evaluations/layouts/Layout';
 import { getSession, useSession } from 'next-auth/client';
 import { useRouter } from 'next/router';
-
 import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link';
 import Pagination from 'components/evaluations/pagination/Pagination';
@@ -15,7 +14,9 @@ import ExamEditModal from 'components/evaluations/admin/ExamEditModal';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getExamsAll, changeStateExamById, deleteExamById } from 'api/FetchData/evaluations/ExamsService';
 import PageWithLayoutType from 'types/pageWithLayout';
-
+import DateExam from 'components/evaluations/admin/common/DateExam';
+import { PAGE_SIZE } from 'types/Constantes';
+import { Exam } from 'types/evaluations/Exam';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
@@ -42,12 +43,9 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const [session, loading] = useSession();
   const [exams, setExams] = useState<any[]>(examsData);
-  const Router = useRouter();
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [currentTableData, setCurrentTableData] = useState<any>([]);
-  const PageSize = 20;
-
+  const [currentTableData, setCurrentTableData] = useState<Exam[]>([]);
   const [currentExam, setCurrentExam] = useState<any>();
   const [stateDetail, setStateDetail] = useState(false);
   const [stateEdit, setStateEdit] = useState(false);
@@ -79,6 +77,7 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
 
   const changeStateExam = (examItem: any) => {
     let id = examItem.id;
+    //let newState = !examItem.state;
     let newState = examItem.state == 0 ? 1 : 0;
     changeStateExamById(id, newState, session?.accessToken).then((rpta) => {
       getExams();
@@ -86,8 +85,8 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
   }
   const pagination = () => {
     if (validarPaginacion()) {
-      const firstPageIndex = (currentPage - 1) * PageSize;
-      const lastPageIndex = firstPageIndex + PageSize;
+      const firstPageIndex = (currentPage - 1) * PAGE_SIZE;
+      const lastPageIndex = firstPageIndex + PAGE_SIZE;
       exams.slice(firstPageIndex, lastPageIndex);
 
       let data = exams.slice(firstPageIndex, lastPageIndex);
@@ -101,16 +100,8 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
     setStateDetail(true);
     setCurrentExam(examItem);
   }
-
-  const errorResponse = ({ response }: any) => {
-    if (response?.status == 501) {
-      let message = response.data.message;
-      errorToast(message);
-    }
-    else {
-      errorToast();
-    }
-
+  const errorResponse = (errorMessage: any) => {
+    errorToast(errorMessage);
   }
 
   useEffect(() => {
@@ -140,7 +131,7 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
 
   }
   const validarPaginacion = () => {
-    const firstPageIndex = (currentPage - 1) * PageSize;
+    const firstPageIndex = (currentPage - 1) * PAGE_SIZE;
 
     if (exams.length > firstPageIndex) {
       return true;
@@ -148,6 +139,7 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
       return false;
     }
   }
+
 
   const confirm2 = (id: any) => {
     confirmDialog({
@@ -221,26 +213,25 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
                     {currentTableData && exams.length == 0 && <tr>
                       <td colSpan={6} className='text-center  text-gray-500 p-3'>No hay examenes que mostrar</td>
                     </tr>}
-                    {currentTableData.map((examItem: any) => (
+                    {currentTableData.map((examItem) => (
 
                       <tr key={examItem.id}>
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div className="flex items-center">
-                            <div className="ml-4">
+                            <div className="">
                               <div className="text-sm font-medium text-gray-900">{examItem.title}</div>
                               <div className="text-sm text-gray-500"></div>
                             </div>
                           </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="text-sm text-gray-900">Inicio: {examItem.begind_date}</div>
-                          <div className="text-sm text-gray-500">Fin: {examItem.end_date}</div>
+                          <DateExam exam={examItem}></DateExam>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                           {examItem.exam_type?.title}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                          {examItem.state == 1 ?
+                          {examItem.state === 1 ?
                             <Badge value={"ACTIVADO"} className="mr-2" severity="info"></Badge>
                             :
                             <Badge value={"DESACTIVADO"} className="mr-2" severity="danger"></Badge>
@@ -253,7 +244,7 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
                               changeStateExam(examItem);
                             }}
                           >
-                            {examItem.state == 1 ? <>DESACTIVAR</> : <>ACTIVAR</>}
+                            {examItem.state === 1 ? <>DESACTIVAR</> : <>ACTIVAR</>}
                           </button>
                         </td>
 
@@ -284,7 +275,7 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
           className="pagination-bar"
           currentPage={currentPage}
           totalCount={exams.length}
-          pageSize={PageSize}
+          pageSize={PAGE_SIZE}
           onPageChange={(page: any) => setCurrentPage(page)}
         />
       </div>
@@ -294,5 +285,6 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
     </div >
   )
 }
+
 (ExamManager as PageWithLayoutType).layout = Layout;
 export default ExamManager

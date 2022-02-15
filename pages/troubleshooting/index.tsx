@@ -11,6 +11,7 @@ import TopBanner from 'components/TopBanner';
 import { Attachment, TroubleShooting } from 'types/TroubleShootingType';
 import { Dialog } from 'primereact/dialog';
 import Image from 'next/image'
+import Reporte from 'components/troubleshooting/Reporte';
 
 const getDate = (date: any) => {
   if (date) {
@@ -72,6 +73,11 @@ const Troubleshooting: React.FunctionComponent = ({ data }: InferGetServerSidePr
 
   if (typeof window !== "undefined" && loading) return null;
 
+  const textHtml = (text:any) => {
+    text = text?.replaceAll('\\n', '<br>');
+    text = text?.replaceAll('\n', '<br>')
+    return text;
+  }
   return (
     <div>
       <Head>
@@ -94,10 +100,12 @@ const Troubleshooting: React.FunctionComponent = ({ data }: InferGetServerSidePr
         </Dialog>
         <Dialog
           header={<><div className='text-xl font-bold'>Detalle de TroubleShooting</div></>}
+          footer={<Reporte data={focusTrouble} />}
           visible={detailView}
           onHide={() => { setDetailView(false) }}
           breakpoints={{ '960px': '75vw', '640px': '100vw' }}
           style={{ width: '50vw', "background-color": '#dddddd' }}>
+
           <div>
             <div className='p-4 space-y-0 space-y-3' >
               <div><span className='font-semibold text-lg'>Evento: </span> <span>{focusTrouble?.event}</span></div>
@@ -106,10 +114,10 @@ const Troubleshooting: React.FunctionComponent = ({ data }: InferGetServerSidePr
               <div><span className='font-semibold text-lg'>Supervisor: </span> <span>{focusTrouble?.supervisor}</span></div>
               <div><span className='font-semibold text-lg'>Operador: </span> <span>{focusTrouble?.operators}</span></div>
               <div><span className='font-semibold text-lg'>Tiempo de Parada: </span> <span>{focusTrouble?.downtime}</span></div>
-              <div><span className='font-semibold text-lg'>Causa: </span> <span dangerouslySetInnerHTML={{ __html: "<br>" + focusTrouble?.attributed_cause.replaceAll('\n', '<br>') }} /></div>
-              <div><span className='font-semibold text-lg'>Detalle: </span> <span dangerouslySetInnerHTML={{ __html: "<br>" + focusTrouble?.details.replaceAll('\n', '<br>') }} /></div>
-              <div><span className='font-semibold text-lg'>Acciones Tomadas: </span>  <span dangerouslySetInnerHTML={{ __html: "<br>" + focusTrouble?.take_actions.replaceAll('\n', '<br>') }} /></div>
-              <div><span className='font-semibold text-lg'>Resultados: </span> <span dangerouslySetInnerHTML={{ __html: "<br>" + focusTrouble?.results.replaceAll('\n', '<br>') }} /></div>
+              <div><span className='font-semibold text-lg'>Causa: </span> <span dangerouslySetInnerHTML={{ __html: "<br>" + textHtml(focusTrouble?.attributed_cause) }} /></div>
+              <div><span className='font-semibold text-lg'>Detalle: </span> <span dangerouslySetInnerHTML={{ __html: "<br>" + textHtml(focusTrouble?.details) }} /></div>
+              <div><span className='font-semibold text-lg'>Acciones Tomadas: </span>  <span dangerouslySetInnerHTML={{ __html: "<br>" + textHtml(focusTrouble?.take_actions) }} /></div>
+              <div><span className='font-semibold text-lg'>Resultados: </span> <span dangerouslySetInnerHTML={{ __html: "<br>" + textHtml(focusTrouble?.results) }} /></div>
               <div><span className='font-semibold text-lg'>Equipos Involucrados: </span>
                 {
                   focusTrouble?.equipment ?

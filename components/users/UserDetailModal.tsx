@@ -17,7 +17,7 @@ const UserDetailModal = ({ user, visible, close }: any) => {
   }
 
   return (
-    <Dialog dismissableMask={true} header="Usuario" visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
+    <Dialog dismissableMask={true} draggable={false} header="Usuario" visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
 
       <div className="grid  md:grid-cols-4 mx-1 text-sm ">
         <div className="font-medium ">Nombres</div>

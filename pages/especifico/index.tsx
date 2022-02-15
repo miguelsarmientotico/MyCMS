@@ -2,11 +2,9 @@ import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
-import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/solid';
-
+import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
-import axios from 'axios';
 import Link from 'next/link';
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
@@ -44,11 +42,11 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 const responsive = {
   superLargeDesktop: {
     // the naming can be any, depends on you.
-    breakpoint: { max: 4000, min: 3000 },
-    items: 5,
+    breakpoint: { max: 4000, min: 1920 },
+    items: 4,
   },
   desktop: {
-    breakpoint: { max: 3000, min: 1024 },
+    breakpoint: { max: 1920, min: 1024 },
     items: 4,
   },
   tablet: {
@@ -66,6 +64,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
   const router = useRouter();
   const [session, loading] = useSession();
   const [data, setData] = useState<LevelEstructure>(levelData)
+  const [origen, setOrigen] = useState(origin);
 
 
   useEffect(() => {
@@ -75,6 +74,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
       }
     }
     setData(levelData);
+    setOrigen(origin)
   }, [loading, session, levelData])
 
 
@@ -84,7 +84,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
 
     <div>
       <Head>
-        <title>Planta Concentradora</title>
+        <title>Antapaccay - {data.name}</title>
         <meta name="description" content="" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -126,9 +126,9 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
                                   (<Image src="/img/banner-3.jpg" alt="Logo" layout="fill" objectFit="cover" />)
                               }
                             </div>
-                            <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+                            <div className="flex flex-col items-center justify-center flex-1 w-full h-full px-1">
                               <div className="flex items-center justify-center h-1/2 ">
-                                <p className="text-xs font-semibold text-center text-white uppercase lg:text-xl">
+                                <p className="text-xs font-semibold text-center text-white uppercase lg:text-xl ">
                                   {elem.name}
                                 </p>
                               </div>
@@ -137,7 +137,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
                                   pathname: '/general',
                                   query: { id: elem.id }
                                 }}>
-                                  <button className="px-2 py-1 text-sm font-medium text-black bg-white rounded-full lg:px-8 lg:py-4">
+                                  <button className="px-3 py-2 text-base font-medium text-black bg-white rounded-3xl lg:px-8 lg:py-3 hover:bg-gray-200 ">
                                     Entrar
                                   </button>
                                 </Link>

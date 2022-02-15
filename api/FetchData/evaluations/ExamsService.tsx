@@ -1,4 +1,5 @@
-import evaluations from "../AxiosInstance";
+import evaluations from "./AxiosInstance";
+import { endDateExamLocal } from "./UtilDate";
 
 export const createExam = async (exam: any, token: any) => {
     return evaluations.post(`/exam/create`, exam,
@@ -84,12 +85,30 @@ export const editExam = async (id: any, exam: any, token: any) => {
     );
 }
 
-export const getExamsByUserId = async (id: any, token: any) => {
-    return evaluations.get(`/exam/ExamUser/${id}`, {
+export const getExamsByUserId = async (id: any, token: any, idArea: any = null,) => {
+    let url = `/exam/ExamUser/${id}`
+    if (idArea) {
+        url += `?idArea=${idArea}`;
+    }
+    return evaluations.get(url, {
         headers: {
             'Authorization': `Bearer ${token}`,
         }
     });
 }
+export const getExamsByUserIdPendientes = async (id: any, token: any, idArea: any = null,) => {
+    return getExamsByUserId(id, token, idArea).then(res => {
+        const payload = res.data;
+        let data = filtrarExamenesPendientes(payload.data);
+        return data;
+    });
+}
 
-
+const esExamenPasado = (examItem: any) => {
+    let end_date_local = endDateExamLocal(examItem)
+    return (Date.now() > Date.parse(end_date_local));
+}
+const filtrarExamenesPendientes = (data: any[]) => {
+    data = data.filter(item => !esExamenPasado(item))
+    return data;
+}

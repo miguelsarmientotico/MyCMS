@@ -23,7 +23,7 @@ export default class FileToUpload {
     this.uploadUrl = process.env.apiURL + path;
   }
 
-  uploadFile() {
+  uploadFile(setProgress: any, toast: any, setViewProgress: any) {
     this.request.open('POST', `${this.uploadUrl}/${this.id}`, true);
     this.request.setRequestHeader('Accept', 'application/json');
     this.request.setRequestHeader('Authorization', this.token);
@@ -36,7 +36,8 @@ export default class FileToUpload {
       const remainingBytes = this.file.size - this.currentChunkFinalByte;
 
       if (this.currentChunkFinalByte === this.file.size) {
-        alert('Se ha completado la subida del Video');
+        toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
+        setViewProgress(false);
         return;
       } else if (remainingBytes < FileToUpload.chunkSize) {
         this.currentChunkStartByte = this.currentChunkFinalByte;
@@ -46,8 +47,10 @@ export default class FileToUpload {
         this.currentChunkStartByte = this.currentChunkFinalByte;
         this.currentChunkFinalByte = this.currentChunkStartByte + FileToUpload.chunkSize;
       }
+      let status = ((this.currentChunkFinalByte / this.file.size) * 100).toFixed(2);
+      setProgress(status)
 
-      this.uploadFile();
+      this.uploadFile(setProgress, toast, setViewProgress);
     }
 
     const formData = new FormData();

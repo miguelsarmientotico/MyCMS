@@ -12,7 +12,7 @@ module.exports = {
       'blueloginbutton': '#00637B',
       'colorcard1': '#0036a4',
       'colorcard2': '#8a3035',
-      'colorcardactivate1': '#ff5014',
+      'colorcardactivate1': '#ff6428',
       'colorbottom1': '#285ecc',
       'colorbottom2': '#3268d6',
       'coloroff': '#f4f4f5',

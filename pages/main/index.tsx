@@ -14,6 +14,7 @@ import { LevelEstructure, FilesStructure, ImagesEstructure } from 'types/Usefull
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getMainLevelData } from '../../api/FetchData/rest/LevelsFetch'
 import Bullets from 'components/files/Bullets';
+import TopBanner from 'components/TopBanner';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
@@ -88,7 +89,7 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
   return (
     <div>
       <Head>
-        <title>Página Principal</title>
+        <title>Antapaccay - Página Principal</title>
         <meta name="description" content="Página principal" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -114,80 +115,24 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
         {/* body */}
         <div className="absolute flex flex-col order-1 min-w-full lg:min-h-screen">
           {/* Header Menu */}
-          <AdminTopBanner />
-          <div className="flex items-center justify-between h-20 bg-white shadow-2xl ">
-            <div className="relative h-10 mx-1 ml-3 w-36 lg:ml-8 lg:mx-3 lg:my-2 lg:h-12 lg:w-44">
-              <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="contain" />
-            </div>
-            <button className="hidden items-center justify-end h-full py-2 mr-10 font-semibold tracking-tighter text-blue-900 lg:flex cursor-pointer">
-              {
-                levelData?.levels.map((level: LevelEstructure, index: number) => {
-                  return (
-                    <Link
-                      key={index}
-                      href={{
-                        pathname: '/especifico',
-                        query: { id: level.id }
-                      }}
-                    >
-                      <div className="flex items-center justify-start h-full px-6 hover:bg-ant-blue-400 hover:bg-opacity-10">
-                        <p className="text-sm font-normal">{level.name}</p>
-                      </div>
-                    </Link>
-                  )
-                })
-              }
-            </button>
-            <div className='relative pr-1 lg:pr-8 lg:hidden'>
-              <Menu as="div" className="relative inline-block text-left">
-                <div className="mr-2">
-                  <Menu.Button className="inline-flex justify-center w-full px-1 py-1 text-sm font-medium lg:px-4 lg:py-2 rounded-md hover:bg-opacity-30 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75">
-                    <MenuIcon className='w-8 h-8' />
-                  </Menu.Button>
-                </div>
-                <Menu.Items className="absolute right-0 w-56 mt-2 bg-white shadow-lg origin-top-right divide-y divide-gray-100 rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none">
-                  <div className="px-1 py-1">
-                    {
-                      levelData?.levels.map((level: LevelEstructure, index: number) => {
-                        return (
-                          <Menu.Item>
-                            <MyLink
-                              key={index}
-                              className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md cursor-pointer"
-                              href={{
-                                pathname: '/especifico',
-                                query: { id: level.id }
-                              }}
-                            >
-                              {level.name}
-                            </MyLink>
-                          </Menu.Item>
-                        )
-                      })
-                    }
-                  </div>
-                </Menu.Items>
-              </Menu>
-            </div>
-          </div>
+          <TopBanner />
           <div className="flex flex-col-reverse flex-1 order-1 w-auto min-w-full lg:flex-row">
-
             {/* Primera Columna  */}
             <div className="flex flex-col justify-end flex-1 min-h-full bg-opacity-10">
               {/* Seccion Intemedia */}
               <section className="container flex flex-1 h-full px-8 py-8 ml-auto bg-white bg-opacity-80">
                 <div className="flex flex-col flex-grow h-full">
                   <div className="w-full h-auto">
-                    <p className="px-3 py-2 text-base font-semibold text-ant-orange-400">Menu Interactivo</p>
-                    <p className="px-3 py-1 font-sans text-2xl font-bold text-ant-blue-400 lg:text-4xl">Menu Principal</p>
+                    <p className="px-3 py-2 text-base font-semibold text-ant-orange-400">Manual Interactivo</p>
+                    <p className="px-3 py-1 font-sans text-2xl font-bold text-ant-blue-400 lg:text-4xl">Menú Principal</p>
                   </div>
                   <Bullets files={levelData?.files} />
                 </div>
               </section>
               {/* Seccion Final */}
               <Footer />
+              {/* Segunda Columna */}
             </div>
-            {/* Segunda Columna */}
             <div className="flex flex-col justify-between flex-1" ref={refHeight}>
               <div className="flex flex-row justify-end min-w-full">
                 <div>
@@ -205,10 +150,10 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
                 <div className={`${active ? 'md:w-2/3' : 'md:w-full mx-8'} flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
                   <p className="pb-4 text-lg font-semibold border-b-4 lg:text-2xl">Planta Concentradora</p>
                   <div className="flex-1">
-                    <div
-                      className={`${active ? 'line-clamp overflow-hidden' : 'max-h-36 lg:max-h-72 overflow-auto'}   text-sm lg:text-lg`}
-                    >
-                      El Proyecto consiste en reforzar la capacidad de procesamiento de mineral mediante la instalacion de una nueva línea de molienda y una nueva línea de flotación, para alcanzar la tasa de procesamiento de mineral máxima ambientalmente aprobada. Además, contempla la instalación de una planta desalinizadora de osmosis inversa, obras marinas de captación de agua de mar y descarga de salmuera, y un sistema de impulsión-conducción del agua desalinizada entre la estación de bombeo ubicada en las instalaciones industriales de Minera Los Pelambres en Puerto Punta Chungo y la estación de recirculación existente en el área industrial El Mauro. La planta desalinizadora tendrá una capacidad de producción de 400 1/s de agua desalada de calidad industrial, proyectándose su uso como respaldo en períodos de escasez hídrica.
+                    <div className={`${active ? 'line-clamp overflow-hidden' : 'max-h-36 lg:max-h-72 overflow-auto'}   text-sm lg:text-lg`}>
+                      La planta concentradora de Antapaccay se encuentra ubicada en la provincia cusqueña de Espinar a 4,100 m.s.n.m. cuyo concentrado de cobre es transportado casi 400 km hasta llegar al puerto de Matarani, en la costa de Arequipa. Compañía Minera Antapaccay es una de las empresas mineras más modernas del Perú. Las operaciones iniciaron en el año 2012 para dar continuidad a la operación minera en la zona, dado que la mina Tintaya inició un proceso de cierre desde este mismo año. La planta concentradora recibe el mineral procedente de mina (mineral ROM), para reducirlo y concentrarlo, a fin de obtener un producto final comercializable, llamado “Concentrado”.
+                      <br />
+                      En el presente Manual Interactivo de Operación de Minera Antapaccay, se incluye el desarrollo descriptivo y técnico de los procesos, equipos, instrumentación y operaciones de las áreas de: Chancado y Transporte de Mineral Grueso, Molienda, Chancado Pebbles, Flotación y Remolienda, Espesamiento de Concentrado, Filtrado y Despacho de Concentrado, Relaves y Recuperación de Agua y Reactivos.
                     </div>
                   </div>
                   <div className="flex justify-center">
@@ -276,4 +221,3 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
 (Main as PageWithLayoutType).layout = MainLayout;
 
 export default Main;
-

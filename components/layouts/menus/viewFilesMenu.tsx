@@ -40,16 +40,16 @@ declare module "primereact/dialog";
 import {Dialog} from 'primereact/dialog';
 
 const endpointsLevel = {
-  init: 'https://antapaccay.relengcorp.com/api/levels',
-  others: 'https://antapaccay.relengcorp.com/api/levelEspecific/',
-  post: 'https://antapaccay.relengcorp.com/api/createLevel',
-  delete: 'https://antapaccay.relengcorp.com/api/deleteLevel'
+  init: 'https://services-mlpantapaccay.manualinteractivo.com/api/levels',
+  others: 'https://services-mlpantapaccay.manualinteractivo.com/api/levelEspecific/',
+  post: 'https://services-mlpantapaccay.manualinteractivo.com/api/createLevel',
+  delete: 'https://services-mlpantapaccay.manualinteractivo.com/api/deleteLevel'
 };
 
 const endpointsFile = {
-  init: 'https://antapaccay.relengcorp.com/api/files',
-  others: 'https://antapaccay.relengcorp.com/api/fileEspecific/',
-  post: 'https://antapaccay.relengcorp.com/api/createFiles'
+  init: 'https://services-mlpantapaccay.manualinteractivo.com/api/files',
+  others: 'https://services-mlpantapaccay.manualinteractivo.com/api/fileEspecific/',
+  post: 'https://services-mlpantapaccay.manualinteractivo.com/api/createFiles'
 };
 
 type DialogType = "AddLevel"|"AddFile"|"UpdateLevel"|"UpdateFile"|"OpenPDF"|"OpenVideo"|"ViewInfo"|"MoveFile"|"MoveLevel";
@@ -413,7 +413,7 @@ console.log('refresh');
               }
               {
                 isFile && <button onClick={openAddDocument} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
-                  <PlusCircleIcon className="w-6 h-6 text-green-600" />
+                  <PlusCircleIcon className="w-6 h-6 text-ant-blue-600" />
                   <p className="text-sm">
                     New File
                   </p>
@@ -424,7 +424,7 @@ console.log('refresh');
                 <p className="text-sm">
                   Upload...
                 </p>
-                <ChevronDownIcon className="w-4 h-4 text-green-600" />
+                <ChevronDownIcon className="w-4 h-4 text-ant-blue-600" />
               </button>
             </div>
             <div className="flex flex-row items-center flex-none hidden h-8 px-4 space-x-3">
@@ -673,7 +673,7 @@ console.log('refresh');
           <div className="flex">
             <div className="flex flex-row items-center flex-none h-8 px-2 space-x-6">
               <button className="flex items-center justify-center h-8 space-x-1">
-                <PlusCircleIcon className="w-6 h-6 text-green-600" />
+                <PlusCircleIcon className="w-6 h-6 text-ant-blue-600" />
                 <p className="text-sm">
                   New Folder
                 </p>
@@ -683,7 +683,7 @@ console.log('refresh');
                 <p className="text-sm">
                   Upload...
                 </p>
-                <ChevronDownIcon className="w-4 h-4 text-green-600" />
+                <ChevronDownIcon className="w-4 h-4 text-ant-blue-600" />
               </button>
             </div>
             <div className="flex flex-row items-center flex-none h-8 px-4 space-x-3">

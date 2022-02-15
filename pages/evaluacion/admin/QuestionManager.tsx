@@ -1,5 +1,5 @@
 import Layout from 'components/evaluations/layouts/Layout';
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LevelEstructure, FilesStructure, QuestionLiteStructure, BreadcrumbStructure } from "../../../types/UsefullTypes";
 import { getSession, useSession } from "next-auth/client";
 import BreadCrum from 'components/evaluations/admin/utilities/questions/BreadCrum';
@@ -7,13 +7,14 @@ import { Switch } from "@headlessui/react";
 import RowItemNavigationFile from 'components/evaluations/admin/utilities/questions/RowItemNavigationFile';
 import RowItemNavigationLevel from 'components/evaluations/admin/utilities/questions/RowItemNavigationLevel';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { getLevel, getBreadCrum } from 'api/FetchData/levelfile/LevelFilesService';
+import { getLevel, getBreadCrum, getBreadCrumEvaluations } from 'api/FetchData/levelfile/LevelFilesService';
 import { getQuestionInFile } from 'api/FetchData/evaluations/Evaluations';
 import { useRouter } from 'next/router';
-import CreateQuestionModal from 'components/evaluations/admin/utilities/questions/CreateQuestionModal';
-import EditQuestionModal from 'components/evaluations/admin/utilities/questions/EditQuestionModal';
-import DeleteQuestionModal from 'components/evaluations/admin/utilities/questions/DeleteQuestionModal';
 import PageWithLayoutType from 'types/pageWithLayout';
+import { Toast } from 'primereact/toast';
+import QuestionCreateModal from 'components/evaluations/admin/QuestionCreateModal';
+import QuestionEditModal from 'components/evaluations/admin/QuestionEditModal';
+import QuestionDeleteModal from 'components/evaluations/admin/QuestionDeleteModal';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const level = context.query.level;
@@ -22,7 +23,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   if (level && session) {
 
     const resLevel = await getLevel(level, session?.accessToken);
-    const resBread = await getBreadCrum(level, 1, session?.accessToken)
+    const resBread = await getBreadCrumEvaluations(level, 1, session?.accessToken)
     const payloadLevel = await resLevel.data;
     const payloadBread = await resBread.data;
 
@@ -33,7 +34,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
   else if (file && session) {
     const resFile = await getQuestionInFile(file, session?.accessToken);
-    const resBread = await getBreadCrum(file, 2, session?.accessToken);
+    const resBread = await getBreadCrumEvaluations(file, 2, session?.accessToken);
 
     const payloadBread = await resBread.data;
     const payloadFile = await resFile.data;
@@ -105,17 +106,60 @@ const QuestionManager = ({ dataLevel, payloadFileQuestion, dataBread, source }: 
     setUpdateList(!updateList);
   }
 
-  const [addModal, setAddModal] = useState(false);
-  const [editModal, setEditModal] = useState(false);
   const [deleteModal, setDeleteModal] = useState(false);
   const [focusQuestion, setFocusQuestion] = useState<QuestionLiteStructure>();
-
+  const [stateCreate, setStateCreate] = useState(false);
+  const [stateEdit, setStateEdit] = useState(false);
+  const [questionCurrent, setQuestionCurrent] = useState<any>();
+  const toast = useRef<any>(null);
+  const acceptToast = () => {
+    // deleteUser();
+    toast.current.show({ severity: 'info', summary: 'Confirmación', detail: 'Operacion Exitosa', life: 3000 });
+  }
+  const errorToast = (message: any = "Ocurrio un error") => {
+    toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
+  }
+  const closeModalCreate = () => {
+    setStateCreate(false);
+  }
+  const closeModalEdit = () => {
+    setStateEdit(false);
+  }
+  const openModalEdit = (examItem: any) => {
+    setStateEdit(true);
+    setQuestionCurrent(examItem);
+  }
+  const getQuestions = () => {
+    const updateData = async () => {
+      if (source == 0) {
+        const resp = await getLevel(router.query.level, session?.accessToken);
+        const payload = await resp.data;
+        setLdata(payload.data[0]);
+      }
+      if (source == 1) {
+        const resp = await getQuestionInFile(router.query.file, session?.accessToken);
+        const payload = await resp.data;
+        setFquestion(payload.data);
+      }
+      if (source == 2) {
+        const resp = await getLevel(6, session?.accessToken);
+        const payload = await resp.data;
+        setLdata(payload.data[0]);
+      }
+    }
+    updateData();
+  }
+  const onSuccessSave = () => {
+    acceptToast();
+    getQuestions();
+  }
 
   return (
     <div className="mt-10 max-w-4xl mx-auto">
-      {<CreateQuestionModal update={updateListView} state={addModal} closeModal={setAddModal} session={session} />}
-      {<EditQuestionModal update={updateListView} state={editModal} closeModal={setEditModal} session={session} question={focusQuestion} />}
-      {<DeleteQuestionModal update={updateListView} state={deleteModal} closeModal={setDeleteModal} session={session} question={focusQuestion} />}
+      <Toast ref={toast} />
+      <QuestionCreateModal visible={stateCreate} close={closeModalCreate} onSuccess={() => onSuccessSave()} onError={errorToast}></QuestionCreateModal>
+      <QuestionEditModal question={questionCurrent} visible={stateEdit} close={closeModalEdit} onSuccess={() => onSuccessSave()} onError={errorToast}></QuestionEditModal>
+      <QuestionDeleteModal update={updateListView} state={deleteModal} closeModal={setDeleteModal} session={session} question={focusQuestion} onError={errorToast}/>
       <div className="font-bold text-2xl text-mainfontcolor">
         Gestor de Preguntas
       </div>
@@ -128,7 +172,7 @@ const QuestionManager = ({ dataLevel, payloadFileQuestion, dataBread, source }: 
                 (
                   <button className="bg-green-500 text-white flex px-2 py-1 rounded-md"
                     onClick={() => {
-                      setAddModal(true)
+                      setStateCreate(true)
                     }}>
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="white">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -176,10 +220,7 @@ const QuestionManager = ({ dataLevel, payloadFileQuestion, dataBread, source }: 
                           <div className="flex space-x-2">
                             <div className="px-3 text-xl font-semibold whitespace-nowrap">{singleQuestion.question_level.title}</div>
                             <div className='justify-end flex flex-row w-full space-x-2'>
-                              <button className="flex flex-row rounded-md px-1 py-1 bg-green-500" type="button" onClick={() => {
-                                setFocusQuestion(singleQuestion);
-                                setEditModal(true);
-                              }}>
+                              <button className="flex flex-row rounded-md px-1 py-1 bg-green-500" type="button" onClick={() => openModalEdit(singleQuestion)}>
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="white">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                 </svg>
