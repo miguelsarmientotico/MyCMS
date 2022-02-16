@@ -107,7 +107,7 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum }: In
                               <div className='relative w-1/3 h-64'>
                                 {sfile.cover_url ?
                                   <Image src={sfile.cover_url} layout='fill' /> :
-                                  <Image src="/img/generalvideoinco.jpg" layout='fill' />
+                                  <Image src="/img/videoportada.JPG" layout='fill' />
                                 }
                                 <div className='absolute bottom-2 right-2 text-white'>{"Multimedia"}</div>
                               </div>

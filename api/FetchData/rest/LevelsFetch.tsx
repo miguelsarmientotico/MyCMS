@@ -11,7 +11,7 @@ export const getMainLevelData = async (token: any) => {
 
 
 export const getLevelById = async (id: any, token: any) => {
-  return apiRest.get(`/levelEspecific/${id}`, {
+  return apiRest.get(`/levelEspecific/${id}`+ "?&slug=1", {
     headers: {
       'Authorization': "Bearer " + token
     }

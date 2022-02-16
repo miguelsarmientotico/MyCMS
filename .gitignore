@@ -44,4 +44,5 @@ yarn-error.log*
 /public/build/
 /public/despieces
 /public/compilados
+/public/planosPID
 /public/troubleshouting
