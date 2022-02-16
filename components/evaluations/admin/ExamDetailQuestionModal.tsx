@@ -7,6 +7,7 @@ import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
 import { EXAM_TYPE_AREA } from "types/Constantes";
+import QuestionsExam from "./common/QuestionsExam";
 
 const ExamDetailQuestionModal = ({ exam, visible, close }: { exam: any, visible: any, close: any }) => {
   const [session, loading] = useSession();
@@ -84,7 +85,7 @@ const ExamDetailQuestionModal = ({ exam, visible, close }: { exam: any, visible:
     if (exam_type == EXAM_TYPE_AREA) {
       return "AREA: " + question?.file?.name;
     } else {
-      return "GENERAL:" + question?.file?.level?.name;
+      return "GENERAL: " + question?.file?.level?.name;
     }
   }
   return (
@@ -117,39 +118,7 @@ const ExamDetailQuestionModal = ({ exam, visible, close }: { exam: any, visible:
         </div>
       </div>
       <hr className="my-4"></hr>
-      {examDetail?.questions_answer?.map((item: any, index: any) => {
-        return <div className="mb-4 border-2 shadow-lg p-6 grid grid-flow-row ">
-          <div className="flex items-center ">
-            <span className="tracking-wide text-md text-white  bg-secondcolor px-2 text-md">
-              PREGUNTA N° {index + 1}
-            </span>
-            <span className="ml-4 font-semibold text-md ">
-              {areaTitulo(item, examDetail?.exam_type_id)}
-            </span>
-          </div>
-          <div className="mt-4 text-sm ">
-            <span dangerouslySetInnerHTML={{ __html: item?.title }} />
-          </div>
-          <div className="mt-4">
-          {item.options.map((option: any) => {
-           return <div className="text-sm mt-2">
-              {option.is_answer == 1 ? (<span className="option-success ">
-                <i className="pi pi-check" />
-              </span>) : <span className="option-danger ">
-                <i className="pi pi-times" />
-              </span>}
-
-              {option?.title}
-            </div>
-          })}
-          </div>
-
-          <div>
-
-          </div>
-
-        </div>
-      })}
+      <QuestionsExam questions={examDetail?.questions_answer} examType={examDetail?.exam_type_id} />
 
     </Dialog>
   )

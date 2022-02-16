@@ -6,6 +6,7 @@ import { getResultExamById } from "api/FetchData/evaluations/ExamResultsService"
 import RadarChart from "./charts/RadarChart";
 import { EXAM_TYPE_AREA } from "types/Constantes";
 import { useSession } from "next-auth/client";
+import OptionExam from "./common/OptionExam";
 const ResultDetailQuestionModal = ({ data, visible, close, title }: { data: any, visible: any, close: any, title: any }) => {
 
   const initialchartData = {
@@ -128,7 +129,7 @@ const ResultDetailQuestionModal = ({ data, visible, close, title }: { data: any,
           return <div className="mb-4 border-2 shadow-lg p-6 grid grid-flow-row ">
             <div className="flex items-center ">
               <span className="tracking-wide text-md text-white  bg-colorbottom1 px-2 text-sm">
-                Preguta N° {index + 1}
+                Pregunta N° {index + 1}
               </span>
               <span className="ml-4 font-semibold text-sm ">
                 {areaTitulo(item?.question, data?.exam?.exam_type_id)}
@@ -138,13 +139,7 @@ const ResultDetailQuestionModal = ({ data, visible, close, title }: { data: any,
               <span dangerouslySetInnerHTML={{ __html: item?.question?.title }} />
             </div>
             <div className="text-sm mt-6">
-              {item.answer == 1 ? (<span className="option-success ">
-                <i className="pi pi-check" />
-              </span>) : <span className="option-danger ">
-                <i className="pi pi-times" />
-              </span>}
-
-              {item?.option?.title}
+              <OptionExam title={item?.option?.title} status={item.answer} />
             </div>
             <div>
 
