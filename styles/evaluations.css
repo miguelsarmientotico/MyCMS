@@ -71,3 +71,8 @@
     visibility: visible;
     opacity: 1;
 }
+
+.error-gift-exam {
+    width: 200px;
+    display: inline-block;
+}
