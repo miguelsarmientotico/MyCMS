@@ -112,7 +112,7 @@ const ResultDetailQuestionModal = ({ data, visible, close, title }: { data: any,
 
   const areaTitulo = (question: any, exam_type: any) => {
     if (exam_type == EXAM_TYPE_AREA) {
-      return "AREA: " + question?.file?.name;
+      return "ÁREA: " + question?.file?.name;
     } else {
       return "GENERAL: " + question?.file?.level?.name;
     }

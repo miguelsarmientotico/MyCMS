@@ -10,7 +10,7 @@ import TopBanner from 'components/evaluations/generals/TopBanner';
 
 const navigationAdmin = [
   { name: 'Preguntas', path: "/evaluacion/admin/QuestionManager", index: 0 },
-  { name: 'Examenes', path: "/evaluacion/admin/ExamManager", index: 1 },
+  { name: 'Exámenes', path: "/evaluacion/admin/ExamManager", index: 1 },
   { name: 'Resultados', path: "/evaluacion/admin/ResultManager", index: 2 },
 
 ]

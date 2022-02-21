@@ -219,7 +219,7 @@ const QuestionEditModal = ({ question, visible, close, onSuccess, onError }: any
 
         </div>
         <div className="w-full">
-          <CustomTextHtml label="Titulo" onChange={handleChangeTitle} errors={formik.errors.title} value={formik.values.title}></CustomTextHtml>
+          <CustomTextHtml label="Título" onChange={handleChangeTitle} errors={formik.errors.title} value={formik.values.title}></CustomTextHtml>
         </div>
       </div>
       <div className="my-1">

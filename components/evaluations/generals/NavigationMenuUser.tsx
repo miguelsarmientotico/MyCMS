@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import TopBanner from 'components/evaluations/generals/TopBanner';
 import Link from 'next/link';
 const navigationUser = [
-  { name: 'Examenes', path: "/evaluacion/EvaluacionExamenes", index: 0 },
+  { name: 'Exámenes', path: "/evaluacion/EvaluacionExamenes", index: 0 },
   { name: 'Resultados', path: "/evaluacion/EvaluacionResultados", index: 1 },
 ]
 
