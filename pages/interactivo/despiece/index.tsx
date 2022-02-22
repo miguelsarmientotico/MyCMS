@@ -53,10 +53,10 @@ const Despiece: React.FunctionComponent = ({ equipo }: InferGetServerSidePropsTy
                     <div><i className="pi pi-chevron-left" /></div><div>Atras</div>
                   </div>
                   <div className='w-full flex flex-row-reverse'>
-                    <p className="px-3 font-sans text-xl font-bold text-ant-blue-800"> {`${equipment.name}`} <span className='text-base font-semibold'>{`Tag: (${equipment.code})`}</span></p>
+                    <p className="px-3 font-sans text-xl font-bold text-ant-blue-800"> {`${equipment.name}`}<span className='text-base font-semibold'>{`Tag: (${equipment.code})`}</span></p>
                   </div>
                 </div>
-                {equipment?.url_iteractivo &&  <div className='w-full h-screen'>
+                {equipment?.url_iteractivo &&  <div className='w-full h-screen mt-1 rounded-xl'>
                   <iframe src={equipment.url_iteractivo + ""} frameBorder="0" className='w-full h-full'></iframe>
                 </div>}
                
