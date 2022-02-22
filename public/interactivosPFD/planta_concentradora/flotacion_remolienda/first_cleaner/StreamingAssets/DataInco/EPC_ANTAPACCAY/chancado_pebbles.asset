@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9454db3bf5de27d47ab9759e18e4f8d4, type: 3}
+  m_Name: chancado_pebbles
+  m_EditorClassIdentifier: 
+  _nombre_plano: Chancado de Pebbles
+  _imagen_plano: {fileID: 21300000, guid: 6e88ef68e25a3ed4ca3df2bdc364c475, type: 3}
+  _sprite_plano:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+  _gerencia_name: EPC_ANTAPACCAY
+  _file_name_diagrama: _chancado_pebbles
+  _piezas_data:
+  - _id_pieza: 0
+    _titulo_pieza: 'FAJA COLECTORA DE PEBBLES '
+    _tag_titulo: 0320-CVB-0011
+    _descripcion_pieza: "Es un equipo empleado en el transporte continuo de mineral
+      grueso proveniente del oversize  de  la zaranada vibratoria  con tama\xF1o 
+      promedio de 48 mm ,a raz\xF3n de 274t/h. Est\xE1 a faja mide 36\" de ancho 
+      x 68.1 m de largo  y cuenta con una balanza para el control operacional de
+      tonelaje y dos electroimanes que permiten el retiro oportuno de metales .                                                                                                                                                                                          
+      Esta desplaza entre dos poleas, apoyada sobre polines tanto en el lado de carga
+      como de retorno, donde la polea motriz es la encargada de la impulsi\xF3n."
+    _tag_pieza: "FAJA COLECTORA DE PEBBLES  \n0320-CVB-0011"
+  - _id_pieza: 1
+    _titulo_pieza: FAJA TRANSPORTADORA DE PEBBLES AL STOCKPILE
+    _tag_titulo: 0320-CVB-0012
+    _descripcion_pieza: "Es un equipo empleado en el transporte continuo del mineral
+      de 36\" de ancho x183.9 m de largo que alimenta a la pila de almacenamiento
+      de capacidad viva de 200t, a una velocidad constante. Est\xE1 constituida 
+      por una faja  que se desplaza entre dos poleas, apoyada sobre polines de carga
+      y de retorno, donde la polea motriz es la encargada de la impulsi\xF3n."
+    _tag_pieza: "FAJA TRANSPORTADORA  \n0320-CVB-0012"
+  - _id_pieza: 2
+    _titulo_pieza: "FAJA DE ALIMENTACI\xD3N A CHANCADORA DE PEBBLES "
+    _tag_titulo: 0320-CVB-0013
+    _descripcion_pieza: "Es un equipo empleado en el transporte continuo del mineral 
+      de 36\"x74 m de largo,  a una velocidad variable. Est\xE1 constituida por una
+      faja en forma de canal, que se desplaza entre dos poleas, apoyada sobre polines
+      de carga y del retorno, donde la polea motriz es la encargada de la impulsi\xF3n.
+      Estas fajas transportan el mineral desde el stock pile hasta los chutes de
+      alimentaci\xF3n de las chancadoras de Pebbles"
+    _tag_pieza: "FAJA DE ALIMENTACI\xD3N  \n0320-CVB-0013"
+  - _id_pieza: 3
+    _titulo_pieza: CHANCADORA DE PEBBLES
+    _tag_titulo: 0320-CRC-0001
+    _descripcion_pieza: "Son equipos mec\xE1nicos rotatorios  de 40pies x 22pies
+      de dimensiones, modelo MP800, son  empleados para la reducci\xF3n de los pebbles
+      hasta  obtener un tama\xF1o promedio menor a 14 mm ,prepar\xE1ndolos de este
+      modo para su remolienda en el molino SAG.         "
+    _tag_pieza: "CHANCADORA DE PEBBLES  \n0320-CRC-0001"
+  - _id_pieza: 4
+    _titulo_pieza: FAJA TRANSPORTADORA DE PEBBLES CHANCADOS
+    _tag_titulo: 0320-CVB-0015
+    _descripcion_pieza: "Es un equipo empleado para el transporte continuo del mineral
+      de  36\" x 109.7m de largo, a una velocidad constante. Est\xE1 constituida 
+      por una faja  en forma de canal, que se desplaza entre dos poleas, apoyada
+      sobre polines  de carga  y de  retorno, donde la polea motriz es la encargada
+      de la impulsi\xF3n. Los pebbles chancados se descargan nuevamente en la faja
+      de alimentancion al molino SAG cerrando asi en circuito."
+    _tag_pieza: "FAJA TRANSPORTADORA  \n0320-CVB-0015"
+  - _id_pieza: 5
+    _titulo_pieza: "FAJA DE ALIMENTACI\xD3N A CHANCADORA DE PEBBLES "
+    _tag_titulo: 0320-CVB-0014
+    _descripcion_pieza: "Es un equipo empleado en el transporte continuo del mineral 
+      de 36\"x74 m de largo,  a una velocidad variable. Est\xE1 constituida por una
+      faja en forma de canal, que se desplaza entre dos poleas, apoyada sobre polines
+      de carga y del retorno, donde la polea motriz es la encargada de la impulsi\xF3n.
+      Estas fajas transportan el mineral desde el stock pile hasta los chutes de
+      alimentaci\xF3n de las chancadoras de Pebbles."
+    _tag_pieza: "FAJA DE ALIMENTACI\xD3N  \n0320-CVB-0014"
+  - _id_pieza: 6
+    _titulo_pieza: CHANCADORA DE PEBBLES
+    _tag_titulo: 0320-CRC-0002
+    _descripcion_pieza: "Son equipos mec\xE1nicos rotatorios  de 40pies x 22pies
+      de dimensiones, modelo MP800, son  empleados para la reducci\xF3n de los pebbles
+      hasta  obtener un tama\xF1o promedio menor a 14 mm ,prepar\xE1ndolos de este
+      modo para su remolienda en el molino SAG.         "
+    _tag_pieza: "CHANCADORA DE PEBBLES  \n0320-CRC-0002"

@@ -1,0 +1,276 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9454db3bf5de27d47ab9759e18e4f8d4, type: 3}
+  m_Name: flotacion_rougher
+  m_EditorClassIdentifier: 
+  _nombre_plano: "FLOTACI\xD3N ROUGHER-SCAVENGER "
+  _imagen_plano: {fileID: 21300000, guid: 7b9dfa673cbbf7146b2e925bb4c825ad, type: 3}
+  _sprite_plano:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+  _gerencia_name: EPC_ANTAPACCAY
+  _file_name_diagrama: _flotacion_rougher
+  _piezas_data:
+  - _id_pieza: 0
+    _titulo_pieza: "CAJ\xD3N DISTRIBUIDOR "
+    _tag_titulo: 0330-STP-0199
+    _descripcion_pieza: "Caj\xF3n distribuidor de capacidad de 83 m<sup>3</sup> ,
+      disribuye  de pulpa de mineral  proveniente del overflow de los nidos de hidrociclones
+      hacia las  tres l\xEDneas de flotaci\xF3n. "
+    _tag_pieza: "CAJ\xD3N DISTRIBUIDOR  \n0330-STP-0199"
+  - _id_pieza: 1
+    _titulo_pieza: CELDAS ROUGHER
+    _tag_titulo: 0330-FTR-0001
+    _descripcion_pieza: "Son equipos mec\xE1nicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y 2  y 300 m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      la pulpa  del caj\xF3n distribuidor , en ellas se logran altas recupreciones
+      y se elimina gran parte de la ganga . El concentrado obtenido contiene 12-18%
+      de Cu, con recuperaciones mayores a 65% de Cu."
+    _tag_pieza: "CELDAS ROUGHER \n0330-FTR-0001"
+  - _id_pieza: 2
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: 0330-FTR-0003
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300 m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0003"
+  - _id_pieza: 3
+    _titulo_pieza: ANALIZADOR MULTIPLE DE PULPAS
+    _tag_titulo: 0330-SAL-0007
+    _descripcion_pieza: 'Son dispositivos que analiza en contenido de Cu y Au a partir
+      de  las pulpas de los  relaves en tiempo real. '
+    _tag_pieza: "ANALIZADOR MULTIPLE DE PULPAS \n0330-SAL-0007"
+  - _id_pieza: 4
+    _titulo_pieza: CELDAS ROUGHER
+    _tag_titulo: 0330-FTR-0002
+    _descripcion_pieza: "Son equipos mec\xE1nicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y 2   y  300 m<sup>3</sup>  de la l\xEDnea 3 , estas celdas
+      reciben la pulpa  del caj\xF3n distribuidor , en ellas se logran altas recupreciones
+      y se elimina gran parte de la ganga . El concentrado obtenido contiene 12-18%
+      de Cu, con recuperaciones mayores a 65% de Cu."
+    _tag_pieza: "CELDAS ROUGHER \n0330-FTR-0002"
+  - _id_pieza: 5
+    _titulo_pieza: CELDAS ROUGHER
+    _tag_titulo: '0330-FTR-0003 '
+    _descripcion_pieza: "Son equipos mec\xE1nicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea1 y 2   y  300 m<sup>3</sup>  de la l\xEDnea 3 , estas celdas
+      reciben la pulpa  del caj\xF3n distribuidor , en ellas se logran altas recupreciones
+      y se elimina gran parte de la ganga . El concentrado obtenido contiene 12-18%
+      de Cu, con recuperaciones mayores a 65% de Cu."
+    _tag_pieza: "CELDAS ROUGHER \n0330-FTR-0003"
+  - _id_pieza: 6
+    _titulo_pieza: CELDAS ROUGHER
+    _tag_titulo: 0330-FTR-0009
+    _descripcion_pieza: "Son equipos mec\xE1nicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y 2   y 300 m<sup>3</sup>  de la l\xEDnea 3 , estas celdas
+      reciben la pulpa  del caj\xF3n distribuidor , en ellas se logran altas recupreciones
+      y se elimina gran parte de la ganga . El concentrado obtenido contiene 12-18%
+      de Cu, con recuperaciones mayores a 65% de Cu."
+    _tag_pieza: "CELDAS ROUGHER \n0330-FTR-0009 "
+  - _id_pieza: 7
+    _titulo_pieza: CELDAS ROUGHER
+    _tag_titulo: 0330-FTR-0010
+    _descripcion_pieza: "Son equipos mec\xE1nicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y 2   y 300 m<sup>3</sup> de la l\xEDnea 3 , estas celdas
+      reciben la pulpa  del caj\xF3n distribuidor , en ellas se logran altas recupreciones
+      y se elimina gran parte de la ganga . El concentrado obtenido contiene 12-18%
+      de Cu, con recuperaciones mayores a 65% de Cu."
+    _tag_pieza: "CELDAS ROUGHER \n0330-FTR-0010"
+  - _id_pieza: 8
+    _titulo_pieza: CELDAS ROUGHER
+    _tag_titulo: 0330-FTR-0011
+    _descripcion_pieza: "Son equipos mec\xE1nicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y 2   y  300 m<sup>3</sup> de la l\xEDnea 3 , estas celdas
+      reciben la pulpa  del caj\xF3n distribuidor , en ellas se logran altas recupreciones
+      y se elimina gran parte de la ganga . El concentrado obtenido contiene 12-18%
+      de Cu, con recuperaciones mayores a 65% de Cu."
+    _tag_pieza: "CELDAS ROUGHER \n0330-FTR-0011 "
+  - _id_pieza: 9
+    _titulo_pieza: CELDAS ROUGHER
+    _tag_titulo: 0330-FTR-0017
+    _descripcion_pieza: "Son equipos mec\xE1nicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea1 y 2   y  300 m<sup>3</sup>   de la l\xEDnea 3 , estas celdas
+      reciben la pulpa  del caj\xF3n distribuidor , en ellas se logran altas recupreciones
+      y se elimina gran parte de la ganga . El concentrado obtenido contiene 12-18%
+      de Cu, con recuperaciones mayores a 65% de Cu."
+    _tag_pieza: "CELDAS ROUGHER \n0330-FTR-0017"
+  - _id_pieza: 10
+    _titulo_pieza: CELDAS ROUGHER
+    _tag_titulo: 0330-FTR-0018
+    _descripcion_pieza: "Son equipos mec\xE1nicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea1 y 2   y  300 m<sup>3</sup>   de la l\xEDnea 3 , estas celdas
+      reciben la pulpa  del caj\xF3n distribuidor , en ellas se logran altas recupreciones
+      y se elimina gran parte de la ganga . El concentrado obtenido contiene 12-18%
+      de Cu, con recuperaciones mayores a 65% de Cu."
+    _tag_pieza: "CELDAS ROUGHER \n0330-FTR-0018"
+  - _id_pieza: 11
+    _titulo_pieza: CELDAS ROUGHER
+    _tag_titulo: 0330-FTR-0019
+    _descripcion_pieza: "Son equipos mec\xE1nicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea1 y 2   y  300 m<sup>3</sup>   de la l\xEDnea 3 , estas celdas
+      reciben la pulpa  del caj\xF3n distribuidor , en ellas se logran altas recupreciones
+      y se elimina gran parte de la ganga . El concentrado obtenido contiene 12-18%
+      de Cu, con recuperaciones mayores a 65% de Cu."
+    _tag_pieza: "CELDAS ROUGHER \n0330-FTR-0019"
+  - _id_pieza: 12
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: 0330-FTR-0004
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300  m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0004"
+  - _id_pieza: 13
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: 0330-FTR-0005
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300 m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0005"
+  - _id_pieza: 14
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: 0330-FTR-0006
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300  m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0006"
+  - _id_pieza: 15
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: 0330-FTR-0007
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300  m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0007"
+  - _id_pieza: 16
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: '0330-FTR-0008 '
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300  m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0008 "
+  - _id_pieza: 17
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: 0330-FTR-0011
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300  m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0011"
+  - _id_pieza: 18
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: 0330-FTR-0012
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300 m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0012"
+  - _id_pieza: 19
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: 0330-FTR-0013
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300  m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0013"
+  - _id_pieza: 20
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: 0330-FTR-0014
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300 m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0014"
+  - _id_pieza: 21
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: 0330-FTR-0015
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300  m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0015"
+  - _id_pieza: 22
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: "0330-FTR-0016 \n"
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300 m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0016 "
+  - _id_pieza: 23
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: '0330-FTR-0019
+
+'
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300  m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0019"
+  - _id_pieza: 24
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: '0330-FTR-0020
+
+'
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300 m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0020"
+  - _id_pieza: 25
+    _titulo_pieza: CELDAS SCAVENGER
+    _tag_titulo: '0330-FTR-0021
+
+'
+    _descripcion_pieza: "Son equipos mecanicos de capacidad de 257 m<sup>3</sup>
+      de la l\xEDnea 1 y2  y 300 m<sup>3</sup> de la l\xEDnea 3 , estas celdas reciben
+      las colas de las celdas rougher , en ellas se logra la recuperacion del resto
+      de de los sulfuros que no han podido flotar en la etapa anterior. El concentrado
+      obtenido contiene 2- 4% de Cu , con  recuperaciones mayores a 15% de  Cu."
+    _tag_pieza: "CELDAS SCAVENGER  \n0330-FTR-0021"
+  - _id_pieza: 26
+    _titulo_pieza: ANALIZADOR MULTIPLE DE PULPAS
+    _tag_titulo: 0330-SAL-0008
+    _descripcion_pieza: 'Son dispositivos que analiza en contenido de Cu y Au a partir
+      de  las pulpas de los  relaves en tiempo real. '
+    _tag_pieza: "ANALIZADOR MULTIPLE DE PULPAS \n0330-SAL-0008"
+  - _id_pieza: 27
+    _titulo_pieza: ANALIZADOR MULTIPLE DE PULPAS
+    _tag_titulo: 0330-SAL-0011
+    _descripcion_pieza: 'Son dispositivos que analiza en contenido de Cu y Au a partir
+      de  las pulpas de los  relaves en tiempo real. '
+    _tag_pieza: "ANALIZADOR MULTIPLE DE PULPAS \n0330-SAL-0011"
+  - _id_pieza: 28
+    _titulo_pieza: ANALIZADOR MULTIPLE DE PULPAS
+    _tag_titulo: 0330-SAL-0012
+    _descripcion_pieza: 'Son dispositivos que analiza en contenido de Cu y Au a partir
+      de  las pulpas de los  relaves en tiempo real. '
+    _tag_pieza: "ANALIZADOR MULTIPLE DE PULPAS \n0330-SAL-0012"

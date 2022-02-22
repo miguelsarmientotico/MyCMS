@@ -1,0 +1,374 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9454db3bf5de27d47ab9759e18e4f8d4, type: 3}
+  m_Name: 6_FirstCleanerPlanoData
+  m_EditorClassIdentifier: 
+  _nombre_plano: FIRST CLEANER
+  _imagen_plano: {fileID: 21300000, guid: 57ab7031bba485240900ee3d71cfc2ac, type: 3}
+  _sprite_plano:
+    m_AssetGUID: 57ab7031bba485240900ee3d71cfc2ac
+    m_SubObjectName: 25580-220-M5-0330-00203r004
+    m_SubObjectType: UnityEngine.Sprite, UnityEngine.CoreModule, Version=0.0.0.0,
+      Culture=neutral, PublicKeyToken=null
+  _gerencia_name: EPC_ANTAPACCAY
+  _file_name_diagrama: FirstCleaner
+  _piezas_data:
+  - _id_pieza: 0
+    _titulo_pieza: "CAJ\xD3N DE ALIMENTACI\xD3N "
+    _tag_titulo: "0330-FTA-0001-01 \r"
+    _descripcion_pieza: "Este caj\xF3n, tiene una capacidad aproximada de 20 metros
+      c\xFAbicos; su funci\xF3n es de recepcionar  el concentrado y desde aqu\xED
+      alimentar a la primera  etapa de flotaci\xF3n cleaner."
+    _tag_pieza: "CAJ\xD3N DE ALIMENTACI\xD3N \r\n0330-FTA-0001-01"
+  - _id_pieza: 1
+    _titulo_pieza: 'PRIMERA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0001
+    _descripcion_pieza: "Esta formada por 6 celdas de 70 metros c\xFAbicos , de capacidad
+      cada una, estas celdas reciben la pulpa producto de la remolienda scavenger
+      ,asi como el concentrado de la limpieza scavenger  y los relaves de la segunda
+      limpieza. El relave alimenta a la limpieza scavenger y el concentrado a la
+      segunda limpieza. Son equipos mec\xE1nicos con un rotor-dispersor, que mantiene
+      la pulpa en suspensi\xF3n y el aire disperso dentro de la misma, produciendo
+      en el interior una intensa mezcla y ventilaci\xF3n que cumple la funci\xF3n
+      de separar la pulpa en dos productos (espumas y colas)."
+    _tag_pieza: "PRIMERA LIMPIEZA \r\n0330-FTA-0001"
+  - _id_pieza: 2
+    _titulo_pieza: 'BOMBAS DE TRANSFERENCIA DE CONCENTRADO '
+    _tag_titulo: '0330-PPH-0001/0002 '
+    _descripcion_pieza: "0330-PPH-0001/0002                                                                                                                                                                                                                                                            
+      Son equipos electromec\xE1nicos, que convierten la energ\xEDa mec\xE1nica proporcionada
+      por el sistema de accionamiento (motor-transmisi\xF3n), en energ\xEDa cin\xE9tica,
+      para posteriormente proporcionar presi\xF3n y caudal constante al fluido bombeado.
+      Estas se encaragan de alimentar al caj\xF3n de alimentaci\xF3n de las celdas
+      de la segunda limpieza."
+    _tag_pieza: "BOMBAS CENTR\xCDFUGAS\r\n0330-PPH-0001/0002 "
+  - _id_pieza: 3
+    _titulo_pieza: LIMPIEZA SCAVENGER
+    _tag_titulo: 0330-FTA-0007
+    _descripcion_pieza: "Esta formada por 6 celdas de 70 metros c\xFAbicos de capacidad
+      cada una, estas celdas reciben el relave de la primera limpieza. El relave
+      producido se alimenta al proceso de espesamiento de relaves y el concetrado
+      hacia la primera limpieza. Son equipos mec\xE1nicos con un rotor-dispersor,
+      que mantiene la pulpa en suspensi\xF3n y el aire disperso dentro de la misma,
+      produciendo en el interior una intensa mezcla y ventilaci\xF3n que cumple la
+      funci\xF3n de separar la pulpa en dos productos (espumas y colas)."
+    _tag_pieza: 'LIMPIEZA SCAVENGER
+
+      0330-FTA-0007'
+  - _id_pieza: 4
+    _titulo_pieza: 'BOMBAS DE TRANSFERECIA DE CONCETRADO '
+    _tag_titulo: '0330-PPH-0003/0004 '
+    _descripcion_pieza: "Son equipos electromec\xE1nicos, que convierten la energ\xEDa
+      mec\xE1nica proporcionada por el sistema de accionamiento (motor-transmisi\xF3n),
+      en energ\xEDa cin\xE9tica, para posteriormente proporcionar presi\xF3n y caudal
+      constante al fluido bombeado. Estas se encaragn de alimentar al caj\xF3n de
+      alimentaci\xF3n de las celdas de tecera limpieza."
+    _tag_pieza: "BOMBAS DE TRANSFERECIA DE CONCETRADO \r\n0330-PPS-0005/0006  "
+  - _id_pieza: 5
+    _titulo_pieza: 'SEGUNDA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0014
+    _descripcion_pieza: "Est\xE1 formada por 6 celdas de 50m3 de capacidad, dispuestas
+      en 3 bancos de 2 celdas cada uno y con un control de nivel por cada 2 celdas.
+      Estas celdas trabajan con un sistema de aire forzado.\r\nEsta segunda limpieza
+      es alimentada con el concentrado generado en la flotaci\xF3n de primera limpieza,
+      el producto de la remolienda de los concentrados Rougher y las colas generadas
+      en la tercera limpieza."
+    _tag_pieza: "BSEGUNDA LIMPIEZA \r\n0330-FTA-0014"
+  - _id_pieza: 6
+    _titulo_pieza: "CAJ\xD3N DE COLAS "
+    _tag_titulo: 0330-STP0216
+    _descripcion_pieza: "Este equipo recepciona las colas generadas  en la segunda
+      limpieza alimentan por bombeo al caj\xF3n (0330-STP-0216)."
+    _tag_pieza: "CAJ\xD3N DE COLAS \r\n0330-STP0216    "
+  - _id_pieza: 7
+    _titulo_pieza: 'BOMBAS CENTRIFUGAS '
+    _tag_titulo: '0330-PPS0027/0028 '
+    _descripcion_pieza: "Son bombas centr\xEDfugas de capacidad (dise\xF1o) 10577
+      m3/hr , estas alimentan el relave a la primera limpieza  .Son equipos electromec\xE1nicos,
+      que convierten la energ\xEDa mec\xE1nica proporcionada por el sistema de accionamiento
+      (motor-transmisi\xF3n), en energ\xEDa cin\xE9tica, para posteriormente proporcionar
+      presi\xF3n y caudal constante a la pulpa de mineral."
+    _tag_pieza: "BOMBAS CENTR\xEDFUGAS \r\n0330-PPS0027/0028  "
+  - _id_pieza: 8
+    _titulo_pieza: 'BOMBAS CENTRIFUGAS '
+    _tag_titulo: 0330-PPH-0005
+    _descripcion_pieza: "Son bombas centr\xEDfugas  ,alimentan el concentrado a la
+      primera limpieza o celdas columnas  .Son equipos electromec\xE1nicos, que convierten
+      la energ\xEDa mec\xE1nica proporcionada por el sistema de accionamiento (motor-transmisi\xF3n),
+      en energ\xEDa cin\xE9tica, para posteriormente proporcionar presi\xF3n y caudal
+      constante a la pulpa de mineral."
+    _tag_pieza: "BOMBAS CENTR\xEDFUGAS \r\n0330-PPS0027/0029"
+  - _id_pieza: 9
+    _titulo_pieza: 'TERCERA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0021
+    _descripcion_pieza: "Est\xE1 formada por 6 celdas de 30 metros  de capacidad
+      cada una, estas celdas reciben el concetrado de la segunda limpieza. El relave
+      se alimenta a la segunda limpieza y el concentrado se envia al espesamiento
+      de concentrado o a las celdas columnas. Son equipos electromec\xE1nicos estacionarios
+      con un m\xE9todo de aire forzado, est\xE1n compuestos principalmente por un
+      rotor-dispersor, que mantiene la pulpa en suspensi\xF3n y el aire disperso
+      dentro de la misma, este agitador se conecta al eje principal vertical, alrededor
+      del cilindro cuenta con un launder perif\xE9rico para la colecci\xF3n de espumas,
+      v\xE1lvulas dardo para el control de nivel de los cajones de colecci\xF3n y
+      descarga.   "
+    _tag_pieza: "TERCERA LIMPIEZA \r\n0330-FTA-0021"
+  - _id_pieza: 10
+    _titulo_pieza: "CAJ\xD3N DE ALIMENTACI\xD3N  "
+    _tag_titulo: "0330-STP-0229\r"
+    _descripcion_pieza: "El concentrado producido en la tercera limpieza  es alimenta
+      por gravedad al caj\xF3n de alimentaci\xF3n .                             "
+    _tag_pieza: "CAJ\xD3N DE ALIMENTACI\xD3N  \r\n0330-STP-0229"
+  - _id_pieza: 11
+    _titulo_pieza: 'PRIMERA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0002
+    _descripcion_pieza: "Esta formada por 6 celdas de 70 metros c\xFAbicos , de capacidad
+      cada una, estas celdas reciben la pulpa producto de la remolienda scavenger
+      ,asi como el concentrado de la limpieza scavenger  y los relaves de la segunda
+      limpieza. El relave alimenta a la limpieza scavenger y el concentrado a la
+      segunda limpieza. Son equipos mec\xE1nicos con un rotor-dispersor, que mantiene
+      la pulpa en suspensi\xF3n y el aire disperso dentro de la misma, produciendo
+      en el interior una intensa mezcla y ventilaci\xF3n que cumple la funci\xF3n
+      de separar la pulpa en dos productos (espumas y colas)."
+    _tag_pieza: "PRIMERA LIMPIEZA \r\n0330-FTA-0002"
+  - _id_pieza: 12
+    _titulo_pieza: 'PRIMERA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0003
+    _descripcion_pieza: "Esta formada por 6 celdas de 70 metros c\xFAbicos , de capacidad
+      cada una, estas celdas reciben la pulpa producto de la remolienda scavenger
+      ,asi como el concentrado de la limpieza scavenger  y los relaves de la segunda
+      limpieza. El relave alimenta a la limpieza scavenger y el concentrado a la
+      segunda limpieza. Son equipos mec\xE1nicos con un rotor-dispersor, que mantiene
+      la pulpa en suspensi\xF3n y el aire disperso dentro de la misma, produciendo
+      en el interior una intensa mezcla y ventilaci\xF3n que cumple la funci\xF3n
+      de separar la pulpa en dos productos (espumas y colas)."
+    _tag_pieza: "PRIMERA LIMPIEZA \r\n0330-FTA-0003"
+  - _id_pieza: 13
+    _titulo_pieza: 'PRIMERA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0004
+    _descripcion_pieza: "Esta formada por 6 celdas de 70 metros c\xFAbicos , de capacidad
+      cada una, estas celdas reciben la pulpa producto de la remolienda scavenger
+      ,asi como el concentrado de la limpieza scavenger  y los relaves de la segunda
+      limpieza. El relave alimenta a la limpieza scavenger y el concentrado a la
+      segunda limpieza. Son equipos mec\xE1nicos con un rotor-dispersor, que mantiene
+      la pulpa en suspensi\xF3n y el aire disperso dentro de la misma, produciendo
+      en el interior una intensa mezcla y ventilaci\xF3n que cumple la funci\xF3n
+      de separar la pulpa en dos productos (espumas y colas)."
+    _tag_pieza: "PRIMERA LIMPIEZA \r\n0330-FTA-0004"
+  - _id_pieza: 14
+    _titulo_pieza: 'PRIMERA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0005
+    _descripcion_pieza: "Esta formada por 6 celdas de 70 metros c\xFAbicos , de capacidad
+      cada una, estas celdas reciben la pulpa producto de la remolienda scavenger
+      ,asi como el concentrado de la limpieza scavenger  y los relaves de la segunda
+      limpieza. El relave alimenta a la limpieza scavenger y el concentrado a la
+      segunda limpieza. Son equipos mec\xE1nicos con un rotor-dispersor, que mantiene
+      la pulpa en suspensi\xF3n y el aire disperso dentro de la misma, produciendo
+      en el interior una intensa mezcla y ventilaci\xF3n que cumple la funci\xF3n
+      de separar la pulpa en dos productos (espumas y colas)."
+    _tag_pieza: "PRIMERA LIMPIEZA \r\n0330-FTA-0005"
+  - _id_pieza: 15
+    _titulo_pieza: 'PRIMERA LIMPIEZA '
+    _tag_titulo: "0330-FTA-0006\r"
+    _descripcion_pieza: "Esta formada por 6 celdas de 70 metros c\xFAbicos , de capacidad
+      cada una, estas celdas reciben la pulpa producto de la remolienda scavenger
+      ,asi como el concentrado de la limpieza scavenger  y los relaves de la segunda
+      limpieza. El relave alimenta a la limpieza scavenger y el concentrado a la
+      segunda limpieza. Son equipos mec\xE1nicos con un rotor-dispersor, que mantiene
+      la pulpa en suspensi\xF3n y el aire disperso dentro de la misma, produciendo
+      en el interior una intensa mezcla y ventilaci\xF3n que cumple la funci\xF3n
+      de separar la pulpa en dos productos (espumas y colas)."
+    _tag_pieza: "PRIMERA LIMPIEZA \r\n0330-FTA-0006"
+  - _id_pieza: 16
+    _titulo_pieza: LIMPIEZA SCAVENGER
+    _tag_titulo: 0330-FTA-0008
+    _descripcion_pieza: "Esta formada por 6 celdas de 70 metros c\xFAbicos de capacidad
+      cada una, estas celdas reciben el relave de la primera limpieza. El relave
+      producido se alimenta al proceso de espesamiento de relaves y el concetrado
+      hacia la primera limpieza. Son equipos mec\xE1nicos con un rotor-dispersor,
+      que mantiene la pulpa en suspensi\xF3n y el aire disperso dentro de la misma,
+      produciendo en el interior una intensa mezcla y ventilaci\xF3n que cumple la
+      funci\xF3n de separar la pulpa en dos productos (espumas y colas)."
+    _tag_pieza: 'LIMPIEZA SCAVENGER
+
+      0330-FTA-0008'
+  - _id_pieza: 17
+    _titulo_pieza: LIMPIEZA SCAVENGER
+    _tag_titulo: 0330-FTA-0009
+    _descripcion_pieza: "Esta formada por 6 celdas de 70 metros c\xFAbicos de capacidad
+      cada una, estas celdas reciben el relave de la primera limpieza. El relave
+      producido se alimenta al proceso de espesamiento de relaves y el concetrado
+      hacia la primera limpieza. Son equipos mec\xE1nicos con un rotor-dispersor,
+      que mantiene la pulpa en suspensi\xF3n y el aire disperso dentro de la misma,
+      produciendo en el interior una intensa mezcla y ventilaci\xF3n que cumple la
+      funci\xF3n de separar la pulpa en dos productos (espumas y colas)."
+    _tag_pieza: 'LIMPIEZA SCAVENGER
+
+      0330-FTA-0009'
+  - _id_pieza: 18
+    _titulo_pieza: LIMPIEZA SCAVENGER
+    _tag_titulo: 0330-FTA-0010
+    _descripcion_pieza: "Esta formada por 6 celdas de 70 metros c\xFAbicos de capacidad
+      cada una, estas celdas reciben el relave de la primera limpieza. El relave
+      producido se alimenta al proceso de espesamiento de relaves y el concetrado
+      hacia la primera limpieza. Son equipos mec\xE1nicos con un rotor-dispersor,
+      que mantiene la pulpa en suspensi\xF3n y el aire disperso dentro de la misma,
+      produciendo en el interior una intensa mezcla y ventilaci\xF3n que cumple la
+      funci\xF3n de separar la pulpa en dos productos (espumas y colas)."
+    _tag_pieza: 'LIMPIEZA SCAVENGER
+
+      0330-FTA-00010'
+  - _id_pieza: 19
+    _titulo_pieza: LIMPIEZA SCAVENGER
+    _tag_titulo: 0330-FTA-0011
+    _descripcion_pieza: "Esta formada por 6 celdas de 70 metros c\xFAbicos de capacidad
+      cada una, estas celdas reciben el relave de la primera limpieza. El relave
+      producido se alimenta al proceso de espesamiento de relaves y el concetrado
+      hacia la primera limpieza. Son equipos mec\xE1nicos con un rotor-dispersor,
+      que mantiene la pulpa en suspensi\xF3n y el aire disperso dentro de la misma,
+      produciendo en el interior una intensa mezcla y ventilaci\xF3n que cumple la
+      funci\xF3n de separar la pulpa en dos productos (espumas y colas)."
+    _tag_pieza: 'LIMPIEZA SCAVENGER
+
+      0330-FTA-0011'
+  - _id_pieza: 20
+    _titulo_pieza: LIMPIEZA SCAVENGER
+    _tag_titulo: "0330-FTA-0012\r"
+    _descripcion_pieza: "Esta formada por 6 celdas de 70 metros c\xFAbicos de capacidad
+      cada una, estas celdas reciben el relave de la primera limpieza. El relave
+      producido se alimenta al proceso de espesamiento de relaves y el concetrado
+      hacia la primera limpieza. Son equipos mec\xE1nicos con un rotor-dispersor,
+      que mantiene la pulpa en suspensi\xF3n y el aire disperso dentro de la misma,
+      produciendo en el interior una intensa mezcla y ventilaci\xF3n que cumple la
+      funci\xF3n de separar la pulpa en dos productos (espumas y colas)."
+    _tag_pieza: 'LIMPIEZA SCAVENGER
+
+      0330-FTA-0012'
+  - _id_pieza: 21
+    _titulo_pieza: 'SEGUNDA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0015
+    _descripcion_pieza: "Est\xE1 formada por 6 celdas de 50m3 de capacidad, dispuestas
+      en 3 bancos de 2 celdas cada uno y con un control de nivel por cada 2 celdas.
+      Estas celdas trabajan con un sistema de aire forzado.\r\nEsta segunda limpieza
+      es alimentada con el concentrado generado en la flotaci\xF3n de primera limpieza,
+      el producto de la remolienda de los concentrados Rougher y las colas generadas
+      en la tercera limpieza."
+    _tag_pieza: "BSEGUNDA LIMPIEZA \r\n0330-FTA-0015"
+  - _id_pieza: 22
+    _titulo_pieza: 'SEGUNDA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0016
+    _descripcion_pieza: "Est\xE1 formada por 6 celdas de 50m3 de capacidad, dispuestas
+      en 3 bancos de 2 celdas cada uno y con un control de nivel por cada 2 celdas.
+      Estas celdas trabajan con un sistema de aire forzado.\r\nEsta segunda limpieza
+      es alimentada con el concentrado generado en la flotaci\xF3n de primera limpieza,
+      el producto de la remolienda de los concentrados Rougher y las colas generadas
+      en la tercera limpieza."
+    _tag_pieza: "BSEGUNDA LIMPIEZA \r\n0330-FTA-0016"
+  - _id_pieza: 23
+    _titulo_pieza: 'SEGUNDA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0017
+    _descripcion_pieza: "Est\xE1 formada por 6 celdas de 50m3 de capacidad, dispuestas
+      en 3 bancos de 2 celdas cada uno y con un control de nivel por cada 2 celdas.
+      Estas celdas trabajan con un sistema de aire forzado.\r\nEsta segunda limpieza
+      es alimentada con el concentrado generado en la flotaci\xF3n de primera limpieza,
+      el producto de la remolienda de los concentrados Rougher y las colas generadas
+      en la tercera limpieza."
+    _tag_pieza: "BSEGUNDA LIMPIEZA \r\n0330-FTA-0017"
+  - _id_pieza: 24
+    _titulo_pieza: 'SEGUNDA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0018
+    _descripcion_pieza: "Est\xE1 formada por 6 celdas de 50m3 de capacidad, dispuestas
+      en 3 bancos de 2 celdas cada uno y con un control de nivel por cada 2 celdas.
+      Estas celdas trabajan con un sistema de aire forzado.\r\nEsta segunda limpieza
+      es alimentada con el concentrado generado en la flotaci\xF3n de primera limpieza,
+      el producto de la remolienda de los concentrados Rougher y las colas generadas
+      en la tercera limpieza."
+    _tag_pieza: "BSEGUNDA LIMPIEZA \r\n0330-FTA-0018"
+  - _id_pieza: 25
+    _titulo_pieza: 'SEGUNDA LIMPIEZA '
+    _tag_titulo: '0330-FTA-0019 '
+    _descripcion_pieza: "Est\xE1 formada por 6 celdas de 50m3 de capacidad, dispuestas
+      en 3 bancos de 2 celdas cada uno y con un control de nivel por cada 2 celdas.
+      Estas celdas trabajan con un sistema de aire forzado.\r\nEsta segunda limpieza
+      es alimentada con el concentrado generado en la flotaci\xF3n de primera limpieza,
+      el producto de la remolienda de los concentrados Rougher y las colas generadas
+      en la tercera limpieza."
+    _tag_pieza: "BSEGUNDA LIMPIEZA \r\n0330-FTA-0019"
+  - _id_pieza: 26
+    _titulo_pieza: 'TERCERA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0022
+    _descripcion_pieza: "Est\xE1 formada por 6 celdas de 30 metros  de capacidad
+      cada una, estas celdas reciben el concetrado de la segunda limpieza. El relave
+      se alimenta a la segunda limpieza y el concentrado se envia al espesamiento
+      de concentrado o a las celdas columnas. Son equipos electromec\xE1nicos estacionarios
+      con un m\xE9todo de aire forzado, est\xE1n compuestos principalmente por un
+      rotor-dispersor, que mantiene la pulpa en suspensi\xF3n y el aire disperso
+      dentro de la misma, este agitador se conecta al eje principal vertical, alrededor
+      del cilindro cuenta con un launder perif\xE9rico para la colecci\xF3n de espumas,
+      v\xE1lvulas dardo para el control de nivel de los cajones de colecci\xF3n y
+      descarga.   "
+    _tag_pieza: "TERCERA LIMPIEZA \r\n0330-FTA-0022"
+  - _id_pieza: 27
+    _titulo_pieza: 'TERCERA LIMPIEZA '
+    _tag_titulo: "0330-FTA-0023\r"
+    _descripcion_pieza: "Est\xE1 formada por 6 celdas de 30 metros  de capacidad
+      cada una, estas celdas reciben el concetrado de la segunda limpieza. El relave
+      se alimenta a la segunda limpieza y el concentrado se envia al espesamiento
+      de concentrado o a las celdas columnas. Son equipos electromec\xE1nicos estacionarios
+      con un m\xE9todo de aire forzado, est\xE1n compuestos principalmente por un
+      rotor-dispersor, que mantiene la pulpa en suspensi\xF3n y el aire disperso
+      dentro de la misma, este agitador se conecta al eje principal vertical, alrededor
+      del cilindro cuenta con un launder perif\xE9rico para la colecci\xF3n de espumas,
+      v\xE1lvulas dardo para el control de nivel de los cajones de colecci\xF3n y
+      descarga.   "
+    _tag_pieza: "TERCERA LIMPIEZA \r\n0330-FTA-0023"
+  - _id_pieza: 28
+    _titulo_pieza: 'TERCERA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0024
+    _descripcion_pieza: "Est\xE1 formada por 6 celdas de 30 metros  de capacidad
+      cada una, estas celdas reciben el concetrado de la segunda limpieza. El relave
+      se alimenta a la segunda limpieza y el concentrado se envia al espesamiento
+      de concentrado o a las celdas columnas. Son equipos electromec\xE1nicos estacionarios
+      con un m\xE9todo de aire forzado, est\xE1n compuestos principalmente por un
+      rotor-dispersor, que mantiene la pulpa en suspensi\xF3n y el aire disperso
+      dentro de la misma, este agitador se conecta al eje principal vertical, alrededor
+      del cilindro cuenta con un launder perif\xE9rico para la colecci\xF3n de espumas,
+      v\xE1lvulas dardo para el control de nivel de los cajones de colecci\xF3n y
+      descarga.   "
+    _tag_pieza: "TERCERA LIMPIEZA \r\n0330-FTA-0024"
+  - _id_pieza: 29
+    _titulo_pieza: 'TERCERA LIMPIEZA '
+    _tag_titulo: 0330-FTA-0025
+    _descripcion_pieza: "Est\xE1 formada por 6 celdas de 30 metros  de capacidad
+      cada una, estas celdas reciben el concetrado de la segunda limpieza. El relave
+      se alimenta a la segunda limpieza y el concentrado se envia al espesamiento
+      de concentrado o a las celdas columnas. Son equipos electromec\xE1nicos estacionarios
+      con un m\xE9todo de aire forzado, est\xE1n compuestos principalmente por un
+      rotor-dispersor, que mantiene la pulpa en suspensi\xF3n y el aire disperso
+      dentro de la misma, este agitador se conecta al eje principal vertical, alrededor
+      del cilindro cuenta con un launder perif\xE9rico para la colecci\xF3n de espumas,
+      v\xE1lvulas dardo para el control de nivel de los cajones de colecci\xF3n y
+      descarga.   "
+    _tag_pieza: "TERCERA LIMPIEZA \r\n0330-FTA-0025"
+  - _id_pieza: 30
+    _titulo_pieza: 'TERCERA LIMPIEZA '
+    _tag_titulo: "0330-FTA-0026\r"
+    _descripcion_pieza: "Est\xE1 formada por 6 celdas de 30 metros  de capacidad
+      cada una, estas celdas reciben el concetrado de la segunda limpieza. El relave
+      se alimenta a la segunda limpieza y el concentrado se envia al espesamiento
+      de concentrado o a las celdas columnas. Son equipos electromec\xE1nicos estacionarios
+      con un m\xE9todo de aire forzado, est\xE1n compuestos principalmente por un
+      rotor-dispersor, que mantiene la pulpa en suspensi\xF3n y el aire disperso
+      dentro de la misma, este agitador se conecta al eje principal vertical, alrededor
+      del cilindro cuenta con un launder perif\xE9rico para la colecci\xF3n de espumas,
+      v\xE1lvulas dardo para el control de nivel de los cajones de colecci\xF3n y
+      descarga.   "
+    _tag_pieza: "TERCERA LIMPIEZA \r\n0330-FTA-0026"

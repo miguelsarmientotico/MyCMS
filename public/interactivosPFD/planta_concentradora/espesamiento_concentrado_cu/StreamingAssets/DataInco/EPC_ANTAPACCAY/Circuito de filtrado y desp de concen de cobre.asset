@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9454db3bf5de27d47ab9759e18e4f8d4, type: 3}
+  m_Name: Circuito de filtrado y desp de concen de cobre
+  m_EditorClassIdentifier: 
+  _nombre_plano: 'CIRCUITO DE FILTRADO Y DESPACHO DE CONCENTRADO DE COBRE '
+  _imagen_plano: {fileID: 21300000, guid: de0e5622027fd794b9b7f5bb4e4ddbb3, type: 3}
+  _sprite_plano:
+    m_AssetGUID: 
+    m_SubObjectName: 
+    m_SubObjectType: 
+  _gerencia_name: EPC_ANTAPACCAY
+  _file_name_diagrama: _ciurcuitofiltraydespdecobre
+  _piezas_data:
+  - _id_pieza: 0
+    _titulo_pieza: "CAJ\xD3N DE ALIMENTACI\xD3N"
+    _tag_titulo: '0350-STP-0234 '
+    _descripcion_pieza: "El caj\xF3n de alimentaci\xF3n de capacidad 1 metro c\xFAbico,
+      reciben el concentrado  del espesador con un 65% de s\xF3lidos, desde este
+      caj\xF3n se alimenta a los tanques de almacenamiento (0350-TKF0011/0012)  a
+      una velocidad constante."
+    _tag_pieza: "CAJ\xD3N DE ALIMENTACI\xD3N\n0350-STP-0234  \n"
+  - _id_pieza: 1
+    _titulo_pieza: 'TANQUE DE ALMACENAMIENTO DE CONCENTRADO '
+    _tag_titulo: "(0350-TKF-0011)\n(0350-AGA-0011)\r"
+    _descripcion_pieza: "Son equipos empleados  para el almacemaniento de concentrado
+      de cobre, con una capidad de 487  metros c\xFAbicos, cada uno  de estos tanques
+      est\xE1n provistos de sus respectivos agitadores (0350-AGA-0011/0012)."
+    _tag_pieza: "ANQUE DE ALMACENAMIENTO DE CONCENTRADO\n(0350-TKF-0011)\n(0350-AGA-0011)\r"
+  - _id_pieza: 2
+    _titulo_pieza: "BOMBA DE ALIMENTACI\xD3N"
+    _tag_titulo: 0350-PPS-0059/0060
+    _descripcion_pieza: "Las bombas centrifugas (0350-PPS-0059/0060), se localizan
+      debajo de los  tanques de almacenamiento  (0350-TKF0011/0012). Son equipos
+      electromec\xE1nicos, que convierten la energ\xEDa mec\xE1nica proporcionada
+      por el sistema de accionamiento (motor-transmisi\xF3n), en energ\xEDa cin\xE9tica,
+      para posteriormente proporcionar presi\xF3n y caudal constante al fluido bombeado."
+    _tag_pieza: "BOMBA DE ALIMENTACI\xD3N  \n0350-PPS-0059/0060"
+  - _id_pieza: 3
+    _titulo_pieza: 'FILTRO PRENSA DE CONCENTRADO DE COBRE '
+    _tag_titulo: 0420-FLA-0001
+    _descripcion_pieza: "Es un equipo mec\xE1nico/hidr\xE1ulico con una capacidad
+      de 111 t/h, utilizado para filtrar el l\xEDquido del concetrado proveniente
+      del espesador con un 65% de s\xF3lidos hasta obtener un concentrado un % humedad:
+      9%.y una Ley: 37.62% Cu .Esta formado por placas verticales que sometidas a
+      presi\xF3n , realizan la operaci\xF3n de filtrado.\r\nEl filtro de presi\xF3n
+      (0420-FLA-0001) tiene un ciclo estimado para operaci\xF3n industrial de 11
+      a 24 minutos, el cual incluye el proceso de llenado, lavado, soplado y descarga
+      del producto final."
+    _tag_pieza: "FILTRO PRENSA   \n0420-FLA-0001"
+  - _id_pieza: 4
+    _titulo_pieza: FAJA DE  DESCARGA
+    _tag_titulo: 0420-CVB-0025
+    _descripcion_pieza: "La  faja de descarga de dimensiones 2,439 mm x 120 m, recibe
+      el concentrado con un contenido aproximadamente en s\xF3lidos del 90%, y con
+      un porcentaje de humedad del 9%  del flitrado, la que a su vez descarga a la
+      faja alimentadora (0420-CVB-0031).  "
+    _tag_pieza: "FAJA DE  DESCARGA  \n0420-CVB-0025"
+  - _id_pieza: 5
+    _titulo_pieza: 'FAJA ALIMENTADORA '
+    _tag_titulo: 0420-CVB-0031
+    _descripcion_pieza: 'La faja alimetara de dimensiones de 2,439 mm x120 m, transportan 
+      el concentrado final  hasta la  pila de acopio de 10,000 t de capacidad viva. '
+    _tag_pieza: 'FAJA ALIMENTADORA
+
+      0420-CVB-0031'
+  - _id_pieza: 6
+    _titulo_pieza: 'COLECTOR DE POLVO '
+    _tag_titulo: 0430-DCB-0025/0026
+    _descripcion_pieza: "En el \xE1rea de despacho  de concentrado ,se tiene instalados
+      dos sistemas de capataci\xF3n de polvo para mejorar la calidad del aire liberado
+      por las operaciones involucradas.\r"
+    _tag_pieza: "COLECTOR DE POLVO  \n0430-DCB-0025/0026"
+  - _id_pieza: 7
+    _titulo_pieza: 'TANQUE DE TRANSFERENCIA  '
+    _tag_titulo: 0420-TKF-0044
+    _descripcion_pieza: "Colecta  el agua recuperada por filtrado, como resultado
+      del proceso de filtrado, m\xE1s el agua de lavado de membranas , esta que se
+      encuentra adyacente al edificio de filtrado."
+    _tag_pieza: "TANQUE  \n0420-TKF-0044"
+  - _id_pieza: 8
+    _titulo_pieza: "BOMBAS CENTR\xCDFUGAS  "
+    _tag_titulo: 0420-TKF-0045
+    _descripcion_pieza: "Estas bombas retornan el filtrado hacia el caj\xF3n de alimentaci\xF3n
+      del espesador de concentrado. Son equipos electromec\xE1nicos, que convierten
+      la energ\xEDa mec\xE1nica proporcionada por el sistema de accionamiento (motor-transmisi\xF3n),
+      en energ\xEDa cin\xE9tica, para posteriormente proporcionar presi\xF3n y caudal
+      constante al fluido bombeado."
+    _tag_pieza: "TANQUE DE TRANSFERENCIA \n0420-TKF-0045"
+  - _id_pieza: 9
+    _titulo_pieza: 'TANQUE DE ALMACENAMIENTO DE CONCENTRADO '
+    _tag_titulo: "(0350-TKF-0012)\n(0350-AGA-0012)\r"
+    _descripcion_pieza: "Son equipos empleados  para el almacemaniento de concentrado
+      de cobre, con una capidad de 487 metros c\xFAbicos, cada uno  de estos tanques
+      est\xE1n provistos de sus respectivos agitadores (0350-AGA-0011/0012)."
+    _tag_pieza: "ANQUE DE ALMACENAMIENTO DE CONCENTRADO\n(0350-TKF-0012)\n(0350-AGA-0012)\r"

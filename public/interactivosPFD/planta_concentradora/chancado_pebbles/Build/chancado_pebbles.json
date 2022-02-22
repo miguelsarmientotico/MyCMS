@@ -1,0 +1,16 @@
+{
+"companyName": "Releng",
+"productName": "Planos Interactivos",
+"productVersion": "0.1",
+"dataUrl": "chancado_pebbles.data.unityweb",
+"wasmCodeUrl": "chancado_pebbles.wasm.code.unityweb",
+"wasmFrameworkUrl": "chancado_pebbles.wasm.framework.unityweb",
+"graphicsAPI": ["WebGL 2.0"],
+"webglContextAttributes": {"preserveDrawingBuffer": false},
+"splashScreenStyle": "Dark",
+"backgroundColor": "#0035A0",
+"cacheControl": {"default": "must-revalidate"},
+"developmentBuild": false,
+"multithreading": false,
+"unityVersion": "2019.4.28f1"
+}

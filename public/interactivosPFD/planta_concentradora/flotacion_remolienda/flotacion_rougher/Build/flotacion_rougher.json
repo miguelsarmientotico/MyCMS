@@ -1,0 +1,16 @@
+{
+"companyName": "Releng",
+"productName": "Planos Interactivos",
+"productVersion": "0.1",
+"dataUrl": "flotacion_rougher.data.unityweb",
+"wasmCodeUrl": "flotacion_rougher.wasm.code.unityweb",
+"wasmFrameworkUrl": "flotacion_rougher.wasm.framework.unityweb",
+"graphicsAPI": ["WebGL 2.0"],
+"webglContextAttributes": {"preserveDrawingBuffer": false},
+"splashScreenStyle": "Dark",
+"backgroundColor": "#0035A0",
+"cacheControl": {"default": "must-revalidate"},
+"developmentBuild": false,
+"multithreading": false,
+"unityVersion": "2019.4.28f1"
+}
