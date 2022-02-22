@@ -12,7 +12,7 @@ const LayoutUser = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     if (!loading && !session) {
-      router.push('/');
+      //router.push('/');
     }
   }, [session])
   return (

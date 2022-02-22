@@ -1,4 +1,4 @@
-import evaluations from "../AxiosInstance";
+import evaluations from "./AxiosInstance";
 
 
 export const getResultExams = async (token: any) => {

@@ -57,7 +57,7 @@ const playerMultimedia: React.FunctionComponent = ({ dataFile }: InferGetServerS
   return (
     <div>
       <Head>
-        <title>Main</title>
+        <title>Tintaya - Multimedia</title>
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -80,7 +80,7 @@ const playerMultimedia: React.FunctionComponent = ({ dataFile }: InferGetServerS
               <div className="flex flex-col w-full h-auto p-3 rounded-lg bg-opacity-30 lg:flex-grow lg:flex-row">
                 <div className="flex flex-col w-5/12 min-h-full mt-28 space-y-3">
                   <p className="px-3 text-xl font-bold text-greenINCO">Multimedia</p>
-                  <p className="px-3 text-3xl font-semibold text-yellow-inco">{file.tag}</p>
+                  <p className="px-3 text-3xl font-semibold text-ant-orange-200">{file.tag}</p>
                   <p className="px-3 text-sm font-normal text-black hidden"> {file.tag} </p>
                 </div>
                 <div className="flex items-center justify-center w-full  border-2 shadow-xl rounded-xl">

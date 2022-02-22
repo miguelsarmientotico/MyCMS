@@ -55,7 +55,7 @@ const DocumentRow = ({ fileFolder, setOpenModal, setMyFile }: any) => {
 
                             </div>
                             <div className="flex flex-col items-center justify-center flex-1 h-1/2 p-1">
-                              <div className="items-center justify-center h-full">
+                              <div className="flex items-center justify-center h-full">
                                 <p className="text-sm font-semibold text-center overflow-y-auto text-white">
                                   {file.tag}
                                 </p>
@@ -68,7 +68,7 @@ const DocumentRow = ({ fileFolder, setOpenModal, setMyFile }: any) => {
                   }
                   )
                 }
-                <div className="p-5 flex">
+                <div className="p-5">
                   {
                     fileFolder?.files.map((folder: FileRecursiveStructure) => {
                       if (folder.documentType == 1) {

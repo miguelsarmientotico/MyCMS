@@ -1,4 +1,4 @@
-module.exports = function (...args) {
+module.exports = function(...args) {
     let original = require('./next.config.original.1628198952144.js');
     const finalConfig = {};
     const target = { target: 'experimental-serverless-trace' };
@@ -23,9 +23,9 @@ module.exports = function (...args) {
 
 module.exports = {
     //target: 'serverless',
-  images: {
-    formats: ['image/webp', 'image/png', 'image/jpg', 'image/jpeg']
-  },
+    images: {
+        formats: ['image/webp', 'image/png', 'image/jpg', 'image/jpeg']
+    },
 };
 
 const {
@@ -37,9 +37,9 @@ const {
 module.exports = (phase) => {
     // when started in development mode `next dev` or `npm run dev` regardless of the value of STAGING environmental variable
     const isDev = phase === PHASE_DEVELOPMENT_SERVER
-    // when `next build` or `npm run build` is used
+        // when `next build` or `npm run build` is used
     const isProd = phase === PHASE_PRODUCTION_BUILD && process.env.STAGING !== '1'
-    // when `next build` or `npm run build` is used
+        // when `next build` or `npm run build` is used
     const isStaging =
         phase === PHASE_PRODUCTION_BUILD && process.env.STAGING === '1'
 
@@ -52,7 +52,7 @@ module.exports = (phase) => {
             if (isDev) return 'https://services-mlptintaya.manualinteractivo.com/api/'
             if (isProd) return 'https://services-mlptintaya.manualinteractivo.com/api/'
             if (isStart) return 'https://services-mlptintaya.manualinteractivo.com/api/'
-            if (isStaging) return 'http://localhost:11639'
+            if (isStaging) return 'https://localhost:11639'
             return 'RESTURL_SPEAKERS:not (isDev,isProd && !isStaging,isProd && isStaging)'
         })(),
         apiURL: 'https://services-mlptintaya.manualinteractivo.com/api',

@@ -89,7 +89,7 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
   return (
     <div>
       <Head>
-        <title>TINTAYA - Página Principal</title>
+        <title>Tintaya - Página Principal</title>
         <meta name="description" content="Página principal" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -117,23 +117,22 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
           {/* Header Menu */}
           <TopBanner />
           <div className="flex flex-col-reverse flex-1 order-1 w-auto min-w-full lg:flex-row">
-
             {/* Primera Columna  */}
             <div className="flex flex-col justify-end flex-1 min-h-full bg-opacity-10">
               {/* Seccion Intemedia */}
               <section className="container flex flex-1 h-full px-8 py-8 ml-auto bg-white bg-opacity-80">
                 <div className="flex flex-col flex-grow h-full">
                   <div className="w-full h-auto">
-                    <p className="px-3 py-2 text-base font-semibold text-ant-orange-400">Menu Interactivo</p>
-                    <p className="px-3 py-1 font-sans text-2xl font-bold text-ant-blue-400 lg:text-4xl">Menu Principal</p>
+                    <p className="px-3 py-2 text-base font-semibold text-ant-orange-400">Manual Interactivo</p>
+                    <p className="px-3 py-1 font-sans text-2xl font-bold text-ant-blue-400 lg:text-4xl">Menú Principal</p>
                   </div>
                   <Bullets files={levelData?.files} />
                 </div>
               </section>
               {/* Seccion Final */}
               <Footer />
+              {/* Segunda Columna */}
             </div>
-            {/* Segunda Columna */}
             <div className="flex flex-col justify-between flex-1" ref={refHeight}>
               <div className="flex flex-row justify-end min-w-full">
                 <div>
@@ -151,13 +150,10 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
                 <div className={`${active ? 'md:w-2/3' : 'md:w-full mx-8'} flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
                   <p className="pb-4 text-lg font-semibold border-b-4 lg:text-2xl">Planta Concentradora</p>
                   <div className="flex-1">
-                    <div
-                      className={`${active ? 'line-clamp overflow-hidden' : 'max-h-36 lg:max-h-72 overflow-auto'}   text-sm lg:text-lg`}
-                    >
-                      La planta concentradora de Tintaya se encuentra ubicada en la provincia cusqueña de Espinar, a 4,100 m.s.n.m. cuyo producto obtenido es denominado “Concentrado de Cobre”, el cual es comercializable. La mina Tintaya entró en proceso de cierre desde el año 2012, por ello es que se implementó una expansión llamada Antapaccay, ubicada en la misma zona. Con Antapaccay se logró prolongar la vida de la planta concentradora Tintaya que actualmente continúa operando.
-                      <br></br>
-                      En el presente Manual Interactivo de Operación de Minera Tintaya, se incluye el desarrollo descriptivo y técnico de los procesos, equipos, instrumentación y operaciones de las áreas de: Chancado Sulfuros (primario, secundario y terciario), Molienda Sulfuros (primaria y secundaria), Flotación Sulfuros, Espesamiento y Filtración de Concentrado, Espesamiento y Disposición de Relaves y Tratamiento de Agua Potable y Aguas Residuales.
-
+                    <div className={`${active ? 'line-clamp overflow-hidden' : 'max-h-36 lg:max-h-72 overflow-auto'}   text-sm lg:text-lg`}>
+                    La planta concentradora de Tintaya se encuentra ubicada en la provincia cusqueña de Espinar, a 4,100 m.s.n.m. cuyo producto obtenido es denominado “Concentrado de Cobre”, el cual es comercializable. La mina Tintaya entró en proceso de cierre desde el año 2012, por ello es que se implementó una expansión llamada Antapaccay, ubicada en la misma zona. Con Antapaccay se logró prolongar la vida de la planta concentradora Tintaya que actualmente continúa operando.
+                    <br/>
+                    En el presente Manual Interactivo de Operación de Minera Tintaya, se incluye el desarrollo descriptivo y técnico de los procesos, equipos, instrumentación y operaciones de las áreas de: Chancado Sulfuros (primario, secundario y terciario), Molienda Sulfuros (primaria y secundaria), Flotación Sulfuros, Espesamiento y Filtración de Concentrado, Espesamiento y Disposición de Relaves y Tratamiento de Agua Potable y Aguas Residuales.
                     </div>
                   </div>
                   <div className="flex justify-center">
@@ -225,4 +221,3 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
 (Main as PageWithLayoutType).layout = MainLayout;
 
 export default Main;
-

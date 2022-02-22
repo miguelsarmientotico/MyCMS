@@ -50,7 +50,7 @@ const Detail: React.FunctionComponent = ({ dataFile, origin, breadcrum }: InferG
   return (
     <div>
       <Head>
-        <title>Main</title>
+        <title>Tintaya - Video</title>
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>

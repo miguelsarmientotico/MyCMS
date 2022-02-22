@@ -42,11 +42,11 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 const responsive = {
   superLargeDesktop: {
     // the naming can be any, depends on you.
-    breakpoint: { max: 4000, min: 3000 },
-    items: 5,
+    breakpoint: { max: 4000, min: 1920 },
+    items: 4,
   },
   desktop: {
-    breakpoint: { max: 3000, min: 1024 },
+    breakpoint: { max: 1920, min: 1024 },
     items: 4,
   },
   tablet: {
@@ -84,7 +84,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
 
     <div>
       <Head>
-        <title>Planta Concentradora</title>
+        <title>Tintaya - {data.name}</title>
         <meta name="description" content="" />
         <link rel="icon" href="/favicon.ico" />
       </Head>

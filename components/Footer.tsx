@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { PhoneIcon, LocationMarkerIcon,} from '@heroicons/react/solid';
+import { PhoneIcon, LocationMarkerIcon, } from '@heroicons/react/solid';
 import { signOut, useSession } from "next-auth/client"
 import { FaPowerOff } from "@react-icons/all-files/fa/FaPowerOff";
 
@@ -31,7 +31,7 @@ export const Footer = () => {
             if (resp) {
                 const res: any = await signOut({
                     callbackUrl: `/login`,
-                    redirect:false
+                    redirect: false
                 });
             }
         } catch (err) {
@@ -54,7 +54,7 @@ export const Footer = () => {
                         </button>
                     </div>
                     <div className="flex flex-col justify-center px-2 ">
-                        <p className="flex flex-row items-center justify-center text-xs font-semibold text-white md:justify-start md:mx-3">Información</p>
+                        <p className="flex flex-row items-center justify-center text-xs font-bold text-white md:justify-start md:mx-3 pb-1">Información</p>
                         <div className="flex flex-row items-center justify-center md:justify-start">
                             <LocationMarkerIcon className="w-5 h-5 mx-3 " />
                             <p className="text-xs text-justify">Ed. República, Pasaje Los Delfines 159, Urb. Las Gardenias, Surco, Lima, Lima </p>
@@ -63,16 +63,16 @@ export const Footer = () => {
                             <PhoneIcon className="w-5 h-5 mx-3 " />
                             <p className="text-xs text-justify">Teléfono</p>
                         </div>
-                        
+
                     </div>
                 </div>
-                <div className="flex items-center justify-center sm:justify-end">
-                    <button className="p-3 group rounded-3xl hover:bg-ant-blue-50" onClick={() => handleSignOut(session)}>
+                <div className="flex items-center justify-center">
+                    <button className="p-3 group rounded-lg hover:bg-ant-blue-50" onClick={() => handleSignOut(session)}>
                         <div className="flex items-center space-x-1">
                             <div className="w-6 h-6 p-1 bg-white group-hover:bg-ant-blue-50 rounded-xl">
                                 <FaPowerOff className="m-auto text-ant-blue-200 group-hover:text-white" />
                             </div>
-                            <p className="text-sm font-semibold group-hover:text-white">Cerrar Sesion</p>
+                            <p className="text-sm font-semibold group-hover:text-white">Cerrar Sesión</p>
                         </div>
                     </button>
                 </div>
@@ -80,14 +80,14 @@ export const Footer = () => {
         )
     }
     return (
-        <div className="flex flex-col justify-center px-6 py-5 text-white bg-white shadow-2xl bg-ant-blue-400 md:justify-between md:flex-row space-y-2">
+        <div className="flex flex-col justify-center px-6 py-5 text-white shadow-2xl bg-ant-blue-400 md:justify-between md:flex-row space-y-2">
             <div className="flex flex-col justify-center md:justify-start md:items-center md:flex-row space-y-2 space-x-1 md:space-x-10">
                 <div className="flex flex-col justify-center w-56 space-y-4">
                     <div className="relative w-56 mx-auto h-14">
-                        <Image src="/img/logo_bw.png" alt="Logo" layout="fill" objectFit="contain" />
+                        <Image src="/img/logo_antapacay_blanco.png" alt="Logo" layout="fill" objectFit="contain" />
                     </div>
                     <p className="w-56 text-xs text-justify">
-                        
+
                     </p>
                 </div>
                 <div className="flex flex-col justify-center px-2 ">

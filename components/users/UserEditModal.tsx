@@ -9,11 +9,11 @@ import CustomDropdown from "components/evaluations/admin/forms/CustomDropdown";
 import { editUser } from "api/FetchData/evaluations/UserService";
 import { useSession } from "next-auth/client";
 import { getUsersRoles } from "api/FetchData/evaluations/RolesService";
+import CustomSpinner from "components/evaluations/admin/utilities/CustomSpinner";
 
 
 const UserEditModal = ({ user, visible, close, onSuccess, onError }: any) => {
-  const [session, loading] = useSession();
-  const EVALUACION = 2;
+  const [session] = useSession();
   const [roles, setRoles] = useState<any[]>([]);
   const formik = useFormik({
     initialValues: {
@@ -21,7 +21,6 @@ const UserEditModal = ({ user, visible, close, onSuccess, onError }: any) => {
       surname: "",
       phone: "",
       email: "",
-      system_type: EVALUACION,
       role_id: "",
     },
 
@@ -33,24 +32,21 @@ const UserEditModal = ({ user, visible, close, onSuccess, onError }: any) => {
     }),
     onSubmit: (valores) => onSubmit(valores)
   });
+  const [loading, setLoading] = useState<any>(false);
 
-  
 
-  const errorResponse = (({ response }: any) => {
-    if (response.status == 400) {
-      let errors = errorValidations(response.data);
-      let message = (<>{errors.map((item: any) => (<>{item}<br></br></>))}
-      </>);
-      onError(message);
-    } else {
-      onError();
-    }
-  });
+
+  const errorResponse = (message: any) => {
+    setLoading(false);
+    onError(message);
+  };
 
   const onSubmit = async (formulario: any) => {
     let roles = [formulario.role_id];
     let data = { ...formulario, roles };
+    setLoading(true);
     editUser(user.id, data, session?.accessToken).then((rpta) => {
+      setLoading(false);
       closeModal();
       onSuccess();
     }).catch(errorResponse)
@@ -58,6 +54,7 @@ const UserEditModal = ({ user, visible, close, onSuccess, onError }: any) => {
 
   const resetForm = () => {
     formik.resetForm();
+    setLoading(false);
   }
 
   const closeModal = () => {
@@ -97,8 +94,8 @@ const UserEditModal = ({ user, visible, close, onSuccess, onError }: any) => {
   }
 
   return (
-    <Dialog header="Usuario" visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
-
+    <Dialog header="Usuario" draggable={false} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
+      <CustomSpinner state={loading}></CustomSpinner>
       <CustomInput
         label="Nombres"
         name="name"

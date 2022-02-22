@@ -14,6 +14,7 @@ import { getBreadCrumByFileID, getFilesById, getFilesByIdRecursisve } from 'api/
 import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from 'types/UsefullTypes';
 import { getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import Link from 'next/link';
+import BreadManual from 'components/elements/common/BreadManual';
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const session = await getSession(context);
@@ -117,26 +118,12 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                   </div>
                 </button>
               </div>
-              <div>
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-30 space-y-2">
-                  <p className="px-3 text-base font-semibold text-ant-blue-500">
-                    {
-                      bread.map((step: BreadcrumbStructure, index: number) => {
-                        if (index == 0) {
-                          return (
-                            <span><i className="pi pi-home" />TINTAYA</span>
-                          )
-                        } else {
-                          return (
-                            <span><i className="pi pi-chevron-right" />{step.name}</span>
-                          )
-                        }
-                      })
-                    }
-                            <span><i className="pi pi-chevron-right" />{dataFile.name}</span>
-                  </p>
-                  <p className="px-3 font-sans text-3xl font-bold text-ant-blue-600">{fileFolder.name} </p>
-                </div>
+             
+                  <div>
+                    <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                      <BreadManual bread={bread}></BreadManual>
+                      <p className="px-3 font-sans text-3xl font-bold text-ant-blue-600">{fileFolder.name} </p>
+                    </div>
 
                     <div className="flex-1 mt-5">
                       <div className="flex flex-wrap justify-center flex-1 px-4 pt-4">
@@ -174,6 +161,7 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                       </div>
                     </div>
                   </div>
+               
             </div>
           </section>
           <Footer />

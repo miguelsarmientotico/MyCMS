@@ -12,7 +12,7 @@ module.exports = {
       'blueloginbutton': '#00637B',
       'colorcard1': '#0036a4',
       'colorcard2': '#8a3035',
-      'colorcardactivate1': '#ff5014',
+      'colorcardactivate1': '#ff6428',
       'colorbottom1': '#285ecc',
       'colorbottom2': '#3268d6',
       'coloroff': '#f4f4f5',
@@ -89,7 +89,7 @@ module.exports = {
       textColor: theme => ({
         ...theme('colors'),
         'mainfontcolor': '#000e7c',
-        'greenINCO': '#53c2be'
+        'greenINCO': '#0036a4'
       }),
       borderColor: theme => ({
         ...theme('colors'),
@@ -97,7 +97,7 @@ module.exports = {
         'var1-pantone-inco': '#8ccccd',
         'var2-pantone-inco': '#00758c',
         'yellow-inco': '#eaa200',
-        'greenINCO': '#53c2be'
+        'greenINCO': '#0036a4'
       }),
       backgroundImage: theme => ({
         'fondo-login': "url('public/img/login/minaLogin.jpg')",

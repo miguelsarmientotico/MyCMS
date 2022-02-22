@@ -27,7 +27,7 @@ const SidebarMenu:React.FC<PropsMenu> = (props:PropsMenu) => {
           </div>
           <div className="flex flex-col space-y-1">
             <p className="text-sm font-bold dark:text-white">
-              TINTAYA
+              Tintaya
             </p>
             <p className="text-xs dark:text-dark-text">
               Admin
