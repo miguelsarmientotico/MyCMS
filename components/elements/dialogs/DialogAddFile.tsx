@@ -104,6 +104,7 @@ async function postFile(file:any, fileParams:AddFile, config: any, addLoading: a
         'Authorization': `Bearer ${token}`
       },
       testChunks: false,
+      chunkSize: 2*1024*1024
       //throttleProgressCallbacks: 1,
     });
 

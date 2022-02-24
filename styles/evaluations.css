@@ -19,6 +19,22 @@
     cursor: pointer;
 }
 
+.option-success {
+    color: #ffffff;
+    background: #22C55E;
+    border: 1px solid #22C55E;
+    padding: 1px;
+    margin-right: 5px;
+}
+
+.option-danger {
+    color: #ffffff;
+    background: #EF4444;
+    border: 1px solid #EF4444;
+    padding: 1px;
+    margin-right: 5px;
+}
+
 
 /* (A) FULL SCREEN WRAPPER */
 
@@ -26,7 +42,7 @@
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 9999;
+    z-index: 9999999999;
     width: 100vw;
     height: 100vh;
     background: rgba(0, 0, 0, 0.7);
@@ -54,4 +70,9 @@
 #spinner.show {
     visibility: visible;
     opacity: 1;
+}
+
+.error-gift-exam {
+    width: 200px;
+    display: inline-block;
 }

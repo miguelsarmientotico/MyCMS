@@ -70,17 +70,17 @@ const playerMultimedia: React.FunctionComponent = ({ dataFile }: InferGetServerS
           <section className="container flex-1 px-8 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col flex-grow">
               <div className="flex ">
-                <button className="w-auto px-3 border-2 border-greenINCO rounded-lg" onClick={() => { router.back() }}>
+                <button className="w-auto px-3 border-2 border-ant-blue-200 rounded-lg" onClick={() => { router.back() }}>
                   <div className="flex items-center">
-                    <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-greenINCO" />
-                    <p className="text-greenINCO">Atras</p>
+                    <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-ant-blue-200" />
+                    <p className="text-ant-blue-200">Atras</p>
                   </div>
                 </button>
               </div>
               <div className="flex flex-col w-full h-auto p-3 rounded-lg bg-opacity-30 lg:flex-grow lg:flex-row">
                 <div className="flex flex-col w-5/12 min-h-full mt-28 space-y-3">
-                  <p className="px-3 text-xl font-bold text-greenINCO">Multimedia</p>
-                  <p className="px-3 text-3xl font-semibold text-yellow-inco">{file.tag}</p>
+                  <p className="px-3 text-xl font-bold text-ant-blue-200">Multimedia</p>
+                  <p className="px-3 text-3xl font-semibold text-ant-orange-100">{file.tag}</p>
                   <p className="px-3 text-sm font-normal text-black hidden"> {file.tag} </p>
                 </div>
                 <div className="flex items-center justify-center w-full  border-2 shadow-xl rounded-xl">

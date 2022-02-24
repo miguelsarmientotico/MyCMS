@@ -17,6 +17,7 @@ import PageWithLayoutType from 'types/pageWithLayout';
 import DateExam from 'components/evaluations/admin/common/DateExam';
 import { PAGE_SIZE } from 'types/Constantes';
 import { Exam } from 'types/evaluations/Exam';
+import ExamDetailQuestionModal from 'components/evaluations/admin/ExamDetailQuestionModal';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
@@ -219,7 +220,7 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
                         <td className="px-6 py-4 whitespace-nowrap">
                           <div className="flex items-center">
                             <div className="">
-                              <div className="text-sm font-medium text-gray-900">{examItem.title}</div>
+                              <div className="text-sm text-gray-900">{examItem.title}</div>
                               <div className="text-sm text-gray-500"></div>
                             </div>
                           </div>
@@ -279,7 +280,7 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
           onPageChange={(page: any) => setCurrentPage(page)}
         />
       </div>
-      <ExamDetailModal exam={currentExam} visible={stateDetail} close={closeModalDetail}></ExamDetailModal>
+      <ExamDetailQuestionModal exam={currentExam} visible={stateDetail} close={closeModalDetail} />
       <ExamCreateModal visible={stateCreate} close={closeModalCreate} onSuccess={() => onSuccessSave()} onError={errorToast}></ExamCreateModal>
       <ExamEditModal exam={currentExam} visible={stateEdit} close={closeModalEdit} onSuccess={() => onSuccessSave()} onError={errorToast}></ExamEditModal>
     </div >

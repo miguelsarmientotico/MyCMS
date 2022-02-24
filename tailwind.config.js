@@ -3,6 +3,18 @@ module.exports = {
   darkMode: 'class', // or 'media' or 'class'
   importan: true,
   theme: {
+    zIndex: {
+      '0': 0,
+      '10': 10,
+      '20': 20,
+      '30': 30,
+      '40': 40,
+      '50': 50,
+      '25': 25,
+      '50': 50,
+      '75': 75,
+      '100': 100,
+    },
     fontFamily: {
       'nunito': ['Helvetica'],
     },
@@ -48,6 +60,12 @@ module.exports = {
       'dark-text': '#919EAB',
     },
     extend: {
+      spacing: {
+        '440': '440px',
+        '540': '540px',
+        '924':'924px',
+        '384':'384px'
+      },
       maxHeight: {
         '0': '0',
         '1/4': '25%',

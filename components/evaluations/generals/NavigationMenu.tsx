@@ -10,7 +10,7 @@ import TopBanner from 'components/evaluations/generals/TopBanner';
 
 const navigationAdmin = [
   { name: 'Preguntas', path: "/evaluacion/admin/QuestionManager", index: 0 },
-  { name: 'Examenes', path: "/evaluacion/admin/ExamManager", index: 1 },
+  { name: 'Exámenes', path: "/evaluacion/admin/ExamManager", index: 1 },
   { name: 'Resultados', path: "/evaluacion/admin/ResultManager", index: 2 },
 
 ]
@@ -18,7 +18,7 @@ const navigationAdmin = [
 const NavigationMenu: React.FunctionComponent = () => {
   const Router = useRouter();
   const [currentNav, setCurrentNav] = useState<any>(navigationAdmin);
- 
+
   const isCurrentNav = (e: any) => {
     if (e.path == Router.pathname) {
       return true
@@ -31,7 +31,7 @@ const NavigationMenu: React.FunctionComponent = () => {
 
   return (
     <div>
-     <TopBanner></TopBanner>
+      <TopBanner></TopBanner>
       <Disclosure as="nav" className="bg-colorbottom1 ">
         {({ open }) => (
           <>
@@ -68,25 +68,28 @@ const NavigationMenu: React.FunctionComponent = () => {
                       {currentNav?.map((item: any) => {
                         if (isCurrentNav(item)) {
                           return (
-                            <div>
-                              <button onClick={() => { selectTab(item) }}
-                                className="bg-gray-800 bg-opacity-50 text-white px-6 py-4 text-sm font-medium"
-                              >
-                                {item.name}
-                              </button>
-                              <div className="w-full h-0.5 bg-gray-50"></div>
-                            </div>
+                            <Link href={item.path}>
+                              <a>
+                                <button
+                                  className="bg-gray-800 bg-opacity-50 text-white px-6 py-4 text-sm font-medium"
+                                >
+                                  {item.name}
+                                </button>
+                                <div className="w-full h-0.5 bg-gray-50"></div>
+                              </a></Link>
                           )
                         } else {
                           return (
-                            <div>
-                              <button onClick={() => { selectTab(item) }}
-                                className="text-gray-300 hover:bg-gray-800 hover:bg-opacity-50 hover:text-white px-6 py-4 text-sm font-medium"
-                              >
-                                {item.name}
-                              </button>
-                              <div className="w-full h-0.5"></div>
-                            </div>
+                            <Link href={item.path}>
+                              <a>
+                                <button
+                                  className="text-gray-300 hover:bg-gray-800 hover:bg-opacity-50 hover:text-white px-6 py-4 text-sm font-medium"
+                                >
+                                  {item.name}
+                                </button>
+                                <div className="w-full h-0.5"></div>
+                              </a>
+                            </Link>
                           )
                         }
                       })}
@@ -97,7 +100,7 @@ const NavigationMenu: React.FunctionComponent = () => {
                   {/* Profile dropdown */}
                   <Menu as="div" className="relative ml-3">
                     <div>
-                      
+
                     </div>
                     <Transition
                       as={Fragment}
@@ -108,7 +111,7 @@ const NavigationMenu: React.FunctionComponent = () => {
                       leaveFrom="transform opacity-100 scale-100"
                       leaveTo="transform opacity-0 scale-95"
                     >
-                     
+
                     </Transition>
                   </Menu>
                 </div>

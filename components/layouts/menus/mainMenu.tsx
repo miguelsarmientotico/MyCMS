@@ -41,6 +41,16 @@ const StateMain = () => {
 
 const ElementsMenu = [
   {
+    name: "GENERAL",
+    href: null,
+    icon: null
+  },
+  // {
+  //   name: "Dashboard",
+  //   href: "/admin/Dashboard",
+  //   icon: <CloudIcon className="h-6 " />
+  // },
+  {
     name: "DOCUMENTOS",
     href: null,
     icon: null,
