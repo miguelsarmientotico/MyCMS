@@ -1,6 +1,10 @@
-
+import { Badge } from "primereact/badge";
+import { Button } from "primereact/button";
+import { Dialog } from "primereact/dialog"
+import { Dropdown } from "primereact/dropdown";
+import { InputText } from "primereact/inputtext";
 import { useState } from "react";
-import { RichTextEditorComponent, HtmlEditor, Inject, Toolbar, QuickToolbar, Image, Link, IToolbarItems, QuickToolbarSettingsModel } from '@syncfusion/ej2-react-richtexteditor';
+import { RichTextEditorComponent, HtmlEditor, Inject, Toolbar, QuickToolbar, Image, Link, IToolbarItems, QuickToolbarSettingsModel, Count, Table, FileManager } from '@syncfusion/ej2-react-richtexteditor';
 const CustomTextHtml = ({ label, value, onChange, errors }: any) => {
   const [valueText, setValueText] = useState("");
   const [richText, setRichText] = useState<any>();
@@ -28,12 +32,22 @@ const CustomTextHtml = ({ label, value, onChange, errors }: any) => {
     <div className="mb-1">{label}</div>
     <RichTextEditorComponent id="imageRTE"
       ref={(richtexteditor) => { setRichText(richtexteditor) }}
-      quickToolbarSettings={quickToolbarSettings}
+      
+     toolbarSettings={{
+       items:['Bold', 'Italic', 'Underline',
+       'FontName', 'FontSize', 'FontColor', 'BackgroundColor','Image',
+       'LowerCase', 'UpperCase', '|',
+       'Formats', 'Alignments', 'NumberFormatList', 'BulletFormatList',
+       'Outdent', 'Indent', 'SuperScript', 'SubScript', '|',
+       'CreateTable', 'CreateLink', '|', 'ClearFormat',
+       'SourceCode', '|', 'Undo', 'Redo'
+     ]
+     }}
       change={customOnChangeNotNull}
       insertImageSettings={{ saveFormat: 'Base64' }}
       value={value}
     >
-      <Inject services={[HtmlEditor, Toolbar, Image, Link, QuickToolbar]} />
+      <Inject services={[HtmlEditor, Toolbar, Image, Link, QuickToolbar, Count, Table, FileManager]} />
     </RichTextEditorComponent>
     <small className="p-error p-d-block">{errors}</small>
   </div>

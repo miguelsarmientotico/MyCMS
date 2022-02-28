@@ -15,6 +15,7 @@ import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from 'typ
 import { getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import Link from 'next/link';
 import BreadManual from 'components/elements/common/BreadManual';
+
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const session = await getSession(context);

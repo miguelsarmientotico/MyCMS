@@ -67,7 +67,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const Equipos: React.FunctionComponent = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const Equipos = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const router = useRouter();
   const [session, loading] = useSession();
   const toastOk = useRef<any>(null);
@@ -163,14 +163,14 @@ const Equipos: React.FunctionComponent = ({ data, breadcrumb }: InferGetServerSi
       </Dialog>
       <div className='p-5 mx-5'>
         <div>
-          <div className='text-3xl dark:text-white text-black font-bold'>Equipos</div>
-          <div className='w-full h-1 dark:bg-white bg-gray-900'></div>
+          <div className='text-3xl dark:text-white text-black font-bold'>EQUIPOS INTERACTIVOS</div>
+          <div className='w-full h-1 mt-2 dark:bg-white bg-gray-900'></div>
         </div>
         <div className='my-2'>
           {
             levelData.id == 6 ?
               null :
-              <button className='bg-blue-700 p-1 rounded-md' onClick={router.back}>
+              <button className='bg-blue-700 px-3 py-1.5 rounded-md' onClick={router.back}>
                 <i className='pi pi-chevron-left text-white' /><span className='text-white'>Atras</span>
               </button>
           }
@@ -178,16 +178,16 @@ const Equipos: React.FunctionComponent = ({ data, breadcrumb }: InferGetServerSi
             {
               breadcrumLvel?.map((step: BreadcrumbStructure) => {
                 return (
-                  <span className='hover:bg-gray-300' onClick={() => {
+                  <button className='hover:bg-gray-300 rounded-md p-1' onClick={() => {
                     router.push({
                       pathname: '/equipments',
                       query: { id: step.id }
                     })
-                  }}>{step.name} <i className='pi pi-chevron-right'></i></span>
+                  }}>{step.name} <i className='pi pi-chevron-right'></i></button>
                 )
               })
             }
-            <span>{levelData?.name} <i className='pi pi-chevron-right'></i></span>
+            
           </div>
         </div>
         <div className='flex flex-wrap p-1'>
@@ -240,5 +240,6 @@ const Equipos: React.FunctionComponent = ({ data, breadcrumb }: InferGetServerSi
 }
 
 
-(Equipos as PageWithLayoutType).layout = MainMenu;
+Equipos.layout = MainMenu;
+Equipos.key = 15;
 export default Equipos;

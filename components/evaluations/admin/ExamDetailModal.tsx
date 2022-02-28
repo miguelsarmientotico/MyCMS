@@ -85,7 +85,7 @@ const ExamDetailModal = ({ exam, visible, close }: { exam: any, visible: any, cl
     <Dialog draggable={false} dismissableMask={true} header="Examen" visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
 
       <div className="grid  md:grid-cols-4 mx-1 text-sm ">
-        <div className="font-medium ">Titulo</div>
+        <div className="font-medium ">Título</div>
         <div className="col-span-3 text-gray-500">{exam?.title}</div>
       </div>
       <hr className="my-4"></hr>

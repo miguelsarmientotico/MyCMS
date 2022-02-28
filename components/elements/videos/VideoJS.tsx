@@ -14,10 +14,13 @@ export const VideoJS = ( props:any ) => {
       const videoElement = videoRef.current;
       if (!videoElement) return;
 
-      const player = playerRef.current = videojs(videoElement, options, () => {
-        console.log("player is ready");
-        onReady && onReady(player);
-      });
+      const player = playerRef.current = videojs(
+        videoElement, 
+        options, 
+        () => {
+          onReady && onReady(player);
+        }
+      );
     } else {
       // you can update player here [update player through props]
       // const player = playerRef.current;
@@ -38,7 +41,7 @@ export const VideoJS = ( props:any ) => {
 
   return (
     <div data-vjs-player>
-      <video ref={videoRef} className="video-js vjs-big-play-centered" />
+      <video  disablePictureInPicture ref={videoRef} className="video-js vjs-big-play-centered" />
     </div>
   );
 }

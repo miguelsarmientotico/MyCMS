@@ -1,6 +1,19 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@layer base {
+    @font-face {
+        font-family: "Lota-Grothesque";
+        src: url('/fonts/Lota-Grothesque/Los Andes - Lota Grotesque Regular.otf');
+    }
+    ul,
+    ol {
+        list-style: revert;
+        margin: revert;
+        padding: revert;
+    }
+}
+
 .tox-notifications-container {
     display: none;
 }

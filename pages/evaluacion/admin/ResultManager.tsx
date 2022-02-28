@@ -9,6 +9,8 @@ import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getResultExams } from 'api/FetchData/evaluations/ExamResultsService';
 import PageWithLayoutType from 'types/pageWithLayout';
 import DateExam from 'components/evaluations/admin/common/DateExam';
+import { PAGE_SIZE } from 'types/Constantes';
+import ResultDetailQuestionModal from 'components/evaluations/admin/ResultDetailQuestionModal';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
@@ -38,10 +40,10 @@ const ResultManager = ({ examResults }: InferGetServerSidePropsType<typeof getSe
   const Router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);
   const [currentTableData, setCurrentTableData] = useState<any>([]);
-
+  const [currentExamTitle, setCurrentExamTitle] = useState<any>();
   const [stateDetail, setStateDetail] = useState(false);
   const [currentResult, setCurrentResult] = useState<any>();
-  const PageSize = 20;
+  const PageSize = PAGE_SIZE;
 
 
   const getResults = async () => {
@@ -54,8 +56,9 @@ const ResultManager = ({ examResults }: InferGetServerSidePropsType<typeof getSe
     }
   }
 
-  const openDetail = (result: any) => {
+  const openDetail = (result: any, titleExam:any) => {
     setCurrentResult(result);
+    setCurrentExamTitle(titleExam);
     setStateDetail(true);
   }
 
@@ -156,7 +159,7 @@ const ResultManager = ({ examResults }: InferGetServerSidePropsType<typeof getSe
                           {resultItem.score}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                          <button className="text-indigo-600 hover:text-indigo-900 " onClick={() => openDetail(resultItem)}>
+                          <button className="text-indigo-600 hover:text-indigo-900 " onClick={() => openDetail(resultItem, resultItem.exam?.title)}>
                             Mostrar
                           </button>
                         </td>
@@ -179,8 +182,8 @@ const ResultManager = ({ examResults }: InferGetServerSidePropsType<typeof getSe
         />
       </div>
 
-      <ResultDetailModal data={currentResult} visible={stateDetail} close={() => setStateDetail(false)} />
-
+      <ResultDetailQuestionModal data={currentResult} title={currentExamTitle} visible={stateDetail} close={() => setStateDetail(false)} />
+       
     </div >
 
 

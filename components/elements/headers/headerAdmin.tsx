@@ -40,7 +40,7 @@ const headerAdmin = () => {
   },[]);
  
   React.useEffect(() => {
-    if (!session){
+    if (!session && !loading){
       Router.push("/login");
     } 
   }, [session]);
