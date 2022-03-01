@@ -45,7 +45,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     return { props: { payloadFileQuestion, dataBread, source: 1, session } }
   }
   else if (session) {
-    const resLevel = await getLevel(6, session?.accessToken);
+    const resLevel = await getLevel(117, session?.accessToken);
     const payloadLevel = await resLevel.data;
     const dataLevel: LevelEstructure = payloadLevel.data[0];
     return {
@@ -93,7 +93,7 @@ const QuestionManager = ({ dataLevel, payloadFileQuestion, dataBread, source }: 
         setFquestion(payload.data);
       }
       if (source == 2) {
-        const resp = await getLevel(6, session?.accessToken);
+        const resp = await getLevel(117, session?.accessToken);
         const payload = await resp.data;
         setLdata(payload.data[0]);
       }
@@ -142,7 +142,7 @@ const QuestionManager = ({ dataLevel, payloadFileQuestion, dataBread, source }: 
         setFquestion(payload.data);
       }
       if (source == 2) {
-        const resp = await getLevel(6, session?.accessToken);
+        const resp = await getLevel(117, session?.accessToken);
         const payload = await resp.data;
         setLdata(payload.data[0]);
       }

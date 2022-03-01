@@ -56,7 +56,7 @@ const Pfd: React.FunctionComponent = ({ dataFile }: InferGetServerSidePropsType<
                     <div><i className="pi pi-chevron-left" /></div><div>Atras</div>
                   </div>
                   <div className='w-full flex flex-row-reverse'>
-                    <p className="px-3 text-lg font-semibold text-ant-blue-800">PFD: <span className='text-base font-semibold'>Nombre de pfd </span></p>
+                    <p className="px-3 text-lg font-semibold text-ant-blue-800">PFD: <span className='text-base font-semibold'>{pfd.tag} </span></p>
                   </div>
                 </div>
                 <div>
