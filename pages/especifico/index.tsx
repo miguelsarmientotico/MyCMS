@@ -95,12 +95,12 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
           <div className="flex flex-col bg-black bg-center bg-no-repeat bg-cover bg-opacity-80" style={{ backgroundImage: `url(${data?.images.length > 0 && data?.images[0].url})` }}>
             <TopBanner />
             <div className="flex mt-4 ml-8">
-              <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={() => { router.back() }}>
+              {/* <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={() => { router.back() }}>
                 <div className="flex items-center">
                   <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-black" />
                   <p className="text-black">Atras</p>
                 </div>
-              </button>
+              </button> */}
             </div>
             <div className="flex items-center justify-center h-full py-56">
               <p className="px-2 py-4 text-5xl font-semibold text-center text-white bg-black rounded-lg bg-opacity-30">

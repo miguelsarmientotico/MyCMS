@@ -53,7 +53,7 @@ const NavigationMenu: React.FunctionComponent = () => {
                     {/**Display Solo Logo de acuerdo al tamaño de la pantalla */}
                     <img
                       className="block lg:hidden h-8 w-14"
-                      src="/img/logoSolo.png"
+                      src="/img/logo.png"
                       alt="Workflow"
                     />
                     {/**Display Logo y texto de acuerdo al tamaño de la pantalla */}

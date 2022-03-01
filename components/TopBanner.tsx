@@ -95,7 +95,8 @@ export const TopBanner = () => {
         {
           Router.pathname == "/main" ? null :
             <div className="flex items-center justify-start h-full uppercase space-x-6">
-              <Link href="/main">
+              {/* Redireccionamiento a la pagina de planta Concentradora (cambiar a main si es necesario) */}
+              <Link href="/especifico?id=2">
                 <button className="block h-full px-2 font-semibold bg-none hover:bg-gray-500 hover:bg-opacity-25">
                   <div className="flex flex-col items-center justify-center">
                     <HomeIcon className="w-8 h-8 text-gray-600" />

@@ -69,8 +69,9 @@ const Login: React.FunctionComponent = () => {
       setErrMsj(res.error)
       console.log("on error");
     }
+    //Redireccion de login a la pagina especifica
     if (res.ok && res.url) {
-      router.push('/main');
+      router.push('/especifico?id=2');
     }
     console.log(res);
 
