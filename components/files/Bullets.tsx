@@ -103,7 +103,7 @@ const Bullets = ({ files }: any) => {
             })
           }
           {/* redirection rut-op */}
-          <Link href="https://rut-op-antapaccay.manualinteractivo.com">
+          <Link href="https://rut-op-tintaya.manualinteractivo.com">
             <a className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform lg:w-44 lg:h-60 duration-500 hover:z-100">
               <div className="relative flex items-center justify-center flex-1 w-full h-full ">
                 <Image src="/icon-temp/proc_mant.png" loader={() => { return '/icon-temp/proc_mant.png' }} alt="Logo" layout="fill" objectFit="contain" className="" />
