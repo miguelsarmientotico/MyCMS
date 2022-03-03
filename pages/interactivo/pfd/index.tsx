@@ -5,10 +5,13 @@ import { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import { getSession } from "next-auth/client";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PageWithLayoutType from "types/pageWithLayout";
-import { FileRecursiveStructure } from "types/UsefullTypes";
+import { BreadcrumbStructure, FileRecursiveStructure } from "types/UsefullTypes";
 import { getFilesById } from "api/FetchData/rest/FilesFetch";
+import Link from "next/link";
+import Image from 'next/image'
+import { ChevronLeftIcon } from "@heroicons/react/outline";
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -35,6 +38,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 const Pfd: React.FunctionComponent = ({ dataFile }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const router = useRouter();
   const [pfd] = useState<FileRecursiveStructure>(dataFile);
+
   return (
     <div>
       <Head>
@@ -56,7 +60,7 @@ const Pfd: React.FunctionComponent = ({ dataFile }: InferGetServerSidePropsType<
                     <div><i className="pi pi-chevron-left" /></div><div>Atras</div>
                   </div>
                   <div className='w-full flex flex-row-reverse'>
-                    <p className="px-3 text-lg font-semibold text-ant-blue-800">PFD: <span className='text-base font-semibold'>Nombre de pfd </span></p>
+                    <p className="px-3 text-lg font-semibold text-ant-blue-800">PFD: <span className='text-base font-semibold'>{pfd.tag} </span></p>
                   </div>
                 </div>
                 <div>
@@ -70,6 +74,7 @@ const Pfd: React.FunctionComponent = ({ dataFile }: InferGetServerSidePropsType<
       </main>
     </div>
   )
+
 }
 (Pfd as PageWithLayoutType).layout = MainLayout;
 export default Pfd

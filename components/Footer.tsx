@@ -96,7 +96,7 @@ export const Footer = () => {
                     </div>
                 </div>
                 <div className="flex flex-col justify-center px-2 ">
-                    <p className="flex flex-row items-center justify-center text-base font-semibold text-white md:justify-start md:mx-3">Información</p>
+                    <p className="flex flex-row items-center justify-center text-sm font-semibold text-white md:justify-start md:mx-3">Información</p>
                     <div className="flex flex-row items-center justify-center md:justify-start mt-1">
                         <LocationMarkerIcon className="w-5 h-5 mx-3 " />
                         <p className="text-sm text-justify">Ed. República, Pasaje Los Delfines 159, Urb. Las Gardenias, Surco, Lima, Lima </p>
@@ -107,13 +107,13 @@ export const Footer = () => {
                     </div>
                 </div>
             </div>
-             <div className="flex items-center justify-center">
-                    <button className="py-6 px-4 group rounded-lg hover:bg-ant-blue-50" onClick={() => handleSignOut(session)}>
+            <div className="flex items-center justify-center">
+                    <button className="py-3 px-4 group rounded-lg hover:bg-ant-blue-50" onClick={() => handleSignOut(session)}>
                         <div className="flex items-center space-x-1">
                             <div className="w-6 h-6 p-1 bg-white group-hover:bg-ant-blue-50 rounded-xl">
                                 <FaPowerOff className="m-auto text-ant-blue-200 group-hover:text-white" />
                             </div>
-                            <p className="text-base font-semibold group-hover:text-white">Cerrar Sesión</p>
+                            <p className="text-sm font-semibold group-hover:text-white">Cerrar Sesión</p>
                         </div>
                     </button>
                 </div>
