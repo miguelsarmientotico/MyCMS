@@ -7,9 +7,11 @@ import Head from "next/head";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import PageWithLayoutType from "types/pageWithLayout";
-import { FileRecursiveStructure } from "types/UsefullTypes";
+import { BreadcrumbStructure, FileRecursiveStructure } from "types/UsefullTypes";
 import { getFilesById } from "api/FetchData/rest/FilesFetch";
-import redirect from "nextjs-redirect";
+import Link from "next/link";
+import Image from 'next/image'
+import { ChevronLeftIcon } from "@heroicons/react/outline";
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -36,13 +38,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 const Pfd: React.FunctionComponent = ({ dataFile }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const router = useRouter();
   const [pfd] = useState<FileRecursiveStructure>(dataFile);
-  if(pfd.id == 1045){
-    return(
-      <div>
-        
-      </div>
-    )
-  }
+
   return (
     <div>
       <Head>
@@ -78,7 +74,7 @@ const Pfd: React.FunctionComponent = ({ dataFile }: InferGetServerSidePropsType<
       </main>
     </div>
   )
-  
+
 }
 (Pfd as PageWithLayoutType).layout = MainLayout;
 export default Pfd
