@@ -5,10 +5,11 @@ import { GetServerSideProps, InferGetServerSidePropsType } from "next";
 import { getSession } from "next-auth/client";
 import Head from "next/head";
 import { useRouter } from "next/router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PageWithLayoutType from "types/pageWithLayout";
 import { FileRecursiveStructure } from "types/UsefullTypes";
 import { getFilesById } from "api/FetchData/rest/FilesFetch";
+import redirect from "nextjs-redirect";
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -35,6 +36,12 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 const Pfd: React.FunctionComponent = ({ dataFile }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const router = useRouter();
   const [pfd] = useState<FileRecursiveStructure>(dataFile);
+  if(pfd.id == 1044){
+     useEffect(() => {
+       window.location.assign("https://rut-op-antapaccay.manualinteractivo.com")
+     })
+     return(<></>)
+  }
   return (
     <div>
       <Head>
@@ -70,6 +77,7 @@ const Pfd: React.FunctionComponent = ({ dataFile }: InferGetServerSidePropsType<
       </main>
     </div>
   )
+  
 }
 (Pfd as PageWithLayoutType).layout = MainLayout;
 export default Pfd
