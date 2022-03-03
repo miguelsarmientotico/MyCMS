@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { FilesStructure } from 'types/UsefullTypes'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -91,11 +91,26 @@ const Bullets = ({ files }: any) => {
                       </div>
                     </div>
                   </a>
+
                 </Link>
+
               )
             }
           })
         }
+        {/* redirection rut-op */}
+        <Link href="https://rut-op-antapaccay.manualinteractivo.com">
+          <a className="flex flex-col w-32 h-48 mx-px my-4 rounded-lg shadow-2xl z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform lg:w-44 lg:h-60 duration-500 hover:z-100">
+            <div className="relative flex items-center justify-center flex-1 w-full h-full ">
+              <Image src="/icon-temp/proc_mant.png" loader={() => { return '/icon-temp/proc_mant.png' }} alt="Logo" layout="fill" objectFit="contain" className="" />
+            </div>
+            <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
+              <div className="flex items-center justify-center pb-6 h-1/5">
+                <p className="text-sm font-normal text-center text-white lg:text-xl lg:font-semibold">RUT-OP</p>
+              </div>
+            </div>
+          </a>
+        </Link>
       </div>
     </div>
   )
