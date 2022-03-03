@@ -36,11 +36,12 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 const Pfd: React.FunctionComponent = ({ dataFile }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const router = useRouter();
   const [pfd] = useState<FileRecursiveStructure>(dataFile);
-  if(pfd.id == 1044){
-     useEffect(() => {
-       window.location.assign("https://rut-op-antapaccay.manualinteractivo.com")
-     })
-     return(<></>)
+  if(pfd.id == 1045){
+    return(
+      <div>
+        
+      </div>
+    )
   }
   return (
     <div>
