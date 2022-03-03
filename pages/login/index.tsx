@@ -71,7 +71,7 @@ const Login: React.FunctionComponent = () => {
     }
     //Redireccion de login a la pagina especifica
     if (res.ok && res.url) {
-      router.push('/especifico?id=2');
+      router.push('/main');
     }
     console.log(res);
 

@@ -89,7 +89,7 @@ export default function AdminTopBanner() {
                 </div>
                 <div className="hidden sm:block sm:ml-6">
                   <div className="flex space-x-4">
-                    <Link href="/especifico?id=2">
+                    <Link href="/main">
                       <button
                         className={classNames(false ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
                           'px-3 py-2 rounded-md text-sm font-medium'
