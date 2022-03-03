@@ -84,9 +84,10 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
   }, [loading, session, dataFile])
 
   if (typeof window !== "undefined" && loading) return null;
+  
 
   // Acomodo para PFD recursivos
-  if (fileFolder.id == 1047) {
+  if (fileFolder.id == 459 || fileFolder.id == 464 || fileFolder.id == 467) {
     return (
       <div>
         <Head>
