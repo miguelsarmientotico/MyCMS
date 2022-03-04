@@ -45,7 +45,7 @@ const DocumentRow = ({ fileFolder, setOpenModal, setMyFile }: any) => {
                             setOpenModal(true);
                             setMyFile(file);
                           }}>
-                          <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl bg-ant-blue-400 w-48 h-64 hover:bg-colorcardactivate1 duration-500">
+                          <div className="flex flex-col mx-2 my-4 rounded-lg shadow-2xl bg-ant-blue-400 w-48 h-64 hover:bg-colorcardactivate1 duration-500">
                             <div className="relative flex items-center justify-center flex-1 h-1/2">
                               {
                                 file.cover_url ?
@@ -68,7 +68,7 @@ const DocumentRow = ({ fileFolder, setOpenModal, setMyFile }: any) => {
                   }
                   )
                 }
-                <div className="p-5">
+                <div className="flex">
                   {
                     fileFolder?.files.map((folder: FileRecursiveStructure) => {
                       if (folder.documentType == 1) {
