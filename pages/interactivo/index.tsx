@@ -100,7 +100,7 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
   return (
     <div>
       <Head>
-        <title>Antapaccay - </title>
+        <title>Tintaya - {fileFolder.name}</title>
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>

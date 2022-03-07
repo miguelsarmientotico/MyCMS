@@ -91,7 +91,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
     return (
       <div>
         <Head>
-          <title> Antapaccay - {fileFolder.name} </title>
+          <title> Tintaya - {fileFolder.name} </title>
           <meta name="description" content="Docuemntos de la aplicacion" />
           <link rel="icon" href="/favicon.ico" />
         </Head>
