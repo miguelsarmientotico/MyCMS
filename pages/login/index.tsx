@@ -3,7 +3,7 @@ import Head from 'next/head';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { UserIcon, LockClosedIcon } from '@heroicons/react/solid';
-import { signIn, useSession } from 'next-auth/client';
+import { signIn, useSession } from 'next-auth/react';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import CryptoJS, { AES, } from 'crypto-js';
@@ -18,13 +18,13 @@ const Login: React.FunctionComponent = () => {
   const [password, setPassword] = useState('');
   const [errMsj, setErrMsj] = useState("");
   const router = useRouter()
-  const [session, loading] = useSession();
+  const { data: session, status } = useSession();
 
   useEffect(() => {
     if (session) {
       router.push('/main');
     }
-  }, [session, loading]);
+  }, [session, status]);
 
   const onChangeUsername = (e: React.FormEvent<HTMLInputElement>): void => {
     setUsername(e.currentTarget.value);

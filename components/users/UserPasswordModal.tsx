@@ -5,13 +5,13 @@ import { useFormik } from "formik";
 import * as Yup from 'yup'
 import { errorValidations } from "pages/api/servicios/validationsError";
 import { changePassword,  encryptarPassword } from "api/FetchData/evaluations/UserService";
-import { useSession } from "next-auth/client";
 import CustomInputPassword from "components/evaluations/admin/forms/CustomInputPassword";
 
 import { Toast } from "primereact/toast";
+import { useGetCustomSession } from "hooks/useCustomSession";
 
 const UserPasswordModal = ({ visible, close }: any) => {
-  const [session, loading] = useSession();
+  const session = useGetCustomSession();
   const toast = useRef<any>(null);
   const formik = useFormik({
     initialValues: {

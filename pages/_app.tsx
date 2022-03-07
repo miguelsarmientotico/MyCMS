@@ -17,7 +17,8 @@ import 'primereact/resources/themes/tailwind-light/theme.css';
 import 'primereact/resources/primereact.min.css';
 import 'primeicons/primeicons.css';
 import PageWithLayoutType from '../types/pageWithLayout';
-import { Provider } from "next-auth/client"
+
+import { SessionProvider } from "next-auth/react";
 import NProgress from "nprogress";
 import nProgress from 'nprogress';
 import 'nprogress/nprogress.css'
@@ -55,11 +56,9 @@ const MyApp: React.FunctionComponent<AppLayoutProps> = ({ Component, pageProps, 
   });
 
   return (
-    <Provider session={pageProps.session} options={
-      { clientMaxAge: 60 * 55 }
-    }>
+    <SessionProvider session={pageProps.session} refetchInterval={9 * 60}>
       <Layout><Component {...pageProps} /></Layout>
-    </Provider>
+    </SessionProvider>
   )
 
 }

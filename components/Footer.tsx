@@ -4,14 +4,14 @@ import axios from 'axios';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { PhoneIcon, LocationMarkerIcon, LightningBoltIcon } from '@heroicons/react/solid';
-import { signOut, useSession } from "next-auth/client"
+import { signOut, useSession } from "next-auth/react"
 import { FaPowerOff } from "@react-icons/all-files/fa/FaPowerOff";
 
 //NIVEL GENERAL
 const level = "6";
 
 export const Footer = () => {
-    const [session, loading] = useSession();
+    const { data: session, status } = useSession();
     const Router = useRouter();
     const [levels, setLevels] = useState<any>();
     const [description, setDescription] = useState<any>();
@@ -30,11 +30,7 @@ export const Footer = () => {
             console.log(err);
         }
     }
-    useEffect(() => {
-        if (session) {
-            reqData(session.accessToken);
-        }
-    }, [level, session, loading]);
+  
 
     const handleSignOut = async (e: any) => {
         try {

@@ -3,7 +3,7 @@ import { Fragment, useState, useEffect } from 'react'
 import { Disclosure, Menu, Transition } from '@headlessui/react'
 import { MenuIcon, XIcon } from '@heroicons/react/outline'
 import Link from 'next/link';
-import { useSession, signOut } from 'next-auth/client';
+import { useSession, signOut } from 'next-auth/react';
 import axios from 'axios';
 import UserPasswordModal from './users/UserPasswordModal';
 import router from 'next/router';
@@ -18,7 +18,7 @@ function classNames(...classes: any) {
 }
 
 export default function AdminTopBanner() {
-  const [session, loading] = useSession();
+  const { data: session, status } = useSession();
   const [name, setName] = useState<any>();
   const [email, setEmail] = useState<any>();
   const [statePerfil, setStatePerfil] = useState(false);

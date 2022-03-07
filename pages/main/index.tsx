@@ -6,7 +6,8 @@ import axios from 'axios';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import Link from 'next/link';
-import { useRouter } from 'next/router'; import { getSession, useSession } from "next-auth/client"
+import { useRouter } from 'next/router'; 
+import { getSession, useSession } from "next-auth/react"
 import Footer from 'components/Footer';
 import AdminTopBanner from 'components/AdminTopBanner';
 import { Menu } from '@headlessui/react';
@@ -15,9 +16,12 @@ import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getMainLevelData } from '../../api/FetchData/rest/LevelsFetch'
 import Bullets from 'components/files/Bullets';
 import TopBanner from 'components/TopBanner';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import { getServerSession } from 'next-auth';
+import useCustomSession from 'hooks/useCustomSession';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     const resLevel = await getMainLevelData(session.accessToken);
     const payloadLevel = await resLevel.data;
@@ -47,8 +51,8 @@ function MyLink(props: any) {
 }
 
 const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const router = useRouter();
-  const [session, loading] = useSession();
+
+  const { session, router } = useCustomSession("login");
   const [levelData, setLevelData] = useState<LevelEstructure>(data)
 
   const [numImage, setNumImage] = useState<number>(0);
@@ -74,17 +78,6 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
       setNumImage(numImage - 1);
     }
   }
-
-
-  useEffect(() => {
-    if (!session) {
-      if (!loading) {
-        router.push('/login');
-      }
-    }
-  }, [loading])
-
-  if (typeof window !== "undefined" && loading) return null;
 
   return (
     <div>
