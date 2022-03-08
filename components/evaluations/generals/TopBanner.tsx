@@ -2,10 +2,11 @@ import { Fragment, useState, useEffect } from 'react'
 import { Disclosure, Transition, Menu } from '@headlessui/react';
 import { LogoutIcon, MenuIcon, XIcon } from '@heroicons/react/outline';
 import router, { useRouter } from 'next/router';
-import { useSession, signOut } from 'next-auth/client';
+import { signOut } from 'next-auth/react';
 import axios from 'axios';
 import { logoutService } from 'api/FetchData/evaluations/Evaluations';
 import Link from 'next/link';
+import { useGetCustomSession } from 'hooks/useCustomSession';
 
 
 interface Rol {
@@ -15,7 +16,7 @@ interface Rol {
 
 const TopBanner: React.FunctionComponent = () => {
   const Router = useRouter();
-  const [session, loading] = useSession();
+  const session = useGetCustomSession();
   const [name, setName] = useState<any>();
   const [email, setEmail] = useState<any>();
   const navigation = [
@@ -44,11 +45,9 @@ const TopBanner: React.FunctionComponent = () => {
   }
 
   useEffect(() => {
-    if (session && !loading) {
+    if (session) {
       setName(session.user);
       setEmail(session.email)
-    } else if(!session && !loading){
-      router.push("/login");
     }
   }, [session]);
 
@@ -73,16 +72,16 @@ const TopBanner: React.FunctionComponent = () => {
                 <div className="flex items-center justify-center flex-1 sm:items-stretch sm:justify-start">
                   <div className="hidden sm:block sm:ml-1">
                     <div className="flex space-x-4">
-                    <Link href="/main">
-                      <button
-                        className={classNames(false ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
-                          'px-3 py-2 rounded-md text-sm font-medium'
-                        )}
-                        aria-current={false ? 'page' : undefined}
-                      >
-                        Inicio
-                      </button>
-                    </Link>
+                      <Link href="/main">
+                        <button
+                          className={classNames(false ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
+                            'px-3 py-2 rounded-md text-sm font-medium'
+                          )}
+                          aria-current={false ? 'page' : undefined}
+                        >
+                          Inicio
+                        </button>
+                      </Link>
                       {session?.rol == 'admin' && navigation.map((item) => (
                         <Link href={item.href}>
                           <button

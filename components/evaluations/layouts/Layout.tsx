@@ -1,23 +1,22 @@
-
 import Footer from "components/Footer";
-import { useSession } from "next-auth/client"
+import { useSession } from "next-auth/react"
 import { useRouter } from "next/router";
 import { useEffect } from "react";
-
 import NavigationMenu from "../generals/NavigationMenu";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
-  const [session, loading] = useSession();
+  const { data: session, status } = useSession();
   const router = useRouter();
-
+  
   useEffect(() => {
-    if (!loading && !session) {
-      router.push('/');
+    if (!session && status != "loading") {
+      router.push(`/login`);
     }
     if (session && session.rol == 'user') {
       router.push('/evaluacion/EvaluacionExamenes');
     }
   }, [session])
+
   return (
     <div>
       <NavigationMenu />
