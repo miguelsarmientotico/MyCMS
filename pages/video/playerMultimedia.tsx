@@ -1,21 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
-import { useRouter } from 'next/router';
 import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import TopBanner from 'components/TopBanner';
-import axios from 'axios';
 import Footer from 'components/Footer';
 import ReactPlayer from 'react-player';
-import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getFilesById } from 'api/FetchData/rest/FilesFetch';
 import { FilesStructure } from 'types/UsefullTypes';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     try {
       const res = await getFilesById(queryID, session.accessToken);
@@ -44,8 +44,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const playerMultimedia: React.FunctionComponent = ({ dataFile }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const router = useRouter();
-  const [session, loading] = useSession();
+  const { session, router } = useCustomSession('login')
 
   const [file, setFile] = useState<FilesStructure>(dataFile);
 

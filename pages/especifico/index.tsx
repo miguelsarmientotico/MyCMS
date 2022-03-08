@@ -1,14 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
-import { useRouter } from 'next/router';
-import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import Link from 'next/link';
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
-import { getSession, useSession } from 'next-auth/client';
 import Carousel from 'react-multi-carousel'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getLevelById } from '../../api/FetchData/rest/LevelsFetch'
@@ -17,10 +14,13 @@ import SidebarNav from 'components/navigation/SidebarNav';
 import Bullets from 'components/files/Bullets';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper';
+import useCustomSession from 'hooks/useCustomSession';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session && queryID) {
     const res = await getLevelById(queryID, session.accessToken);
     const data = await res.data;
@@ -63,24 +63,15 @@ const responsive = {
 
 
 const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const router = useRouter();
-  const [session, loading] = useSession();
+  const { session, router } = useCustomSession('login');
   const [data, setData] = useState<LevelEstructure>(levelData)
   const [origen, setOrigen] = useState(origin);
 
 
   useEffect(() => {
-    if (!session) {
-      if (!loading) {
-        router.push('/login');
-      }
-    }
     setData(levelData);
     setOrigen(origin)
-  }, [loading, session, levelData])
-
-
-  if (typeof window !== "undefined" && loading) return null;
+  }, [levelData])
 
   return (
 

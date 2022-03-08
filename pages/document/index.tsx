@@ -1,7 +1,6 @@
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import Head from 'next/head';
-import Image from 'next/image'
 import React, { useState } from 'react';
 import { useRouter } from 'next/router';
 import { ChevronLeftIcon } from '@heroicons/react/solid';
@@ -9,17 +8,19 @@ import PDFViewer from "../../components/PDFViewer";
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
 import { useEffect } from 'react';
-import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getBreadCrumByFileID, getFilesById, getFilesByIdRecursisve } from 'api/FetchData/rest/FilesFetch';
 import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from 'types/UsefullTypes';
 import SidebarNav from 'components/navigation/SidebarNav';
 import DocumentRow from 'components/DocumentRow';
 import BreadManual from 'components/elements/common/BreadManual';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     const res = await getFilesByIdRecursisve(queryID, session.accessToken);
     const data = await res.data;
@@ -41,8 +42,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const router = useRouter();
-  const [session, loading] = useSession();
+  const { session, router } = useCustomSession('login');
   //Check Docs
   const checkDocs = (files: any) => {
     let check = false;
@@ -71,16 +71,9 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
 
   //React Reendering
   useEffect(() => {
-    if (!session) {
-      if (!loading) {
-        router.push('/login');
-      }
-    }
     setFileFolder(dataFile);
     setOrigen(origin)
-  }, [loading, session, dataFile])
-
-  if (typeof window !== "undefined" && loading) return null;
+  }, [dataFile])
 
   return (
     <div>

@@ -1,17 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
-import { ChevronLeftIcon, ChevronRightIcon, PhoneIcon, LocationMarkerIcon, UserIcon, LockClosedIcon, ChevronDownIcon, LightningBoltIcon, MenuIcon } from '@heroicons/react/solid';
-import axios from 'axios';
+import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/solid';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
-import Link from 'next/link';
-import { useRouter } from 'next/router'; 
-import { getSession, useSession } from "next-auth/react"
 import Footer from 'components/Footer';
-import AdminTopBanner from 'components/AdminTopBanner';
-import { Menu } from '@headlessui/react';
-import { LevelEstructure, FilesStructure, ImagesEstructure } from 'types/UsefullTypes'
+import { LevelEstructure, ImagesEstructure } from 'types/UsefullTypes'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getMainLevelData } from '../../api/FetchData/rest/LevelsFetch'
 import Bullets from 'components/files/Bullets';
@@ -38,16 +32,6 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       },
     }
   }
-}
-
-
-function MyLink(props: any) {
-  let { href, children, ...rest } = props
-  return (
-    <Link href={href}>
-      <a {...rest}>{children}</a>
-    </Link>
-  )
 }
 
 const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typeof getServerSideProps>) => {

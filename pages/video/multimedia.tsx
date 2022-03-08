@@ -1,5 +1,4 @@
 import { GetServerSideProps, InferGetServerSidePropsType } from "next";
-import { getSession, useSession } from "next-auth/client";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import PageWithLayoutType from '../../types/pageWithLayout';
@@ -13,10 +12,13 @@ import { ChevronLeftIcon } from "@heroicons/react/outline";
 import Image from 'next/image'
 import Footer from "components/Footer";
 import BreadManual from "components/elements/common/BreadManual";
+import { getServerSession } from "next-auth";
+import { authOptions } from "pages/api/auth/[...nextauth]";
+import useCustomSession from "hooks/useCustomSession";
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     const res = await getFilesById(queryID, session.accessToken);
     const data = await res.data;
@@ -38,19 +40,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const router = useRouter();
-  const [session, loading] = useSession();
-  //Check Type
-  let type = false;
-  dataFile?.files.forEach((element: FilesStructure) => {
-    if (element.documentType == 3) {
-      type = true
-      return;
-    }
-  });
-
-  //View PDF Modal
-  const [openModal, setOpenModal] = useState(false);
+  const { session, router } = useCustomSession('login');
   //Data
   const [myFile, setMyFile] = useState<any>();
   const [fileFolder, setFileFolder] = useState<FileRecursiveStructure>(dataFile);
@@ -59,16 +49,8 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum }: In
 
   //React Reendering
   useEffect(() => {
-    if (!session) {
-      if (!loading) {
-        router.push('/login');
-      }
-    }
     setFileFolder(dataFile)
-  }, [loading, dataFile])
-
-  if (typeof window !== "undefined" && loading) return null;
-
+  }, [dataFile])
 
   return (
     <div>

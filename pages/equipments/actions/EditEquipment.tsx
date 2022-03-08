@@ -1,19 +1,19 @@
 import React, { useState } from 'react'
 import PageWithLayoutType from '../../../types/pageWithLayout';
-import MainLayout from '../../../layouts/mainLayout';
-import Link from 'next/link'
-import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { getEquipoInteractivoById, getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
+import { getEquipoInteractivoById } from 'api/FetchData/rest/InteractivosFetch';
 import { Equipments } from 'types/EquipmentType';
 import Select from 'react-select';
 import EditVideo from 'components/equipments/edit/EditVideo';
 import EditDataEquipment from 'components/equipments/edit/EditDataEquipment';
 import MainMenu from 'components/layouts/menus/mainMenu';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     try {
       const request = await getEquipoInteractivoById(queryID, session.accessToken);
@@ -47,8 +47,8 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
 const tipo = [{ id: 0, value: "Editar Video" }, { id: 1, value: "Editar Datos" }]
 
-const EditEquipment: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const [session, loading] = useSession();
+const EditEquipment = ({ data }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+  const { session, router } = useCustomSession('login');
   const [equipment, setEquipment] = useState<Equipments>(data);
   const [editType, setEditType] = useState<any>(tipo[0]);
 
@@ -82,5 +82,6 @@ const EditEquipment: React.FunctionComponent = ({ data }: InferGetServerSideProp
   )
 }
 
-(EditEquipment as PageWithLayoutType).layout = MainMenu;
+EditEquipment.layout = MainMenu;
+EditEquipment.key = 15;
 export default EditEquipment

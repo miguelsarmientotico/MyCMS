@@ -1,9 +1,8 @@
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import axios from 'axios';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { PhoneIcon, LocationMarkerIcon, LightningBoltIcon } from '@heroicons/react/solid';
+import { LightningBoltIcon } from '@heroicons/react/solid';
 import { signOut, useSession } from "next-auth/react"
 import { FaPowerOff } from "@react-icons/all-files/fa/FaPowerOff";
 

@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import PageWithLayoutType from '../../types/pageWithLayout';
-import MainLayout from '../../layouts/mainLayout';
 import Link from 'next/link'
 import Image from 'next/image'
-import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import { Equipments } from 'types/EquipmentType';
@@ -14,10 +12,13 @@ import MainMenu from 'components/layouts/menus/mainMenu';
 import { getBreadCrum } from 'api/FetchData/levelfile/LevelFilesService';
 import { useRouter } from 'next/router';
 import { BreadcrumbStructure } from 'types/UsefullTypes';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     try {
       const request = await getEquiposInteractivos(queryID, session.accessToken);
@@ -54,17 +55,14 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const equipment: React.FunctionComponent = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const [session, loading] = useSession();
-  const router = useRouter();
+const equipment = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+  const { session, router } = useCustomSession('login')
   const [equipmentsList, setEquipmentsList] = useState<Equipments[]>(data);
   const [currentEquipment, setCurrentEquipment] = useState<Equipments>();
   const [displayView, setDisplayView] = useState(false);
   const [displayMultimedia, setDisplayMultimedia] = useState(false);
   const [multimedia, setMultimedia] = useState({ link: '', tipo: 0 })
   const [breadcrumLvel, setBreadcrumLvel] = useState<BreadcrumbStructure[]>(breadcrumb);
-
-
 
   const EditButton = React.forwardRef(({ onClick, href }: any, ref: any) => {
     return (
@@ -86,14 +84,9 @@ const equipment: React.FunctionComponent = ({ data, breadcrumb }: InferGetServer
   }
 
   useEffect(() => {
-    if (!session) {
-      if (!loading) {
-        router.push('/login');
-      }
-    }
     setEquipmentsList(data);
     setBreadcrumLvel(breadcrumb)
-  }, [loading, data])
+  }, [data])
 
 
 
@@ -290,5 +283,6 @@ const equipment: React.FunctionComponent = ({ data, breadcrumb }: InferGetServer
   )
 }
 
-(equipment as PageWithLayoutType).layout = MainMenu;
+equipment.layout = MainMenu;
+equipment.key = 15;
 export default equipment
