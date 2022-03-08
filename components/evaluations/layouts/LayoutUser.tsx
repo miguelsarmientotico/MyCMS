@@ -1,20 +1,13 @@
 
 import Footer from "components/Footer";
-import { useSession } from "next-auth/client"
+import useCustomSession from "hooks/useCustomSession";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
 
 import NavigationMenuUser from "../generals/NavigationMenuUser";
 
 const LayoutUser = ({ children }: { children: React.ReactNode }) => {
-  const [session, loading] = useSession();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!loading && !session) {
-      //router.push('/');
-    }
-  }, [session])
+  const { session, router } = useCustomSession("/login");
   return (
     <div>
       <NavigationMenuUser />

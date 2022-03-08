@@ -1,16 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { useSession } from 'next-auth/client'
-import axios from 'axios';
 import { useRouter } from 'next/router';
-import Link from 'next/link';
 import { getGeneralQuestions } from 'api/FetchData/evaluations/ExamsService';
 import CustomSelectGroup from './admin/forms/CustomSelectGroup';
+import { useGetCustomSession } from 'hooks/useCustomSession';
 
 
 export const FilterExam = ({ handleChange, handleFilterDefault, filterCurrent }: any) => {
 
   const Router = useRouter();
-  const [session, loading] = useSession();
+  const session = useGetCustomSession();
   const defaultFiltro = { value: 0, label: "Todos", id: -1 }
 
   const [filtro, setFiltro] = useState<any>([]);

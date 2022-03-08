@@ -2,10 +2,9 @@
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
-
 import RadarChart from "./charts/RadarChart";
-import { useSession } from "next-auth/client";
 import { getResultExamById } from "api/FetchData/evaluations/ExamResultsService";
+import { useGetCustomSession } from "hooks/useCustomSession";
 const ResultDetailModal = ({ data, visible, close, title }: any) => {
 
   const initialchartData = {
@@ -13,7 +12,7 @@ const ResultDetailModal = ({ data, visible, close, title }: any) => {
     data: [],
     title: "Puntaje"
   };
-  const [session, loading] = useSession();
+  const session= useGetCustomSession();
   const [examResultDetail, setExamResultDetail] = useState<any>(null);
   const [chartData, setCharData] = useState<any>(initialchartData);
   const EXAM_TYPE_AREA = 1;
