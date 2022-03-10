@@ -418,7 +418,7 @@ const OptionMenu = () => {
       validate: isFile
     },
     {
-      label: 'Nuevo Archivo Especifico',
+      label: 'Nuevo Documento',
       icon: 'pi pi-plus',
       command: () => {
         openDialog("AddFileEspecific")
@@ -481,7 +481,7 @@ const OptionMenu = () => {
                     isFile && <button onClick={()=>openDialog("AddFileEspecific")} className="flex items-center justify-center px-3 bg-green-600 rounded-lg h-9 space-x-2">
                       <PlusIcon className="w-4 h-4 text-white" />
                       <p className="text-sm font-medium text-white">
-                        Nuevo Archivo Especifico
+                        Nuevo Documento
                       </p>
                     </button>
                   }

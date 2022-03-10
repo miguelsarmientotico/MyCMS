@@ -1,9 +1,10 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Toast } from 'primereact/toast';
 import { FileUpload } from 'primereact/fileupload';
 import { ProgressBar } from 'primereact/progressbar';
 import { Button } from 'primereact/button';
 import { InputText } from 'primereact/inputtext';
+import { InputNumber } from 'primereact/inputnumber';
 import { Tooltip } from 'primereact/tooltip';
 import { Tag } from 'primereact/tag';
 import {Level} from 'types/fileManager'
@@ -30,6 +31,7 @@ interface AddFileEspecific {
   description: string;
   primaryCode: string;
   secondaryCode: string;
+  orden: number;
   file: any|null;
 }
 
@@ -66,6 +68,7 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   formData.append("description", fileParamsEspecific.description);
   formData.append("code_primary", fileParamsEspecific.primaryCode);
   formData.append("code_secondary", fileParamsEspecific.secondaryCode);
+  formData.append("slug", ` ${fileParamsEspecific.orden.toString()} `);
   console.log(fileParamsEspecific.file.current.files[0])
   formData.append("file", fileParamsEspecific.file.current.files[0]);
   //console.log("file", files[0]);
@@ -76,84 +79,60 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   formData.append("level_id", '');
   //console.log("formData", formData);
   const token = await GetToken();
-  if(documentType.toString()!=='3'){
-  try{
-    //const levelsData = await fetch(process.env.RELENG_API_HOST+"createFilesStorage", settings);
-    const levelsData = await axios.post(`${process.env.RELENG_API_HOST}createFilesStorage`, formData, {
-      headers: {'Authorization': `Bearer ${token}`},
-      //onUploadProgress: function(progressEvent:any) {
-        //let percentCompleted = Math.round((progressEvent.loaded * 100)/progressEvent.total);
-     //   setProgressLoadFile(percentCompleted);
-        //console.log(progressEvent.loaded);
-      //}
-    })
-    const respuesta= await levelsData.data
-    console.log("respuesta");
-    console.log(respuesta);
-    return {
-      props:{
-        data: respuesta.data,
-      },
-    };
-  }
-  catch(error){
-    console.log("error", error);
-  }
-  }
-  else {
-    console.log('uso de la aplicacion resumable')
-    let resumable = new Resumable({
-      target: `${process.env.RELENG_API_HOST}createFilesStorage`,
-      query:{
-        _token:'{{ csrf_token() }}',
-        parent_id: fileParams.history[fileParams.history.length-1].id,
-        documentType: documentType,
-        level_id: '',
-        code_primary: fileParamsEspecific.primaryCode,
-        code_secondary: fileParamsEspecific.secondaryCode,
-        description: fileParamsEspecific.name
-      } ,// CSRF token
-      fileType: ['mp4', 'pdf'],
-      headers: {
-        'Accept' : 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-      testChunks: false,
-      //throttleProgressCallbacks: 1,
+  //console.log('uso de la aplicacion resumable')
+  let resumable = new Resumable({
+    target: `${process.env.RELENG_API_HOST}createFilesStorage`,
+    query:{
+      _token:'{{ csrf_token() }}',
+      parent_id: fileParams.history[fileParams.history.length-1].id,
+      documentType: documentType,
+      level_id: '',
+      code_primary: fileParamsEspecific.primaryCode,
+      code_secondary: fileParamsEspecific.secondaryCode,
+      description: fileParamsEspecific.description,
+      slug: ` ${fileParamsEspecific.orden.toString()} `,
+    } ,// CSRF token
+    fileType: ['pdf'],
+    headers: {
+      'Accept' : 'application/json',
+      'Authorization': `Bearer ${token}`
+    },
+    testChunks: false,
+    //throttleProgressCallbacks: 1,
+  });
+
+  //resumable.assignBrowse(file,true);
+  resumable.addFile(file);
+
+  resumable.on('fileAdded', function (file:any) { // trigger when file picked
+    //showProgress();
+    resumable.upload() // to actually start uploading.
+  });
+
+  resumable.on('fileProgress', function (file:any) { // trigger when file progress update
+    console.log(Math.floor(file.progress() * 100));
+    setLoading(Math.floor(file.progress() * 100));
+  });
+
+
+  resumable.on('fileError', function (file, response) { // trigger when there is any error
+    alert('file uploading error.')
+  });
+
+  const PromiseSuccess = new Promise(resolve => {
+    resumable.on('fileSuccess', async function (file:any, response:any) { // trigger when file upload complete
+      response = JSON.parse(response);
+      //console.log(response);
+      resolve(response);
+      //return response;
+      //$('#videoPreview').attr('src', response.path);
+      //$('.card-footer').show();
     });
+  });
 
-    //resumable.assignBrowse(file,true);
-    resumable.addFile(file);
-
-    resumable.on('fileAdded', function (file:any) { // trigger when file picked
-      //showProgress();
-      resumable.upload() // to actually start uploading.
-    });
-
-    resumable.on('fileProgress', function (file:any) { // trigger when file progress update
-      console.log(Math.floor(file.progress() * 100));
-      setLoading(Math.floor(file.progress() * 100));
-    });
-
-
-    resumable.on('fileError', function (file, response) { // trigger when there is any error
-      alert('file uploading error.')
-    });
-
-    const PromiseSuccess = new Promise(resolve => {
-      resumable.on('fileSuccess', async function (file:any, response:any) { // trigger when file upload complete
-        response = JSON.parse(response);
-        //console.log(response);
-        resolve(response);
-        //return response;
-        //$('#videoPreview').attr('src', response.path);
-        //$('.card-footer').show();
-      });
-    });
-
-    const response = await PromiseSuccess;
-    return response;
-  }
+  const response = await PromiseSuccess;
+  console.log('kjfal;skdjf', response);
+  return response;
 }
 
 async function selectFile({files}:any, element:any){
@@ -194,14 +173,6 @@ const renderFooter = (addFile: any, addFileEspecific:any, setDialogState:any, Se
             //else 
             if(!addFileEspecific.description){
               SetError('errorDescriptionFile');
-              return ;
-            }
-            else if(!addFileEspecific.primaryCode){
-              SetError('errorPrimaryCodeFile');
-              return ;
-            }
-            else if(!addFileEspecific.secondaryCode){
-              SetError('errorSecondaryCodeFile');
               return ;
             }
             else if(!addFileEspecific.file.current.state.files.length){
@@ -246,11 +217,11 @@ const DialogAddFile = (addFileParams: AddFile) => {
       state: false
     },
     errorPrimaryCodeFile: {
-      message: "Ingrese el Codigo Primario",
+      message: "Ingrese el Codigo Betchel",
       state: false
     },
     errorSecondaryCodeFile: {
-      message: "Ingrese el Codigo Secundario",
+      message: "Ingrese el Codigo INCO",
       state: false
     },
     errorFileFile: {
@@ -267,14 +238,22 @@ const DialogAddFile = (addFileParams: AddFile) => {
 
   const handleChange = (event:any, name:string) => {
     try{
+      let inputValue = event.target.value;
+      if(name==='orden' && inputValue ===  ""){
+        console.log('orden');
+        inputValue=0;
+      }
+      if(name==='orden'){
+        inputValue=Math.round(inputValue);
+      }
       setInfoFile({
         ...infoFile,
-        [name]: event.target.value
+        [name]: inputValue
       })
       //category[`${name}`] = event.target.value;
     }
     catch (e){
-      console.log("no se encontro el tipoo de dato");
+      console.log("no se encontro el tipoo de dato", e);
     }
   }
   const refUploadFile = useRef<any|null>(null);
@@ -284,6 +263,7 @@ const DialogAddFile = (addFileParams: AddFile) => {
     description: '',
     primaryCode: '',
     secondaryCode: '',
+    orden: 0,
     file: refUploadFile
   });
   console.log(addFileParams.history);
@@ -311,6 +291,20 @@ const DialogAddFile = (addFileParams: AddFile) => {
 
   const [loading, setLoading] = React.useState<number|null>(null);
 
+  useEffect(()=>{
+    console.log("refresh");
+    console.log("addFileParams", addFileParams);
+    setErrors(initialError);
+    setInfoFile({
+      name: '',
+      description: '',
+      primaryCode: '',
+      secondaryCode: '',
+      orden: 0,
+      file: refUploadFile,
+    });
+  },[addFileParams.estado]);
+
   return (
     <>
       <DialogLoading
@@ -330,36 +324,50 @@ const DialogAddFile = (addFileParams: AddFile) => {
           <Toast ref={toast}></Toast>
           <div className="flex flex-col w-full space-y-1">
             <span className="p-float-label">
-              <InputText id="name" onChange={(e) => handleChange(e,'description')} />
+              <InputText 
+                id="name" 
+                value={infoFile.description}
+                onChange={(e) => handleChange(e,'description')} 
+              />
               <label htmlFor="name">Nombre</label>
               {errors['errorDescriptionFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorNameFile'].message}</span>}
-
             </span>
           </div>
-          {/*
           <div className="flex flex-col w-full space-y-1">
             <span className="p-float-label">
-              <InputText id="name" onChange={(e) => handleChange(e,'description')} />
-              <label htmlFor="name">Descripcion</label>
-              {errors['errorDescriptionFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorDescriptionFile'].message}</span>}
-            </span>
-          </div>
-            */}
-          <div className="flex flex-col w-full space-y-1">
-            <span className="p-float-label">
-              <InputText id="primaryCode" onChange={(e) => handleChange(e, 'primaryCode')} />
-              <label htmlFor="primaryCode">Codigo Primario</label>
+              <InputText 
+                id="primaryCode" 
+                value={infoFile.primaryCode}
+                onChange={(e) => handleChange(e, 'primaryCode')} 
+              />
+              <label htmlFor="primaryCode">Codigo Betchel</label>
               {errors['errorPrimaryCodeFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorPrimaryCodeFile'].message}</span>}
             </span>
           </div>
           <div className="flex flex-col w-full space-y-1">
             <span className="p-float-label">
-              <InputText id="secondaryCode" onChange={(e) => handleChange(e, 'secondaryCode')} />
-              <label htmlFor="SecondaryCode">Codigo Secundario</label>
+              <InputText 
+                id="secondaryCode" 
+                value={infoFile.secondaryCode}
+                onChange={(e) => handleChange(e, 'secondaryCode')} 
+              />
+              <label htmlFor="SecondaryCode">Codigo INCO</label>
               {errors['errorSecondaryCodeFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorSecondaryCodeFile'].message}</span>}
             </span>
           </div>
-
+          <div className="flex flex-row justify-between space-x-4">
+            <p>
+              Orden:
+            </p>
+            <input 
+              type="number" 
+              min="0"
+              placeholder="9" 
+              value={infoFile.orden}
+              onChange={(event)=>handleChange(event,"orden")}
+              className="px-2 border-2 rounded-lg" 
+            />
+          </div>
           <div className="flex flex-col w-full space-y-1">
             <div className="card">
               <FileUpload 
@@ -367,6 +375,7 @@ const DialogAddFile = (addFileParams: AddFile) => {
                 url="https://primefaces.org/primereact/showcase/upload.php" 
                 mode="advanced"
                 multiple 
+                accept=".pdf"
                 //onUpload={onUpload} 
                 chooseOptions={{style:{backgroundColor:"#4d4d4d", borderColor:"#4d4d4d"}}}
                 cancelOptions={cancelOptions}
