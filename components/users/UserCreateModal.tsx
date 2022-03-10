@@ -5,15 +5,14 @@ import { useFormik } from "formik";
 import * as Yup from 'yup'
 import CustomInput from "components/evaluations/admin/forms/CustomInput";
 import CustomDropdown from "components/evaluations/admin/forms/CustomDropdown";
-import { errorValidations } from "pages/api/servicios/validationsError";
 import { createUser } from "api/FetchData/evaluations/UserService";
-import { useSession } from "next-auth/client";
 import { getUsersRoles } from "api/FetchData/evaluations/RolesService";
 import CustomSpinner from "components/evaluations/admin/utilities/CustomSpinner";
+import { useGetCustomSession } from "hooks/useCustomSession";
 
 
 const UserCreateModal = ({ visible, close, onSuccess, onError }: any) => {
-  const [session] = useSession();
+  const session= useGetCustomSession();
   const [roles, setRoles] = useState<any[]>([]);
   const formik = useFormik({
     initialValues: {
@@ -126,7 +125,7 @@ const UserCreateModal = ({ visible, close, onSuccess, onError }: any) => {
         placeholder="Selecciona el Rol"
         options={roles}
         value={formik.values.role_id}
-        optionLabel="description"
+        optionLabel="name"
         optionValue="id"
         onChange={formik.handleChange}
         touchedError={formik.errors.role_id && formik.touched.role_id}

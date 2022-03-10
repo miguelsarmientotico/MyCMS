@@ -2,29 +2,25 @@
 // layout for page
 import MainMenu from '../../../components/layouts/menus/mainMenu';
 import Pagination from 'components/evaluations/pagination/Pagination';
-import { getSession, useSession } from 'next-auth/client';
 import { useRouter } from 'next/router';
-import SearchAdmin from 'components/elements/searchs/searchAdmin';
-import HeaderAdmin from 'components/elements/headers/headerAdmin'; 
 
 
 import { Button } from 'primereact/button';
 import { confirmDialog } from 'primereact/confirmdialog';
-import { Dialog } from 'primereact/dialog';
 import { Toast } from 'primereact/toast';
 import React, { useEffect, useRef, useState } from 'react'
-import { InputText } from 'primereact/inputtext';
 import { Badge } from 'primereact/badge';
 import UserDetailModal from 'components/users/UserDetailModal';
 import UserCreateModal from 'components/users/UserCreateModal';
 import UserEditModal from 'components/users/UserEditModal';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { deleteUsersById, getUsersAll } from 'api/FetchData/evaluations/UserService';
-import searchAdmin from 'components/elements/searchs/searchAdmin';
-import headerAdmin from 'components/elements/headers/headerAdmin';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     const res = await getUsersAll(session.accessToken);
     const payload = await res.data;
@@ -46,7 +42,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
 
 const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const [session, loading] = useSession();
+  const { session, router } = useCustomSession("/login");
   const [users, setUsers] = useState<any[]>(dataUsers);
   const Router = useRouter();
   const toast = useRef<any>(null);
@@ -302,6 +298,6 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
   )
 }
 
-UsersManager.key = 13;
+UsersManager.key = 15;
 UsersManager.layout = MainMenu;
 export default UsersManager;

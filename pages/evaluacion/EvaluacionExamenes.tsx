@@ -1,5 +1,4 @@
 import Pagination from 'components/evaluations/pagination/Pagination';
-import { getSession, useSession } from 'next-auth/client';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -13,9 +12,12 @@ import { FilterExam } from 'components/evaluations/FilterExams';
 import { ExamUserResult } from 'types/evaluations/ExamUserResult';
 import { PAGE_SIZE } from 'types/Constantes';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
 
   if (session) {
     const idUser = session.id;
@@ -37,8 +39,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-
-  const [session] = useSession();
+  const { session, router } = useCustomSession("/login");
   const [exams, setExams] = useState<any[]>(dataExams);
   const [currentPage, setCurrentPage] = useState(1);
   const [currentTableData, setCurrentTableData] = useState<ExamUserResult[]>([]);
