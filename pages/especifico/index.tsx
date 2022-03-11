@@ -42,15 +42,15 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 const responsive = {
   superLargeDesktop: {
     // the naming can be any, depends on you.
-    breakpoint: { max: 4000, min: 1920 },
+    breakpoint: { max: 4000, min:1530},
     items: 4,
   },
   desktop: {
-    breakpoint: { max: 1920, min: 1024 },
-    items: 4,
+    breakpoint: { max:1530, min: 1050 },
+    items: 3,
   },
   tablet: {
-    breakpoint: { max: 1024, min: 464 },
+    breakpoint: { max: 1050, min: 464 },
     items: 2,
   },
   mobile: {
