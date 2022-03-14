@@ -75,6 +75,7 @@ const ElementsMenu = [
     href: "/admin/icons/IconSection",
     icon: <CloudIcon className="h-6 "/>
   },
+  /*
   {
     name: "PROCEDIMIENTOS",
     href: null,
@@ -115,6 +116,7 @@ const ElementsMenu = [
     href: "/admin/registroplanos/registerSection",
     icon: <CloudIcon className="h-6 "/>
   },
+   */
   {
     name: "USUARIOS",
     href: null,
@@ -152,7 +154,7 @@ const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
       </div>
          */
       }
-      <div className="flex flex-row  min-w-full min-h-screen ">
+      <div className="flex flex-row min-w-full min-h-screen ">
         {/**Primera Columna
           * Aplicacion
           */}
