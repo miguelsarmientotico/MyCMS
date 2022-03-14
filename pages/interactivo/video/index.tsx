@@ -9,7 +9,6 @@ import PDFViewer from "../../../components/PDFViewer";
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
 import { useEffect } from 'react';
-import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getBreadCrumByFileID, getFilesById, getFilesByIdRecursisve } from 'api/FetchData/rest/FilesFetch';
 import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from 'types/UsefullTypes';
@@ -19,11 +18,14 @@ import { getEquipoInteractivoById, getEquiposInteractivos } from 'api/FetchData/
 import Link from 'next/link';
 import ReactPlayer from 'react-player';
 import BreadManual from 'components/elements/common/BreadManual';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const equipoID = context.query.equipo_id;
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     const res = await getFilesById(queryID, session.accessToken);
     const data = await res.data;
@@ -48,8 +50,8 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const router = useRouter();
-  const [session, loading] = useSession();
+
+  const { session, router } = useCustomSession("/login");
   //Check Type
   let type = false;
   dataFile?.files.forEach((element: FilesStructure) => {
@@ -68,15 +70,9 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
   console.log(equipo);
   //React Reendering
   useEffect(() => {
-    if (!session) {
-      if (!loading) {
-        router.push('/login');
-      }
-    }
-    setFileFolder(dataFile)
-  }, [loading, dataFile])
 
-  if (typeof window !== "undefined" && loading) return null;
+    setFileFolder(dataFile)
+  }, [dataFile])
 
   return (
     <div>
@@ -103,24 +99,24 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
                   </div>
                 </button>
               </div>
-               
-                  <div>
-                    <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                     <BreadManual bread={bread}></BreadManual>
-                      <p className="px-3 font-sans text-2xl font-bold text-green-600"> {equipo.name} </p>
+
+              <div>
+                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                  <BreadManual bread={bread}></BreadManual>
+                  <p className="px-3 font-sans text-2xl font-bold text-green-600"> {equipo.name} </p>
+                </div>
+
+                <div className="flex-1 mt-5">
+                  <div className="max-w-3xl mx-auto">
+                    <div className="border-2 shadow-xl rounded-xl my mb-2 ">
+                      <ReactPlayer url={equipo.video ? equipo.video : VIDEO_DEFAULT} controls={true} width="100%" height="100%"></ReactPlayer>
                     </div>
-
-                    <div className="flex-1 mt-5">
-                      <div className="max-w-3xl mx-auto">
-                        <div className="border-2 shadow-xl rounded-xl my mb-2 ">
-                          <ReactPlayer url={equipo.video ? equipo.video : VIDEO_DEFAULT} controls={true} width="100%" height="100%"></ReactPlayer>
-                        </div>
-                      </div>
-                    </div>
-
-
                   </div>
-            
+                </div>
+
+
+              </div>
+
 
             </div>
           </section>
