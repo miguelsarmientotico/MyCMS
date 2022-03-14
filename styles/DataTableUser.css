@@ -38,3 +38,109 @@
 .datatable-doc-demo .p-datatable.p-datatable-customers .p-dropdown-label:not(.p-placeholder) {
     text-transform: uppercase;
 }
+
+
+/*LeafLet custom styles*/
+
+.leaflet-container {
+    background: #fff !important;
+}
+
+.leaflet-popup-content-wrapper {
+    background:#004582;
+    color:#fff;
+    text-shadow: 0 0 3px #a0a6ff, 0 0 5px white;
+    font-size:16px;
+    line-height:24px;
+    border-radius: 10px;
+    top:50px;
+    }
+  .leaflet-popup-content-wrapper a {
+      color:rgba(255,255,255,0.1);
+    }
+  .custom-popup .leaflet-popup-tip-container {
+    width:30px;
+    height:15px;
+    }
+  .leaflet-popup-tip {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+    
+    @keyframes flickerAnimation {
+      0%   { opacity:1.0; stroke-width: 2px;}
+      20%  { opacity:0.9; stroke-width: 4px;}
+      40%  { opacity:0.8; stroke-width: 6px;}
+      60%  { opacity:0.6; stroke-width: 7px;}
+      80%  { opacity:0.4; stroke-width: 8px;}
+      100% { opacity:0.2; stroke-width: 9px;}
+    }
+    @-o-keyframes flickerAnimation{
+      0%   { opacity:1.0; stroke-width: 2px;}
+      20%  { opacity:0.9; stroke-width: 4px;}
+      40%  { opacity:0.8; stroke-width: 6px;}
+      60%  { opacity:0.6; stroke-width: 7px;}
+      80%  { opacity:0.4; stroke-width: 8px;}
+      100% { opacity:0.2; stroke-width: 9px;}
+    }
+    @-moz-keyframes flickerAnimation{
+      0%   { opacity:1.0; stroke-width: 2px;}
+      20%  { opacity:0.9; stroke-width: 4px;}
+      40%  { opacity:0.8; stroke-width: 6px;}
+      60%  { opacity:0.6; stroke-width: 7px;}
+      80%  { opacity:0.4; stroke-width: 8px;}
+      100% { opacity:0.2; stroke-width: 9px;}
+    }
+    @-webkit-keyframes flickerAnimation{
+      0%   { opacity:1.0; stroke-width: 2px;}
+      20%  { opacity:0.9; stroke-width: 4px;}
+      40%  { opacity:0.8; stroke-width: 6px;}
+      60%  { opacity:0.6; stroke-width: 7px;}
+      80%  { opacity:0.4; stroke-width: 8px;}
+      100% { opacity:0.2; stroke-width: 9px;}
+    }
+    .animate-flicker {
+       -webkit-animation: flickerAnimation 0.8s infinite;
+       -moz-animation: flickerAnimation 0.8s infinite;
+       -o-animation: flickerAnimation 0.8s infinite;
+        animation: flickerAnimation 0.8s infinite;
+    }
+    @keyframes flickerAnimation2 {
+      0%   { opacity:1.0;}
+      20%  { opacity:1.0;}
+      40%  { opacity:1.0;}
+      60%  { opacity:0.0;}
+      80%  { opacity:0.0;}
+      100% { opacity:0.0;}
+    }
+    @-o-keyframes flickerAnimation2{
+      0%   { opacity:1.0;}
+      20%  { opacity:1.0;}
+      40%  { opacity:1.0;}
+      60%  { opacity:0.0;}
+      80%  { opacity:0.0;}
+      100% { opacity:0.0;}
+    }
+    @-moz-keyframes flickerAnimation2{
+      0%   { opacity:1.0;}
+      20%  { opacity:1.0;}
+      40%  { opacity:1.0;}
+      60%  { opacity:0.0;}
+      80%  { opacity:0.0;}
+      100% { opacity:0.0;}
+    }
+    @-webkit-keyframes flickerAnimation2{
+      0%   { opacity:1.0;}
+      20%  { opacity:1.0;}
+      40%  { opacity:1.0;}
+      60%  { opacity:0.0;}
+      80%  { opacity:0.0;}
+      100% { opacity:0.0;}
+    }
+    .animate-interlug {
+        -webkit-animation: flickerAnimation2 0.8s infinite;
+        -moz-animation: flickerAnimation2 0.8s infinite;
+        -o-animation: flickerAnimation2 0.8s infinite;
+        animation: flickerAnimation2 0.8s infinite;
+    }
