@@ -1,28 +1,26 @@
 import PageWithLayoutType from '../../../types/pageWithLayout';
 import MainLayout from '../../../layouts/mainLayout';
 import Head from 'next/head';
-import Image from 'next/image'
 import React, { useState } from 'react';
-import { useRouter } from 'next/router';
 import { ChevronLeftIcon } from '@heroicons/react/solid';
-import PDFViewer from "../../../components/PDFViewer";
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
 import { useEffect } from 'react';
-import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getBreadCrumByFileID, getFilesById, getFilesByIdRecursisve } from 'api/FetchData/rest/FilesFetch';
 import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from 'types/UsefullTypes';
 import SidebarNav from 'components/navigation/SidebarNav';
-import DocumentRow from 'components/DocumentRow';
 import { getEquipoInteractivoById, getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import Link from 'next/link';
 import BreadManual from 'components/elements/common/BreadManual';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const equipoID = context.query.equipo_id;
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     const res = await getFilesById(queryID, session.accessToken);
     const data = await res.data;
@@ -47,8 +45,8 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const router = useRouter();
-  const [session, loading] = useSession();
+
+  const { session, router } = useCustomSession("/login");
 
 
   const [fileFolder, setFileFolder] = useState<FileRecursiveStructure>(dataFile);
@@ -60,15 +58,8 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
   console.log(equipo);
   //React Reendering
   useEffect(() => {
-    if (!session) {
-      if (!loading) {
-        router.push('/login');
-      }
-    }
     setFileFolder(dataFile)
-  }, [loading, dataFile])
-
-  if (typeof window !== "undefined" && loading) return null;
+  }, [dataFile])
 
   return (
     <div>

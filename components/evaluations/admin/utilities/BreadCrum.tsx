@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useSession } from "next-auth/client";
+import { useGetCustomSession } from "hooks/useCustomSession";
 import { useEffect, useState } from "react";
 
 type BreadCrum = {
@@ -8,7 +8,7 @@ type BreadCrum = {
 }
 
 function BreadCrum({ tipo, id, current, handleSetLevel }: any) {
-  const [session, loading] = useSession();
+  const session= useGetCustomSession();
   const [breadCrum, setBreadCrum] = useState<BreadCrum[]>([]);
   const requestBreadCrum = async (token: any) => {
     const res = await axios.get(process.env.apiURL + "/levelAndFile/breadcrumb/" + id, {
@@ -31,7 +31,7 @@ function BreadCrum({ tipo, id, current, handleSetLevel }: any) {
     if (session) {
       requestBreadCrum(session.accessToken)
     }
-  }, [session, loading, id])
+  }, [session, id])
 
 
   return (

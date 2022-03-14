@@ -2,9 +2,6 @@ import { Fragment, useState, useEffect } from 'react'
 import { Disclosure, Transition, Menu } from '@headlessui/react';
 import { LogoutIcon, MenuIcon, XIcon } from '@heroicons/react/outline';
 import { useRouter } from 'next/router';
-import { useSession, signOut } from 'next-auth/client';
-import axios from 'axios';
-import { logoutService } from 'api/FetchData/evaluations/Evaluations';
 import Link from 'next/link';
 import TopBanner from 'components/evaluations/generals/TopBanner';
 

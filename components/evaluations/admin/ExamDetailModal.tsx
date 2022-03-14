@@ -1,7 +1,8 @@
 
 import { getExamById } from "api/FetchData/evaluations/ExamsService";
 import { toStringBegindDateExamLocal, toStringEndDateExamLocal } from "api/FetchData/evaluations/UtilDate";
-import { useSession } from "next-auth/client";
+import { useGetCustomSession } from "hooks/useCustomSession";
+
 import { Badge } from "primereact/badge";
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
@@ -9,7 +10,7 @@ import { useEffect, useState } from "react";
 import { EXAM_TYPE_AREA } from "types/Constantes";
 
 const ExamDetailModal = ({ exam, visible, close }: { exam: any, visible: any, close: any }) => {
-  const [session, loading] = useSession();
+  const session= useGetCustomSession();
   const [examDetail, setExamDetail] = useState<any>(null);
   const closeModal = () => {
     close();

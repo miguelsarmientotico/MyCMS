@@ -5,14 +5,16 @@ import Footer from 'components/Footer';
 import Head from 'next/head'
 import { useRouter } from 'next/router';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { getSession } from 'next-auth/client';
 import { getEquipoInteractivoById } from 'api/FetchData/rest/InteractivosFetch';
 import { Equipments } from 'types/EquipmentType';
 import { useState } from 'react';
+import useCustomSession from 'hooks/useCustomSession';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const equipoID = context.query.equipo_id;
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     const responseData = await getEquipoInteractivoById(equipoID, session.accessToken);
     const equipo = await responseData.data.data;
@@ -30,7 +32,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const Despiece: React.FunctionComponent = ({ equipo }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const router = useRouter();
+  const { session, router } = useCustomSession("/login");
   const [equipment, setEquipment] = useState<Equipments>(equipo);
   return (
     <div>
