@@ -68,7 +68,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const Equipos = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const { session, router} = useCustomSession('login')
+  const { session, router } = useCustomSession('login')
   const toastOk = useRef<any>(null);
   const [levelData, setLevelData] = useState<LevelEstructure>(data);
   const [displayUpdate, setDisplayUpdate] = useState(false);
@@ -82,20 +82,26 @@ const Equipos = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getSer
   }, [data])
 
   const updateFolderRequest = async () => {
-    let body: any = {
-      name: currentFile?.name,
-      slug: currentFile?.slug,
-      icon_url: currentFile?.icon_url,
-      documentType: tipoFolder.id,
+    if (currentFile) {
+      let body: any = {
+        id: currentFile.id,
+        name: currentFile.name,
+        description: currentFile.description,
+        tag: currentFile.tag,
+        icon_url: currentFile.icon_url,
+        cover_url: currentFile.cover_url,
+        documentType: tipoFolder.id,
+        slug: currentFile?.slug,
+      }
+      if (tipoFolder.id == TIPO_DOCUMENTO_CARPETA_CONTENEDORA) {
+        if (tipoFolder.name == "Carpeta Contendedora de Videos")
+          body = { ...body, is_pdf: 0, is_video: 1 }
+        else
+          body = { ...body, is_pdf: 1, is_video: 0 }
+      }
+      const request = await updateTypeFolder(currentFile?.id, body, session?.accessToken);
+      const resp = await request.data;
     }
-    if (tipoFolder.id == TIPO_DOCUMENTO_CARPETA_CONTENEDORA) {
-      if (tipoFolder.name == "Carpeta Contendedora de Videos")
-        body = { ...body, is_pdf: 0, is_video: 1 }
-      else
-        body = { ...body, is_pdf: 1, is_video: 0 }
-    }
-    const request = await updateTypeFolder(currentFile?.id, body, session?.accessToken);
-    const resp = await request.data;
   }
 
   const updateFiles = async () => {
@@ -132,15 +138,14 @@ const Equipos = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getSer
           <div className='flex m-3 p-3 absolute bottom-0 right-0'>
             <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-1 m-2'
               onClick={async () => {
-                setTipoFolder(null);
                 try {
                   await updateFolderRequest();
                   toastOk.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
-                  await updateFiles();
+                  setDisplayUpdate(false);
                 } catch (err) {
                   toastOk.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
                 } finally {
-                  setDisplayUpdate(false);
+                  await updateFiles();
                 }
               }} >
               Actualizar

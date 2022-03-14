@@ -21,7 +21,7 @@ export const PDFViewer = ({ closeModal, fileInfo }: any) => {
             <div className="border-2 border-gray-500 rounded shadow-xl justify-self-center grid grid-cols-3 invisible">
               Space
             </div>
-            <div className="flex rounded shadow-md bg-white justify-self-center grid grid-cols-3 place-items-center">
+            <div className="rounded shadow-md bg-white justify-self-center grid grid-cols-3 place-items-center">
               <div style={{ padding: '0px 2px' }}>
                 <ZoomOut>
                   {(props: any) => (
@@ -50,7 +50,7 @@ export const PDFViewer = ({ closeModal, fileInfo }: any) => {
               </div>
             </div>
 
-            <div className="flex rounded shadow-md bg-white justify-self-center grid grid-cols-2 place-items-center">
+            <div className="rounded shadow-md bg-white justify-self-center grid grid-cols-2 place-items-center">
               <div style={{ padding: '0px px', width: '3rem' }}>
                 <CurrentPageInput />
               </div>
@@ -58,7 +58,7 @@ export const PDFViewer = ({ closeModal, fileInfo }: any) => {
                 / <NumberOfPages />
               </div>
             </div>
-            <div className="flex rounded shadow-md bg-white justify-self-center grid place-items-center">
+            <div className="rounded shadow-md bg-white justify-self-center grid place-items-center">
               <EnterFullScreen>
                 {(props: any) => (
                   <button className="flex justify-center content-center" onClick={props.onClick} >

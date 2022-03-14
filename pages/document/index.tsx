@@ -2,7 +2,6 @@ import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import Head from 'next/head';
 import React, { useState } from 'react';
-import { useRouter } from 'next/router';
 import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PDFViewer from "../../components/PDFViewer";
 import TopBanner from 'components/TopBanner';
