@@ -27,11 +27,11 @@ export const ButtonLevel:React.FC<ButtonLevel> = ({level}) => {
         />
       }
       {
-        <Badge 
-          className="absolute z-50 top-2 right-2 " 
-          value={level.slug?.toString()} 
-          style={{backgroundColor:"black"}}
-        />
+        //<Badge 
+        //className="absolute z-50 top-2 right-2 " 
+        //value={level.slug?.toString()} 
+        //style={{backgroundColor:"black"}}
+        ///>
       }
       <div className="w-full py-5 h-4/5">
         <div className="relative w-full h-full ">
