@@ -1,4 +1,6 @@
 import React, { ReactNode } from 'react';
+import Head from 'next/head'
+
 import '../styles/globals.css'
 import '../styles/index.css'
 import '../styles/customRadio.css'
@@ -17,7 +19,8 @@ import 'primereact/resources/themes/tailwind-light/theme.css';
 import 'primereact/resources/primereact.min.css';
 import 'primeicons/primeicons.css';
 import PageWithLayoutType from '../types/pageWithLayout';
-import { Provider } from "next-auth/client"
+
+import { SessionProvider } from "next-auth/react";
 import NProgress from "nprogress";
 import nProgress from 'nprogress';
 import 'nprogress/nprogress.css'
@@ -34,6 +37,9 @@ import '@syncfusion/ej2-navigations/styles/material.css';
 import '@syncfusion/ej2-popups/styles/material.css';
 import '@syncfusion/ej2-richtexteditor/styles/material.css';
 import '../styles/DataTableUser.css'
+import 'leaflet-draw/dist/leaflet.draw.css'
+import 'leaflet/dist/leaflet.css'
+
 interface AppLayoutProps {
   Component: PageWithLayoutType,
   pageProps: any
@@ -55,11 +61,20 @@ const MyApp: React.FunctionComponent<AppLayoutProps> = ({ Component, pageProps, 
   });
 
   return (
-    <Provider session={pageProps.session} options={
-      { clientMaxAge: 60 * 55 }
-    }>
-      <Layout><Component {...pageProps} /></Layout>
-    </Provider>
+    <SessionProvider session={pageProps.session} refetchInterval={9 * 60}>
+      <Head>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
+          integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
+          crossOrigin="" />
+        <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
+          integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
+          crossOrigin="">
+        </script>
+      </Head>
+      <Layout>
+        <Component {...pageProps} />
+      </Layout>
+    </SessionProvider>
   )
 
 }

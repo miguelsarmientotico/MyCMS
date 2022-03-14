@@ -3,7 +3,7 @@ import Head from 'next/head';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { UserIcon, LockClosedIcon } from '@heroicons/react/solid';
-import { signIn, useSession } from 'next-auth/client';
+import { signIn, useSession } from 'next-auth/react';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import CryptoJS, { AES, } from 'crypto-js';
@@ -13,18 +13,19 @@ import Base64 from 'crypto-js/enc-base64';
 import Utf8 from 'crypto-js/enc-utf8';
 import Hex from 'crypto-js/enc-hex';
 import axios from 'axios';
+import { encryptarPassword } from 'api/FetchData/evaluations/UserService';
 const Login: React.FunctionComponent = () => {
   const [email, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [errMsj, setErrMsj] = useState("");
   const router = useRouter()
-  const [session, loading] = useSession();
+  const { data: session, status } = useSession();
 
   useEffect(() => {
     if (session) {
       router.push('/main');
     }
-  }, [session, loading]);
+  }, [session, status]);
 
   const onChangeUsername = (e: React.FormEvent<HTMLInputElement>): void => {
     setUsername(e.currentTarget.value);
@@ -32,23 +33,6 @@ const Login: React.FunctionComponent = () => {
   const onChangePassword = (e: React.FormEvent<HTMLInputElement>): void => {
     setPassword(e.currentTarget.value);
   };
-
-  const encryptar = (data: string) => {
-    const secret_key = '6pG2PLEFhkowyYqjl9ecMl6e51NLDHJuiLQ6azxu75MILqdsUIW1LCv9B3JGlopq';
-    const secret_iv = '9qH2LRYBwkqtyTlju4ymBl7l21VCFQJywZX7jypk91LPGhawYKD7KLq2V9LPrwcx';
-
-    var key = sha256(secret_key).toString(Hex).substr(0, 32); // Use the first 32 bytes (see 2.)
-    var iv = sha256(secret_iv).toString(Hex).substr(0, 16);
-
-    // Encryption
-    var output = AES.encrypt(data, Utf8.parse(key), {
-      iv: Utf8.parse(iv),
-    }).toString(); // First Base64 encoding, by default (see 1.)
-
-    var output2ndB64 = Utf8.parse(output).toString(Base64)
-    return output2ndB64.toString();
-  }
-
   /**
    * Función para procesar la Autenticación mediante el uso de credenciales
    * @param e Object
@@ -60,7 +44,7 @@ const Login: React.FunctionComponent = () => {
     console.log(email);
     const res: any = await signIn('credentials',
       {
-        password: encryptar(password),
+        password: encryptarPassword(password),
         email: email,
         callbackUrl: `${window.location.origin}/main`,
         redirect: false,

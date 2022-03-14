@@ -1,15 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
-import { useRouter } from 'next/router';
-import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
-import axios from 'axios';
-import Link from 'next/link';
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
-import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getLevelById } from 'api/FetchData/rest/LevelsFetch';
 import { LevelEstructure } from 'types/UsefullTypes';
@@ -17,10 +12,13 @@ import SidebarNav from 'components/navigation/SidebarNav';
 import Bullets from 'components/files/Bullets';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper';
+import useCustomSession from 'hooks/useCustomSession';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session && queryID) {
     const res = await getLevelById(queryID, session.accessToken);
     const data = await res.data;
@@ -42,8 +40,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const router = useRouter();
-  const [session, loading] = useSession();
+  const { router, session } = useCustomSession('login');
   const [data, setData] = useState<LevelEstructure>(levelData)
   const [reload, setReload] = useState(false);
   const setReloadAtChange = () => {
@@ -51,17 +48,11 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
   };
 
   useEffect(() => {
-    if (!session) {
-      if (!loading) {
-        router.push('/login');
-      }
-    }
     setData(levelData);
     setReloadAtChange();
-  }, [loading, session, levelData])
+  }, [levelData])
 
 
-  if (typeof window !== "undefined" && loading) return null;
   return (
     <div>
       <Head>

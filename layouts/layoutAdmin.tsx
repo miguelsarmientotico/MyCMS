@@ -13,7 +13,7 @@ import {BriefcaseIcon, DotsHorizontalIcon} from '@heroicons/react/solid'
 import Link from 'next/link';
 import Head from 'next/head';
 import Image from 'next/image';
-import { useSession } from "next-auth/client"
+import { useSession } from "next-auth/react"
 import {SaveToken} from './../services/auth-header';
 import type {UserToken} from './../services/auth-header';
 import { Popover, Transition } from '@headlessui/react';
@@ -355,7 +355,7 @@ const Datas:React.FC<Data> = ({response, functionLevel, functionFile}:Data) => {
 
 const Layout:React.FunctionComponent<LayoutProps> = ({children}) => {
   const [token, setToken] = useState<UserToken|null>(null);
-  const [session, loading] = useSession();
+  const { data: session, status } = useSession();
   const tokenSave = new SaveToken();
   React.useEffect(() => {
     setToken(token);

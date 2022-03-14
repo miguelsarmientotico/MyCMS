@@ -1,18 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Head from 'next/head';
 import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
-import { useRouter } from 'next/router'; import { getSession, useSession } from "next-auth/client"
 import Footer from 'components/Footer';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getAllTroubleShooting } from 'api/FetchData/rest/TroubleShooting';
 import TopBanner from 'components/TopBanner';
 import { TroubleShooting } from 'types/TroubleShootingType';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     try {
       const resLevel = await getAllTroubleShooting(session.accessToken);
@@ -42,19 +44,8 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
 
 const Troubleshooting: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const router = useRouter();
-  const [session, loading] = useSession();
+  const { session, router } = useCustomSession('login')
   const [trouble, setTrouble] = useState<TroubleShooting[]>(data);
-
-  useEffect(() => {
-    if (!session) {
-      if (!loading) {
-        router.push('/login');
-      }
-    }
-  }, [loading])
-
-  if (typeof window !== "undefined" && loading) return null;
 
   return (
     <div>

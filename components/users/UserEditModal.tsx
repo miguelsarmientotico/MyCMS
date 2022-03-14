@@ -7,13 +7,13 @@ import * as Yup from 'yup'
 import CustomInput from "components/evaluations/admin/forms/CustomInput";
 import CustomDropdown from "components/evaluations/admin/forms/CustomDropdown";
 import { editUser } from "api/FetchData/evaluations/UserService";
-import { useSession } from "next-auth/client";
 import { getUsersRoles } from "api/FetchData/evaluations/RolesService";
 import CustomSpinner from "components/evaluations/admin/utilities/CustomSpinner";
+import { useGetCustomSession } from "hooks/useCustomSession";
 
 
 const UserEditModal = ({ user, visible, close, onSuccess, onError }: any) => {
-  const [session] = useSession();
+  const session= useGetCustomSession();
   const [roles, setRoles] = useState<any[]>([]);
   const formik = useFormik({
     initialValues: {

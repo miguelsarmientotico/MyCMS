@@ -3,7 +3,7 @@ import { Sidebar } from 'primereact/sidebar';
 import { Accordion, AccordionTab } from 'primereact/accordion';
 import HeaderNav from './HeaderNav';
 import { getNavigationData } from 'api/FetchData/rest/LevelsFetch';
-import { Navigation, FileFolder, FilesChild } from 'types/NavigationTypes';
+import { Navigation, FilesChild } from 'types/NavigationTypes';
 import { useRouter } from 'next/router';
 import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION } from 'types/FolderTypes';
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';

@@ -4,17 +4,17 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useSession } from "next-auth/client"
 import AdminTopBanner from './AdminTopBanner';
 import { Menu } from '@headlessui/react';
 import { LevelEstructure } from 'types/UsefullTypes';
 import { getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
+import { useGetCustomSession } from 'hooks/useCustomSession';
 import {Dialog} from 'primereact/dialog';
 import ReadQR from 'components/elements/cameras/ReadQR';
 //NIVEL GENERAL
 
 export const TopBanner = () => {
-  const [session, loading] = useSession();
+  const session = useGetCustomSession();
   const Router = useRouter();
   const [levels, setLevels] = useState<any>();
   const [activeQR, setActiveQR] = useState<boolean>(false);

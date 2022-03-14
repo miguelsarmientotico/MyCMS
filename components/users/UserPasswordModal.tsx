@@ -5,13 +5,14 @@ import { useFormik } from "formik";
 import * as Yup from 'yup'
 import { errorValidations } from "pages/api/servicios/validationsError";
 import { changePassword,  encryptarPassword } from "api/FetchData/evaluations/UserService";
-import { useSession } from "next-auth/client";
 import CustomInputPassword from "components/evaluations/admin/forms/CustomInputPassword";
 
 import { Toast } from "primereact/toast";
+import { useGetCustomSession } from "hooks/useCustomSession";
+import CustomSpinner from "components/evaluations/admin/utilities/CustomSpinner";
 
 const UserPasswordModal = ({ visible, close }: any) => {
-  const [session, loading] = useSession();
+  const session = useGetCustomSession();
   const toast = useRef<any>(null);
   const formik = useFormik({
     initialValues: {
@@ -27,13 +28,15 @@ const UserPasswordModal = ({ visible, close }: any) => {
     }),
     onSubmit: (valores) => onSubmit(valores)
   });
-
+  const [loading, setLoading] = useState<any>(false);
   const onSubmit = async (formulario: any) => {
     let data = {
       'password': encryptarPassword(formulario.password_current),
       'newPassword': encryptarPassword(formulario.password_new)
     }
+    setLoading(true)
     changePassword(data, session?.accessToken).then((rpta) => {
+      setLoading(false)
       closeModal();
       onSuccess();
     }).catch(errorResponse);
@@ -41,6 +44,7 @@ const UserPasswordModal = ({ visible, close }: any) => {
 
   const resetForm = () => {
     formik.resetForm();
+    setLoading(false);
   }
 
   const closeModal = () => {
@@ -49,20 +53,10 @@ const UserPasswordModal = ({ visible, close }: any) => {
   }
 
 
-  const errorResponse = (({ response }: any) => {
-    if (response.status == 400) {
-      let errors = errorValidations(response.data);
-      let message = (<>{errors.map((item: any) => (<>{item}<br></br></>))}
-      </>);
+  const errorResponse = (message:any) => {
+    setLoading(false)
       onError(message);
-    } else if (response.status == 409 || response.status == 501) {
-      let message = response.data.message;
-      onError(message);
-    }
-    else {
-      onError();
-    }
-  });
+  };
 
   const onSuccess = () => {
     toast.current.show({ severity: 'info', summary: 'Confirmación', detail: 'Operacion Exitosa', life: 3000 });
@@ -84,7 +78,7 @@ const UserPasswordModal = ({ visible, close }: any) => {
     <div>
       <Toast ref={toast} />
       <Dialog header="Cambiar Contraseña" visible={visible} draggable={false} breakpoints={{ '960px': '35vw', '640px': '45vw' }} style={{ width: '30vw' }} footer={renderFooter} onHide={closeModal}>
-
+      <CustomSpinner state={loading}></CustomSpinner>
         <CustomInputPassword
           label="Contraseña actual"
           name="password_current"

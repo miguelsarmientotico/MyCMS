@@ -1,7 +1,6 @@
 import ResultDetailModal from 'components/evaluations/admin/ResultDetailModal';
 import Pagination from 'components/evaluations/pagination/Pagination';
 import Layout from 'components/evaluations/layouts/Layout';
-import { getSession, useSession } from 'next-auth/client';
 import { useRouter } from 'next/router';
 
 import React, { useEffect, useState } from 'react'
@@ -11,9 +10,12 @@ import PageWithLayoutType from 'types/pageWithLayout';
 import DateExam from 'components/evaluations/admin/common/DateExam';
 import { PAGE_SIZE } from 'types/Constantes';
 import ResultDetailQuestionModal from 'components/evaluations/admin/ResultDetailQuestionModal';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     const res = await getResultExams(session.accessToken);
     const payload = await res.data;
@@ -35,7 +37,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
 
 const ResultManager = ({ examResults }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const [session, loading] = useSession();
+  const { session, router } = useCustomSession("/login");
   const [results, setResults] = useState<any[]>(examResults);
   const Router = useRouter();
   const [currentPage, setCurrentPage] = useState(1);

@@ -8,7 +8,7 @@ import { ChevronLeftIcon } from '@heroicons/react/solid';
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
 import { useEffect } from 'react';
-import { getSession, useSession } from 'next-auth/client';
+
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getBreadCrumByFileID, getFilesById, getFilesByIdRecursisve } from 'api/FetchData/rest/FilesFetch';
 import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from 'types/UsefullTypes';
@@ -16,9 +16,12 @@ import SidebarNav from 'components/navigation/SidebarNav';
 import { getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import Link from 'next/link';
 import BreadManual from 'components/elements/common/BreadManual';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     const res = await getFilesById(queryID, session.accessToken);
     const data = await res.data;
@@ -43,8 +46,8 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equiposData }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const router = useRouter();
-  const [session, loading] = useSession();
+  
+  const { session, router } = useCustomSession("/login");
   const [equipos, setEquipos] = useState<any>(equiposData);
   const [reload, setReload] = useState(false);
   const setReloadAtChange = () => {
@@ -85,17 +88,12 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
 
   //React Reendering
   useEffect(() => {
-    if (!session) {
-      if (!loading) {
-        router.push('/login');
-      }
-    }
     setEquipos(equiposData);
     setBread(breadcrum);
     setReloadAtChange();
-  }, [loading, dataFile, equiposData, breadcrum])
+  }, [dataFile, equiposData, breadcrum])
 
-  if (typeof window !== "undefined" && loading) return null;
+
 
   return (
     <div>

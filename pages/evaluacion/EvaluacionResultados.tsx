@@ -1,6 +1,4 @@
 import Pagination from 'components/evaluations/pagination/Pagination';
-import { getSession, useSession } from 'next-auth/client';
-import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import ResultDetailModal from 'components/evaluations/admin/ResultDetailModal';
 import { getExamsByUserId } from 'api/FetchData/evaluations/ExamsService';
@@ -11,10 +9,14 @@ import PageWithLayoutType from 'types/pageWithLayout';
 import DateExam from 'components/evaluations/admin/common/DateExam';
 import { endDateExamLocal } from 'api/FetchData/evaluations/UtilDate';
 import { PAGE_SIZE } from 'types/Constantes';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
+
   console.log("hola");
   const esExamenPasado = (examItem: any) => {
     let end_date_local = endDateExamLocal(examItem);
@@ -53,6 +55,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const EvaluacionResultados = ({ dataExams}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+  const { session, router } = useCustomSession("/login");
   const [exams, setExams] = useState<any[]>(dataExams);
   const [stateDetail, setStateDetail] = useState(false);
   const [currentResult, setCurrentResult] = useState<any>();

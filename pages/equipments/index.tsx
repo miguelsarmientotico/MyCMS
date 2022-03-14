@@ -1,8 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/router';
-import PageWithLayoutType from '../../types/pageWithLayout';
-import { getSession, useSession } from 'next-auth/client';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getLevelById, getMainLevelData, mainLevel } from '../../api/FetchData/rest/LevelsFetch'
 import { BreadcrumbStructure, FilesStructure, LevelEstructure } from 'types/UsefullTypes';
@@ -13,6 +10,9 @@ import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PI
 import FolderRowView from 'components/equipments/FolderRowView';
 import { Toast } from 'primereact/toast';
 import MainMenu from 'components/layouts/menus/mainMenu';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 const folderTypes = [
   { name: "Carpeta Contendedora de Documentos", id: TIPO_DOCUMENTO_CARPETA_CONTENEDORA },
@@ -26,7 +26,7 @@ const folderTypes = [
 ]
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     let dataSend;
     let breadcrumb;
@@ -68,8 +68,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const Equipos = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const router = useRouter();
-  const [session, loading] = useSession();
+  const { session, router } = useCustomSession('login')
   const toastOk = useRef<any>(null);
   const [levelData, setLevelData] = useState<LevelEstructure>(data);
   const [displayUpdate, setDisplayUpdate] = useState(false);
@@ -78,32 +77,31 @@ const Equipos = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getSer
   const [breadcrumLvel, setBreadcrumLvel] = useState<BreadcrumbStructure[]>(breadcrumb);
 
   useEffect(() => {
-    if (!session) {
-      if (!loading) {
-        router.push('/login');
-      }
-    }
     setBreadcrumLvel(breadcrumb)
     setLevelData(data);
-  }, [loading, data])
-  if (typeof window !== "undefined" && loading) return null;
+  }, [data])
 
   const updateFolderRequest = async () => {
-    let body: any = {
-      name: currentFile?.name,
-      slug: currentFile?.slug,
-      icon_url: currentFile?.icon_url,
-      have_question: currentFile?.have_questions,
-      documentType: tipoFolder.id,
+    if (currentFile) {
+      let body: any = {
+        id: currentFile.id,
+        name: currentFile.name,
+        description: currentFile.description,
+        tag: currentFile.tag,
+        icon_url: currentFile.icon_url,
+        cover_url: currentFile.cover_url,
+        documentType: tipoFolder.id,
+        slug: currentFile?.slug,
+      }
+      if (tipoFolder.id == TIPO_DOCUMENTO_CARPETA_CONTENEDORA) {
+        if (tipoFolder.name == "Carpeta Contendedora de Videos")
+          body = { ...body, is_pdf: 0, is_video: 1 }
+        else
+          body = { ...body, is_pdf: 1, is_video: 0 }
+      }
+      const request = await updateTypeFolder(currentFile?.id, body, session?.accessToken);
+      const resp = await request.data;
     }
-    if (tipoFolder.id == TIPO_DOCUMENTO_CARPETA_CONTENEDORA) {
-      if (tipoFolder.name == "Carpeta Contendedora de Videos")
-        body = { ...body, is_pdf: 0, is_video: 1 }
-      else
-        body = { ...body, is_pdf: 1, is_video: 0 }
-    }
-    const request = await updateTypeFolder(currentFile?.id, body, session?.accessToken);
-    const resp = await request.data;
   }
 
   const updateFiles = async () => {
@@ -140,15 +138,14 @@ const Equipos = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getSer
           <div className='flex m-3 p-3 absolute bottom-0 right-0'>
             <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-1 m-2'
               onClick={async () => {
-                setTipoFolder(null);
                 try {
                   await updateFolderRequest();
                   toastOk.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
-                  await updateFiles();
+                  setDisplayUpdate(false);
                 } catch (err) {
                   toastOk.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
                 } finally {
-                  setDisplayUpdate(false);
+                  await updateFiles();
                 }
               }} >
               Actualizar

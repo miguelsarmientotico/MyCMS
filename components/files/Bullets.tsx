@@ -3,10 +3,11 @@ import { FilesStructure } from 'types/UsefullTypes'
 import Link from 'next/link'
 import Image from 'next/image'
 import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION } from 'types/FolderTypes';
-import { useSession } from 'next-auth/client';
+import { useGetCustomSession } from 'hooks/useCustomSession';
+
 
 const Bullets = ({ files }: any) => {
-  const [session, loading] = useSession();
+  const session = useGetCustomSession();
 
   const link_sistema_evaluacion = () => {
     if (session?.rol == 'admin') {
@@ -25,7 +26,7 @@ const Bullets = ({ files }: any) => {
       case TIPO_PFD:
         return { path: file.description, query: { id: file.id } }
       case TIPO_PIDS:
-        return { path: "", query: { id: file.id } }
+        return { path: file.description, query: { id: file.id } }
       case TIPO_INTERACTIVO_DE_PROCEDIMIENTO:
         return { path: "", query: { id: file.id } }
       case TIPO_TROUBLESHOOTING:

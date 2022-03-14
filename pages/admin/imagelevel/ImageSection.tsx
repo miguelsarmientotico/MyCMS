@@ -4,11 +4,12 @@ import MainMenu from '../../../components/layouts/menus/mainMenu';
 import SectionMenu from '../../../components/layouts/menus/sectionMenu';
 import ImageMenu from '../../../components/layouts/menus/imageMenu';
 import { GetServerSideProps } from 'next';
-import { getSession } from 'next-auth/client';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (session) {
     return {
       props: {
