@@ -7,14 +7,14 @@ import CustomInput from "./forms/CustomInput";
 import CustomDropdown from "./forms/CustomDropdown";
 import CustomInputDate from "./forms/CustomInputDate";
 import moment from "moment";
-import { useSession } from "next-auth/client";
 import { editExam, getAreaQuestionById, getExamById, getGeneralQuestions, getLevelsExam } from "api/FetchData/evaluations/ExamsService";
 import { getTypeExamAll } from "api/FetchData/evaluations/TypeExamsService";
 import { begindDateExamLocal, endDateExamLocal, getTimeZone } from "api/FetchData/evaluations/UtilDate";
 import { EXAM_TYPE_AREA } from "types/Constantes";
 import CustomSpinner from "./utilities/CustomSpinner";
+import { useGetCustomSession } from "hooks/useCustomSession";
 const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
-  const [session] = useSession();
+  const session= useGetCustomSession();
   const [examTypes, setExamTypes] = useState<any[]>([]);
   const [levels, setLevels] = useState<any[]>([]);
   const [questions, setQuestions] = useState<any[]>([]);

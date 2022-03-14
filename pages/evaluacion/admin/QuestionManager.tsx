@@ -1,7 +1,6 @@
 import Layout from 'components/evaluations/layouts/Layout';
 import { useEffect, useRef, useState } from "react";
 import { LevelEstructure, FilesStructure, QuestionLiteStructure, BreadcrumbStructure } from "../../../types/UsefullTypes";
-import { getSession, useSession } from "next-auth/client";
 import BreadCrum from 'components/evaluations/admin/utilities/questions/BreadCrum';
 import { Switch } from "@headlessui/react";
 import RowItemNavigationFile from 'components/evaluations/admin/utilities/questions/RowItemNavigationFile';
@@ -15,11 +14,14 @@ import { Toast } from 'primereact/toast';
 import QuestionCreateModal from 'components/evaluations/admin/QuestionCreateModal';
 import QuestionEditModal from 'components/evaluations/admin/QuestionEditModal';
 import QuestionDeleteModal from 'components/evaluations/admin/QuestionDeleteModal';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const level = context.query.level;
   const file = context.query.file;
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   if (level && session) {
 
     const resLevel = await getLevel(level, session?.accessToken);
@@ -65,9 +67,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const QuestionManager = ({ dataLevel, payloadFileQuestion, dataBread, source }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const [session, loading] = useSession();
-  const router = useRouter();
-
+  const { session, router } = useCustomSession("/login");
   const [toggleHide, settoggleHide] = useState(false);
   const [ldata, setLdata] = useState<LevelEstructure>(dataLevel);
   const [fquestion, setFquestion] = useState<QuestionLiteStructure[]>(payloadFileQuestion);

@@ -23,18 +23,18 @@ async function postFolder(newFolder:FolderCreate, addFolderParams:AddFolder){
     },
     body: JSON.stringify({
       name: newFolder.name, 
-      slug: ` ${newFolder.orden.toString()} `,
+      slug: newFolder.orden.toString(),
       level_id: levelId,
       documentType: newFolder.documentType,
       parent_id: parentId,
     })
   };
-  console.log("settings", settings);
+  console.log("settingsdafa", settings);
   try{
     const levelsData = await fetch(`${process.env.RELENG_API_HOST}createFiles`, settings);
     const respuesta= await levelsData.json();
     console.log(levelsData);
-    console.log(respuesta);
+    console.log('respuesta',respuesta);
     return {
       props:{
         data: respuesta.data,

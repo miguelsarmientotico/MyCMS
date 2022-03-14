@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import Image from 'next/image';
 import useSWR from 'swr';
 import {Level} from 'types/fileManager'
@@ -12,7 +12,8 @@ import {EnlaceHistory} from 'types/fileManager';
 import { ProgressBar } from 'primereact/progressbar';
 import axios from 'axios';
 
-async function postFolder(newLevel:NewFile, addFolderParams:AddFolder){ 
+async function postFolder(newLevel:AddFileEspecific, addFolderParams:AddFolder){ 
+  console.log("anadiendo datosl");
   let levelId: string|null = null;
   let parentId: string|null = null;
   let folderTemp: any = addFolderParams.history[addFolderParams.history.length-1];
@@ -21,6 +22,12 @@ async function postFolder(newLevel:NewFile, addFolderParams:AddFolder){
   console.log("folder", parentId);
   const token = await GetToken();
   console.log("token", token);
+  console.log("jlfjasdl", {
+      description: newLevel.description,
+      code_primary: newLevel.primaryCode,
+      code_secondary: newLevel.secondaryCode,
+      slug: newLevel.orden,
+    });
   const settings = {
     method: 'PUT',
     headers: {
@@ -28,9 +35,14 @@ async function postFolder(newLevel:NewFile, addFolderParams:AddFolder){
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify(newLevel)
+    body: JSON.stringify({
+      description: newLevel.description,
+      code_primary: newLevel.primaryCode,
+      code_secondary: newLevel.secondaryCode,
+      slug: newLevel.orden,
+    })
   };
-  console.log("settings", settings);
+  console.log("setings", settings);
   try{
     const levelsData = await fetch(`${process.env.RELENG_API_HOST}updateFileStore/${addFolderParams.fileParams.id}`, settings);
     console.log("actualizacion file",levelsData);
@@ -51,7 +63,6 @@ async function postFile(newFile:any, addFolderParams:AddFolder){
   const formData = new FormData();
   formData.append("file",newFile.current.files[0]);
   formData.append("file_id", addFolderParams.fileParams.id);
-  //console.log("formData",formData.get('file_id'));
   const token = await GetToken();
   const settings = {
     method: 'POST',
@@ -106,26 +117,9 @@ const renderFooter = (newValues:any, newFile: any, addFolderParams: any, setDial
     <div className="flex flex-row justify-end space-x-4">
       <button 
         onClick={async() => {
-          //console.log('values', newFile.current);
-          //console.log("vacio",newFile.current.state.files.length);
-          //if(!newValues.name){
-            //SetError('errorNameFile');
-            //return ;
-          //}
-          //else 
           if(!newValues.description){
               console.log("error 1");
             SetError('errorDescriptionFile');
-            return ;
-          }
-          else if(!newValues.primaryCode){
-              console.log("error 2");
-            SetError('errorPrimaryCodeFile');
-            return ;
-          }
-          else if(!newValues.secondaryCode){
-              console.log("error 3");
-            SetError('errorSecondaryCodeFile');
             return ;
           }
           else if(newFile.current && newFile.current.state.files.length===0){
@@ -133,8 +127,8 @@ const renderFooter = (newValues:any, newFile: any, addFolderParams: any, setDial
             return ;
           }
           setDialogState(true);
-          await postFolder(newValues, addFolderParams);
           newFile.current && await postFile(newFile, addFolderParams);
+          await postFolder(newValues, addFolderParams);
           await addFolderParams.actualizar();
           setDialogState(false);
           addFolderParams.cambioEstado(false);
@@ -184,6 +178,15 @@ interface NewFile{
   primaryCode: string;
   secondaryCode: string;
 }
+
+interface AddFileEspecific {
+  name: string;
+  description: string;
+  primaryCode: string;
+  secondaryCode: string;
+  orden: number;
+  file: any|null;
+}
   let empty:NewFile = {
     description: "",
     primaryCode: "",
@@ -212,11 +215,11 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
       state: false
     },
     errorPrimaryCodeFile: {
-      message: "Ingrese el Codigo Primario",
+      message: "Ingrese el Codigo Betchel",
       state: false
     },
     errorSecondaryCodeFile: {
-      message: "Ingrese el Codigo Secundario",
+      message: "Ingrese el Codigo INCO",
       state: false
     },
     errorFileFile: {
@@ -228,11 +231,13 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
 
   const refUploadFile = React.useRef<any|null>(null);
 
-  const [newValues, setNewValues] = React.useState<NewFile>({
-    ...empty,
-    description: addFolderParams.fileParams.description,
-    primaryCode: addFolderParams.fileParams.code_primary,
-    secondaryCode: addFolderParams.fileParams.code_secondary,
+  const [newValues, setNewValues] = React.useState<AddFileEspecific>({
+    name: '',
+    description: '',
+    primaryCode: '',
+    secondaryCode: '',
+    orden: 0,
+    file: refUploadFile
   });
   const handleChange = (event:any, name:string) => {
     try{
@@ -260,6 +265,19 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
     });
     console.log("errorsssss", errors);
   }
+  useEffect(()=>{
+    console.log("refresh");
+    console.log("params", addFolderParams);
+    setErrors(initialError);
+    setNewValues({
+      name: addFolderParams.fileParams.name,
+      description: addFolderParams.fileParams.description,
+      primaryCode: addFolderParams.fileParams.code_primary,
+      secondaryCode: addFolderParams.fileParams.code_secondary,
+      orden: addFolderParams.fileParams.slug,
+      file: refUploadFile
+    });
+  },[addFolderParams.estado]);
 
   return (
     <>
@@ -295,7 +313,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
           <div className="flex flex-col w-full space-y-1">
             <div className="flex flex-row justify-between space-x-4">
               <p>
-                Codigo Primario:
+                Codigo Betchel:
               </p>
               <input 
                 type="text" 
@@ -310,7 +328,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
           <div className="flex flex-col w-full space-y-1">
             <div className="flex flex-row justify-between space-x-4">
               <p>
-                Codigo Secundario:
+                Codigo INCO:
               </p>
               <input 
                 type="text" 
@@ -321,6 +339,19 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
               />
             </div>
             {errors['errorSecondaryCodeFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorSecondaryCodeFile'].message}</span>}
+          </div>
+          <div className="flex flex-row justify-between space-x-4">
+            <p>
+              Orden:
+            </p>
+            <input 
+              type="number" 
+              min="0"
+              placeholder="9" 
+              value={newValues.orden}
+              onChange={(event)=>handleChange(event,"orden")}
+              className="px-2 border-2 rounded-lg" 
+            />
           </div>
           <div className="flex flex-row items-center space-x-4">
             <Checkbox inputId="binary" checked={checked} onChange={e => setChecked(e.checked)} />

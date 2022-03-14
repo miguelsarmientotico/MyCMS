@@ -4,7 +4,7 @@ import MainMenu from '../../../components/layouts/menus/mainMenu';
 import TableMapType from '../../../components/elements/tables/tableMapType';
 
 import { GetServerSideProps } from 'next';
-import { getSession } from 'next-auth/client';
+import { getSession } from 'next-auth/react';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {

@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import { getResultExamById } from "api/FetchData/evaluations/ExamResultsService";
 import RadarChart from "./charts/RadarChart";
 import { EXAM_TYPE_AREA } from "types/Constantes";
-import { useSession } from "next-auth/client";
 import OptionExam from "./common/OptionExam";
+import { useGetCustomSession } from "hooks/useCustomSession";
 const ResultDetailQuestionModal = ({ data, visible, close, title }: { data: any, visible: any, close: any, title: any }) => {
 
   const initialchartData = {
@@ -17,7 +17,7 @@ const ResultDetailQuestionModal = ({ data, visible, close, title }: { data: any,
 
   const [examResultDetail, setExamResultDetail] = useState<any>(null);
   const [chartData, setCharData] = useState<any>(initialchartData);
-  const [session, loading] = useSession();
+  const session = useGetCustomSession();
   const closeModal = () => {
     close();
     setCharData(initialchartData);

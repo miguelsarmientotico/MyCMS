@@ -3,7 +3,7 @@ import useSWR from 'swr';
 import IconAdmin from '../../elements/headers/iconAdmin';
 import HeaderAdmin from '../../elements/headers/headerAdmin';
 import { DatasImage } from '../../elements/views/ViewLevelsAndImages';
-import { useSession } from "next-auth/client"
+import { useSession } from "next-auth/react"
 import type {UserToken} from '../../../services/auth-header';
 import {
   PlusCircleIcon,
@@ -295,7 +295,7 @@ const ImageMenu = () => {
 
   const menu = useRef<any>(null);
   const [token, setToken] = useState<UserToken|null>(null);
-  const [session, loading] = useSession();
+  const { data: session, status } = useSession();
   const [endpoint, setEndpoint] = useState(endpointsLevel.init);
   const [id, setId] = useState("");
   const [type, setType] = useState<"level"|"file">("level");

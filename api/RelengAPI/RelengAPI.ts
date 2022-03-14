@@ -5,7 +5,7 @@ import type { Response } from 'types/fileManager'
 import type { ResponseLevelImage } from 'types/fileManager'
 import type { Category } from 'types/fileManager'
 import type { CategoryCreate } from 'types/fileManager'
-import { getSession, signOut } from "next-auth/client"
+import { getSession, signOut } from "next-auth/react"
 import axios from 'axios';
 
 export const LogOut = async () => {

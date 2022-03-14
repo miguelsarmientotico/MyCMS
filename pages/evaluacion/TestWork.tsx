@@ -1,7 +1,6 @@
 
 import { Disclosure } from '@headlessui/react';
 import { MenuIcon, XIcon } from '@heroicons/react/outline';
-import { getSession, useSession } from 'next-auth/client';
 import router, { useRouter } from 'next/router';
 import axios from 'axios';
 import { useEffect, useRef, useState } from 'react';
@@ -14,6 +13,9 @@ import { EXAM_CHECK_DATE_ERROR, EXAM_TYPE_AREA, PAGE_HOME_USER } from 'types/Con
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { getExamQuestions, saveQuestionExamRpta } from 'api/FetchData/evaluations/ExamSolveService';
 import ErrorExamCheckModal from 'components/evaluations/ErrorExamCheckModal';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import useCustomSession from 'hooks/useCustomSession';
 
 
 type ExamDetails = {
@@ -65,7 +67,7 @@ const typeQuiz: ExamType[] =
   ]
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const session = await getSession(context);
+  const session = await getServerSession(context, authOptions);
   let reqId = context.query.idExam;
 
   if (session) {
@@ -99,7 +101,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 const TestWork = ({ exam, questions }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const [session] = useSession();
+  const { session, router } = useCustomSession("/login");
   const toast = useRef<any>(null);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [question, setQuestion] = useState<Question[]>(questions);

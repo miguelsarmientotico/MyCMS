@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from 'yup'
 import CustomDropdown from "./forms/CustomDropdown";
-import { useSession } from "next-auth/client";
 import CustomTextHtml from "./forms/CustomTextHtml";
 import { addQuestionToFile } from "api/FetchData/evaluations/Evaluations";
 import { useRouter } from "next/router";
 import CustomOptionsQuestion from "./forms/CustomOptionsQuestion";
 import CustomSpinner from "./utilities/CustomSpinner";
+import { useGetCustomSession } from "hooks/useCustomSession";
 
 const levelQuestion = [
   { name: 'Básico', value: 1 },
@@ -20,7 +20,7 @@ const levelQuestion = [
 
 const QuestionCreateModal = ({ visible, close, onSuccess, onError }: any) => {
   const router = useRouter();
-  const [session] = useSession();
+  const session = useGetCustomSession();
   const [options, setOptions] = useState<any[]>([]);
   const [loading, setLoading] = useState<any>(false);
 

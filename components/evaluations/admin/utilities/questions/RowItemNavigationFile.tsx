@@ -1,15 +1,14 @@
 import { Fragment, useState } from "react";
 import { Menu, Transition } from "@headlessui/react";
 import { useRouter } from "next/router";
-import { changeContainerQuestionState } from 'api/FetchData/evaluations/Evaluations'
-import { useSession } from "next-auth/client";
-import ResultAction from "../../common/ResultAction";
+import { changeContainerQuestionState } from 'api/FetchData/evaluations/Evaluations';
 import ResultActionWithResponse from "../../common/ResultActionWithResponse";
+import { useGetCustomSession } from "hooks/useCustomSession";
 
 
 const RowItemNavigationFile = ({ files, update }: any) => {
   const router = useRouter();
-  const [session, loading] = useSession();
+  const session = useGetCustomSession();
   const [modal, setModal] = useState(false);
   const [resp, setresp] = useState(0);
   const [loader, setLoader] = useState(false);
