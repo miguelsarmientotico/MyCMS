@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import Image from 'next/image';
 import useSWR from 'swr';
 import {Level} from 'types/fileManager'
@@ -20,7 +20,10 @@ async function postFolder(newValues:any, addFolderParams:AddFolder){
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify(newValues)
+    body: JSON.stringify({
+      ...newValues,
+      slug: newValues.slug
+    })
   };
 
     console.log('respuestaaaaaaa1',settings);
@@ -209,17 +212,6 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
     },
   };
   const [errors, setErrors] = React.useState<any>(initialErrors);
-  React.useEffect(()=>{
-    console.log('new1',newValues);
-    setNewValues({
-      ...empty,
-      name: addFolderParams.fileParams.name,
-      icon_url: addFolderParams.fileParams.icon_url,
-      slug: addFolderParams.fileParams.slug,
-      documentType: addFolderParams.fileParams.documentType
-    });
-    console.log('new2',newValues);
-  },[addFolderParams]);
 
   
   console.log('addFolderParams',addFolderParams);
@@ -240,8 +232,9 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
     console.log('newValues',newValues)
   }
   const handleChange = (event:any, name:string) => {
+    console.log('valorrrr');
     let value = event.target.value;
-    if(name==='orden' && value ===  ""){
+    if(name==='slug' && value ===  ""){
       value='0';
     }
 
@@ -284,6 +277,20 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
       }
     });
   }
+
+  React.useEffect(()=>{
+    console.log('dolder',addFolderParams.fileParams.slug);
+    console.log('new1',newValues);
+    setErrors(initialErrors);
+    setNewValues({
+      ...empty,
+      name: addFolderParams.fileParams.name,
+      icon_url: addFolderParams.fileParams.icon_url,
+      slug: addFolderParams.fileParams.slug,
+      documentType: addFolderParams.fileParams.documentType
+    });
+    console.log('new2',newValues);
+  },[addFolderParams.estado]);
 
   return (
     <>
@@ -345,11 +352,9 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
             <input 
               type="number" 
               min="0"
-              value={parseInt(newValues.slug.toString())?parseInt(newValues.slug.toString()):0}
-              placeholder="" 
-              onChange={(event)=>{
-                handleChange(event,'slug');
-              }}
+              value={newValues.slug}
+              placeholder="0" 
+              onChange={(event)=>handleChange(event,'slug')}
               className="px-2 border-2 rounded-lg" 
             />
           </div>
