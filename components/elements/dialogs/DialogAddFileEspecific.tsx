@@ -131,7 +131,7 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   });
 
   const response = await PromiseSuccess;
-  console.log('kjfal;skdjf', response);
+  //console.log('kjfal;skdjf', response);
   return response;
 }
 
