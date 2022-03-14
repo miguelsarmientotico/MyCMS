@@ -12,7 +12,7 @@ import UpdateName from '../../elements/forms/updateName';
 import DeleteLevel from '../../elements/forms/deleteLevel'; 
 import HeaderAdmin from '../../elements/headers/headerAdmin';
 import { Datas } from '../../elements/views/ViewLevelsAndFiles';
-import { useSession } from "next-auth/client"
+import { useSession } from "next-auth/react"
 import {SaveToken} from '../../../services/auth-header';
 import type {UserToken} from '../../../services/auth-header';
 import {
@@ -63,7 +63,7 @@ interface DialogParams{
 
 const ViewFilesMenu = () => {
   const [token, setToken] = useState<UserToken|null>(null);
-  const [session, loading] = useSession();
+  const { data: session, status } = useSession();
   //const tokenSave = new SaveToken();
   React.useEffect(() => {
     setToken(token);
