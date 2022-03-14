@@ -37,6 +37,7 @@ import DialogViewDocument from 'components/elements/dialogs/DialogViewDocument';
 import DialogViewVideo from 'components/elements/dialogs/DialogViewVideo';
 import DialogViewImage from 'components/elements/dialogs/DialogViewImage';
 import DialogUpdateFile from 'components/elements/dialogs/DialogUpdateFile';
+import DialogUpdateCommonFile from 'components/elements/dialogs/DialogUpdateCommonFile';
 import DialogUpdateFolder from 'components/elements/dialogs/DialogUpdateFolder';
 import DialogUpdateLevel from 'components/elements/dialogs/DialogUpdateLevel';
 
@@ -56,7 +57,7 @@ const endpointsFile = {
   post: `${process.env.RELENG_API_HOST}createFiles`
 };
 
-type DialogType = "AddLevel"|"AddFolder"|"AddFile"|"AddFileEspecific"|"RemoveLevel"|"RemoveFolder"|"RemoveFile"|"UpdateLevel"|"UpdateFile"|"UpdateFolder"|"ViewDocument"|"ViewImage"|"ViewVideo"|"ViewInfo"|"MoveFile"|"MoveLevel"|"";
+type DialogType = "AddLevel"|"AddFolder"|"AddFile"|"AddFileEspecific"|"RemoveLevel"|"RemoveFolder"|"RemoveFile"|"UpdateLevel"|"UpdateFile"|"UpdateCommonFile"|"UpdateFolder"|"ViewDocument"|"ViewImage"|"ViewVideo"|"ViewInfo"|"MoveFile"|"MoveLevel"|"";
 
 interface DialogParams{
   level: Level|null;
@@ -205,6 +206,19 @@ const DialogOpen = (dialogParams:DialogParams) => {
   if(dialogParams.type === "UpdateFolder"){
     return(
       <DialogUpdateFolder
+        levelParams = {dialogParams?.level!}
+        fileParams = {dialogParams?.file!}
+        estado = {dialogParams.estado}
+        cambioEstado = {dialogParams.cambioEstado}
+        history = {dialogParams.history}
+        updateHistory = {dialogParams.cambioHistory}
+        actualizar = {dialogParams.actualizar}
+      />
+    )
+  }
+  if(dialogParams.type === "UpdateCommonFile"){
+    return(
+      <DialogUpdateCommonFile
         levelParams = {dialogParams?.level!}
         fileParams = {dialogParams?.file!}
         estado = {dialogParams.estado}
@@ -418,7 +432,7 @@ const OptionMenu = () => {
       validate: isFile
     },
     {
-      label: 'Nuevo Archivo Especifico',
+      label: 'Nuevo Documento',
       icon: 'pi pi-plus',
       command: () => {
         openDialog("AddFileEspecific")
@@ -481,7 +495,7 @@ const OptionMenu = () => {
                     isFile && <button onClick={()=>openDialog("AddFileEspecific")} className="flex items-center justify-center px-3 bg-green-600 rounded-lg h-9 space-x-2">
                       <PlusIcon className="w-4 h-4 text-white" />
                       <p className="text-sm font-medium text-white">
-                        Nuevo Archivo Especifico
+                        Nuevo Documento
                       </p>
                     </button>
                   }
@@ -618,6 +632,11 @@ const OptionMenu = () => {
                     args: "ViewImage"
                   },
                   AddFile: (()=>{}),
+                  UpdateCommonFile: {
+                    function: (openDialog),
+                    name: "Eliminar",
+                    args: "UpdateCommonFile"
+                  },
                   UpdateFile: {
                     function: (openDialog),
                     name: "Eliminar",

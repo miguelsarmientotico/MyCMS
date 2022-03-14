@@ -84,9 +84,9 @@ export const ButtonFile:React.FC<ButtonFile> = ({file}) => {
       ref={buttonRef}
     >
       {
-        file.slug && parseInt(file.documentType.toString())===1 && <Badge 
+        !(file.slug?.toString().length===0) && !isNaN(parseInt(''+file.slug?.toString())) && <Badge 
           className="absolute z-50 top-2 right-2 " 
-          value={parseInt(file.slug)?file.slug:'0'} 
+          value={file.slug?.toString()} 
           style={{backgroundColor:"black"}}
         />
       }
@@ -104,7 +104,7 @@ export const ButtonFile:React.FC<ButtonFile> = ({file}) => {
       <div className="relative flex items-center justify-center w-11/12 rounded-xl h-1/5">
         <p className="text-xs font-medium text-center text-gray-600 truncate dark:text-white">
           {(file.documentType===0 || file.documentType===1)&& file.name}
-          {(file.documentType===2 || file.documentType===3 || file.documentType===5)&& file.tag}
+          {(file.documentType===2 || file.documentType===3 || file.documentType===5)&& file.description}
         </p>
         <ButtonOptionIcon 
           RefButton={buttonRef} 

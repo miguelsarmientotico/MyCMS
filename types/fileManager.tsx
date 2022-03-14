@@ -76,6 +76,11 @@ export interface FunctionsFile{
     name: string,
     args: null|string
   };
+  UpdateCommonFile: {
+    function: any,
+    name: string,
+    args: null|string
+  };
   UpdateFolder: {
     function: any,
     name: string,
