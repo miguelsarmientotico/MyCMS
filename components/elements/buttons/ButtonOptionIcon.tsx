@@ -99,8 +99,11 @@ const ButtonOptionIcon = (props: PropsButton) => {
               if(propsDocumentType===1||propsDocumentType===0){
                 props.file?.functionsFile?.UpdateFolder.function(props.file?.functionsFile?.UpdateFolder.args)
               }
-              if(propsDocumentType===2||propsDocumentType===3||propsDocumentType===5){
+              if(propsDocumentType===2){
                 props.file?.functionsFile?.UpdateFile.function(props.file?.functionsFile?.UpdateFile.args)
+              }
+              if(propsDocumentType===3){
+                props.file?.functionsFile?.UpdateFile.function(props.file?.functionsFile?.UpdateCommonFile.args)
               }
             }
           },

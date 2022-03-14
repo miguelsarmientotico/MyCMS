@@ -9,12 +9,15 @@ import { Menu } from '@headlessui/react';
 import { LevelEstructure } from 'types/UsefullTypes';
 import { getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
 import { useGetCustomSession } from 'hooks/useCustomSession';
+import {Dialog} from 'primereact/dialog';
+import ReadQR from 'components/elements/cameras/ReadQR';
 //NIVEL GENERAL
 
 export const TopBanner = () => {
   const session = useGetCustomSession();
   const Router = useRouter();
   const [levels, setLevels] = useState<any>();
+  const [activeQR, setActiveQR] = useState<boolean>(false);
 
   const reqData = async (token: any) => {
     try {
@@ -35,6 +38,15 @@ export const TopBanner = () => {
   }, [session]);
   return (
     <div>
+      <Dialog 
+        header="QR" 
+        visible={activeQR} 
+        style={{ width: '50vw' }} 
+        onHide={() => setActiveQR(false)}
+      >
+        <ReadQR />
+      </Dialog>
+
       <AdminTopBanner />
       <div className={`flex items-center justify-between h-20 shadow-2xl bg-white ${isView ? "bg-opacity-70" : ""}`}>
         <div className="relative h-10 mx-1 ml-3 w-36 lg:ml-8 lg:mx-3 lg:my-2 lg:h-12 lg:w-44">
@@ -58,6 +70,16 @@ export const TopBanner = () => {
               )
             })
           }
+          {
+            /*
+          <button 
+            className="px-3 py-2 ml-3 text-blue-600 bg-gray-100 border-2 border-blue-600 rounded-lg hover:bg-blue-600 hover:text-white hover:border-blue-900 "
+            onClick={()=>setActiveQR(true)}
+          >
+            Codigo QR
+          </button>
+          */
+          }
         </div>
         <div className='relative pr-1 lg:pr-8 lg:hidden'>
           <Menu as="div" className="relative inline-block text-left">
@@ -80,7 +102,7 @@ export const TopBanner = () => {
                             query: { id: level.id }
                           }}
                         >
-                          <a className="flex items-center w-full px-2 py-2 text-sm hover:bg-gray-200 group rounded-md cursor-pointer">
+                          <a className="flex items-center w-full px-2 py-2 text-sm cursor-pointer hover:bg-gray-200 group rounded-md">
                             {level.name}
                           </a>
                         </Link>
