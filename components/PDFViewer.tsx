@@ -18,11 +18,10 @@ export const PDFViewer = ({ closeModal, fileInfo }: any) => {
         } = slots;
         return (
           <div className="grid grid-cols-4 justify-items-stretch mb-3">
-            <div className="border-2 border-gray-500 rounded shadow-xl justify-self-center grid grid-cols-3 invisible">
-              Space
-            </div>
-            <div className="flex rounded shadow-md bg-white justify-self-center grid grid-cols-3 place-items-center">
-              <div style={{ padding: '0px 2px' }}>
+            <div />
+
+            <div className="flex rounded shadow-md bg-white justify-self-center grid-cols-3 place-items-center ">
+              <div style={{ padding: '0px 5px 0px 5px' }}>
                 <ZoomOut>
                   {(props: any) => (
                     <button onClick={props.onClick}>
@@ -34,10 +33,10 @@ export const PDFViewer = ({ closeModal, fileInfo }: any) => {
                   )}
                 </ZoomOut>
               </div>
-              <div style={{ padding: '0px 2px' }}>
+              <div style={{ padding: '0px 2px 5px 2px' }}>
                 <CurrentScale>{(props: any) => <span>{`${Math.round(props.scale * 100)}%`}</span>}</CurrentScale>
               </div>
-              <div style={{ padding: '0px 2px' }}>
+              <div style={{ padding: '0px 5px 0px 5px' }}>
                 <ZoomIn>
                   {(props: any) => (
                     <button onClick={props.onClick} >
@@ -50,25 +49,35 @@ export const PDFViewer = ({ closeModal, fileInfo }: any) => {
               </div>
             </div>
 
-            <div className="flex rounded shadow-md bg-white justify-self-center grid grid-cols-2 place-items-center">
-              <div style={{ padding: '0px px', width: '3rem' }}>
+            <div className="flex rounded shadow-md bg-white justify-self-center grid-cols-2 place-items-center ">
+              <div style={{ padding: '0px px', width: '2.5rem' }}>
                 <CurrentPageInput />
               </div>
-              <div style={{ padding: '0px 2px' }}>
+              <div style={{ padding: '0px 8px 0px 5px' }}>
                 / <NumberOfPages />
               </div>
             </div>
-            <div className="flex rounded shadow-md bg-white justify-self-center grid place-items-center">
-              <EnterFullScreen>
-                {(props: any) => (
-                  <button className="flex justify-center content-center" onClick={props.onClick} >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="#002c9a">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-                    </svg>
-                  </button>
-                )}
-              </EnterFullScreen>
+
+            <div className="flex">
+              <a href={fileInfo.file_url} target="_blank" rel="noopener noreferrer" className="flex p-1 border-2 shadow-md border-ant-blue-400 rounded bg-white">
+                <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#002c9a">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span className="p-0.5 text-ant-blue-400">Descargar</span>
+              </a>
+              <div className="flex rounded border-2 border-ant-blue-400 shadow-md bg-white justify-self-center place-items-center ml-2 mr-2 p-1">
+                <EnterFullScreen>
+                  {(props: any) => (
+                    <button className="flex justify-center content-center " onClick={props.onClick} >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="#002c9a">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                      </svg>
+                    </button>
+                  )}
+                </EnterFullScreen>
+              </div>
             </div>
+
           </div>
         );
       }}
@@ -100,15 +109,7 @@ export const PDFViewer = ({ closeModal, fileInfo }: any) => {
             </svg>
             <p className="text-2xl ml-8 font-semibold text-ant-blue-800">{fileInfo.tag}</p>
           </div>
-          <div className=" mt-7">
-            <a href={fileInfo.file_url} target="_blank" rel="noopener noreferrer" className="flex border-2 border-ant-blue-400 rounded">
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#002c9a">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              <span className="text-ant-blue-800">Descargar</span>
 
-            </a>
-          </div>
           <div className="w-8 h-8 mt-3 mr-4 rounded bg-ant-blue-400 justify-self-end">
             <button onClick={() => { closeModal(false) }}>
               <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 20 20" fill="white">
