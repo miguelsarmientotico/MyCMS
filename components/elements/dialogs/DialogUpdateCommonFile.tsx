@@ -36,6 +36,7 @@ async function postFolder(newLevel:AddFileEspecific, addFolderParams:AddFolder){
       Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({
+      tag: newLevel.description,
       description: newLevel.description,
       code_primary: newLevel.primaryCode,
       code_secondary: newLevel.secondaryCode,

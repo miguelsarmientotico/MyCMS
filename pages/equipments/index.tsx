@@ -184,7 +184,6 @@ const Equipos = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getSer
                 )
               })
             }
-            <span>{levelData?.name} <i className='pi pi-chevron-right'></i></span>
           </div>
         </div>
         <div className='flex flex-wrap p-1'>

@@ -104,7 +104,8 @@ export const ButtonFile:React.FC<ButtonFile> = ({file}) => {
       <div className="relative flex items-center justify-center w-11/12 rounded-xl h-1/5">
         <p className="text-xs font-medium text-center text-gray-600 truncate dark:text-white">
           {(file.documentType===0 || file.documentType===1)&& file.name}
-          {(file.documentType===2 || file.documentType===3 || file.documentType===5)&& file.description}
+          {(file.documentType===2 || file.documentType===5)&& file.description}
+          {(file.documentType===3)&& file.tag}
         </p>
         <ButtonOptionIcon 
           RefButton={buttonRef} 
