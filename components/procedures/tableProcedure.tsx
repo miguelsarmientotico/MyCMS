@@ -14,6 +14,7 @@ import { genericFetcher } from 'api/RelengAPI/RelengAPI';
 import type { Procedure } from 'types/ProcedureTypes';
 
 import { DialogLoading } from 'components/elements/dialogs/DialogLoading';
+import { useRouter } from 'next/router';
 
 
 const TableProcedure = () => {
@@ -26,9 +27,6 @@ const TableProcedure = () => {
     name: "",
     code: "",
     file_id: "",
-    deleted_at: null,
-    created_at: "",
-    updated_at: "",
   };
   /**
    * method update Procedure
@@ -295,7 +293,8 @@ const TableProcedure = () => {
         dialogState={stateLoading}
       />
       <div className="w-full h-screen">
-        <div className='p-5'>
+        <div className='px-5'>
+        
           <div className="table-responsive-prime p-5 overflow-y-auto border-2 shadow-2xl rounded-xl">
             <div className="datatable-crud-demo">
               <Toast ref={toast} />
@@ -320,12 +319,9 @@ const TableProcedure = () => {
                   size="small"
                 >
                   <Column selectionMode="multiple" headerStyle={{ width: '3rem' }} exportable={false}></Column>
-                  <Column field="id" header="Id" sortable style={{ minWidth: '3rem', fontSize: '15px', margin: '1px', padding: '1px' }}></Column>
+                 
                   <Column field="code" header="Code" sortable style={{ minWidth: '12rem', maxWidth: '12rem', fontSize: '15px', margin: '1px', padding: '1px' }}></Column>
                   <Column field="name" header="Name" sortable style={{ minWidth: '16rem', maxWidth: '20rem', fontSize: '15px', margin: '1px', padding: '1px' }}></Column>
-                  <Column field="file_id" header="File" sortable style={{ minWidth: '8rem', maxWidth: '10rem', fontSize: '15px', margin: '1px', padding: '1px' }}></Column>
-                  <Column field="created_at" header="Creado" sortable style={{ minWidth: '8rem', fontSize: '15px', margin: '1px', padding: '1px' }} body={(rowData) => { return rowData.updated_at.substring(0, 10) }}></Column>
-                  <Column field="updated_at" header="Actualizacion" sortable style={{ minWidth: '8rem', fontSize: '15px', margin: '1px', padding: '1px' }} body={(rowData) => { return rowData.created_at.substring(0, 10) }}></Column>
                   <Column body={(rowData) => actionBody(rowData)} exportable={false} style={{ minWidth: '16rem', margin: '1px', padding: '1px' }}></Column>
                 </DataTable>
               </div>
