@@ -3,19 +3,26 @@ import React from 'react';
 import MainMenu from 'components/layouts/menus/mainMenu';
 import TableProcedure from 'components/procedures/tableProcedure';
 
-import { GetServerSideProps } from 'next';
+import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getSession } from 'next-auth/react';
 import useCustomSession from 'hooks/useCustomSession';
 
 import CustomButtonBack from 'components/elements/buttons/CustomButtonBack';
+import { getServerSession } from 'next-auth';
+import { authOptions } from 'pages/api/auth/[...nextauth]';
+import { getProcedures, getProceduresByFile } from 'api/FetchData/procedures/ProceduresService';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const session = await getSession(context);
-  if (session) {
+  const session = await getServerSession(context, authOptions);
+  const file_id = context.query.file;
+
+  if (session && file_id) {
+    const res = await getProceduresByFile(file_id, session.accessToken);
+    const data = await res.data;
     return {
       props: {
-        session
+        procedures: data.data,
       }
     }
   }
@@ -28,8 +35,8 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     }
   }
 }
+const RegisterProcedure  = ({ procedures }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
-function RegisterProcedure() {
   const { session, router } = useCustomSession('login')
   return (
     <div>
@@ -39,8 +46,8 @@ function RegisterProcedure() {
         <div className='my-2 mb-5'>
           <CustomButtonBack />
         </div>
-      </div>
-      <TableProcedure />
+      </div>  
+      <TableProcedure procedures={procedures} />
     </div>
   );
 }
