@@ -7,7 +7,7 @@ import CustomInput from "components/evaluations/admin/forms/CustomInput";
 
 
 
-const ModalEditProcedure = ({ procedure, visible, close, editProcedure }: any) => {
+const ModalEditProcedure = ({ procedure, visible, editData, close }: any) => {
  
   const formik = useFormik({
     initialValues: {
@@ -23,7 +23,7 @@ const ModalEditProcedure = ({ procedure, visible, close, editProcedure }: any) =
   });
 
   const onSubmit = async (formulario: any) => {
-    editProcedure(procedure.id, formulario);
+    editData(procedure.id, formulario);
   }
 
   const resetForm = () => {
