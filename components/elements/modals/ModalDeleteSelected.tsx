@@ -3,10 +3,15 @@ import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 
 
-
-const ModalDeleteProcedures = ({ selectedItems, visible, close, deleteSelectedData }: any) => {
-
-
+interface PropsModalDeleteSelected  {
+  items : any[];
+  itemLabel: string;
+  visible: boolean;
+  close: any;
+  deleteSelectedData: any;
+}
+const ModalDeleteSelected = ({ items, itemLabel, visible, close, deleteSelectedData }: PropsModalDeleteSelected) => {
+  
   const footer = (
     <React.Fragment>
       <Button label="No" icon="pi pi-times" className="p-button-text" onClick={close} />
@@ -18,7 +23,7 @@ const ModalDeleteProcedures = ({ selectedItems, visible, close, deleteSelectedDa
     <>
       <Dialog
         draggable={false}
-        visible={selectedItems && visible}
+        visible={items && visible}
         style={{ width: '450px' }}
         header="Confirmación"
         modal
@@ -30,9 +35,9 @@ const ModalDeleteProcedures = ({ selectedItems, visible, close, deleteSelectedDa
           <i className="pi pi-exclamation-triangle p-mr-3 mr-2" />
           <span className=''>  ¿Estas Seguro de Eliminar estos registros? </span>
           <div className='ml-5 mt-3'>
-            <p><b>Registros a eliminar {selectedItems.length}:</b></p>
-            {selectedItems.map((item: any) => {
-              return <p>- {item.name}</p>
+            <p><b>Registros a eliminar {items.length}:</b></p>
+            {items.map((item: any) => {
+              return <p>- {item[itemLabel]}</p>
             })}
           </div>
 
@@ -43,4 +48,4 @@ const ModalDeleteProcedures = ({ selectedItems, visible, close, deleteSelectedDa
   );
 }
 
-export default ModalDeleteProcedures;
+export default ModalDeleteSelected;

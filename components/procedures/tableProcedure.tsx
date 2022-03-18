@@ -12,11 +12,12 @@ import type { Procedure } from 'types/ProcedureTypes';
 import { createProcedures, deleteProcedureById, editProcedureById, getProceduresByFile } from 'api/FetchData/procedures/ProceduresService';
 import { useGetCustomSession } from 'hooks/useCustomSession';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
-import ModalDeleteProcedure from './table/ModalDeleteProcedure';
-import ModalDeleteProcedures from './table/ModalDeleteProcedures';
 import ModalCreateProcedure from './table/ModalCreateProcedure';
 import ModalEditProcedure from './table/ModalEditProcedure';
 import { useRouter } from 'next/router';
+import Link from 'next/link';
+import ModalDelete from 'components/elements/modals/ModalDelete';
+import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected';
 
 
 const TableProcedure = ({ procedures }: any) => {
@@ -30,7 +31,6 @@ const TableProcedure = ({ procedures }: any) => {
 
   const [stateLoading, setStateLoading] = useState<boolean>(false);
   const session = useGetCustomSession();
-  const [viewDialog, setViewDialog] = useState(false);
   const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleEdit, setVisibleEdit] = useState(false);
   const [visibleDelete, setVisibleDelete] = useState(false);
@@ -41,7 +41,7 @@ const TableProcedure = ({ procedures }: any) => {
   const [selectedItems, setSelectedItems] = useState<any>([]);
   const [globalFilter, setGlobalFilter] = useState<null | string>(null);
 
-  const toast = useRef(null);
+  const toast = useRef<any>(null);
   const dt = useRef(null);
 
 
@@ -63,65 +63,62 @@ const TableProcedure = ({ procedures }: any) => {
   const hideEdit = () => {
     setVisibleEdit(false);
   }
-
-  const hideViewDialog = () => {
-    setViewDialog(false);
-  }
   const hideDelete = () => {
     setVisibleDelete(false);
   }
-
   const hideDeleteSelected = () => {
     setVisibleDeleteSelected(false);
   }
 
+  const errorResponse = (message: any) => {
+    setStateLoading(false);
+    toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
+  };
   const saveData = async (procedure: any) => {
     setStateLoading(true);
-    await createProcedures(procedure, session?.accessToken);
-    await getDataAll();
-    setStateLoading(false);
-    setVisibleCreate(false);
+    const responseOk = await createProcedures(procedure, session?.accessToken).catch(errorResponse)
+    if (responseOk) {
+      await getDataAll().catch(errorResponse);
+      setStateLoading(false);
+      setVisibleCreate(false);
+    }
   }
 
   const editData = async (id: any, procedure: any) => {
     setStateLoading(true);
-    await editProcedureById(id, procedure, session?.accessToken);
-    await getDataAll();
-    setStateLoading(false);
-    setVisibleEdit(false);
+    const responseOk = await editProcedureById(id, procedure, session?.accessToken).catch(errorResponse);
+    if (responseOk) {
+      await getDataAll().catch(errorResponse);
+      setStateLoading(false);
+      setVisibleEdit(false);
+    }
   }
-
   const deleteData = async () => {
     setStateLoading(true);
-    await deleteProcedureById(procedure.id, session?.accessToken);
-    await getDataAll();
+    await deleteProcedureById(procedure.id, session?.accessToken).catch(errorResponse);
+    await getDataAll().catch(errorResponse);
     setStateLoading(false);
     setVisibleDelete(false);
+
   }
 
   const deleteSelectedData = async () => {
-    console.log(selectedItems);
     setStateLoading(true);
-    console.log("entro a la opcion");
     await Promise.all(selectedItems.map(async (procedure: any) => {
-      await await deleteProcedureById(procedure.id, session?.accessToken);
-    }))
-
-    await getDataAll();
+      await deleteProcedureById(procedure.id, session?.accessToken);
+    })).catch(errorResponse);
+    await getDataAll().catch(errorResponse);
     setSelectedItems([]);
     setStateLoading(false);
     setVisibleDeleteSelected(false);
   }
+
 
   const showCreate = () => {
     setProcedure(emptyProduct);
     setVisibleCreate(true);
   }
 
-  const viewProcedure = (procedure: Procedure) => {
-    setProcedure({ ...procedure });
-    setViewDialog(true);
-  }
   const showEdit = (procedure: Procedure) => {
     setProcedure({ ...procedure });
     setVisibleEdit(true);
@@ -155,15 +152,25 @@ const TableProcedure = ({ procedures }: any) => {
     //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
     return (
       <div className="justify-center text-sm align-middle space-x-2">
-        <button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
-          Mostrar
+        <button className="px-3 py-1 text-white bg-blue-500 rounded-2xl"  >
+          <Link
+            href={{
+              pathname: '/procedures',
+              query: { file: router.query.file }
+            }}
+          >
+            <a>
+              <p className="text-sm font-normal">Detalles</p>
+            </a>
+          </Link>
         </button>
-        <button className="px-2 py-1 text-white bg-green-500 rounded-2xl" onClick={() => showEdit(rowData)} >
+        <button className="px-3 py-1 text-white bg-green-500 rounded-2xl" onClick={() => showEdit(rowData)} >
           Editar
         </button>
-        <button className="px-2 py-1 text-white bg-red-500 rounded-2xl" onClick={() => showDelete(rowData)} >
+        <button className="px-3 py-1 text-white bg-red-500 rounded-2xl" onClick={() => showDelete(rowData)} >
           Eliminar
         </button>
+
 
       </div>
     );
@@ -182,18 +189,6 @@ const TableProcedure = ({ procedures }: any) => {
       </span>
     </div>
   );
-  /**
-   * Botones de los dialogs
-   */
-  const viewDialogFooter = (
-    <>
-      <Button label="Cancel" icon="pi pi-times" className="p-button-text" onClick={hideViewDialog} />
-    </>
-  );
-
-
-
-
 
   if (!dataTable) return <p>Loading...</p>
   return (
@@ -233,55 +228,6 @@ const TableProcedure = ({ procedures }: any) => {
                   </DataTable>
                 }
               </div>
-              {
-                /**
-                 * Dialog Mostrar
-                 */
-              }
-              <Dialog
-                visible={viewDialog}
-                style={{ width: '450px' }}
-                header="Categoria"
-                modal
-                className="p-fluid"
-                footer={viewDialogFooter}
-                onHide={hideViewDialog}
-              >
-                <div className="mb-2 p-field">
-                  <label htmlFor="name">Name</label>
-                  <InputText
-                    id="name"
-                    value={procedure.name}
-                    required
-                    autoFocus
-                    disabled
-                  />
-                </div>
-                <div className="mb-2 p-field">
-                  <label
-                    htmlFor="code"
-                  >
-                    Codigo
-                  </label>
-                  <InputText
-                    id="code"
-                    value={procedure.code}
-                    required
-                    autoFocus
-                    disabled
-                  />
-                </div>
-                <div className="mb-2 p-field">
-                  <label htmlFor="file_id">File ID</label>
-                  <InputText
-                    id="file_id"
-                    value={procedure.file_id}
-                    required
-                    autoFocus
-                    disabled
-                  />
-                </div>
-              </Dialog>
 
               <ModalCreateProcedure
                 visible={visibleCreate}
@@ -294,20 +240,18 @@ const TableProcedure = ({ procedures }: any) => {
                 editData={editData}
                 close={hideEdit}
               />
-              {
-                //Eliminar solo 1 Item
-              }
-              <ModalDeleteProcedure
-                procedure={procedure}
+
+              <ModalDelete
+                item={procedure}
+                itemLabel={'name'}
                 deleteData={deleteData}
                 visible={visibleDelete}
                 close={hideDelete}
               />
-              {
-                // Eliminar Varios Items
-              }
-              <ModalDeleteProcedures
-                selectedItems={selectedItems}
+
+              <ModalDeleteSelected
+                items={selectedItems}
+                itemLabel={'name'}
                 visible={visibleDeleteSelected}
                 close={hideDeleteSelected}
                 deleteSelectedData={deleteSelectedData}

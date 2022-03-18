@@ -1,11 +1,17 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
+import { string } from 'yup/lib/locale';
 
+interface PropsModalDelete  {
+  item : any;
+  itemLabel: string;
+  visible: boolean;
+  close: any;
+  deleteData: any;
+}
 
-const ModalDeleteProcedure = ({ procedure, visible, deleteData, close }: any) => {
-
-
+const ModalDelete = ({ item, itemLabel, visible, deleteData, close }: PropsModalDelete) => {
   const footer = (
     <React.Fragment>
       <Button label="No" icon="pi pi-times" className="p-button-text" onClick={close} />
@@ -28,7 +34,7 @@ const ModalDeleteProcedure = ({ procedure, visible, deleteData, close }: any) =>
         <div className="confirmation-content">
           <i className="pi pi-exclamation-triangle p-mr-3 mr-2" />
           ¿Estas Seguro de Eliminar este Registro?
-          <div className='ml-5 mt-3'>Registro a eliminar: <b>{procedure.name}</b></div>
+          <div className='ml-5 mt-3'>Registro a eliminar: <b>{item[itemLabel]}</b></div>
         </div>
       </Dialog>
 
@@ -36,4 +42,4 @@ const ModalDeleteProcedure = ({ procedure, visible, deleteData, close }: any) =>
   );
 }
 
-export default ModalDeleteProcedure;
+export default ModalDelete;
