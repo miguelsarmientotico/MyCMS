@@ -144,7 +144,7 @@ const ElementsMenu = [
   },
   {
     name: "Registrar Procedimiento",
-    href: "/admin/registroplanos/registerProcedure",
+    href: "/procedures?file=524",
     icon: <CloudIcon className="h-6 "/>
   },
 ]
