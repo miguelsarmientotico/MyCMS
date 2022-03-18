@@ -12,8 +12,8 @@ import type { Procedure } from 'types/ProcedureTypes';
 import { createProcedures, deleteProcedureById, editProcedureById, getProceduresByFile } from 'api/FetchData/procedures/ProceduresService';
 import { useGetCustomSession } from 'hooks/useCustomSession';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
-import ModalCreateProcedure from './table/ModalCreateProcedure';
-import ModalEditProcedure from './table/ModalEditProcedure';
+import ModalCreateProcedure from './ModalCreateProcedure';
+import ModalEditProcedure from './ModalEditProcedure';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import ModalDelete from 'components/elements/modals/ModalDelete';
@@ -155,8 +155,8 @@ const TableProcedure = ({ procedures }: any) => {
         <button className="px-3 py-1 text-white bg-blue-500 rounded-2xl"  >
           <Link
             href={{
-              pathname: '/procedures',
-              query: { file: router.query.file }
+              pathname: '/procedures/maps',
+              query: { procedure: rowData.id }
             }}
           >
             <a>

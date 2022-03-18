@@ -1,0 +1,62 @@
+import axiosInstance from "../evaluations/AxiosInstance";
+
+export const getMaps = (token: any) => {
+  return axiosInstance.get("/maps/getAll", {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      accept: 'application/json',
+    }
+  });
+}
+
+export const getMapTypes = (token: any) => {
+  return axiosInstance.get("/map-types/getAll", {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      accept: 'application/json',
+    }
+  });
+}
+
+export const getMapsByProcedure = (procedure_id:any, token: any) => {
+  return axiosInstance.get(`/maps/procedureMap/${procedure_id}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      accept: 'application/json',
+    }
+  });
+}
+
+export const deleteMapById = async (id: any, token: any) => {
+  return axiosInstance.delete(`/maps/delete/${id}`, {
+      headers: {
+          'Authorization': `Bearer ${token}`,
+      }
+  });
+}
+
+export const createMap = async (map: any, token: any) => {
+  return axiosInstance.post(`/maps/create`, map,
+      {
+          headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json',
+              accept: 'application/json',
+          }
+      });
+}
+
+export const editMapById = async (id: any, map: any, token: any) => {
+  return axiosInstance.put(`/maps/update/${id}`, map,
+      {
+          headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json',
+              accept: 'application/json',
+          },
+      }
+  );
+}
