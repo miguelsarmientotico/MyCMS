@@ -7,10 +7,10 @@ import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getSession } from 'next-auth/react';
 import useCustomSession from 'hooks/useCustomSession';
 
-import CustomButtonBack from 'components/elements/buttons/CustomButtonBack';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import { getProcedures, getProceduresByFile } from 'api/FetchData/procedures/ProceduresService';
+import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {

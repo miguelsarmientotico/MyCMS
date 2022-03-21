@@ -9,3 +9,13 @@
         max-width: calc(100vw - 23rem);
     }
 }
+
+.AClass {
+    right: 0px;
+    position: absolute;
+}
+
+.custom-button .p-button.p-button-icon-only {
+    width: 2.5rem;
+    height: 2.5rem;
+}

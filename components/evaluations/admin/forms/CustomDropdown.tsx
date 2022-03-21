@@ -1,6 +1,6 @@
 import { Dropdown } from "primereact/dropdown";
 
-const CustomInput = ({ label, name, value, options, optionLabel, optionValue, placeholder, onChange, onBlur, errors, touchedError }: any) => {
+const CustomDropdown = ({ label, name, value, options, optionLabel, optionValue, placeholder, onChange, onBlur, errors, touchedError }: any) => {
 
 
   return (
@@ -16,4 +16,4 @@ const CustomInput = ({ label, name, value, options, optionLabel, optionValue, pl
   )
 }
 
-export default CustomInput
+export default CustomDropdown

@@ -18,6 +18,11 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import ModalDelete from 'components/elements/modals/ModalDelete';
 import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected';
+import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
+import { CustomTableActions, CustomTableHeader, CustomTableToolbar } from 'components/elements/tables/CustomTable';
+import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
+import { tableCurrentPageReportTemplate, tableEmptyMessage, tableResponsiveLayout, tableRows, tableRowsPerPageOptions, tableSize, tablePaginatorTemplate } from 'types/Constantes';
+
 
 
 const TableProcedure = ({ procedures }: any) => {
@@ -134,14 +139,10 @@ const TableProcedure = ({ procedures }: any) => {
 
   const leftToolbarTemplate = () => {
     return (
-      <div className="space-x-4 ">
-        <button className="px-5 py-1 font-semibold text-white bg-green-500 rounded-lg" onClick={showCreate} >
-          Nuevo
-        </button>
-        <button className="px-3 py-1 font-semibold text-white bg-red-600 rounded-lg" onClick={showDeleteSelected} disabled={!selectedItems || !selectedItems.length} >
-          Eliminar
-        </button>
-      </div>
+      <CustomTableToolbar>
+        <CustomButtonCreate onClick={showCreate} />
+        <CustomButtonDeleteToolbar onClick={showDeleteSelected} disabled={!selectedItems || !selectedItems.length} />
+      </CustomTableToolbar>
     )
   }
 
@@ -151,28 +152,17 @@ const TableProcedure = ({ procedures }: any) => {
   const actionBody = (rowData: any) => {
     //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
     return (
-      <div className="justify-center text-sm align-middle space-x-2">
-        <button className="px-3 py-1 text-white bg-blue-500 rounded-2xl"  >
-          <Link
-            href={{
-              pathname: '/procedures/maps',
-              query: { procedure: rowData.id }
-            }}
-          >
-            <a>
-              <p className="text-sm font-normal">Detalles</p>
-            </a>
-          </Link>
-        </button>
-        <button className="px-3 py-1 text-white bg-green-500 rounded-2xl" onClick={() => showEdit(rowData)} >
-          Editar
-        </button>
-        <button className="px-3 py-1 text-white bg-red-500 rounded-2xl" onClick={() => showDelete(rowData)} >
-          Eliminar
-        </button>
-
-
-      </div>
+      <CustomTableActions>
+        <CustomButtonShowLink
+          href={{
+            pathname: '/procedures/maps',
+            query: { procedure: rowData.id }
+          }}
+          label="Ver Detalles"
+        />
+        <CustomButtonEdit onClick={() => showEdit(rowData)} />
+        <CustomButtonDelete onClick={() => showDelete(rowData)} />
+      </CustomTableActions>
     );
   }
 
@@ -181,13 +171,7 @@ const TableProcedure = ({ procedures }: any) => {
    * Buscador
    */
   const header = (
-    <div className="table-header">
-      <h5 className="p-mx-0 p-my-1">Procedimientos</h5>
-      <span className="p-input-icon-left">
-        <i className="pi pi-search" />
-        <InputText type="search" onInput={(e) => setGlobalFilter(e.currentTarget.value)} placeholder="Buscar..." />
-      </span>
-    </div>
+    <CustomTableHeader title='Procedimientos' setGlobalFilter={(e: any) => setGlobalFilter(e.currentTarget.value)} />
   );
 
   if (!dataTable) return <p>Loading...</p>
@@ -200,7 +184,6 @@ const TableProcedure = ({ procedures }: any) => {
           <div className="table-responsive-prime p-5 overflow-y-auto border-2 shadow-2xl rounded-xl">
             <div className="datatable-crud-demo">
               <Toast ref={toast} />
-
               <div className="card">
                 <Toolbar className="p-mb-4" left={leftToolbarTemplate} ></Toolbar>
                 {dataTable &&
@@ -211,20 +194,20 @@ const TableProcedure = ({ procedures }: any) => {
                     onSelectionChange={(e) => setSelectedItems(e.value)}
                     dataKey="id"
                     paginator
-                    rows={10}
-                    rowsPerPageOptions={[5, 10, 25]}
-                    paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
-                    currentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} registros"
-                    emptyMessage="No hay registros"
+                    rows={tableRows}
+                    rowsPerPageOptions={tableRowsPerPageOptions}
+                    paginatorTemplate={tablePaginatorTemplate}
+                    currentPageReportTemplate={tableCurrentPageReportTemplate}
+                    emptyMessage={tableEmptyMessage}
                     globalFilter={globalFilter}
                     header={header}
-                    responsiveLayout="scroll"
-                    size="small"
+                    responsiveLayout={tableResponsiveLayout}
+                    size={tableSize}
                   >
-                    <Column selectionMode="multiple" headerStyle={{ width: '3rem' }} exportable={false}></Column>
+                    <Column selectionMode="multiple" headerStyle={{ width: '3rem' }}></Column>
                     <Column field="code" header="Code" sortable style={{ minWidth: '12rem', maxWidth: '12rem', fontSize: '15px', margin: '1px', padding: '1px' }}></Column>
                     <Column field="name" header="Name" sortable style={{ minWidth: '16rem', maxWidth: '20rem', fontSize: '15px', margin: '1px', padding: '1px' }}></Column>
-                    <Column body={(rowData) => actionBody(rowData)} exportable={false} style={{ minWidth: '16rem', margin: '1px', padding: '1px' }}></Column>
+                    <Column body={(rowData) => actionBody(rowData)}  style={{ minWidth: '10rem', margin: '1px', padding: '1px' }}></Column>
                   </DataTable>
                 }
               </div>

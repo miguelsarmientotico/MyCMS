@@ -4,11 +4,11 @@ import MainMenu from 'components/layouts/menus/mainMenu';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import useCustomSession from 'hooks/useCustomSession';
 
-import CustomButtonBack from 'components/elements/buttons/CustomButtonBack';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import { getMapsByProcedure } from 'api/FetchData/procedures/MapService';
 import TableMap from 'components/maps/tableMap';
+import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {

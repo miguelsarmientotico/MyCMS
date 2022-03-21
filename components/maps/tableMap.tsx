@@ -235,7 +235,7 @@ const TableMap = ({ maps }: any) => {
                 close={hideCreate}
               />
               <ModalEditMap
-                procedure={currentIten}
+                map={currentIten}
                 visible={visibleEdit}
                 editData={editData}
                 close={hideEdit}
