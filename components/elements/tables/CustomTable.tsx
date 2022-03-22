@@ -1,9 +1,11 @@
 
 import { InputText } from 'primereact/inputtext';
-import React from 'react'
+import React, { useRef, useState } from 'react'
+import { tableCurrentPageReportTemplate, tableEmptyMessage, tablePaginatorTemplate, tableResponsiveLayout, tableRows, tableRowsPerPageOptions, tableSize } from 'types/Constantes';
+import { DataTable } from 'primereact/datatable';
+import { Column } from 'primereact/column';
 
-
-export const CustomTableActions = ({ children, data}: any) => {
+export const CustomTableActions = ({ children, data }: any) => {
     return <div className="justify-center text-sm align-middle space-x-2 my-1">
         {children}
     </div>
@@ -13,17 +15,84 @@ interface PropsTableHeader {
     title: string;
     setGlobalFilter: any
 }
-export const CustomTableHeader = ({setGlobalFilter, title}: PropsTableHeader) => {
+export const CustomTableHeader = ({ setGlobalFilter, title }: PropsTableHeader) => {
     return <div className="table-header">
-        <h5 className="p-mx-0 p-my-1">{title}</h5>
+        <h5 className="text-gray-600">{title}</h5>
         <span className="p-input-icon-left">
             <i className="pi pi-search" />
-            <InputText type="search" onInput={setGlobalFilter} placeholder="Buscar..." />
+            <InputText type="search" onInput={setGlobalFilter} className="p-inputtext-sm" placeholder="Buscar..." />
         </span>
     </div>
 }
-export const CustomTableToolbar = ({ children}: any) => {
-    return  <div className="space-x-2 text-sm">
-    {children}
-  </div>
+export const CustomTableToolbar = ({ children }: any) => {
+    return <div className="space-x-2 text-sm">
+        {children}
+    </div>
 }
+
+interface PropsCustomDataTable {
+    titulo: string,
+    children: any,
+    value: any,
+    selection: any[],
+    onSelectionChange: any,
+    actions: any; // Acciones dentro de la tabla: Crear, Modificar ...
+    colums: CustomDataTableColums[];
+
+}
+export interface CustomDataTableColums {
+    name: string;
+    title: string;
+    minWidth?: string;
+}
+
+export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, actions, colums }: PropsCustomDataTable) => {
+
+    const dt = useRef(null);
+    const [globalFilter, setGlobalFilter] = useState<null | string>();
+    const header = (
+        <CustomTableHeader title={titulo} setGlobalFilter={(e: any) => setGlobalFilter(e.currentTarget.value)} />
+    );
+    return <>
+        <DataTable
+            ref={dt}
+            value={value}
+            selection={selection}
+            onSelectionChange={onSelectionChange}
+            dataKey="id"
+            paginator
+            rows={tableRows}
+            rowsPerPageOptions={tableRowsPerPageOptions}
+            paginatorTemplate={tablePaginatorTemplate}
+            currentPageReportTemplate={tableCurrentPageReportTemplate}
+            emptyMessage={tableEmptyMessage}
+            globalFilter={globalFilter}
+            header={header}
+            responsiveLayout={tableResponsiveLayout}
+            size={tableSize}
+        >
+            <Column selectionMode="multiple" headerStyle={{ width: '2rem' }}></Column>
+            {colums.map(item => {
+                return CustomColumn(item.name, item.title, item.minWidth)
+            })}
+            <Column header="ACCIONES" body={(rowData) => actions(rowData)} exportable={false} style={{ fontSize: FONT_SIZE_TABLE, minWidth: '14rem', padding: PADDING_TABLE_CELL }}></Column>
+
+        </DataTable>
+    </>
+
+}
+
+const CustomColumn = (field: string, header: string, minWidth = "") => {
+
+    if (minWidth) {
+        return <Column field={field} header={header} sortable style={{ fontSize: FONT_SIZE_TABLE, padding: PADDING_TABLE_CELL, minWidth: minWidth }}></Column>
+    }
+    else {
+        return <Column field={field} header={header} sortable style={{ fontSize: FONT_SIZE_TABLE, padding: PADDING_TABLE_CELL }}></Column>
+    }
+
+}
+
+
+const FONT_SIZE_TABLE = '14px';
+const PADDING_TABLE_CELL = '6px';

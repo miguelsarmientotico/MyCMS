@@ -12,7 +12,9 @@ export const CustomButtonCreate = ({ onClick, label }: PropsButtonCreate) => {
         return label ? label : "CREAR";
     }
     return (
-        <Button icon="pi pi-plus" label={labelText()} className='p-button-success p-button-sm' onClick={onClick}></Button>)
+        <>
+            <Button icon="pi pi-plus" label={labelText()} className="p-button-outlined p-button-success p-button-sm " onClick={onClick} />
+        </>)
 }
 
 interface PropsButtonDelete {
@@ -22,7 +24,7 @@ interface PropsButtonDelete {
 export const CustomButtonDeleteToolbar = ({ onClick, disabled }: PropsButtonDelete) => {
 
     return (
-        <Button icon="pi pi-trash" label='ELIMINAR' className='p-button-danger p-button-sm' onClick={onClick} disabled={disabled}></Button>)
+        <Button icon="pi pi-trash" label='ELIMINAR' className='p-button-outlined p-button-danger p-button-sm' onClick={onClick} disabled={disabled}></Button>)
 }
 
 

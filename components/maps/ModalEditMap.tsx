@@ -7,11 +7,19 @@ import CustomInput from "components/evaluations/admin/forms/CustomInput";
 import { getMapTypes } from "api/FetchData/procedures/MapService";
 import { useGetCustomSession } from "hooks/useCustomSession";
 import CustomDropdown from "components/evaluations/admin/forms/CustomDropdown";
+import CustomInputImage from "components/evaluations/admin/forms/CustomInputImage";
+import CustomInputImageEdit from "components/evaluations/admin/forms/CustomInputImageEdit";
+import { formToFormData } from "api/FetchData/Utils";
+import { useRouter } from "next/router";
 
 
 const ModalEditMap = ({ map, visible, editData, close }: any) => {
   const session = useGetCustomSession();
   const [mapTypes, setMapTypes] = useState<any[]>([]);
+  const [imageFile, setImageFile] = useState<File | null>();
+  const [imageError, setImageError] = useState<string>("");
+  const [imageUrl, setImageUrl] = useState<any>(null);
+  const router = useRouter();
   const formik = useFormik({
     initialValues: {
       code: "",
@@ -29,19 +37,56 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
   });
 
   const onSubmit = async (formulario: any) => {
-    editData(map.id, formulario);
+    console.log("FORMULARIO", formulario);
+    // Existe una imagen
+    if (imageFile || imageUrl) {
+      const procedure_id = router.query.procedure + "";
+      let formData = formToFormData(formulario);
+      formData.append('procedure_id', procedure_id);
+      if (imageFile) {
+        formData.append('file', imageFile);
+      }
+      editData(map.id, formData);
+    }
+    else {
+      setImageError("Campo Imagen Requerido");
+    }
   }
 
   const resetForm = () => {
     formik.resetForm();
+    setImageError("");
+    setImageFile(null);
+    setImageUrl(null);
   }
+
   const getOptionsMapTypes = async () => {
     const res = await getMapTypes(session?.accessToken);
     const payloadLevelData = await res.data;
     setMapTypes(payloadLevelData.data);
   }
+
+
+  const setFormImageCurrent = ()=>{
+    if (map.image_url) {
+      setImageUrl({
+        src: map.image_url,
+        name: map.tag,
+      });
+    }
+  }
   const setFormikValues = () => {
-    formik.setValues({ ...map });
+    let dataMapeada = {
+      code: map.code,
+      title: map.title,
+      description: map.description,
+      type_data: map.type_data,
+      type_id: map.type_id,
+      procedure_id: map.procedure_id
+    };
+    formik.setValues(dataMapeada);
+    setFormImageCurrent();
+  
   }
   useEffect(() => {
     if (visible) {
@@ -104,13 +149,7 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
         touchedError={formik.errors.type_id && formik.touched.type_id}
         errors={formik.errors.type_id}
       />
-      <br></br>
-      <div className="relative border-2 border-gray-400">
-        <button className="AClass px-2 py-1  hover:text-white hover:bg-red-500" >
-          <i className="pi pi-times"></i>
-        </button>
-        <img src={map.image_url} />
-      </div>
+      <CustomInputImageEdit label="Imagen" imageFile={imageFile} setImageFile={setImageFile} error={imageError} setError={setImageError} imageUrl={imageUrl} setImageUrl={setImageUrl} />
 
     </Dialog>
   )

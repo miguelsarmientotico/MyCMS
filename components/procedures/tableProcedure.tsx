@@ -5,8 +5,6 @@ import { Column } from 'primereact/column';
 import { Toast } from 'primereact/toast';
 import { Button } from 'primereact/button';
 import { Toolbar } from 'primereact/toolbar';
-import { Dialog } from 'primereact/dialog';
-import { InputText } from 'primereact/inputtext';
 import type { Procedure } from 'types/ProcedureTypes';
 
 import { createProcedures, deleteProcedureById, editProcedureById, getProceduresByFile } from 'api/FetchData/procedures/ProceduresService';
@@ -15,11 +13,10 @@ import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner'
 import ModalCreateProcedure from './ModalCreateProcedure';
 import ModalEditProcedure from './ModalEditProcedure';
 import { useRouter } from 'next/router';
-import Link from 'next/link';
 import ModalDelete from 'components/elements/modals/ModalDelete';
 import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected';
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
-import { CustomTableActions, CustomTableHeader, CustomTableToolbar } from 'components/elements/tables/CustomTable';
+import {  CustomDataTable, CustomDataTableColums, CustomTableActions,  CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
 import { tableCurrentPageReportTemplate, tableEmptyMessage, tableResponsiveLayout, tableRows, tableRowsPerPageOptions, tableSize, tablePaginatorTemplate } from 'types/Constantes';
 
@@ -44,12 +41,8 @@ const TableProcedure = ({ procedures }: any) => {
   const [dataTable, setDataTable] = useState(procedures);
   const [procedure, setProcedure] = useState<Procedure>(emptyProduct);
   const [selectedItems, setSelectedItems] = useState<any>([]);
-  const [globalFilter, setGlobalFilter] = useState<null | string>(null);
 
   const toast = useRef<any>(null);
-  const dt = useRef(null);
-
-
 
   useEffect(() => {
     setDataTable(procedures);
@@ -158,7 +151,7 @@ const TableProcedure = ({ procedures }: any) => {
             pathname: '/procedures/maps',
             query: { procedure: rowData.id }
           }}
-          label="Ver Detalles"
+          label="Mostrar"
         />
         <CustomButtonEdit onClick={() => showEdit(rowData)} />
         <CustomButtonDelete onClick={() => showDelete(rowData)} />
@@ -166,13 +159,18 @@ const TableProcedure = ({ procedures }: any) => {
     );
   }
 
+  const columns: CustomDataTableColums[] = [
+    {
+      name: 'code',
+      title: 'CÓDIGO',
+      minWidth: '10rem'
+    },
+    {
+      name: 'name',
+      title: 'TÍTULO'
+    },
+  ];
 
-  /**
-   * Buscador
-   */
-  const header = (
-    <CustomTableHeader title='Procedimientos' setGlobalFilter={(e: any) => setGlobalFilter(e.currentTarget.value)} />
-  );
 
   if (!dataTable) return <p>Loading...</p>
   return (
@@ -187,28 +185,16 @@ const TableProcedure = ({ procedures }: any) => {
               <div className="card">
                 <Toolbar className="p-mb-4" left={leftToolbarTemplate} ></Toolbar>
                 {dataTable &&
-                  <DataTable
-                    ref={dt}
+                  <CustomDataTable
+                    titulo="PROCEDIMIENTOS"
                     value={dataTable}
                     selection={selectedItems}
-                    onSelectionChange={(e) => setSelectedItems(e.value)}
-                    dataKey="id"
-                    paginator
-                    rows={tableRows}
-                    rowsPerPageOptions={tableRowsPerPageOptions}
-                    paginatorTemplate={tablePaginatorTemplate}
-                    currentPageReportTemplate={tableCurrentPageReportTemplate}
-                    emptyMessage={tableEmptyMessage}
-                    globalFilter={globalFilter}
-                    header={header}
-                    responsiveLayout={tableResponsiveLayout}
-                    size={tableSize}
+                    onSelectionChange={(e: any) => setSelectedItems(e.value)}
+                    actions={actionBody}
+                    colums={columns}
                   >
-                    <Column selectionMode="multiple" headerStyle={{ width: '3rem' }}></Column>
-                    <Column field="code" header="Code" sortable style={{ minWidth: '12rem', maxWidth: '12rem', fontSize: '15px', margin: '1px', padding: '1px' }}></Column>
-                    <Column field="name" header="Name" sortable style={{ minWidth: '16rem', maxWidth: '20rem', fontSize: '15px', margin: '1px', padding: '1px' }}></Column>
-                    <Column body={(rowData) => actionBody(rowData)}  style={{ minWidth: '10rem', margin: '1px', padding: '1px' }}></Column>
-                  </DataTable>
+                   
+                  </CustomDataTable>
                 }
               </div>
 

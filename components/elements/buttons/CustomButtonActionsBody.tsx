@@ -20,10 +20,10 @@ export const CustomButtonShowLink = ({ href, label }: PropsCustomLinkButton) => 
         <Link
             href={href}
         >
-            <a>
-                <span className="custom-button">
-                    <Button icon="pi pi-eye" className='custom-button p-button-info' tooltip={label} />
-                </span>
+            <a className="text-indigo-600">
+                <button className=' hover:text-indigo-900'>
+                    {label}
+                </button>
             </a>
         </Link>
     )
@@ -31,12 +31,18 @@ export const CustomButtonShowLink = ({ href, label }: PropsCustomLinkButton) => 
 export const CustomButtonDelete = ({ onClick }: PropsCustomButton) => {
     return (
         <span className="custom-button">
-            <Button type="button" icon="pi pi-trash" className='p-button-danger' tooltip="Eliminar" onClick={onClick} />
+            <button className="text-red-600 hover:text-red-800" onClick={onClick}>
+                Eliminar
+            </button>
         </span>
     )
 }
 export const CustomButtonEdit = ({ onClick }: PropsCustomButton) => {
     return (
         <span className="custom-button">
-            <Button type="button" icon="pi pi-pencil" className='custom-button p-button-success' tooltip="Editar" onClick={onClick} /></span>)
+            <button className="text-indigo-600 hover:text-indigo-900 mx-4" onClick={onClick}>
+                Editar
+            </button>
+
+        </span>)
 }
