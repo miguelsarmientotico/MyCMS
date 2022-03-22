@@ -6,6 +6,7 @@ const DropZone = ({ file, setFile, format, onChange }: any) => {
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     let file0 = e.dataTransfer.files.item(0);
+    console.log(file0);
     onChange(file0);
   }
 
@@ -24,13 +25,18 @@ const DropZone = ({ file, setFile, format, onChange }: any) => {
         {
           file ?
             <div>
-              <div className='text-gray-400 flex flex-row space-x-4 text-gra'>
-                <i className='pi pi-file' style={{ 'fontSize': '2em' }} />
-                {file.name}
+              <div className='text-gray-400 flex flex-row space-x-4 text-gray items-center'>
                 <div>
-                  <button><i className='pi pi-times-circle text-red-500' onClick={() => { setFile(null) }} /></button>
+                  <img src={URL.createObjectURL(file)} className="w-full mr-2"></img>
+                  <div className='text-sm text-center text-gray-800'>{file.name}</div>
+                </div>
+
+                <div>
+                  <button><i className='pi pi-times-circle text-red-500' style={{ 'fontSize': '2em' }} onClick={() => { setFile(null) }} /></button>
                 </div>
               </div>
+
+
             </div>
             :
             <>
@@ -50,15 +56,15 @@ const DropZone = ({ file, setFile, format, onChange }: any) => {
   )
 }
 
-interface PropsCustomInputImage {
-  name: string;
+export interface PropsCustomInputImage {
+  label: string;
   imageFile: any;
   setImageFile: any;
   error: string;
   setError: any
 }
 
-const CustomInputImage = ({ name, imageFile, setImageFile, error, setError }: PropsCustomInputImage) => {
+const CustomInputImage = ({ label, imageFile, setImageFile, error, setError }: PropsCustomInputImage) => {
   const format = ".jpg, .png, .jpeg, .gif |image/*";
   const sizeMaxFile = 12288000;
 
@@ -84,9 +90,9 @@ const CustomInputImage = ({ name, imageFile, setImageFile, error, setError }: Pr
   }
 
   return <div className="p-field">
-    <label className="my-1 block">{name}</label>
+    <label className="my-1 block">{label}</label>
     <DropZone file={imageFile} setFile={setImageFile} format={format} onChange={onChange} />
-    { error && <div><small className="p-error p-d-block">{error}</small></div>}
+    {error && <div><small className="p-error p-d-block">{error}</small></div>}
   </div>
 }
 

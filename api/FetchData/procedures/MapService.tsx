@@ -50,7 +50,7 @@ export const createMap = async (map: any, token: any) => {
 }
 
 export const editMapById = async (id: any, map: any, token: any) => {
-  return axiosInstance.put(`/maps/update/${id}`, map,
+  return axiosInstance.post(`/maps/update/${id}`, map,
       {
           headers: {
               'Authorization': `Bearer ${token}`,

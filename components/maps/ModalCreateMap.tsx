@@ -9,6 +9,7 @@ import { useRouter } from "next/router";
 import { getMapTypes } from "api/FetchData/procedures/MapService";
 import CustomDropdown from "components/evaluations/admin/forms/CustomDropdown";
 import CustomInputImage from "components/evaluations/admin/forms/CustomInputImage";
+import { formToFormData } from "api/FetchData/Utils";
 
 const ModalCreateMap = ({ visible, close, saveData }: any) => {
   const router = useRouter();
@@ -31,13 +32,7 @@ const ModalCreateMap = ({ visible, close, saveData }: any) => {
     onSubmit: (valores) => onSubmit(valores)
   });
 
-  const formToFormData = (formulario: any) => {
-    let fullData = new FormData();
-    for (let key in formulario) {
-      fullData.append(key, formulario[key]);
-    }
-    return fullData;
-  }
+ 
   const onSubmit = async (formulario: any) => {
     if (imageFile) {
       const procedure_id = router.query.procedure+"";
@@ -120,7 +115,7 @@ const ModalCreateMap = ({ visible, close, saveData }: any) => {
         touchedError={formik.errors.type_id && formik.touched.type_id}
         errors={formik.errors.type_id}
       />
-      <CustomInputImage name="Imagen" imageFile={imageFile} setImageFile={setImageFile} error={imageError} setError={setImageError}></CustomInputImage>
+      <CustomInputImage label="Imagen" imageFile={imageFile} setImageFile={setImageFile} error={imageError} setError={setImageError}></CustomInputImage>
 
     </Dialog>
   )

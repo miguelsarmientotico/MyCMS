@@ -4,38 +4,94 @@ import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from 'yup'
 import CustomInput from "components/evaluations/admin/forms/CustomInput";
+import { getMapTypes } from "api/FetchData/procedures/MapService";
+import { useGetCustomSession } from "hooks/useCustomSession";
+import CustomDropdown from "components/evaluations/admin/forms/CustomDropdown";
+import CustomInputImage from "components/evaluations/admin/forms/CustomInputImage";
+import CustomInputImageEdit from "components/evaluations/admin/forms/CustomInputImageEdit";
+import { formToFormData } from "api/FetchData/Utils";
+import { useRouter } from "next/router";
 
 
-
-const ModalEditMap = ({ procedure, visible, editData, close }: any) => {
- 
+const ModalEditMap = ({ map, visible, editData, close }: any) => {
+  const session = useGetCustomSession();
+  const [mapTypes, setMapTypes] = useState<any[]>([]);
+  const [imageFile, setImageFile] = useState<File | null>();
+  const [imageError, setImageError] = useState<string>("");
+  const [imageUrl, setImageUrl] = useState<any>(null);
+  const router = useRouter();
   const formik = useFormik({
     initialValues: {
-      name: "",
       code: "",
-      file_id: "",
+      title: "",
+      description: "",
+      type_data: 1,
+      type_id: "",
+      procedure_id: ""
     },
-
     validationSchema: Yup.object({
-      name: Yup.string().required("Campo requerido"),
+      title: Yup.string().required("Campo requerido"),
+      type_id: Yup.string().required("Seleccione un Tipo")
     }),
     onSubmit: (valores) => onSubmit(valores)
   });
 
   const onSubmit = async (formulario: any) => {
-    editData(procedure.id, formulario);
+    console.log("FORMULARIO", formulario);
+    // Existe una imagen
+    if (imageFile || imageUrl) {
+      const procedure_id = router.query.procedure + "";
+      let formData = formToFormData(formulario);
+      formData.append('procedure_id', procedure_id);
+      if (imageFile) {
+        formData.append('file', imageFile);
+      }
+      editData(map.id, formData);
+    }
+    else {
+      setImageError("Campo Imagen Requerido");
+    }
   }
 
   const resetForm = () => {
     formik.resetForm();
+    setImageError("");
+    setImageFile(null);
+    setImageUrl(null);
   }
 
+  const getOptionsMapTypes = async () => {
+    const res = await getMapTypes(session?.accessToken);
+    const payloadLevelData = await res.data;
+    setMapTypes(payloadLevelData.data);
+  }
+
+
+  const setFormImageCurrent = ()=>{
+    if (map.image_url) {
+      setImageUrl({
+        src: map.image_url,
+        name: map.tag,
+      });
+    }
+  }
   const setFormikValues = () => {
-    formik.setValues({ ...procedure });
+    let dataMapeada = {
+      code: map.code,
+      title: map.title,
+      description: map.description,
+      type_data: map.type_data,
+      type_id: map.type_id,
+      procedure_id: map.procedure_id
+    };
+    formik.setValues(dataMapeada);
+    setFormImageCurrent();
+  
   }
   useEffect(() => {
     if (visible) {
-      setFormikValues()
+      setFormikValues();
+      getOptionsMapTypes();
     } else {
       resetForm();
     }
@@ -53,8 +109,8 @@ const ModalEditMap = ({ procedure, visible, editData, close }: any) => {
   }
 
   return (
-    <Dialog header="Editar Procedimiento" draggable={false} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={close}>
-       <CustomInput
+    <Dialog header="Editar Plano" draggable={false} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={close}>
+      <CustomInput
         label="Código"
         name="code"
         value={formik.values.code}
@@ -63,16 +119,37 @@ const ModalEditMap = ({ procedure, visible, editData, close }: any) => {
         touchedError={formik.errors.code && formik.touched.code}
         errors={formik.errors.code}
       />
-      
       <CustomInput
-        label="Nombre"
-        name="name"
-        value={formik.values.name}
+        label="Título"
+        name="title"
+        value={formik.values.title}
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
-        touchedError={formik.errors.name && formik.touched.name}
-        errors={formik.errors.name}
+        touchedError={formik.errors.title && formik.touched.title}
+        errors={formik.errors.title}
       />
+      <CustomInput
+        label="Descripción"
+        name="description"
+        value={formik.values.description}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        touchedError={formik.errors.description && formik.touched.description}
+        errors={formik.errors.description}
+      />
+      <CustomDropdown
+        label="Tipo"
+        name="type_id"
+        placeholder="Selecciona el Tipo"
+        options={mapTypes}
+        value={formik.values.type_id}
+        optionLabel="title"
+        optionValue="id"
+        onChange={formik.handleChange}
+        touchedError={formik.errors.type_id && formik.touched.type_id}
+        errors={formik.errors.type_id}
+      />
+      <CustomInputImageEdit label="Imagen" imageFile={imageFile} setImageFile={setImageFile} error={imageError} setError={setImageError} imageUrl={imageUrl} setImageUrl={setImageUrl} />
 
     </Dialog>
   )
