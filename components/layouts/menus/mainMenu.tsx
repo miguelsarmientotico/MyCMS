@@ -137,6 +137,16 @@ const ElementsMenu = [
     href: "/equipments",
     icon: <CloudIcon className="h-6 "/>
   },
+  {
+    name: "PROCEDIMIENTOS",
+    href: null,
+    icon: null,
+  },
+  {
+    name: "Registrar Procedimiento",
+    href: "/procedures?file=524",
+    icon: <CloudIcon className="h-6 "/>
+  },
 ]
 
 const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {

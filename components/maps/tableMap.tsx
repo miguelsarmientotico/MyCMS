@@ -1,0 +1,248 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { DataTable } from 'primereact/datatable';
+import { Column } from 'primereact/column';
+import { Toast } from 'primereact/toast';
+import { Toolbar } from 'primereact/toolbar';
+import type { Procedure } from 'types/ProcedureTypes';
+
+import { useGetCustomSession } from 'hooks/useCustomSession';
+import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
+import { useRouter } from 'next/router';
+import ModalDelete from 'components/elements/modals/ModalDelete';
+import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected';
+import { createMap, deleteMapById, editMapById, getMapsByProcedure } from 'api/FetchData/procedures/MapService';
+import ModalCreateMap from './ModalCreateMap';
+import ModalEditMap from './ModalEditMap';
+import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableHeader, CustomTableToolbar } from 'components/elements/tables/CustomTable';
+import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
+import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
+const TableMap = ({ maps }: any) => {
+  const router = useRouter();
+
+
+  let emptyProduct = {
+    id: null,
+    code: "",
+    title: "",
+    description: "",
+    type_data: 1,
+    procedure_id: "",
+    type_id: ""
+  };
+
+  const [stateLoading, setStateLoading] = useState<boolean>(false);
+  const session = useGetCustomSession();
+  const [visibleCreate, setVisibleCreate] = useState(false);
+  const [visibleEdit, setVisibleEdit] = useState(false);
+  const [visibleDelete, setVisibleDelete] = useState(false);
+  const [visibleDeleteSelected, setVisibleDeleteSelected] = useState(false);
+
+  const [dataTable, setDataTable] = useState(maps);
+  const [currentIten, setCurrentItem] = useState<any>(emptyProduct);
+  const [selectedItems, setSelectedItems] = useState<any>([]);
+
+
+  const toast = useRef<any>(null);
+  const dt = useRef(null);
+
+
+
+  useEffect(() => {
+    setDataTable(maps);
+  }, [maps])
+
+  const getDataAll = async () => {
+    const procedure_id = router.query.procedure;
+    const res = await getMapsByProcedure(procedure_id, session?.accessToken);
+    const data = await res.data;
+    setDataTable(data.data);
+  }
+
+  const hideCreate = () => {
+    setVisibleCreate(false);
+  }
+  const hideEdit = () => {
+    setVisibleEdit(false);
+  }
+  const hideDelete = () => {
+    setVisibleDelete(false);
+  }
+  const hideDeleteSelected = () => {
+    setVisibleDeleteSelected(false);
+  }
+
+  const errorResponse = (message: any) => {
+    setStateLoading(false);
+    toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
+  };
+  const saveData = async (formData: any) => {
+    setStateLoading(true);
+    const responseOk = await createMap(formData, session?.accessToken).catch(errorResponse)
+    if (responseOk) {
+      await getDataAll().catch(errorResponse);
+      setStateLoading(false);
+      setVisibleCreate(false);
+    }
+  }
+
+  const editData = async (id: any, procedure: any) => {
+    setStateLoading(true);
+    const responseOk = await editMapById(id, procedure, session?.accessToken).catch(errorResponse);
+    if (responseOk) {
+      await getDataAll().catch(errorResponse);
+      setStateLoading(false);
+      setVisibleEdit(false);
+    }
+  }
+  const deleteData = async () => {
+    setStateLoading(true);
+    await deleteMapById(currentIten.id, session?.accessToken).catch(errorResponse);
+    await getDataAll().catch(errorResponse);
+    setStateLoading(false);
+    setVisibleDelete(false);
+
+  }
+
+  const deleteSelectedData = async () => {
+    setStateLoading(true);
+    await Promise.all(selectedItems.map(async (procedure: any) => {
+      await deleteMapById(procedure.id, session?.accessToken);
+    })).catch(errorResponse);
+    await getDataAll().catch(errorResponse);
+    setSelectedItems([]);
+    setStateLoading(false);
+    setVisibleDeleteSelected(false);
+  }
+
+
+  const showCreate = () => {
+    setCurrentItem(emptyProduct);
+    setVisibleCreate(true);
+  }
+
+  const showEdit = (procedure: Procedure) => {
+    setCurrentItem({ ...procedure });
+    setVisibleEdit(true);
+  }
+  const showDelete = (procedure: Procedure) => {
+    setCurrentItem({ ...procedure });
+    setVisibleDelete(true);
+  }
+  const showDeleteSelected = () => {
+    setVisibleDeleteSelected(true);
+  }
+
+
+  const leftToolbarTemplate = () => {
+    return (
+      <CustomTableToolbar>
+        <CustomButtonCreate onClick={showCreate} />
+        <CustomButtonDeleteToolbar onClick={showDeleteSelected} disabled={!selectedItems || !selectedItems.length} />
+      </CustomTableToolbar>
+    )
+  }
+
+  /**
+   * Botones de Opciones de cada umo de los elementos de la tabla
+   */
+  const actionBody = (rowData: any) => {
+    //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
+    return (
+      <CustomTableActions>
+        <CustomButtonShowLink
+          href={{
+            pathname: '/shapes',
+            query: { map: rowData.id }
+          }}
+          label="Mostrar"
+        />
+        <CustomButtonEdit onClick={() => showEdit(rowData)} />
+        <CustomButtonDelete onClick={() => showDelete(rowData)} />
+      </CustomTableActions>
+    );
+  }
+
+
+  /**
+   * Buscador
+   */
+
+
+  if (!dataTable) return <p>Loading...</p>
+
+  const columns: CustomDataTableColums[] = [
+    {
+      name: 'code',
+      title: 'CÓDIGO',
+      minWidth: '10rem'
+    },
+    {
+      name: 'title',
+      title: 'TÍTULO'
+    },
+    {
+      name: 'type.title',
+      title: 'TIPO'
+    }
+  ];
+  return (
+    <>
+      <CustomSpinner state={stateLoading} />
+      <div className="w-full h-screen">
+        <div className='px-5'>
+
+          <div className="table-responsive-prime p-5 overflow-y-auto border-2 shadow-2xl rounded-xl">
+            <div className="datatable-crud-demo">
+              <Toast ref={toast} />
+              <div className="card">
+                <Toolbar className="p-mb-4" left={leftToolbarTemplate} ></Toolbar>
+                {dataTable &&
+                  <CustomDataTable
+                    titulo="PLANOS"
+                    value={dataTable}
+                    selection={selectedItems}
+                    onSelectionChange={(e: any) => setSelectedItems(e.value)}
+                    actions={actionBody}
+                    colums={columns}
+                  >
+                  </CustomDataTable>
+                }
+              </div>
+
+              <ModalCreateMap
+                visible={visibleCreate}
+                saveData={saveData}
+                close={hideCreate}
+              />
+              <ModalEditMap
+                map={currentIten}
+                visible={visibleEdit}
+                editData={editData}
+                close={hideEdit}
+              />
+
+              <ModalDelete
+                item={currentIten}
+                itemLabel={'title'}
+                deleteData={deleteData}
+                visible={visibleDelete}
+                close={hideDelete}
+              />
+
+              <ModalDeleteSelected
+                items={selectedItems}
+                itemLabel={'title'}
+                visible={visibleDeleteSelected}
+                close={hideDeleteSelected}
+                deleteSelectedData={deleteSelectedData}
+              />
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </>
+  );
+}
+
+export default TableMap;
