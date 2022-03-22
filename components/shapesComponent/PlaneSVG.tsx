@@ -6,13 +6,37 @@ import { Dialog } from 'primereact/dialog';
 import { ColorPicker } from 'primereact/colorpicker';
 import { InputText } from 'primereact/inputtext';
 import { useFormik } from 'formik';
+import { GetServerSideProps } from 'next';
+import { getSession } from 'next-auth/react';
 
+
+// export const getServerSideProps: GetServerSideProps = async (context) => {
+//   const queryID = context.query.id;
+//   const session = await getSession(context);
+
+//   if (session) {
+//     const res = await getMap(1);
+//     const data = await res.data;
+//     const dataFile = data.data[0]
+//     console.log(dataFile)
+//     return {
+//       props: { dataFile, session }
+//     }
+    
+//   } else {
+//     return {
+//       redirect: {
+//         destination: "/login",
+//         permanent: false,
+//       },
+//     }
+//   }
+// }
 
 const PlaneSVG = () => {
   const southWest = L.latLng(0, 0)
   const northEast = L.latLng(1685, 2384);
   const bounds = L.latLngBounds(southWest, northEast);
-
 
   const [shapes, setShapes] = useState<any[]>([]);
 
@@ -25,10 +49,14 @@ const PlaneSVG = () => {
 
   const formik = useFormik({
     initialValues: {
-      description: ''
+      item:'',
+      tag: '',
+      instrumentos: '',
+      causas: '',
+      solucion: ''
     },
     onSubmit: (values) => {
-
+      
     }
   })
 
@@ -51,7 +79,7 @@ const PlaneSVG = () => {
     if (!loaded) {
       const map = useMap();
       map.addLayer(new L.FeatureGroup())
-      const itemcolor = "black";
+      const itemcolor = "red";
       const draw = {
         polyline: {
           shapeOptions: {
@@ -61,10 +89,6 @@ const PlaneSVG = () => {
         },
         polygon: {
           allowIntersection: false, // Restricts shapes to simple polygons
-          drawError: {
-            color: itemcolor, // Color the shape will turn when intersects
-            message: '<strong>Oh snap!<strong> you can\'t draw that!' // Message that will show when intersect
-          },
           shapeOptions: {
             color: itemcolor
           }
@@ -82,14 +106,17 @@ const PlaneSVG = () => {
             color: itemcolor
           }
         }
+        
       }
       const options: L.Control.DrawConstructorOptions = {
         position: 'bottomright',
         draw: draw,
         edit: {
-          featureGroup: new L.FeatureGroup(), //REQUIRED!!
+          featureGroup: new L.FeatureGroup(),
+          //REQUIRED!!
         }
       };
+
       const drawer = new L.Control.Draw(options);
       map.addControl(drawer)
       map.on(L.Draw.Event.CREATED, (e: any) => {
@@ -199,69 +226,266 @@ const PlaneSVG = () => {
     return null;
   }
 
+  //Type_id del mapa extraido del anterior
+  let type_id = 1;
 
-
-
-  return (
-    <div>
-      <Dialog header={<div className='font-bold'>Información del Shape</div>} visible={viewModal} style={{ width: '50vw' }} onHide={() => setViewModal(false)}>
-        <div>
-          <div className='space-y-3 mb-16'>
-            <div className='flex'>
-              <div className='font-semibold'>Seleccione el Color del Shape:</div>
-              <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} />
+  if (type_id == 1) {
+    return (
+      <div>
+        {/* Alarmas */}
+        <Dialog header={<div className='font-bold'>Información de Shape</div>} visible={viewModal} style={{ width: '30vw' }} onHide={() => setViewModal(false)}>
+          <div>
+            <div className='space-y-3 mb-16'>
+              <div className='flex'>
+                <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
+                <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} />
+              </div>
+              <div className='flex space-y-5'>
+                <span>
+                <label htmlFor="item">Item</label>
+                  <InputText id="item" value={formik.values.item} onChange={formik.handleChange} className='h-10' />
+                </span>
+              </div>
+              <div className='flex space-y-5'>
+                <span >
+                <label htmlFor="tag">TAG</label>
+                  <InputText id="tag" value={formik.values.tag} onChange={formik.handleChange} className='h-10' />
+                </span>
+              </div>
+              <div className='flex space-y-5'>
+                <span>
+                <label htmlFor="instrumentos">Instrumentos</label>
+                  <InputText id="instrumentos" value={formik.values.instrumentos} onChange={formik.handleChange} className='h-10' />
+                  
+                </span>
+              </div>
+              <div className='flex space-y-5'>
+                <span>
+                <label htmlFor="causas">Causas</label>
+                  <InputText id="causas" value={formik.values.causas} onChange={formik.handleChange} className='h-10' />
+                  
+                </span>
+              </div>
+              <div className='flex space-y-5'>
+                <span>
+                <label htmlFor="solucion">Solución</label>
+                  <InputText id="solucion" value={formik.values.solucion} onChange={formik.handleChange} className='h-10' />
+                  
+                </span>
+              </div>
             </div>
-            <div className='flex space-y-5'>
-              <span className="p-float-label">
-                <InputText id="description" value={formik.values.description} onChange={formik.handleChange} className='h-10' />
-                <label htmlFor="description">Descripción</label>
-              </span>
+            <div className='flex m-3 p-3 absolute bottom-0 right-0'>
+              <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2'
+                onClick={async () => {
+                  let readyShape = {
+                    id: Date.now(),
+                    shape: currentShape,
+                    color: colorPick,
+                    item: formik.values.item
+                  }
+                  setShapes([...shapes, readyShape]);
+                  formik.resetForm();
+                  setViewModal(false);
+                }} >
+                Agregar
+              </button>
+              <button className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2'
+                onClick={() => {
+                  setViewModal(false);
+                }}>Cancelar</button>
             </div>
           </div>
-          <div className='flex m-3 p-3 absolute bottom-0 right-0'>
-            <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-1 m-2'
-              onClick={async () => {
-                let readyShape = {
-                  id: Date.now(),
-                  shape: currentShape,
-                  color: colorPick,
-                  description: formik.values.description
-                }
-                setShapes([...shapes, readyShape]);
-                formik.resetForm();
-                setViewModal(false);
-              }} >
-              Añadir
-            </button>
-            <button className='text-white bg-red-500 rounded-md hover:bg-red-600 p-1 m-2'
-              onClick={() => {
-                setViewModal(false);
-              }}>Cancelar</button>
-          </div>
-        </div>
-      </Dialog>
+        </Dialog>
 
-      <MapContainer
-        crs={L.CRS.Simple}
-        minZoom={-1}
-        maxZoom={3}
-        zoomDelta={0.25}
-        bounds={bounds}
-        style={{ height: '100vh', width: '100wh' }}
-        className="bg-white"
-      >
-        <ImageOverlay
-          url="/planos/PlanoPrueba.svg"
+        <MapContainer
+          crs={L.CRS.Simple}
+          minZoom={-1}
+          maxZoom={2}
+          zoomDelta={0.25}
           bounds={bounds}
-          opacity={0.9}
-          zIndex={10}
-        />
-        <CustomizationDetails />
-        <SetEditSystem />
-        <DrawShapes />
-      </MapContainer>
-    </div >
-  )
+          style={{ height: '100vh', width: '100wh' }}
+          className="bg-white"
+        >
+          <ImageOverlay
+            url="/planos/PlanoPrueba.svg"
+            bounds={bounds}
+            opacity={0.9}
+            zIndex={10}
+          />
+          {/* <CustomizationDetails /> */}
+          <SetEditSystem />
+          <DrawShapes />
+        </MapContainer>
+      </div >
+    )
+  }
+  if (type_id == 2) {
+    return (
+
+      <div>
+
+        {/* Alarmas */}
+        <Dialog header={<div className='font-bold'>Información de Shape</div>} visible={viewModal} style={{ width: '30vw' }} onHide={() => setViewModal(false)}>
+          <div>
+            <div className='space-y-3 mb-16'>
+              <div className='flex'>
+                <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
+                <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} />
+              </div>
+              <div className='flex space-y-5'>
+                <span className="p-float-label">
+                  <InputText id="description" value={formik.values.item} onChange={formik.handleChange} className='h-10' />
+                  <label htmlFor="item">Item</label>
+                </span>
+              </div>
+              <div className='flex space-y-5'>
+                <span className="p-float-label">
+                  <InputText id="description" value={formik.values.tag} onChange={formik.handleChange} className='h-10' />
+                  <label htmlFor="tag">TAG</label>
+                </span>
+              </div>
+              <div className='flex space-y-5'>
+                <span className="p-float-label">
+                  <InputText id="description" value={formik.values.instrumentos} onChange={formik.handleChange} className='h-10' />
+                  <label htmlFor="instrumentos">Descripción</label>
+                </span>
+              </div>
+              <div className='flex space-y-5'>
+                <span className="p-float-label">
+                  <InputText id="description" value={formik.values.causas} onChange={formik.handleChange} className='h-10' />
+                  <label htmlFor="causas">Consecuencia</label>
+                </span>
+              </div>
+            </div>
+            <div className='flex m-3 p-3 absolute bottom-0 right-0'>
+              <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2'
+                onClick={async () => {
+                  let readyShape = {
+                    id: Date.now(),
+                    shape: currentShape,
+                    color: colorPick,
+                    item: formik.values.item
+                  }
+                  setShapes([...shapes, readyShape]);
+                  formik.resetForm();
+                  setViewModal(false);
+                }} >
+                Agregar
+              </button>
+              <button className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2'
+                onClick={() => {
+                  setViewModal(false);
+                }}>Cancelar</button>
+            </div>
+          </div>
+        </Dialog>
+
+        <MapContainer
+          crs={L.CRS.Simple}
+          minZoom={-1}
+          maxZoom={2}
+          zoomDelta={0.25}
+          bounds={bounds}
+          style={{ height: '100vh', width: '100wh' }}
+          className="bg-white"
+        >
+          <ImageOverlay
+            url="/planos/PlanoPrueba.svg"
+            bounds={bounds}
+            opacity={0.9}
+            zIndex={10}
+          />
+          <CustomizationDetails />
+          <SetEditSystem />
+          <DrawShapes />
+        </MapContainer>
+      </div >
+    )
+  }
+  if (type_id == 3) {
+    return (
+
+      <div>
+
+        {/* Alarmas */}
+        <Dialog header={<div className='font-bold'>Información de Shape</div>} visible={viewModal} style={{ width: '30vw' }} onHide={() => setViewModal(false)}>
+          <div>
+            <div className='space-y-3 mb-16'>
+              <div className='flex'>
+                <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
+                <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} />
+              </div>
+              <div className='flex space-y-5'>
+                <span className="p-float-label">
+                  <InputText id="description" value={formik.values.item} onChange={formik.handleChange} className='h-10' />
+                  <label htmlFor="item">Lazo de Control</label>
+                </span>
+              </div>
+              <div className='flex space-y-5'>
+                <span className="p-float-label">
+                  <InputText id="description" value={formik.values.tag} onChange={formik.handleChange} className='h-10' />
+                  <label htmlFor="tag">TAG</label>
+                </span>
+              </div>
+              <div className='flex space-y-5'>
+                <span className="p-float-label">
+                  <InputText id="description" value={formik.values.instrumentos} onChange={formik.handleChange} className='h-10' />
+                  <label htmlFor="instrumentos">Descripción</label>
+                </span>
+              </div>
+              <div className='flex space-y-5'>
+                <span className="p-float-label">
+                  <InputText id="description" value={formik.values.causas} onChange={formik.handleChange} className='h-10' />
+                  <label htmlFor="causas">Consecuencia</label>
+                </span>
+              </div>
+            </div>
+            <div className='flex m-3 p-3 absolute bottom-0 right-0'>
+              <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2'
+                onClick={async () => {
+                  let readyShape = {
+                    id: Date.now(),
+                    shape: currentShape,
+                    color: colorPick,
+                    item: formik.values.item
+                  }
+                  setShapes([...shapes, readyShape]);
+                  formik.resetForm();
+                  setViewModal(false);
+                }} >
+                Agregar
+              </button>
+              <button className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2'
+                onClick={() => {
+                  setViewModal(false);
+                }}>Cancelar</button>
+            </div>
+          </div>
+        </Dialog>
+
+        <MapContainer
+          crs={L.CRS.Simple}
+          minZoom={-0.65}
+          maxZoom={2}
+          zoomDelta={0.25}
+          bounds={bounds}
+          style={{ height: '100vh', width: '100wh' }}
+          className="bg-white"
+        >
+          <ImageOverlay
+            url="/planos/PlanoPrueba.svg"
+            bounds={bounds}
+            opacity={0.9}
+            zIndex={10}
+          />
+          <CustomizationDetails />
+          <SetEditSystem />
+          <DrawShapes />
+        </MapContainer>
+      </div >
+    )
+  }
+
 }
 
 export default PlaneSVG
