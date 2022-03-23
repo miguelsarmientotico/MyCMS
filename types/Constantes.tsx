@@ -24,7 +24,7 @@ export const EXAM_CHECK_DATE_ERROR = "505"
 
 // TABLEP
 
-export const tablePaginatorTemplate = "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdow";
+export const tablePaginatorTemplate = "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown";
 export const tableCurrentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} registros";
 export const tableEmptyMessage="No hay registros";
 export const tableResponsiveLayout="scroll";
