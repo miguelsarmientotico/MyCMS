@@ -45,3 +45,12 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
+
+
+
+.infoInteractivo.p-tooltip .p-tooltip-arrow {
+    border-top-color: whitesmoke;
+}
+.infoInteractivo.p-tooltip .p-tooltip-text {
+    background-color: white;
+}

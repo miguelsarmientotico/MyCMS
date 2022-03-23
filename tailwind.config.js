@@ -65,8 +65,18 @@ module.exports = {
       spacing: {
         '440': '440px',
         '540': '540px',
-        '924':'924px',
-        '384':'384px'
+        '924': '924px',
+        '384': '384px'
+      },
+      colors: {
+        folder: {
+          'document': '#95a5a6',
+          'video': '#666666',
+          'equipo': '#3498db',
+          'planta': '#1abc9c',
+          'pfd': '#e74c3c',
+          'pids': '#9b59b6'
+        }
       },
       maxHeight: {
         '0': '0',
