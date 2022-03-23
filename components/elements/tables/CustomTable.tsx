@@ -6,7 +6,7 @@ import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
 
 export const CustomTableActions = ({ children, data }: any) => {
-    return <div className="justify-center text-sm align-middle space-x-2 my-1">
+    return <div className="justify-center text-sm align-middle space-x-3 my-1">
         {children}
     </div>
 }

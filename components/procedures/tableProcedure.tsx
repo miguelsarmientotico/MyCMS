@@ -140,7 +140,7 @@ const TableProcedure = ({ procedures }: any) => {
   }
 
   /**
-   * Botones de Opciones de cada umo de los elementos de la tabla
+   * Botones de accion CREAR, EDITAR, ELIMINAR de cada umo de los elementos de la tabla
    */
   const actionBody = (rowData: any) => {
     //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
@@ -151,7 +151,7 @@ const TableProcedure = ({ procedures }: any) => {
             pathname: '/procedures/maps',
             query: { procedure: rowData.id }
           }}
-          label="Mostrar"
+          label="Planos"
         />
         <CustomButtonEdit onClick={() => showEdit(rowData)} />
         <CustomButtonDelete onClick={() => showDelete(rowData)} />
@@ -172,7 +172,7 @@ const TableProcedure = ({ procedures }: any) => {
   ];
 
 
-  if (!dataTable) return <p>Loading...</p>
+  if (!dataTable) return <p className='ml-6'>Loading...</p>
   return (
     <>
       <CustomSpinner state={stateLoading} />

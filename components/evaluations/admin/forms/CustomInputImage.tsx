@@ -1,5 +1,6 @@
 import React, { ChangeEvent, DragEvent, useState } from 'react'
-
+export  const FORMAT_IMAGE = ".jpg, .png, .jpeg, .gif |image/*";
+export const SIZE_MAX_IMAGE = 12288000; // 12 MB
 const DropZone = ({ file, setFile, format, onChange }: any) => {
   const [dropZoneActive, setDropZoneActive] = useState(false);
 
@@ -65,8 +66,8 @@ export interface PropsCustomInputImage {
 }
 
 const CustomInputImage = ({ label, imageFile, setImageFile, error, setError }: PropsCustomInputImage) => {
-  const format = ".jpg, .png, .jpeg, .gif |image/*";
-  const sizeMaxFile = 12288000;
+  const format = FORMAT_IMAGE;
+  const sizeMaxFile = SIZE_MAX_IMAGE;
 
   const onChange = (file: File | null) => {
     if (file) {
