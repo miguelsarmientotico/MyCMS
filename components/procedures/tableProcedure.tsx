@@ -148,7 +148,7 @@ const TableProcedure = ({ procedures }: any) => {
       <CustomTableActions>
         <CustomButtonShowLink
           href={{
-            pathname: '/procedures/maps',
+            pathname: 'procedures/maps',
             query: { procedure: rowData.id }
           }}
           label="Planos"
