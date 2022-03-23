@@ -21,3 +21,14 @@ export const BREADCRUMB_TYPE_LEVEL = 1;
 export const BREADCRUMB_TYPE_FILE = 2;
 
 export const EXAM_CHECK_DATE_ERROR = "505"
+
+// TABLEP
+
+export const tablePaginatorTemplate = "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown";
+export const tableCurrentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} registros";
+export const tableEmptyMessage="No hay registros";
+export const tableResponsiveLayout="scroll";
+export const tableSize="small";
+
+export const tableRowsPerPageOptions=[5, 10, 25];
+export const tableRows=10;
