@@ -1,14 +1,22 @@
 import { MapContainer, useMap, ImageOverlay, useMapEvents, useMapEvent, TileLayer } from 'react-leaflet'
-import L, { LeafletEvent } from "leaflet";
+import L, { DrawOptions, LeafletEvent } from "leaflet";
 import 'leaflet-draw'
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Dialog } from 'primereact/dialog';
 import { ColorPicker } from 'primereact/colorpicker';
 import { InputText } from 'primereact/inputtext';
 import { useFormik } from 'formik';
-
+import useCustomSession from 'hooks/useCustomSession';
+import { getAllIcons } from 'api/FetchData/rest/FilesFetch';
+import { getShapes } from 'api/FetchData/rest/MapsFetch';
+import { Shape } from 'types/ProcedureType';
+import { useSession } from 'next-auth/react';
 
 const PlaneSVG = () => {
+  let a = 1;
+  const { session, router } = useCustomSession("login");
+
+
   const southWest = L.latLng(0, 0)
   const northEast = L.latLng(1685, 2384);
   const bounds = L.latLngBounds(southWest, northEast);
@@ -17,10 +25,14 @@ const PlaneSVG = () => {
   const [shapes, setShapes] = useState<any[]>([]);
 
   const [viewModal, setViewModal] = useState(false);
+
   const [colorPick, setColorPick] = useState("f00f0f");
+
   const [currentShape, setCurrentShape] = useState<any>();
+
   const [loaded, setLoaded] = useState(false);
-  const [control, setControl] = useState(false);
+
+
   let shapeSelected: any = null;
 
   const formik = useFormik({
@@ -31,6 +43,21 @@ const PlaneSVG = () => {
 
     }
   })
+
+  const solicitud = async () => {
+    if (session) {
+      const request = await getShapes(3, session?.accessToken);
+      const resp = await request.data;
+      //setShapes(resp.data.shapes_child)
+    }
+  }
+
+  useEffect(() => {
+    if (shapes.length == 0 || shapes) {
+      solicitud();
+    }
+  }, [session])
+
 
 
   const CustomizationDetails = () => {
@@ -137,7 +164,7 @@ const PlaneSVG = () => {
       a++;
     })
 
-    shapes.map((e: any) => {
+    shapes?.map((e: any) => {
       let shape: any = null;
       let esmarkador = 0;
       let tipo = e?.shape?.type;
@@ -175,6 +202,7 @@ const PlaneSVG = () => {
           shapeSelected = null;
           shape.setStyle({ opacity: 0, fillOpacity: 0 });
           shape.closePopup();
+          setViewModal(true);
           this
         } else {
           console.log(shapeSelected);
@@ -260,7 +288,7 @@ const PlaneSVG = () => {
         <SetEditSystem />
         <DrawShapes />
       </MapContainer>
-    </div >
+    </div>
   )
 }
 

@@ -83,7 +83,7 @@ const FolderItems = ({ file, items }: any) => {
       return (
         <div className='relative w-48 h-48 border border-gray-300 bg-gray-100 rounded-lg mx-2 my-2 dark:border-white dark:bg-gray-800'
           onDoubleClick={() => {
-            //router.push({ pathname: '#', query: { id: file.id } })
+            router.push({ pathname: '/admin/interactivos/procedures', query: { file: file.id } })
           }}>
           <div className='relative w-24 h-24 mx-auto'>
             <Image src={"/folder/fPurple.svg"} layout='fill' />
@@ -100,7 +100,7 @@ const FolderItems = ({ file, items }: any) => {
       return (
         <div className='relative w-48 h-48 border border-gray-300 bg-gray-100 rounded-lg mx-2 my-2 dark:border-white dark:bg-gray-800'
           onDoubleClick={() => {
-            //router.push({ pathname: '#', query: { id: file.id } })
+            router.push({ pathname: '/admin/interactivos/procedures', query: { file: file.id } })
           }}>
           <div className='relative w-24 h-24 mx-auto'>
             <Image src={"/folder/fRed.svg"} layout='fill' />
