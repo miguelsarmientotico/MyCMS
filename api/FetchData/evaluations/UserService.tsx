@@ -23,11 +23,21 @@ export const encryptarPassword = (data: string) => {
 }
 
 export const getUsersAll = async (token: any) => {
-    const TYPE_USER_EVALUACIONES = 2;
     return evaluations.get(`/user/getAll`, {
         headers: {
             'Authorization': `Bearer ${token}`,
         }
+    }).then((response: any) => {
+        let usuarios = response.data.data;
+        setAuthenticationMethodAndRole(usuarios);
+        return response;
+    });
+}
+
+const setAuthenticationMethodAndRole = (usuarios: any[]) => {
+    usuarios?.forEach((user: any) => {
+        user.role_to_string = user.roles[0]?.name;
+        user.sso_to_string = user.sso ? "Azure" : "Correo";
     });
 }
 

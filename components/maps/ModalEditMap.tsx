@@ -7,7 +7,6 @@ import CustomInput from "components/evaluations/admin/forms/CustomInput";
 import { getMapTypes } from "api/FetchData/procedures/MapService";
 import { useGetCustomSession } from "hooks/useCustomSession";
 import CustomDropdown from "components/evaluations/admin/forms/CustomDropdown";
-import CustomInputImage from "components/evaluations/admin/forms/CustomInputImage";
 import CustomInputImageEdit from "components/evaluations/admin/forms/CustomInputImageEdit";
 import { formToFormData } from "api/FetchData/Utils";
 import { useRouter } from "next/router";

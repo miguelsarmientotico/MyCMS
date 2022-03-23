@@ -14,7 +14,15 @@ interface PropsCustomLinkButton {
     label: string;
 }
 
+export const CustomButtonShow = ({ onClick }: PropsCustomButton) => {
+    return (
+        <span className="custom-button">
+            <button className="text-indigo-600 hover:text-indigo-900" onClick={onClick}>
+                Mostrar
+            </button>
 
+        </span>)
+}
 export const CustomButtonShowLink = ({ href, label }: PropsCustomLinkButton) => {
     return (
         <Link
@@ -40,7 +48,7 @@ export const CustomButtonDelete = ({ onClick }: PropsCustomButton) => {
 export const CustomButtonEdit = ({ onClick }: PropsCustomButton) => {
     return (
         <span className="custom-button">
-            <button className="text-indigo-600 hover:text-indigo-900 mx-4" onClick={onClick}>
+            <button className="text-indigo-600 hover:text-indigo-900" onClick={onClick}>
                 Editar
             </button>
 
