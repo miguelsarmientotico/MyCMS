@@ -167,7 +167,7 @@ const TableProcedure = ({ procedures }: any) => {
     },
     {
       name: 'name',
-      title: 'TÍTULO'
+      title: 'TÍTULO',
     },
   ];
 
