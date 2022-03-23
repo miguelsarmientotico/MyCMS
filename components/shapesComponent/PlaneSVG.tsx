@@ -6,7 +6,7 @@ import { Dialog } from 'primereact/dialog';
 import { ColorPicker } from 'primereact/colorpicker';
 import { InputText } from 'primereact/inputtext';
 import { useFormik } from 'formik';
-import { getMapWithShape } from 'api/maps_shapes/Maps';
+import { getMapWithShape } from 'api/FetchData/maps_shapes/Shapes';
 import { useGetCustomSession } from 'hooks/useCustomSession';
 import { useRouter } from 'next/router';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
