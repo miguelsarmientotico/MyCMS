@@ -128,13 +128,13 @@ const ElementsMenu = [
     icon: <CloudIcon className="h-6 "/>
   },
   {
-    name: "EQUIPOS INTERACTIVOS",
+    name: "COMPONENTES INTERACTIVOS",
     href: null,
     icon: null,
   },
   {
-    name: "Equipos Interactivos",
-    href: "/equipments",
+    name: "Interactivos",
+    href: "/admin/interactivos/navigation",
     icon: <CloudIcon className="h-6 "/>
   },
 ]
