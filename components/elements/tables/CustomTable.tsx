@@ -6,7 +6,7 @@ import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
 
 export const CustomTableActions = ({ children, data }: any) => {
-    return <div className="justify-center text-sm align-middle space-x-2 my-1">
+    return <div className="justify-center text-sm align-middle space-x-3 my-1">
         {children}
     </div>
 }
@@ -44,6 +44,7 @@ export interface CustomDataTableColums {
     name: string;
     title: string;
     minWidth?: string;
+    body?:any
 }
 
 export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, actions, colums }: PropsCustomDataTable) => {
@@ -73,7 +74,12 @@ export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, a
         >
             <Column selectionMode="multiple" headerStyle={{ width: '2rem' }}></Column>
             {colums.map(item => {
-                return CustomColumn(item.name, item.title, item.minWidth)
+                if(item.body){
+                    return CustomColumnBody(item.name, item.title, item.body, item.minWidth)
+                } else {
+                    return CustomColumn(item.name, item.title, item.minWidth)
+                }
+                
             })}
             <Column header="ACCIONES" body={(rowData) => actions(rowData)} exportable={false} style={{ fontSize: FONT_SIZE_TABLE, minWidth: '14rem', padding: PADDING_TABLE_CELL }}></Column>
 
@@ -83,12 +89,20 @@ export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, a
 }
 
 const CustomColumn = (field: string, header: string, minWidth = "") => {
-
     if (minWidth) {
         return <Column field={field} header={header} sortable style={{ fontSize: FONT_SIZE_TABLE, padding: PADDING_TABLE_CELL, minWidth: minWidth }}></Column>
     }
     else {
         return <Column field={field} header={header} sortable style={{ fontSize: FONT_SIZE_TABLE, padding: PADDING_TABLE_CELL }}></Column>
+    }
+}
+
+const CustomColumnBody = (field: string, header: string, body: any, minWidth = "") => {
+    if (minWidth) {
+        return <Column body={body}  field={field} header={header} sortable style={{ fontSize: FONT_SIZE_TABLE, padding: PADDING_TABLE_CELL, minWidth: minWidth }}></Column>
+    } 
+    else {
+        return <Column body={body} field={field} header={header} sortable style={{ fontSize: FONT_SIZE_TABLE, padding: PADDING_TABLE_CELL }}></Column>
     }
 
 }

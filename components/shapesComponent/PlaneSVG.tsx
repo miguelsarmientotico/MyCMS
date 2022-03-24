@@ -1,43 +1,32 @@
 import { MapContainer, useMap, ImageOverlay, useMapEvents, useMapEvent, TileLayer } from 'react-leaflet'
-import L, { LeafletEvent } from "leaflet";
+import L, { DrawOptions, LeafletEvent } from "leaflet";
 import 'leaflet-draw'
 import { useEffect, useState } from 'react';
 import { Dialog } from 'primereact/dialog';
 import { ColorPicker } from 'primereact/colorpicker';
 import { InputText } from 'primereact/inputtext';
 import { useFormik } from 'formik';
-import { getMapWithShape } from 'api/FetchData/maps_shapes/Shapes';
-import { useGetCustomSession } from 'hooks/useCustomSession';
+import useCustomSession from 'hooks/useCustomSession';
+import { getAllIcons } from 'api/FetchData/rest/FilesFetch';
+import { getShapes } from 'api/FetchData/rest/MapsFetch';
 import { useRouter } from 'next/router';
-import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import ViewShape from './ViewShape';
+import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 
 const PlaneSVG = () => {
-  const route = useRouter()
-  const session = useGetCustomSession();
-  const [maps, setMaps] = useState<any>();
-
-  const getMapById = async () => {
-    const map_id = route.query.map
-    const res = await getMapWithShape(map_id, session?.accessToken);
-    const data = await res.data;
-    setMaps(data.data);
-  }
-
-  // type_id de preuba
-  const type_id = 1
+  let a = 1;
+  const { session } = useCustomSession("login");
 
   const southWest = L.latLng(0, 0)
   const northEast = L.latLng(1685, 2384);
   const bounds = L.latLngBounds(southWest, northEast);
 
   const [shapes, setShapes] = useState<any[]>([]);
-
   const [viewModal, setViewModal] = useState(false);
   const [colorPick, setColorPick] = useState("f00f0f");
   const [currentShape, setCurrentShape] = useState<any>();
   const [loaded, setLoaded] = useState(false);
-  const [control, setControl] = useState(false);
+
   let shapeSelected: any = null;
 
   const formik = useFormik({
@@ -53,6 +42,22 @@ const PlaneSVG = () => {
 
     }
   })
+
+  const route = useRouter()
+  const mapWithShape = async () => {
+    if (session) {
+      const map_id = route.query.map
+      const request = await getShapes(map_id, session?.accessToken);
+      const resp = await request.data;
+      //setShapes(resp.data.shapes_child)
+    }
+  }
+
+  useEffect(() => {
+    if (shapes.length == 0 || shapes) {
+      mapWithShape();
+    }
+  }, [session])
 
   const CustomizationDetails = () => {
     const mapEvents = useMapEvents(
@@ -157,7 +162,7 @@ const PlaneSVG = () => {
       a++;
     })
 
-    shapes.map((e: any) => {
+    shapes?.map((e: any) => {
       let shape: any = null;
       let esmarkador = 0;
       let tipo = e?.shape?.type;
@@ -195,6 +200,7 @@ const PlaneSVG = () => {
           shapeSelected = null;
           shape.setStyle({ opacity: 0, fillOpacity: 0 });
           shape.closePopup();
+          setViewModal(true);
           this
         } else {
           console.log(shapeSelected);
@@ -219,6 +225,7 @@ const PlaneSVG = () => {
     return null;
   }
 
+  const type_id = 1
   // //Type_id del mapa extraido del anterior
   // let type_id = 1;
 

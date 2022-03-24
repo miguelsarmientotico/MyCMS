@@ -1,5 +1,5 @@
 import React, { ChangeEvent, DragEvent, useState } from 'react'
-import { PropsCustomInputImage } from './CustomInputImage';
+import { FORMAT_IMAGE, PropsCustomInputImage, SIZE_MAX_IMAGE } from './CustomInputImage';
 
 const DropZoneEdit = ({ file, setFile, format, onChange, imageUrl, setImageUrl }: any) => {
   const [dropZoneActive, setDropZoneActive] = useState(false);
@@ -77,8 +77,8 @@ interface PropsCustomInputImageEdit extends PropsCustomInputImage {
 }
 
 const CustomInputImageEdit = ({ label, imageFile, setImageFile, error, setError, imageUrl, setImageUrl }: PropsCustomInputImageEdit) => {
-  const format = ".jpg, .png, .jpeg, .gif |image/*";
-  const sizeMaxFile = 12288000;
+  const format = FORMAT_IMAGE;
+  const sizeMaxFile = SIZE_MAX_IMAGE;
 
   const onChange = (file: File | null) => {
     if (file) {

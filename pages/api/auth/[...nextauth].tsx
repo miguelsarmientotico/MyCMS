@@ -49,6 +49,7 @@ export const authOptions: NextAuthOptions = {
       authorize: async (credentials) => {
         try {
           const user = await sendLoginRequest(credentials?.email, credentials?.password);
+          console.log(user)
           const resp = await user.data;
           const dec = jwt.decode(resp.token, { complete: true });
           return {

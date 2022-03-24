@@ -46,7 +46,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equiposData }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  
+
   const { session, router } = useCustomSession("/login");
   const [equipos, setEquipos] = useState<any>(equiposData);
   const [reload, setReload] = useState(false);
@@ -120,50 +120,59 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                   </div>
                 </button>
               </div>
-             
-                  <div>
-                    <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                      <BreadManual bread={bread}></BreadManual>
-                      <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
-                    </div>
 
-                    <div className="flex-1 mt-5">
-                      <div className="flex flex-wrap justify-center flex-1 px-4 pt-4">
+              <div>
+                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                  <BreadManual bread={bread}></BreadManual>
+                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
+                </div>
 
-                        {equipos.map((item: any) => (
-                          <Link href={{
-                            pathname: "/interactivo/detalle",
-                            query: { id: origin.id, equipo_id: item.id }
-                          }}>
-                            <div className="mx-3" onMouseEnter={() => activarGift(item.id)}
-                              onMouseLeave={() => desactivarGift(item.id)} >
-                              <button className="">
-                                <div className="flex flex-col w-44 h-48 my-4 rounded-lg shadow-2xl bg-colorbottom1 lg:w-56 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
-                                  <div className='h-4/5'>
+                <div className="flex-1 mt-5">
+                  <div className="flex flex-wrap justify-center flex-1 px-4 pt-4">
 
-                                    <img
-                                      alt=""
-                                      className={`relative flex items-center justify-center flex-1 w-full h-full  ${item.state_gift ? 'hidden' : ''}`}
-                                      src={item.cover ? item.cover : IMAGEN_DAFULT}
-                                    />
-                                    <img className={`relative flex items-center justify-center flex-1 w-full h-full  ${item.state_gift ? '' : 'hidden'}`}
-                                      src={item.gift ? item.gift : IMAGEN_DAFULT} >
-                                    </img>
+                    {equipos.map((item: any) => {
+                      if (item.url_iteractivo) {
+                        return (
+                          (
+                            <Link href={{
+                              pathname: "/interactivo/detalle",
+                              query: { id: origin.id, equipo_id: item.id }
+                            }}>
+                              <div className="mx-3" onMouseEnter={() => activarGift(item.id)}
+                                onMouseLeave={() => desactivarGift(item.id)} >
+                                <button className="">
+                                  <div className="flex flex-col w-44 h-48 my-4 rounded-lg shadow-2xl bg-colorbottom1 lg:w-56 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
+                                    <div className='h-4/5'>
+
+                                      <img
+                                        alt=""
+                                        className={`relative flex items-center justify-center flex-1 w-full h-full  ${item.state_gift ? 'hidden' : ''}`}
+                                        src={item.cover ? item.cover : IMAGEN_DAFULT}
+                                      />
+                                      <img className={`relative flex items-center justify-center flex-1 w-full h-full  ${item.state_gift ? '' : 'hidden'}`}
+                                        src={item.gift ? item.gift : IMAGEN_DAFULT} >
+                                      </img>
+                                    </div>
+                                    <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
+
+                                      <p className="text-xs font-semibold text-center text-white">
+                                        {item.name}
+                                      </p>
+
+                                    </div>
                                   </div>
-                                  <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
+                                </button>
+                              </div>
+                            </Link>
+                          )
+                        )
 
-                                    <p className="text-xs font-semibold text-center text-white">
-                                      {item.name}
-                                    </p>
-
-                                  </div>
-                                </div>
-                              </button>
-                            </div></Link>))}
-                      </div>
-                    </div>
+                      }
+                    })}
                   </div>
-               
+                </div>
+              </div>
+
             </div>
           </section>
           <Footer />

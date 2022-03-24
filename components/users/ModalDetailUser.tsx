@@ -2,22 +2,20 @@ import { Badge } from "primereact/badge";
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
 
-const UserDetailModal = ({ user, visible, close }: any) => {
+const ModalDetailUser = ({ user, visible, close }: any) => {
 
 
-  const closeModal = () => {
-    close();
-  }
+  
   const renderFooter = () => {
     return (
       <div>
-        <Button label="Cerrar" className=" p-button-sm p-button-info" onClick={closeModal} autoFocus />
+        <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={close} />
       </div>
     );
   }
 
   return (
-    <Dialog dismissableMask={true} draggable={false} header="Usuario" visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
+    <Dialog dismissableMask={true} draggable={false} header="Usuario" visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={close}>
 
       <div className="grid  md:grid-cols-4 mx-1 text-sm ">
         <div className="font-medium ">Nombres</div>
@@ -55,7 +53,7 @@ const UserDetailModal = ({ user, visible, close }: any) => {
       <hr className="my-4"></hr>
       <div className="grid  md:grid-cols-4 mx-1 text-sm ">
         <div className="font-medium ">Rol</div>
-        <div className="col-span-3 text-gray-500">{user?.roles.map((itemRole: any, index: number) => (
+        <div className="col-span-3 text-gray-500">{user?.roles?.map((itemRole: any, index: number) => (
           <Badge key={index} value={itemRole.name} className="mr-2"></Badge>
         ))}
         </div>
@@ -66,4 +64,4 @@ const UserDetailModal = ({ user, visible, close }: any) => {
   )
 }
 
-export default UserDetailModal
+export default ModalDetailUser

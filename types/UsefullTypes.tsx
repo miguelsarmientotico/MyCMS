@@ -149,3 +149,10 @@ export interface BreadCrumFull {
   status: boolean;
   icon_url_offline: null | string;
 }
+
+export interface IconStructure {
+  id: number,
+  name: string,
+  tag: string | null,
+  url: string,
+}

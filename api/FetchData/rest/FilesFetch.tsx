@@ -67,3 +67,13 @@ export const updateTypeFolder = async (id: any, newType: any, token: any) => {
     }
   })
 }
+
+export const getAllIcons = (token: any) => {
+  return apiRest.get(`/icons`, {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      accept: 'application/json',
+    }
+  })
+}
