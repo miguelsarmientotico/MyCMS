@@ -4,19 +4,17 @@ import 'leaflet-draw'
 import { useEffect, useState } from 'react';
 import { Dialog } from 'primereact/dialog';
 import { ColorPicker } from 'primereact/colorpicker';
-import { InputText } from 'primereact/inputtext';
 import { useFormik } from 'formik';
 import useCustomSession from 'hooks/useCustomSession';
-import { getAllIcons } from 'api/FetchData/rest/FilesFetch';
-import { getShapes } from 'api/FetchData/rest/MapsFetch';
 import { useRouter } from 'next/router';
 import ViewShape from './ViewShape';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
+import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 
 const PlaneSVG = () => {
-  let a = 1;
-  const { session } = useCustomSession("login");
+  const route = useRouter()
 
+  const { session } = useCustomSession("login");
   const southWest = L.latLng(0, 0)
   const northEast = L.latLng(1685, 2384);
   const bounds = L.latLngBounds(southWest, northEast);
@@ -26,6 +24,10 @@ const PlaneSVG = () => {
   const [colorPick, setColorPick] = useState("f00f0f");
   const [currentShape, setCurrentShape] = useState<any>();
   const [loaded, setLoaded] = useState(false);
+  const [mapUrl, setMapUrl] = useState("")
+  const [type_id2, setTypeId] = useState()
+
+  const type_id = 1
 
   let shapeSelected: any = null;
 
@@ -43,16 +45,20 @@ const PlaneSVG = () => {
     }
   })
 
-  const route = useRouter()
   const mapWithShape = async () => {
     if (session) {
       const map_id = route.query.map
-      const request = await getShapes(map_id, session?.accessToken);
+      const request = await getMapWithShape(map_id, session?.accessToken);
       const resp = await request.data;
       //setShapes(resp.data.shapes_child)
+      setMapUrl(resp.data.image_url)
+      setTypeId(resp.data.type_id)
+      // console.log(resp)
+      
     }
   }
-
+  // console.log(type_id2)
+  
   useEffect(() => {
     if (shapes.length == 0 || shapes) {
       mapWithShape();
@@ -135,7 +141,10 @@ const PlaneSVG = () => {
         }
         else if (type == "circle") {
           latlng = layer._latlng;
-          obj = { latlng, radius: layer._mRadius }
+          obj = {
+            latlng,
+            radius: layer._mRadius
+          }
           shape = JSON.stringify(obj);
         }
 
@@ -163,34 +172,49 @@ const PlaneSVG = () => {
     })
 
     shapes?.map((e: any) => {
-      let shape: any = null;
-      let esmarkador = 0;
+      let shape: any =null;
+      // let esmarkador = 0;
       let tipo = e?.shape?.type;
       let coordenadas = JSON.parse(e?.shape?.shape);
       let color = "#" + e?.color
 
-      if (tipo == "marker" || tipo == "") {
-        shape = L.marker(coordenadas);
-        esmarkador = 1;
-      } else if (tipo == "polyline") {
-        shape = L.polyline(coordenadas);
-      } else if (tipo == "polygon" || tipo == "rectangle") {
-        shape = L.polygon(coordenadas, { color: color, opacity: 1, fillColor: color, fillOpacity: 0.5, className: "animate-flicker" });
-      } else if (tipo == "circle") {
-        shape = L.circle(coordenadas.latlng, {
-          radius: coordenadas.radius,
-          color: color, opacity: 1, fillColor: color, fillOpacity: 0.5, className: "animate-flicker"
+      if (tipo == "polygon" || tipo == "rectangle") {
+        shape = L.polygon(coordenadas, { 
+          color: color,
+          opacity: 1,
+          fillColor: color,
+          fillOpacity: 0.5,
+          className: "animate-flicker"
         });
       }
-      shape?.bindPopup(e.description);
+      else if (tipo == "circle") {
+        shape = L.circle(coordenadas.latlng, {
+          radius: coordenadas.radius,
+          color: color,
+          opacity: 1,
+          fillColor: color,
+          fillOpacity: 0.5,
+          className: "animate-flicker"
+        });
+      }
+      
+      shape?.bindPopup(e.tag);
+
       shape?.on('mouseover', (e: any) => {
         shape?.openPopup();
-        shape?.setStyle({ opacity: 1, fillOpacity: 0.3 });
+        shape?.setStyle({
+          opacity: 1,
+          fillOpacity: 0.3
+        });
       })
+
       shape?.on('mouseout', (e: any) => {
         if (!(shapeSelected == shape)) {
           shape?.closePopup();
-          shape?.setStyle({ opacity: 0, fillOpacity: 0 });
+          shape?.setStyle({
+            opacity: 0,
+            fillOpacity: 0
+          });
         }
 
       })
@@ -198,17 +222,27 @@ const PlaneSVG = () => {
         if (shapeSelected == shape) {
           console.log(shapeSelected);
           shapeSelected = null;
-          shape.setStyle({ opacity: 0, fillOpacity: 0 });
+          shape.setStyle({
+            opacity: 0,
+            fillOpacity: 0
+          });
           shape.closePopup();
           setViewModal(true);
           this
-        } else {
+        }
+        else {
           console.log(shapeSelected);
           if (shapeSelected) {
-            shapeSelected.setStyle({ opacity: 0, fillOpacity: 0 });
+            shapeSelected.setStyle({
+              opacity: 0,
+              fillOpacity: 0
+            });
           }
           shapeSelected = shape;
-          shapeSelected.setStyle({ opacity: 1, fillOpacity: 0.3 });
+          shapeSelected.setStyle({
+            opacity: 1,
+            fillOpacity: 0.3
+          });
         }
 
       })
@@ -217,7 +251,10 @@ const PlaneSVG = () => {
 
     map.on('click', () => {
       if (shapeSelected) {
-        shapeSelected.setStyle({ opacity: 0, fillOpacity: 0 });
+        shapeSelected.setStyle({
+          opacity: 0,
+          fillOpacity: 0
+        });
         shapeSelected.closePopup();
         shapeSelected = null;
       }
@@ -225,7 +262,6 @@ const PlaneSVG = () => {
     return null;
   }
 
-  const type_id = 1
   // //Type_id del mapa extraido del anterior
   // let type_id = 1;
 
@@ -240,6 +276,7 @@ const PlaneSVG = () => {
           <CustomInput
             label="Item"
             name="item"
+            value ={formik.values.item}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             touchedError={formik.errors.item && formik.touched.item}
@@ -247,7 +284,8 @@ const PlaneSVG = () => {
           />
           <CustomInput
             label="Tag"
-            name="tag"
+            name = "tag"
+            value ={formik.values.tag}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             touchedError={formik.errors.tag && formik.touched.tag}
@@ -256,6 +294,7 @@ const PlaneSVG = () => {
           <CustomInput
             label="Descripción"
             name="description"
+            value ={formik.values.description}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             touchedError={formik.errors.description && formik.touched.description}
@@ -263,7 +302,8 @@ const PlaneSVG = () => {
           />
           <CustomInput
             label="Causas"
-            name="causes"
+            name="causes_shape"
+            value ={formik.values.causes_shape}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             touchedError={formik.errors.causes_shape && formik.touched.causes_shape}
@@ -271,7 +311,8 @@ const PlaneSVG = () => {
           />
           <CustomInput
             label="Solución"
-            name="solution"
+            name="solution_shape"
+            value ={formik.values.solution_shape}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             touchedError={formik.errors.solution_shape && formik.touched.solution_shape}
@@ -287,7 +328,11 @@ const PlaneSVG = () => {
                     id: Date.now(),
                     shape: currentShape,
                     color: colorPick,
-                    item: formik.values.item
+                    item: formik.values.item,
+                    tag: formik.values.item,
+                    description: formik.values.description,
+                    causes_shape: formik.values.causes_shape,
+                    solution_shape: formik.values.solution_shape
                   }
                   setShapes([...shapes, readyShape]);
                   formik.resetForm();
@@ -313,7 +358,7 @@ const PlaneSVG = () => {
           className="bg-white"
         >
           <ImageOverlay
-            url="/planos/PlanoPrueba.svg"
+            url= {mapUrl}
             bounds={bounds}
             opacity={0.9}
             zIndex={10}
@@ -402,7 +447,7 @@ const PlaneSVG = () => {
           className="bg-white"
         >
           <ImageOverlay
-            url="/planos/PlanoPrueba.svg"
+            url={mapUrl}
             bounds={bounds}
             opacity={0.9}
             zIndex={10}

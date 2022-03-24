@@ -1,7 +1,7 @@
-import axiosInstance from "../evaluations/AxiosInstance";
+import apiRest from "../AxiosInstance";
 
 export const getMapWithShape = (map_id: any, token: any) => {
-  return axiosInstance.get(`/maps/mapShapes/${map_id}`, {
+  return apiRest.get(`/maps/mapShapes/${map_id}`, {
     headers: {
       'Authorization': `Bearer ${token}`,
       'Content-Type': 'application/json',
@@ -11,7 +11,7 @@ export const getMapWithShape = (map_id: any, token: any) => {
 }
 
 export const createShape = async (shape: any, token: any) => {
-  return axiosInstance.post(`/shapes/create`, shape,
+  return apiRest.post(`/shapes/create`, shape,
     {
       headers: {
         'Authorization': `Bearer ${token}`,
@@ -22,7 +22,7 @@ export const createShape = async (shape: any, token: any) => {
 }
 
 export const editeShape = async (id: any, token: any) => {
-  return axiosInstance.post(`/shapes/update/${id}`, {
+  return apiRest.post(`/shapes/update/${id}`, {
     headers: {
       'Authorization': `Bearer ${token}`,
       'Content-Type': 'application/json',
@@ -31,8 +31,9 @@ export const editeShape = async (id: any, token: any) => {
   }
   );
 }
+
 export const deleteShape = async (id: any, token: any) => {
-  return axiosInstance.delete(`/shapes/delete/${id}`, {
+  return apiRest.delete(`/shapes/delete/${id}`, {
     headers: {
       'Authorization': `Bearer ${token}`,
     }
