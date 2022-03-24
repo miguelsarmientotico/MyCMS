@@ -12,7 +12,9 @@ interface PropsCustomButton {
 interface PropsCustomLinkButton {
     href: UrlObject;
     label: string;
+    target_blank?: boolean;
 }
+
 
 export const CustomButtonShow = ({ onClick }: PropsCustomButton) => {
     return (
@@ -23,19 +25,27 @@ export const CustomButtonShow = ({ onClick }: PropsCustomButton) => {
 
         </span>)
 }
-export const CustomButtonShowLink = ({ href, label }: PropsCustomLinkButton) => {
+export const CustomButtonShowLink = ({ href, label, target_blank }: PropsCustomLinkButton) => {
     return (
         <Link
             href={href}
         >
-            <a className="text-indigo-600">
-                <button className=' hover:text-indigo-900'>
-                    {label}
+            {target_blank ? <a className="text-indigo-600 " target="_blank">
+                <button className='hover:text-indigo-900 hover:underline' >
+                    {label} <i className='pi pi-external-link hover:shadow-md' style={{fontSize: "14px" }} />
                 </button>
-            </a>
+            </a> :
+                <a className="text-indigo-600 ">
+                    <button className='hover:text-indigo-900 hover:underline' >
+                        {label}
+                    </button>
+                </a>}
         </Link>
     )
 }
+
+
+
 export const CustomButtonDelete = ({ onClick }: PropsCustomButton) => {
     return (
         <span className="custom-button">

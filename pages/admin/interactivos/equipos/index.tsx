@@ -15,6 +15,7 @@ import { BreadcrumbStructure } from 'types/UsefullTypes';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
+import TableEquipment from 'components/equipments/tableEquipment';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -221,64 +222,8 @@ const Equipos = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getSer
           </div>
         </div>
       </div>
-      <div className='w-full'>
-        <div className="flex flex-col mx-auto">
-          <div className="overflow-x-auto">
-            <div className="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
-              <div className="overflow-hidden border-b border-gray-200">
-                <table className="divide-y divide-gray-200 w-full">
-                  <thead className="bg-gray-50">
-                    <tr>
-                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider " >
-                        Nombre del Equipo
-                      </th>
-                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" >
-                        Nombre en Ingles
-                      </th>
-                      <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" >
-                        Codigo
-                      </th>
-                      <th scope="col" className="relative px-6 py-3 w-2/12">
-                        <span className="sr-only">Acciones</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="bg-white divide-y divide-gray-200 dark:bg-gray-800">
-                    {
-                      equipmentsList?.map((entry: Equipments, index: any) => (
-                        <tr key={index}>
-                          <td className="px-6 py-4">
-                            <div className=" text-gray-900 dark:text-white">{entry.name}</div>
-                          </td>
-                          <td className="px-6 py-4">
-                            <div className=" text-gray-900 dark:text-white">{entry?.name_english}</div>
-                          </td>
-                          <td className="px-6 py-4">
-                            <div className=" text-gray-900 dark:text-white truncate">{entry.code}</div>
-                          </td>
-                          <td>
-                            <div className="flex space-x-2 items-center">
-                              <button onClick={() => {
-                                setCurrentEquipment(entry);
-                                setDisplayView(true);
-                              }}>
-                                <i className='bg-green-500 pi pi-eye text-white rounded-sm p-2' />
-                              </button>
-                              <Link href={{ pathname: '/admin/interactivos/equipos/editar', query: { id: entry.id } }} passHref>
-                                <EditButton />
-                              </Link>
-                            </div>
-                          </td>
-                        </tr>
-                      ))
-                    }
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <TableEquipment equipments={equipmentsList}></TableEquipment>
+     
     </div >
   )
 }
