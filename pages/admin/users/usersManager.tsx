@@ -10,7 +10,7 @@ import { confirmDialog } from 'primereact/confirmdialog';
 import { Toast } from 'primereact/toast';
 import React, { useEffect, useRef, useState } from 'react'
 import { Badge } from 'primereact/badge';
-import UserDetailModal from 'components/users/UserDetailModal';
+
 import UserCreateModal from 'components/users/UserCreateModal';
 import UserEditModal from 'components/users/UserEditModal';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
