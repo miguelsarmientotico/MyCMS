@@ -52,7 +52,7 @@ const DocumentRow = ({ fileFolder, setOpenModal, setMyFile }: any) => {
                             Nombres
                           </th>
                           <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12" >
-                            Código INCO
+                            Código 
                           </th>
                         </tr>
                       </thead>

@@ -106,7 +106,7 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
         <section className="container w-full h-full px-0 py-8 mx-auto bg-white bg-opacity-80">
           <div className="flex flex-col justify-between max-h-full min-h-full">
             <div className="w-full h-auto p-3 rounded-lg bg-e-200 bg-opacity-40 space-y-2">
-              <p className="px-3 font-sans text-3xl font-bold text-center text-yellow-500 uppercase"> Información General</p>
+              <p className="px-3 font-sans text-3xl font-bold text-center text-angloamerican-blue uppercase"> Información General</p>
             </div>
             <Bullets files={data?.files} ></Bullets>
           </div>

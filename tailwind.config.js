@@ -76,6 +76,12 @@ module.exports = {
           'planta': '#1abc9c',
           'pfd': '#e74c3c',
           'pids': '#9b59b6'
+        },
+        angloamerican: {
+          'blue': "#031795",
+          'orange': "#ff0000",
+          'green': "#6aac22",
+          'blue-fondo':"#002776"
         }
       },
       maxHeight: {
@@ -130,13 +136,13 @@ module.exports = {
         'greenINCO': '#53c2be'
       }),
       backgroundImage: theme => ({
-        'fondo-login': "url('/banner/banner-3.jpg')",
+        'fondo-login': "url('/banner/angloamerican.jpg')",
         'login-pattern': "linear-gradient(to top, rgba(67, 124, 144, 0.9), rgba(190, 227, 219, 0.7))",
         'fondo-main': "url('../public/fondo.png')",
       }),
       boxShadow: theme => ({
-        'navbtn': ' 0 0 6px 2px rgba(92, 195, 192)',
-        'navbtn-focus': ' 0 0 6px 7px rgba(92, 195, 192)',
+        'navbtn': ' 0 0 6px 2px rgba(7, 64, 137)',
+        'navbtn-focus': ' 0 0 6px 7px rgba(58, 125, 211)',
         'side-level-link': ' 0 0 6px 2px rgba(92, 195, 192)',
         'side-folder-link': ' 0 0 6px 2px white',
         'docleft': '-15px 0px 15px 0px rgba(131,131,131)',

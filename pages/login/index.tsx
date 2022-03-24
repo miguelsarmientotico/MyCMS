@@ -66,16 +66,16 @@ const Login: React.FunctionComponent = () => {
   /**
    * * Función para procesar la Autenticación mediante OAuth Azure Active Directory
    */
-  const handleLoginAzure = async (e:any) => {
+  const handleLoginAzure = async (e: any) => {
     e.preventDefault();
     const res: any = await signIn('azure-ad-b2c', {
       callbackUrl: `${window.location.origin}/main`,
     })
   }
 
-  const handleKeypress = (e:React.KeyboardEvent<HTMLInputElement>) =>{
+  const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     console.log(e.key);
-    if(e.key === "Enter") {
+    if (e.key === "Enter") {
       console.log("hola");
       handleLogin(e);
     }
@@ -92,11 +92,11 @@ const Login: React.FunctionComponent = () => {
         <div className="flex flex-row w-full h-screen bg-center bg-cover bg-fondo-login">
           <div className="flex-1 hidden md:block">
           </div>
-          <div className="relative flex flex-col items-center justify-center flex-1 h-full shadow-2xl bg-bluelogin bg-opacity-80">
-            <div className="absolute top-4 right-4 h-14 w-52">
-              <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
+          <div className="relative flex flex-col items-center justify-center flex-1 h-full shadow-2xl bg-angloamerican-blue bg-opacity-40">
+            <div className="absolute top-4 right-4 h-14 w-64">
+              <Image src="/img/anglo-american-logo-white.svg" alt="Logo" layout="fill" objectFit="cover" />
             </div>
-            <div className="flex items-center w-5/6 px-4 py-4 shadow-2xl lg:px-16 lg:py-20 bg-bluelogin rounded-xl sm:w-3/6 bg-opacity-60">
+            <div className="flex items-center w-5/6 px-4 py-4 shadow-2xl lg:px-16 lg:py-20 bg-angloamerican-blue rounded-xl sm:w-3/6 bg-opacity-50">
               <form className="flex flex-col min-w-full space-y-4"
                 onSubmit={(e) => handleLogin(e)}>
                 <div className="my-10">
@@ -109,7 +109,7 @@ const Login: React.FunctionComponent = () => {
                 </div>
                 <div>
                   <div className="flex flex-row">
-                    <UserIcon className="w-5 h-5 mr-2 text-yellow-500" />
+                    <UserIcon className="w-5 h-5 mr-2 text-white" />
                     <p className="text-white">
                       Usuario
                     </p>
@@ -127,7 +127,7 @@ const Login: React.FunctionComponent = () => {
                 </div>
                 <div>
                   <div className="flex flex-row">
-                    <LockClosedIcon className="w-5 h-5 mr-2 text-yellow-500" />
+                    <LockClosedIcon className="w-5 h-5 mr-2 text-white" />
                     <p className="text-white">
                       Contraseña
                     </p>
@@ -140,7 +140,7 @@ const Login: React.FunctionComponent = () => {
                     placeholder="Ingresa tu contraseña"
                     value={password}
                     onChange={onChangePassword}
-                    onKeyDown={(e)=>handleKeypress(e)}
+                    onKeyDown={(e) => handleKeypress(e)}
                   >
                   </input>
                 </div>
@@ -159,15 +159,18 @@ const Login: React.FunctionComponent = () => {
                 </div>
                    **/
                 }
-                <div>
-                  <input className="w-5 h-5 align-middle bg-gray-100 border-transparent rounded-sm opacity-50 " type="checkbox" />
-                  <span className="ml-2 text-sm text-white">
-                    Recuerdame
-                  </span>
-                </div>
+                {/*
+                  <div>
+                    <input className="w-5 h-5 align-middle bg-gray-100 border-transparent rounded-sm opacity-50 " type="checkbox" />
+                    <span className="ml-2 text-sm text-white">
+                      Recuerdame
+                    </span>
+                  </div>
+                  */
+                }
                 <div>
                   <button
-                    className="min-w-full px-3 py-2 text-center text-white bg-blueloginbutton rounded-md"
+                    className="min-w-full px-3 py-2 text-center text-white bg-angloamerican-blue-fondo rounded-md"
                     type="submit"
                   >
                     Iniciar Sesión

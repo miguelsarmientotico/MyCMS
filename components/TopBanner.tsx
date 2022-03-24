@@ -50,9 +50,9 @@ export const TopBanner = () => {
       <AdminTopBanner />
       <div className={`flex items-center justify-between h-20 shadow-2xl bg-white ${isView ? "bg-opacity-70" : ""}`}>
         <div className="relative h-10 mx-1 ml-3 w-36 lg:ml-8 lg:mx-3 lg:my-2 lg:h-12 lg:w-44">
-          <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
+          <Image src="/img/anglo-logo-color.svg" alt="Logo" layout="fill" objectFit="contain" />
         </div>
-        <div className={`hidden items-center h-full w-full py-2 mr-10 font-semibold tracking-tighter lg:flex cursor-pointer ${isView ? "text-black" : "text-blue-900"} ${Router.pathname == "/main" ? "justify-end" : "justify-start"}`}>
+        <div className={`hidden items-center h-full w-full py-2 mr-10 font-semibold tracking-tighter lg:flex ${isView ? "text-black" : "text-blue-900"} ${Router.pathname == "/main" ? "justify-end" : "justify-start"}`}>
           {
             levels?.levels.map((level: LevelEstructure, index: number) => {
               return (

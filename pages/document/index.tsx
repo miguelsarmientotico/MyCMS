@@ -114,9 +114,9 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
                 </button>
               </div>
               <div>
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                <div className="w-full h-auto p-3 rounded-lg bg-gradient-to-r from-angloamerican-blue to-blue-200 bg-opacity-40 space-y-2">
                   <BreadManual bread={bread}></BreadManual>
-                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
+                  <p className="px-3 font-sans text-3xl font-bold text-white">{fileFolder.name} </p>
                 </div>
 
                 {
@@ -132,7 +132,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
                                 Nombre
                               </th>
                               <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12" >
-                                Código INCO
+                                Código 
                               </th>
                             </tr>
                           </thead>

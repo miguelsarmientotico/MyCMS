@@ -101,8 +101,8 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
               <section className="container flex flex-1 h-full px-8 py-8 ml-auto bg-white bg-opacity-80">
                 <div className="flex flex-col flex-grow h-full">
                   <div className="w-full h-auto">
-                    <p className="px-3 py-2 text-base font-semibold text-yellow-600">Menu Interactivo</p>
-                    <p className="px-3 py-1 font-sans text-2xl font-bold text-green-600 lg:text-4xl">Menu Principal</p>
+                    <p className="px-3 py-2 text-base font-semibold text-angloamerican-blue opacity-90">Menu Interactivo</p>
+                    <p className="px-3 py-1 font-sans text-2xl font-bold text-angloamerican-blue lg:text-4xl">Menu Principal</p>
                   </div>
                   <Bullets files={levelData?.files} />
                 </div>
@@ -114,9 +114,9 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
             <div className="flex flex-col justify-between flex-1" ref={refHeight}>
               <div className="flex flex-row justify-end min-w-full">
                 <div>
-                  <div className="flex flex-col h-auto max-w-full py-2 pl-5 text-white bg-gray-500 md:py-5 pr-14 space-y-2 md:space-y-6 bg-opacity-50">
+                  <div className="flex flex-col h-auto max-w-full py-2 pl-5 text-white bg-angloamerican-blue md:py-5 pr-14 space-y-2 md:space-y-6 bg-opacity-50">
                     <p className="flex justify-end text-2xl font-bold lg:text-5xl ">
-                      PROYECTO INCO
+                      AngloAmerican
                     </p>
                     <p className="flex justify-end text-xl font-normal lg:text-4xl ">
                       Infraestructura Complementaria
@@ -124,7 +124,7 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
                   </div>
                 </div>
               </div>
-              <div className="flex flex-row items-center justify-end flex-1 min-w-full py-2">
+              {/*<div className="flex flex-row items-center justify-end flex-1 min-w-full py-2">
                 <div className={`${active ? 'md:w-2/3' : 'md:w-full mx-8'} flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
                   <p className="pb-4 text-lg font-semibold border-b-4 lg:text-2xl">Planta Concentradora</p>
                   <div className="flex-1">
@@ -143,7 +143,8 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
                     </button>
                   </div>
                 </div>
-              </div>
+              </div>*/
+              }
               <div className="flex flex-col justify-end min-w-full ">
                 <div className="flex flex-row justify-center min-w-full pt-4 pb-1 lg:hidden">
                   <div className="space-x-4">
@@ -151,12 +152,12 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
                       levelData?.images.map((elem: ImagesEstructure, index: number) => {
                         if (index == numImage) {
                           return (
-                            <button className="w-3 h-3 bg-yellow-500 border-2 border-yellow-500 rounded-full" onClick={() => changeImage(index)}>
+                            <button className="w-2 h-2 bg-angloamerican-orange border-2 border-angloamerican-orange rounded-full" onClick={() => changeImage(index)}>
                             </button>
                           );
                         }
                         return (
-                          <button className="w-3 h-3 border-2 border-yellow-500 rounded-full bg-yellow-0" onClick={() => changeImage(index)}>
+                          <button className="w-2 h-2 border-2 border-angloamerican-orange rounded-full" onClick={() => changeImage(index)}>
                           </button>
                         );
                       })
@@ -164,7 +165,7 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
                   </div>
                 </div>
                 <div className="flex flex-row items-center justify-between px-20 py-1 lg:py-8">
-                  <button className="flex items-center justify-start w-10 h-10 bg-yellow-500 rounded-full lg:h-14 lg:w-14 bg-opacity-60" onClick={changeImageLeft}>
+                  <button className="flex items-center justify-start w-10 h-10 bg-angloamerican-orange rounded-full lg:h-14 lg:w-14 bg-opacity-80" onClick={changeImageLeft}>
                     <ChevronLeftIcon className="w-full h-full text-white" />
                   </button>
                   <div className="hidden space-x-4 lg:flex">
@@ -172,18 +173,18 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
                       levelData?.images.map((elem: ImagesEstructure, index: number) => {
                         if (index == numImage) {
                           return (
-                            <button className="w-4 h-4 bg-yellow-500 border-2 border-yellow-500 rounded-full" onClick={() => changeImage(index)}>
+                            <button className="w-4 h-4 bg-angloamerican-orange border-2 border-angloamerican-orange rounded-full" onClick={() => changeImage(index)}>
                             </button>
                           );
                         }
                         return (
-                          <button className="w-4 h-4 border-2 border-yellow-500 rounded-full bg-yellow-0" onClick={() => changeImage(index)}>
+                          <button className="w-4 h-4 border-2 border-angloamerican-orange rounded-full bg-yellow-0" onClick={() => changeImage(index)}>
                           </button>
                         );
                       })
                     }
                   </div>
-                  <button className="flex items-center justify-center w-10 h-10 bg-yellow-500 rounded-full lg:h-14 lg:w-14 bg-opacity-60" onClick={changeImageRight}>
+                  <button className="flex items-center justify-center w-10 h-10 bg-angloamerican-orange rounded-full lg:h-14 lg:w-14 bg-opacity-80" onClick={changeImageRight}>
                     <ChevronRightIcon className="w-full h-full text-white" />
                   </button>
                 </div>

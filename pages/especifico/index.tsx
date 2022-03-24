@@ -87,7 +87,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
           <div className="relative w-full h-4/5">
             <div className='absolute top-0 w-full z-50'><TopBanner /></div>
             <div className='absolute w-full z-50 md:top-32 2xl:top-96 top-32 flex'>
-              <p className="px-2 py-4 text-5xl font-semibold m-auto text-center text-white bg-black rounded-lg bg-opacity-40">
+              <p className="px-2 py-4 text-5xl font-semibold m-auto text-center text-white bg-angloamerican-blue rounded-lg bg-opacity-80">
                 {data?.name}<br></br>
                 {data?.description}
               </p>
@@ -97,7 +97,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
                 {
                   data?.levels.map((elem: any) => {
                     return (
-                      <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl lg:w-72 bg-colorbottom1 xl:h-96 lg:h-72 w-44 h-32">
+                      <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl lg:w-72 bg-angloamerican-blue-fondo xl:h-96 lg:h-72 w-44 h-32">
                         <div className="relative flex items-center justify-center flex-1 w-full h-full">
                           {
                             elem.images.length > 0 ?
@@ -168,7 +168,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
               </div>
             </div>
             <div className="w-full h-auto p-3 rounded-lg bg-e-200 bg-opacity-40 space-y-2">
-              <p className="px-3 font-sans text-3xl font-bold text-center text-yellow-500 uppercase"> Información General</p>
+              <p className="px-3 font-sans text-3xl font-bold text-center text-angloamerican-blue uppercase"> Información General</p>
             </div>
             <Bullets files={data?.files} ></Bullets>
           </div>
