@@ -4213,10 +4213,10 @@
   "resolved" "https://registry.npmjs.org/primeicons/-/primeicons-5.0.0.tgz"
   "version" "5.0.0"
 
-"primereact@^7.0.0":
-  "integrity" "sha512-Mq3gc7VXn5xk0vapMui4utjO5AYxdH5PN4ShK6AM3/CQEcv0hWpolqHfHxX5HytaHWLvnzXcWDw/iDCwCV8BmA=="
-  "resolved" "https://registry.npmjs.org/primereact/-/primereact-7.0.1.tgz"
-  "version" "7.0.1"
+"primereact@^7.2.1":
+  "integrity" "sha512-7GU8ZyPbP3yDd53X4hmJpz/162c8iM4dGVGZTUo5er1kHAtNJpvelXrcPaN3ELrTIF7VH4LCxpTsqHvTxn0EsQ=="
+  "resolved" "https://registry.npmjs.org/primereact/-/primereact-7.2.1.tgz"
+  "version" "7.2.1"
 
 "process-nextick-args@~2.0.0":
   "integrity" "sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag=="

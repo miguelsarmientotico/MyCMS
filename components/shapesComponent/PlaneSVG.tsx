@@ -7,12 +7,28 @@ import { ColorPicker } from 'primereact/colorpicker';
 import { useFormik } from 'formik';
 import useCustomSession from 'hooks/useCustomSession';
 import { useRouter } from 'next/router';
-import ViewShape from './ViewShape';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
+import { Shape } from 'types/ShapeType';
+import ModalInformationShape from './ModalInformationShape';
 
 const PlaneSVG = () => {
   const route = useRouter()
+
+  let emptyShape: Shape = {
+    item_shape: "",
+    name: "",
+    instrument_shape: "",
+    tag: "",
+    description: "",
+    cause_shape: "",
+    solution_shape: "",
+    types_shape: null,
+    information_shape: null,
+    type_shape: null,
+    state_shape: null,
+    category_id: null,
+  }
 
   const { session } = useCustomSession("login");
   const southWest = L.latLng(0, 0)
@@ -21,13 +37,18 @@ const PlaneSVG = () => {
 
   const [shapes, setShapes] = useState<any[]>([]);
   const [viewModal, setViewModal] = useState(false);
-  const [colorPick, setColorPick] = useState("f00f0f");
-  const [currentShape, setCurrentShape] = useState<any>();
+  const [colorPick, setColorPick] = useState('f00f0f');
+  const [currentShape, setCurrentShape] = useState<Shape | any>(emptyShape);
   const [loaded, setLoaded] = useState(false);
   const [mapUrl, setMapUrl] = useState("")
-  const [type_id2, setTypeId] = useState()
+  const [type_id, setTypeId] = useState(2)
 
-  const type_id = 1
+  const [visibleInfo, setVisibleInfo] = useState(false)
+  // const type_id = 1
+  const hideInfo = () =>{
+    setVisibleInfo(false)
+  }
+
 
   let shapeSelected: any = null;
 
@@ -45,7 +66,7 @@ const PlaneSVG = () => {
     }
   })
 
-  const mapWithShape = async () => {
+  const getDataShape = async () => {
     if (session) {
       const map_id = route.query.map
       const request = await getMapWithShape(map_id, session?.accessToken);
@@ -54,14 +75,14 @@ const PlaneSVG = () => {
       setMapUrl(resp.data.image_url)
       setTypeId(resp.data.type_id)
       // console.log(resp)
-      
     }
   }
-  // console.log(type_id2)
+  console.log(shapes)
   
+
   useEffect(() => {
     if (shapes.length == 0 || shapes) {
-      mapWithShape();
+      getDataShape();
     }
   }, [session])
 
@@ -172,14 +193,14 @@ const PlaneSVG = () => {
     })
 
     shapes?.map((e: any) => {
-      let shape: any =null;
+      let shape: any = null;
       // let esmarkador = 0;
       let tipo = e?.shape?.type;
       let coordenadas = JSON.parse(e?.shape?.shape);
       let color = "#" + e?.color
 
       if (tipo == "polygon" || tipo == "rectangle") {
-        shape = L.polygon(coordenadas, { 
+        shape = L.polygon(coordenadas, {
           color: color,
           opacity: 1,
           fillColor: color,
@@ -197,7 +218,7 @@ const PlaneSVG = () => {
           className: "animate-flicker"
         });
       }
-      
+
       shape?.bindPopup(e.tag);
 
       shape?.on('mouseover', (e: any) => {
@@ -227,7 +248,7 @@ const PlaneSVG = () => {
             fillOpacity: 0
           });
           shape.closePopup();
-          setViewModal(true);
+          setVisibleInfo(true)
           this
         }
         else {
@@ -259,24 +280,21 @@ const PlaneSVG = () => {
         shapeSelected = null;
       }
     })
+    
     return null;
   }
-
-  // //Type_id del mapa extraido del anterior
-  // let type_id = 1;
 
   if (type_id == 1) {
     return (
       <div>
-        <ViewShape />
-        {/* Alarmas */}
+        {/* Enclavamiento */}
         <Dialog header={<div className='font-bold'>Información de Shape</div>} visible={viewModal} style={{ width: '30vw' }} onHide={() => setViewModal(false)}>
           <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
           <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} />
           <CustomInput
             label="Item"
             name="item"
-            value ={formik.values.item}
+            value={formik.values.item}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             touchedError={formik.errors.item && formik.touched.item}
@@ -284,8 +302,8 @@ const PlaneSVG = () => {
           />
           <CustomInput
             label="Tag"
-            name = "tag"
-            value ={formik.values.tag}
+            name="tag"
+            value={formik.values.tag}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             touchedError={formik.errors.tag && formik.touched.tag}
@@ -294,7 +312,7 @@ const PlaneSVG = () => {
           <CustomInput
             label="Descripción"
             name="description"
-            value ={formik.values.description}
+            value={formik.values.description}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             touchedError={formik.errors.description && formik.touched.description}
@@ -303,7 +321,7 @@ const PlaneSVG = () => {
           <CustomInput
             label="Causas"
             name="causes_shape"
-            value ={formik.values.causes_shape}
+            value={formik.values.causes_shape}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             touchedError={formik.errors.causes_shape && formik.touched.causes_shape}
@@ -312,7 +330,7 @@ const PlaneSVG = () => {
           <CustomInput
             label="Solución"
             name="solution_shape"
-            value ={formik.values.solution_shape}
+            value={formik.values.solution_shape}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             touchedError={formik.errors.solution_shape && formik.touched.solution_shape}
@@ -358,7 +376,7 @@ const PlaneSVG = () => {
           className="bg-white"
         >
           <ImageOverlay
-            url= {mapUrl}
+            url={mapUrl}
             bounds={bounds}
             opacity={0.9}
             zIndex={10}
@@ -367,6 +385,7 @@ const PlaneSVG = () => {
           <SetEditSystem />
           <DrawShapes />
         </MapContainer>
+        <ModalInformationShape visible={visibleInfo} close={hideInfo} />
       </div >
     )
   }
@@ -374,7 +393,6 @@ const PlaneSVG = () => {
     return (
       <div>
         {/* Enclavamiento */}
-        <ViewShape />
         <Dialog header={<div className='font-bold'>Información de Shape</div>} visible={viewModal} style={{ width: '30vw' }} onHide={() => setViewModal(false)}>
           <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
           <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} />
@@ -456,10 +474,10 @@ const PlaneSVG = () => {
           <SetEditSystem />
           <DrawShapes />
         </MapContainer>
+        <ModalInformationShape visible={visibleInfo} close={hideInfo} />
       </div >
     )
   }
-
 }
 
 export default PlaneSVG
