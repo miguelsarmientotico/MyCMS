@@ -122,9 +122,9 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
               </div>
 
               <div>
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                <div className="w-full h-auto p-3 rounded-lg bg-gradient-to-r from-angloamerican-blue to-blue-200 bg-opacity-40 space-y-2">
                   <BreadManual bread={bread}></BreadManual>
-                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
+                  <p className="px-3 font-sans text-3xl font-bold text-white">{fileFolder.name} </p>
                 </div>
 
                 <div className="flex-1 mt-5">
@@ -141,7 +141,7 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                               <div className="mx-3" onMouseEnter={() => activarGift(item.id)}
                                 onMouseLeave={() => desactivarGift(item.id)} >
                                 <button className="">
-                                  <div className="flex flex-col w-44 h-48 my-4 rounded-lg shadow-2xl bg-colorbottom1 lg:w-56 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
+                                  <div className="flex flex-col w-44 h-48 my-4 rounded-lg shadow-2xl bg-white lg:w-56 lg:h-60 text-angloamerican-blue hover:text-white hover:bg-angloamerican-blue-fondo transform hover:scale-105 duration-500 ">
                                     <div className='h-4/5'>
 
                                       <img
@@ -155,7 +155,7 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                                     </div>
                                     <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
 
-                                      <p className="text-xs font-semibold text-center text-white">
+                                      <p className="text-xs font-semibold text-center ">
                                         {item.name}
                                       </p>
 

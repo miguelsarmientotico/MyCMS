@@ -86,9 +86,9 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
               </div>
               {
                 <div>
-                  <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                  <div className="w-full h-auto p-3 rounded-lg bg-gradient-to-r from-angloamerican-blue to-blue-200 bg-opacity-40 space-y-2">
                     <BreadManual bread={bread}></BreadManual>
-                    <p className="px-3 font-sans text-2xl font-bold text-green-600"> {equipo.name} </p>
+                    <p className="px-3 font-sans text-2xl font-bold text-white"> {equipo.name} </p>
                   </div>
 
                   <div className="flex-1 mt-5">
