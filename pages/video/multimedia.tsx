@@ -76,9 +76,9 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum }: In
                 </button>
               </div>
               <div>
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                <div className="w-full h-auto p-3 rounded-lg bg-gradient-to-r from-angloamerican-blue to-blue-200 bg-opacity-40 space-y-2">
                   <BreadManual bread={bread}></BreadManual>
-                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
+                  <p className="px-3 font-sans text-3xl font-bold text-white">{fileFolder.name} </p>
                 </div><div className='border-2 border-gray-400 shadow-md p-5 rounded-lg flex flex-col  space-y-5'>
 
                   {
@@ -91,7 +91,7 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum }: In
                               <div className='relative w-1/3 h-64'>
                                 {sfile.cover_url ?
                                   <Image src={sfile.cover_url} layout='fill' /> :
-                                  <Image src="/img/generalvideoinco.jpg" layout='fill' />
+                                  <Image src="/img/anglo-logo-color.svg" layout='fill' />
                                 }
                                 <div className='absolute bottom-2 right-2 text-white'>{"Multimedia"}</div>
                               </div>
