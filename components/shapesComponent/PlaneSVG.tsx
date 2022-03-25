@@ -11,6 +11,7 @@ import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { Shape } from 'types/ShapeType';
 import ModalInformationShape from './ModalInformationShape';
+import {GithubPicker} from 'react-color'
 
 const PlaneSVG = () => {
   const route = useRouter()
@@ -37,7 +38,7 @@ const PlaneSVG = () => {
 
   const [shapes, setShapes] = useState<any[]>([]);
   const [viewModal, setViewModal] = useState(false);
-  const [colorPick, setColorPick] = useState('f00f0f');
+  const [colorPick, setColorPick] = useState('#B80000');
   const [currentShape, setCurrentShape] = useState<Shape | any>(emptyShape);
   const [loaded, setLoaded] = useState(false);
   const [mapUrl, setMapUrl] = useState("")
@@ -197,7 +198,8 @@ const PlaneSVG = () => {
       // let esmarkador = 0;
       let tipo = e?.shape?.type;
       let coordenadas = JSON.parse(e?.shape?.shape);
-      let color = "#" + e?.color
+      // let color = "#" + e?.color //ColorPicker
+      let color =e?.color //React-color no necesita #
 
       if (tipo == "polygon" || tipo == "rectangle") {
         shape = L.polygon(coordenadas, {
@@ -290,7 +292,8 @@ const PlaneSVG = () => {
         {/* Enclavamiento */}
         <Dialog header={<div className='font-bold'>Información de Shape</div>} visible={viewModal} style={{ width: '30vw' }} onHide={() => setViewModal(false)}>
           <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
-          <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} />
+          <GithubPicker triangle={"hide"} color={colorPick} onChange={updateColor => setColorPick(updateColor.hex)} />
+          {/* <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} /> */}
           <CustomInput
             label="Item"
             name="item"
@@ -395,7 +398,8 @@ const PlaneSVG = () => {
         {/* Enclavamiento */}
         <Dialog header={<div className='font-bold'>Información de Shape</div>} visible={viewModal} style={{ width: '30vw' }} onHide={() => setViewModal(false)}>
           <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
-          <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} />
+          <GithubPicker color={colorPick} onChange={updateColor => setColorPick(updateColor.hex)} />
+          {/* <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} /> */}
           <CustomInput
             label="Item"
             name="item"
