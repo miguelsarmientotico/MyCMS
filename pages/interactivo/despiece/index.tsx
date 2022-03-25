@@ -49,13 +49,13 @@ const Despiece: React.FunctionComponent = ({ equipo }: InferGetServerSidePropsTy
           <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col flex-grow min-h-full space-y-3">
               <div>
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 flex flex-row">
-                  <div className="px-3 py-1 text-base font-semibold text-green-800 flex items-center hover:bg-green-200 rounded-lg border border-colorbottom2 hover:border-green-700 cursor-pointer"
+                <div className="w-full h-auto p-3 rounded-lg bg-gradient-to-l from-angloamerican-blue to-blue-200 bg-opacity-40 flex flex-row">
+                  <div className="px-3 py-1 text-base font-semibold flex items-center rounded-lg border border-black cursor-pointer bg-white hover:bg-angloamerican-blue-fondo hover:text-white"
                     onClick={() => { router.back() }}>
-                    <div><i className="pi pi-chevron-left" /></div><div>Atras</div>
+                    <div><i className="pi pi-chevron-left" /></div><div className=''>Atras</div>
                   </div>
                   <div className='w-full flex flex-row-reverse'>
-                    <p className="px-3 font-sans text-xl font-bold text-green-800"> {`${equipment.name}`} <span className='text-base font-semibold'>{`Tag: (${equipment.code})`}</span></p>
+                    <p className="px-3 font-sans text-xl font-bold text-white"> {`${equipment.name}`} <span className='text-base font-semibold'>{`Tag: (${equipment.code})`}</span></p>
                   </div>
                 </div>
                 {equipment?.url_iteractivo &&  <div className='w-full h-screen'>
