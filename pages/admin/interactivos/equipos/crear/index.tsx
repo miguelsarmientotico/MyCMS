@@ -37,17 +37,24 @@ const CrearEquipo = ({ }: InferGetServerSidePropsType<typeof getServerSideProps>
   const { session, router } = useCustomSession('login');
   const [stateLoading, setStateLoading] = useState<boolean>(false);
   const toast = useRef<any>(null);
+  const resetForm = useRef<any>(null);
 
   const errorResponse = (message: any) => {
     setStateLoading(false);
     toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
   };
 
+  const successResponse = () => {
+    setStateLoading(false);
+    toast.current.show({severity: 'success', summary: 'Operación Completada', detail: "Se creo correctamente", life: 2000 })
+    resetForm.current();
+  }
+  
   const saveData = async (procedure: any) => {
     setStateLoading(true);
     const responseOk = await createEquipment(procedure, session?.accessToken).catch(errorResponse)
     if (responseOk) {
-      setStateLoading(false);
+      successResponse();
     }
   }
 
@@ -64,7 +71,8 @@ const CrearEquipo = ({ }: InferGetServerSidePropsType<typeof getServerSideProps>
         <div className='text-xl font-semibold dark:text-white'>Crear Equipo</div>
 
       </div>
-      <FormCreateEquipment createData={saveData} />
+      <FormCreateEquipment reset={resetForm}
+      createData={saveData} />
 
     </div>
 

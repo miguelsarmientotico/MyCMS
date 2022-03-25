@@ -11,7 +11,7 @@ import CustomInputImage from "components/evaluations/admin/forms/CustomInputImag
 import { formToFormData } from "api/FetchData/Utils";
 
 
-const FormCreateEquipment = ({ createData }: any) => {
+const FormCreateEquipment = ({ createData, reset }: any) => {
   const router = useRouter();
 
   const [description_1, setDescription_1] = useState<any>("");
@@ -32,7 +32,9 @@ const FormCreateEquipment = ({ createData }: any) => {
     name_english: "",
     url_iteractivo: "",
   };
-
+  useEffect(() => {
+    reset.current = resetForm;
+  }, [])
   const formik = useFormik({
     initialValues: { ...initialValues },
     validationSchema: Yup.object({
@@ -45,8 +47,8 @@ const FormCreateEquipment = ({ createData }: any) => {
 
   const onSubmit = async (formulario: any) => {
     const file_id = router.query.file;
-    let data = { ...formulario, file_id, description_1, description_2, image_main, image_cover, image_gift, video_imagen};
-  
+    let data = { ...formulario, file_id, description_1, description_2, image_main, image_cover, image_gift, video_imagen };
+
     const dataForm = formToFormData(data);
     createData(dataForm);
   }
@@ -55,16 +57,16 @@ const FormCreateEquipment = ({ createData }: any) => {
     formik.resetForm();
     setDescription_1("");
     setDescription_2("");
-    
+
     setImageMain(null);
     setImageMainError("");
-    
+
     setImageCover(null);
     setImageCoverError("");
-    
+
     setImageGift(null);
     setImageGiftError("");
-    
+
     setImageVideo(null);
     setImageVideoError("");
   }
@@ -121,37 +123,37 @@ const FormCreateEquipment = ({ createData }: any) => {
           onChange={(text: any) => setDescription_2(text)}
         />
       </div>
-      
-      
-        <CustomInputImage
-          label="Imagen Pricipal"
-          imageFile={image_main}
-          setImageFile={setImageMain}
-          error={imageMainError}
-          setError={setImageMainError}
-        />
-        <CustomInputImage
-          label="Imagen Pre-visualización"
-          imageFile={image_cover}
-          setImageFile={setImageCover}
-          error={imageCoverError}
-          setError={setImageCoverError}
-        />
-        <CustomInputImage
-          label="Imagen Gif Animada"
-          imageFile={image_gift}
-          setImageFile={setImageGift}
-          error={imageGiftError}
-          setError={setImageGiftError}
-        />
-        <CustomInputImage
-          label="Imagen de Video"
-          imageFile={video_imagen}
-          setImageFile={setImageVideo}
-          error={imageVideoError}
-          setError={setImageVideoError}
-        />
-      
+
+
+      <CustomInputImage
+        label="Imagen Pricipal"
+        imageFile={image_main}
+        setImageFile={setImageMain}
+        error={imageMainError}
+        setError={setImageMainError}
+      />
+      <CustomInputImage
+        label="Imagen Pre-visualización"
+        imageFile={image_cover}
+        setImageFile={setImageCover}
+        error={imageCoverError}
+        setError={setImageCoverError}
+      />
+      <CustomInputImage
+        label="Imagen Gif Animada"
+        imageFile={image_gift}
+        setImageFile={setImageGift}
+        error={imageGiftError}
+        setError={setImageGiftError}
+      />
+      <CustomInputImage
+        label="Imagen de Video"
+        imageFile={video_imagen}
+        setImageFile={setImageVideo}
+        error={imageVideoError}
+        setError={setImageVideoError}
+      />
+
 
 
       <div className='mt-5 flex space-x-3'>

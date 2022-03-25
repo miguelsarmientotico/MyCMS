@@ -18,8 +18,6 @@ import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected'
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
 import {  CustomDataTable, CustomDataTableColums, CustomTableActions,  CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
-import { tableCurrentPageReportTemplate, tableEmptyMessage, tableResponsiveLayout, tableRows, tableRowsPerPageOptions, tableSize, tablePaginatorTemplate } from 'types/Constantes';
-
 
 
 const TableProcedure = ({ procedures }: any) => {
@@ -149,7 +147,7 @@ const TableProcedure = ({ procedures }: any) => {
         <CustomButtonShowLink
           href={{
             pathname: 'procedures/maps',
-            query: { procedure: rowData.id }
+            query: { procedure: rowData.id, file: rowData.file_id }
           }}
           label="Planos"
         />
