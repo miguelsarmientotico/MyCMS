@@ -1,34 +1,30 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { classNames } from 'primereact/utils';
-import { DataTable } from 'primereact/datatable';
-import { Column } from 'primereact/column';
 import { Toast } from 'primereact/toast';
-import { Button } from 'primereact/button';
 import { Toolbar } from 'primereact/toolbar';
 import type { Procedure } from 'types/ProcedureTypes';
-
-import { createProcedures, deleteProcedureById, editProcedureById, getProceduresByFile } from 'api/FetchData/procedures/ProceduresService';
 import { useGetCustomSession } from 'hooks/useCustomSession';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
-import ModalCreateProcedure from './ModalCreateProcedure';
 import { useRouter } from 'next/router';
 import ModalDelete from 'components/elements/modals/ModalDelete';
 import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected';
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShow, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableToolbar } from 'components/elements/tables/CustomTable';
-import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
-import { tableCurrentPageReportTemplate, tableEmptyMessage, tableResponsiveLayout, tableRows, tableRowsPerPageOptions, tableSize, tablePaginatorTemplate } from 'types/Constantes';
+import { CustomButtonCreate, CustomButtonCreateLink, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
 import { getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import ModalDetailEquipment from './ModalDetailEquipment';
+import ModalCreateEquipment from './ModalCreateEquipment';
+import { createEquipment, deleteEquipmentById } from 'api/FetchData/procedures/EquipmentService';
 
 
 
 const TableEquipment = ({ equipments }: any) => {
   const router = useRouter();
-  let emptyProduct: Procedure = {
+  let emptyProduct: any = {
     id: null,
-    name: "",
     code: "",
+    name: "",
+    name_english:"",
+    description_1:"",
     file_id: "",
   };
 
@@ -73,7 +69,7 @@ const TableEquipment = ({ equipments }: any) => {
   };
   const saveData = async (procedure: any) => {
     setStateLoading(true);
-    const responseOk = await createProcedures(procedure, session?.accessToken).catch(errorResponse)
+    const responseOk = await createEquipment(procedure, session?.accessToken).catch(errorResponse)
     if (responseOk) {
       await getDataAll().catch(errorResponse);
       setStateLoading(false);
@@ -84,7 +80,7 @@ const TableEquipment = ({ equipments }: any) => {
 
   const deleteData = async () => {
     setStateLoading(true);
-    await deleteProcedureById(procedure.id, session?.accessToken).catch(errorResponse);
+    await deleteEquipmentById(procedure.id, session?.accessToken).catch(errorResponse);
     await getDataAll().catch(errorResponse);
     setStateLoading(false);
     setVisibleDelete(false);
@@ -94,7 +90,7 @@ const TableEquipment = ({ equipments }: any) => {
   const deleteSelectedData = async () => {
     setStateLoading(true);
     await Promise.all(selectedItems.map(async (procedure: any) => {
-      await deleteProcedureById(procedure.id, session?.accessToken);
+      await deleteEquipmentById(procedure.id, session?.accessToken);
     })).catch(errorResponse);
     await getDataAll().catch(errorResponse);
     setSelectedItems([]);
@@ -130,7 +126,10 @@ const TableEquipment = ({ equipments }: any) => {
   const leftToolbarTemplate = () => {
     return (
       <CustomTableToolbar>
-        <CustomButtonCreate onClick={showCreate} />
+        <CustomButtonCreateLink   href={{
+            pathname: 'equipos/crear',
+            query: { file: router.query.id}
+          }}/>
         <CustomButtonDeleteToolbar onClick={showDeleteSelected} disabled={!selectedItems || !selectedItems.length} />
       </CustomTableToolbar>
     )
@@ -217,9 +216,9 @@ const TableEquipment = ({ equipments }: any) => {
                 }
               </div>
 
-              <ModalCreateProcedure
+              <ModalCreateEquipment
                 visible={visibleCreate}
-                createProcedure={saveData}
+                createData={saveData}
                 close={hideCreate}
               />
               <ModalDetailEquipment equipment={procedure} visible={visibleDetail} close={() => setVisibleDetail(false)} />
