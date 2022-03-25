@@ -27,7 +27,8 @@ const folderTypes = [
   { name: "Carpeta Despiece Interactivo", id: TIPO_INTERACTIVO },
   { name: "Carpeta Plano PFD's", id: TIPO_PFD },
   { name: "Carpeta Plano PID's", id: TIPO_PIDS },
-  { name: "Carpeta TroubleShooting", id: TIPO_TROUBLESHOOTING }
+  { name: "Carpeta TroubleShooting", id: TIPO_TROUBLESHOOTING },
+  { name: "Carpeta Plantas Interactivas", id: TIPO_PLANTA_VIRTUAL }
 ]
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -77,6 +78,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
+
 const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
   //Control
@@ -97,9 +99,6 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
   const [tipoFolder, setTipoFolder] = useState<any>();
   const [iconFocus, setIconFocus] = useState<IconStructure>();
   const [urlIcon, setUrlIcon] = useState<string>();
-
-  const [orden, setOrden] = useState<string>();
-  const [description, setDescription] = useState<string>();
   const formik = useFormik({
     initialValues: {
       nameFolder: "",
@@ -208,32 +207,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
       </form>
     )
   }
-
-  const CustomFolderFields = () => {
-    if (tipoFolder?.id == TIPO_PFD || tipoFolder?.id == TIPO_PIDS)
-      return (
-        <div className="field">
-          <label htmlFor="description" className="block text-gray-900">Dirección:</label>
-          <InputText id="description" value={formik.values.description} onChange={formik.handleChange} aria-describedby="path" className="block h-10" size={50} />
-          <small id="path" className="block text-gray-500">Ubicación del interactivo.</small>
-        </div>
-      )
-    else if (tipoFolder?.id == TIPO_PLANTA_VIRTUAL)
-      return (
-        <>
-          <div className="field">
-            <label htmlFor="description" className="block text-gray-900">Ubicación:</label>
-            <InputText id="description" value={formik.values.description} onChange={formik.handleChange} aria-describedby="path" className="block h-10" size={50} />
-            <small id="path" className="block text-gray-500">Localización en el mapa.</small>
-          </div>
-        </>
-      )
-    else
-      return null;
-  }
-
-
-
+  
   return (
     <div className="bg-white dark:bg-dark-option-general">
       <Toast ref={toastOk} position="top-right" />
@@ -276,7 +250,16 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
               <Image src={urlIcon ? urlIcon : '/file/imagen.svg'} layout='fill' />
             </div>
           </div>
-          <CustomFolderFields />
+          {
+            tipoFolder?.id == TIPO_PFD || tipoFolder?.id == TIPO_PIDS || tipoFolder?.id == TIPO_PLANTA_VIRTUAL ?
+              <div className="field">
+                <label htmlFor="description" className="block text-gray-900">Ubicación:</label>
+                <InputText id="description" name='description' value={formik.values.description} onChange={formik.handleChange} aria-describedby="path-23" className="block h-10" size={50} />
+                <small id="path-23" className="block text-gray-500">Localización:</small>
+              </div>
+              : null
+          }
+
 
         </div>
       </Dialog>
@@ -312,7 +295,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
                 <p className='text-folder-document'><i className='pi pi-stop bg-folder-document mr-2' style={{ "fontSize": "1rem" }} />Carpeta Contenedora de Documentos</p>
                 <p className='text-folder-video'><i className='pi pi-stop bg-folder-video mr-2' style={{ "fontSize": "1rem" }} />Carpeta Contenedora de Videos</p>
                 <p className='text-folder-equipo'><i className='pi pi-stop bg-folder-equipo mr-2' style={{ "fontSize": "1rem" }} />Equipos Interactivos</p>
-                {/*<p className='text-folder-planta'><i className='pi pi-stop bg-folder-planta mr-2' style={{ "fontSize": "1rem" }} />Plantas Virtuales Interactivas</p>*/}
+                {<p className='text-folder-planta'><i className='pi pi-stop bg-folder-planta mr-2' style={{ "fontSize": "1rem" }} />Plantas Virtuales Interactivas</p>}
                 <p className='text-folder-pids'><i className='pi pi-stop bg-folder-pids mr-2' style={{ "fontSize": "1rem" }} />Planos Interactivos PID's</p>
                 <p className='text-folder-pfd'><i className='pi pi-stop bg-folder-pfd mr-2' style={{ "fontSize": "1rem" }} />Planos Interactivos PFD's</p>
               </div>
