@@ -1,9 +1,9 @@
 import { MapContainer, useMap, ImageOverlay, useMapEvents, useMapEvent, TileLayer } from 'react-leaflet'
 import L, { DrawOptions, LeafletEvent } from "leaflet";
 import 'leaflet-draw'
-import { useEffect, useState } from 'react';
+import { SetStateAction, useEffect, useState } from 'react';
 import { Dialog } from 'primereact/dialog';
-import { ColorPicker } from 'primereact/colorpicker';
+//import { ColorPicker } from 'primereact/colorpicker';
 import { useFormik } from 'formik';
 import useCustomSession from 'hooks/useCustomSession';
 import { useRouter } from 'next/router';
@@ -11,7 +11,7 @@ import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { Shape } from 'types/ShapeType';
 import ModalInformationShape from './ModalInformationShape';
-import {GithubPicker} from 'react-color'
+import { GithubPicker } from 'react-color'
 
 const PlaneSVG = () => {
   const route = useRouter()
@@ -80,7 +80,6 @@ const PlaneSVG = () => {
   }
   console.log(shapes)
   
-
   useEffect(() => {
     if (shapes.length == 0 || shapes) {
       getDataShape();
@@ -292,7 +291,11 @@ const PlaneSVG = () => {
         {/* Enclavamiento */}
         <Dialog header={<div className='font-bold'>Información de Shape</div>} visible={viewModal} style={{ width: '30vw' }} onHide={() => setViewModal(false)}>
           <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
-          <GithubPicker triangle={"hide"} color={colorPick} onChange={updateColor => setColorPick(updateColor.hex)} />
+          <GithubPicker
+          triangle={"hide"}
+          color={colorPick}
+          colors={['#B80000', '#DB3E00', '#FCCB00', '#008B02', '#006B76', '#1273DE', '#004DCF']}
+          onChange={updateColor => setColorPick(updateColor.hex)} />
           {/* <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} /> */}
           <CustomInput
             label="Item"
@@ -392,6 +395,7 @@ const PlaneSVG = () => {
       </div >
     )
   }
+  
   if (type_id == 2) {
     return (
       <div>
