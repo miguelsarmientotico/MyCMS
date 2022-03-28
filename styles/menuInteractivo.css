@@ -102,16 +102,28 @@
     }
 }
 
-.titulo-pids {
-    font-size: 1.25rem;
-    color: #eb9806;
+@media (max-width: 1200px) {
+    .titulo-pfd-pids {
+        max-width: 200px;
+    }
+}
+
+.titulo-pfd-pids {
+    font-size: 1.2rem;
+    color: #0f6b82;
     font-family: "Lota-Grothesque";
     font-weight: bold;
+    text-align: right;
 }
 
 .pids-logo {
     width: 10rem;
     display: inline-block;
+}
+
+.pids-container-logo {
+    min-width: 12rem;
+    margin-right: 0.5rem;
 }
 
 .rota-horizontal {

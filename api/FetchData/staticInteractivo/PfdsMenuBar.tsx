@@ -3,7 +3,7 @@ import Router from 'next/router'
 import { MenuItem } from 'primereact/menuitem';
 import { dataPFD } from './pfds';
 import { ItemData } from './pids';
-import { activeClassMenuBar} from './UtilMenuHeader';
+import { activeClassMenuBar, tituloNavbarPFD} from './UtilMenuHeader';
 
 export const menuBarPFD = (idArea: any, path: any) => {
   let menu = generarMenuBar(idArea, dataPFD);
@@ -19,6 +19,11 @@ const generarMenuBar = (idArea: any, items: ItemData[]) => {
   })
   return menu;
 }
+export const tituloMenuBarPFD = (path: string) => {
+  return tituloNavbarPFD(path, dataPFD);
+}
+
+
 
 const elementMenu = (data: ItemData, idArea: any): MenuItem => {
   if (!data.items || data.items.length == 0) {

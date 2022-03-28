@@ -24,7 +24,7 @@ const Bullets = ({ files }: any) => {
       case TIPO_INTERACTIVO:
         return { path: "/interactivo", query: { id: file.id } }
       case TIPO_PFD:
-        return { path: file.description, query: { id: file.id } }
+        return { path: "/pfds", query: { id: file.id, path:file.description } }
       case TIPO_PIDS:
         return { path: file.description, query: { id: file.id } }
       case TIPO_INTERACTIVO_DE_PROCEDIMIENTO:
