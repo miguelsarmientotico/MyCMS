@@ -9,7 +9,7 @@ import '../styles/DataTableDemo.css'
 import '../styles/interactivos.css'
 import '../styles/pagination.css'
 import '../styles/evaluations.css'
-
+import '../styles/menuInteractivo.css'
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'swiper/css';
@@ -18,6 +18,7 @@ import 'react-multi-carousel/lib/styles.css'
 import 'primereact/resources/themes/tailwind-light/theme.css';
 import 'primereact/resources/primereact.min.css';
 import 'primeicons/primeicons.css';
+
 import PageWithLayoutType from '../types/pageWithLayout';
 
 import { SessionProvider } from "next-auth/react";
