@@ -34,47 +34,8 @@ export const dataPFD: ItemData[] = [
                 label: 'General',
                 url: '/compilados/sistema-rar/index.html',
             },
-            {
-                label: 'Repotenciamiento de Agua Recuperada',
-                url: '/vacio',
-            },
         ]
-    },
-      {
-        label: 'Sistema de Impulsión de Agua Desalinizada',
-        items: [
-            {
-                label: 'General',
-                url: '/vacio',
-            },
-            {
-                label: 'SIAD',
-                url: '/vacio',
-            },
-        ]
-    },
-    {
-        label: 'Planta Desalinizadora',
-        items: [
-            {
-                label: 'General',
-                url: '/vacio',
-            },
-            {
-                label: 'Captación y Descarga',
-                url: '/vacio',
-            },
-            {
-                label: 'Planta Pre-Tratamiento',
-                url: '/vacio',
-            },
-            {
-                label: 'Osmosis Inversa',
-                url: '/vacio',
-            },
-
-        ]
-    },
+    }
 
 
 ];
