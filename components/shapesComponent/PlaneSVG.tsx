@@ -8,7 +8,7 @@ import { useFormik } from 'formik';
 import useCustomSession from 'hooks/useCustomSession';
 import { useRouter } from 'next/router';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
-import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
+import { getMapWithShape, getShapeById } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { Shape } from 'types/ShapeType';
 import ModalInformationShape from './ModalInformationShape';
 import { GithubPicker } from 'react-color'
@@ -37,6 +37,7 @@ const PlaneSVG = () => {
   const bounds = L.latLngBounds(southWest, northEast);
 
   const [shapes, setShapes] = useState<any[]>([]);
+  
   const [viewModal, setViewModal] = useState(false);
   const [colorPick, setColorPick] = useState('#B80000');
   const [currentShape, setCurrentShape] = useState<Shape | any>(emptyShape);
@@ -46,7 +47,7 @@ const PlaneSVG = () => {
 
   const [visibleInfo, setVisibleInfo] = useState(false)
   // const type_id = 1
-  const hideInfo = () =>{
+  const hideInfo = () => {
     setVisibleInfo(false)
   }
 
@@ -79,12 +80,21 @@ const PlaneSVG = () => {
     }
   }
   console.log(shapes)
-  
+
+  //Metodos para editar shape
+  const getShapeId = async (id: any) => {
+    if (session) {
+      const response = await getShapeById(id, session?.accessToken)
+      const responseData = await response.data
+    }
+  }
+
   useEffect(() => {
     if (shapes.length == 0 || shapes) {
       getDataShape();
     }
   }, [session])
+
 
   const CustomizationDetails = () => {
     const mapEvents = useMapEvents(
@@ -198,7 +208,7 @@ const PlaneSVG = () => {
       let tipo = e?.shape?.type;
       let coordenadas = JSON.parse(e?.shape?.shape);
       // let color = "#" + e?.color //ColorPicker
-      let color =e?.color //React-color no necesita #
+      let color = e?.color //React-color no necesita #
 
       if (tipo == "polygon" || tipo == "rectangle") {
         shape = L.polygon(coordenadas, {
@@ -281,7 +291,7 @@ const PlaneSVG = () => {
         shapeSelected = null;
       }
     })
-    
+
     return null;
   }
 
@@ -292,10 +302,10 @@ const PlaneSVG = () => {
         <Dialog header={<div className='font-bold'>Información de Shape</div>} visible={viewModal} style={{ width: '30vw' }} onHide={() => setViewModal(false)}>
           <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
           <GithubPicker
-          triangle={"hide"}
-          color={colorPick}
-          colors={['#B80000', '#DB3E00', '#FCCB00', '#008B02', '#006B76', '#1273DE', '#004DCF']}
-          onChange={updateColor => setColorPick(updateColor.hex)} />
+            triangle={"hide"}
+            color={colorPick}
+            colors={['#B80000', '#DB3E00', '#FCCB00', '#008B02', '#006B76', '#1273DE', '#004DCF']}
+            onChange={updateColor => setColorPick(updateColor.hex)} />
           {/* <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} /> */}
           <CustomInput
             label="Item"
@@ -391,11 +401,11 @@ const PlaneSVG = () => {
           <SetEditSystem />
           <DrawShapes />
         </MapContainer>
-        <ModalInformationShape visible={visibleInfo} close={hideInfo} />
+        <ModalInformationShape visible={visibleInfo} close={hideInfo}/>
       </div >
     )
   }
-  
+
   if (type_id == 2) {
     return (
       <div>

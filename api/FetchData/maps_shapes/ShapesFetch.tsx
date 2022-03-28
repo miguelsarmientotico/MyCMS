@@ -10,6 +10,16 @@ export const getMapWithShape = (map_id: any, token: any) => {
   });
 }
 
+export const getShapeById = (shape_id: any, token: any) => {
+  return apiRest.get(`/shapes/getEspecific/${shape_id}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      accept: 'application/json',
+    }
+  });
+}
+
 export const createShape = async (shape: any, token: any) => {
   return apiRest.post(`/shapes/create`, shape,
     {
