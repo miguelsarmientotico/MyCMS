@@ -39,15 +39,22 @@ const PFDS: React.FunctionComponent = ({ idArea, path }: any) => {
 
   const items = menuBarPFD(idArea, path);
   const nombre = tituloMenuBarPFD(path);
-  
+
   const start = <LogoInteractivoBack />;
 
   const end = <TituloInteractivo titulo={nombre} />
   const ad = ContenedorIframe
   return (
-    <ContenedorIframe>
-      <Menubar model={items} start={start} className="" end={end} />
-    </ContenedorIframe>
+    <div className='iframe-container'>
+      <div className="pfds-pids-custom miframe-header">
+        <div className="teck-pids miframe-header">
+          <Menubar model={items} start={start} className="" />
+        </div>
+        <div className='iframe-body'>
+          <iframe src={path} frameBorder="0" className='w-full h-full'></iframe>
+        </div>
+      </div>
+    </div>
   )
 }
 
