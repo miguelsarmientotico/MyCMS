@@ -1,5 +1,5 @@
 import React, { ChangeEvent, DragEvent, useState } from 'react'
-import { FORMAT_IMAGE, PropsCustomInputImage, SIZE_MAX_IMAGE } from './CustomInputImage';
+import { IMAGE_JPG_PNG_JPEG, PropsCustomInputImage, SIZE_MAX_IMAGE } from './CustomInputImage';
 
 const DropZoneEdit = ({ file, setFile, format, onChange, imageUrl, setImageUrl }: any) => {
   const [dropZoneActive, setDropZoneActive] = useState(false);
@@ -76,8 +76,8 @@ interface PropsCustomInputImageEdit extends PropsCustomInputImage {
   setImageUrl: any;
 }
 
-const CustomInputImageEdit = ({ label, imageFile, setImageFile, error, setError, imageUrl, setImageUrl }: PropsCustomInputImageEdit) => {
-  const format = FORMAT_IMAGE;
+const CustomInputImageEdit = ({ label, imageFile, setImageFile, error, setError, imageUrl, setImageUrl, formatAccept=IMAGE_JPG_PNG_JPEG }: PropsCustomInputImageEdit) => {
+
   const sizeMaxFile = SIZE_MAX_IMAGE;
 
   const onChange = (file: File | null) => {
@@ -89,7 +89,7 @@ const CustomInputImageEdit = ({ label, imageFile, setImageFile, error, setError,
       }
       const ext = file?.type.split("/")
       console.log(file.type)
-      if (!format.toLowerCase().includes(ext[0]) || !format.toLowerCase().includes(ext[1])) {
+      if (!formatAccept.toLowerCase().includes(ext[0]) || !formatAccept.toLowerCase().includes(ext[1])) {
         err = err + ". No es un tipo de archivo valido"
       }
       if (err == '') {
@@ -103,7 +103,7 @@ const CustomInputImageEdit = ({ label, imageFile, setImageFile, error, setError,
 
   return <div className="p-field">
     <label className="my-1 block">{label}</label>
-    <DropZoneEdit file={imageFile} setFile={setImageFile} format={format} onChange={onChange} imageUrl={imageUrl} setImageUrl={setImageUrl} />
+    <DropZoneEdit file={imageFile} setFile={setImageFile} format={formatAccept} onChange={onChange} imageUrl={imageUrl} setImageUrl={setImageUrl} />
     {error && <div><small className="p-error p-d-block">{error}</small></div>}
   </div>
 }

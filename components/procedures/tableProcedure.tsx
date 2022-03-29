@@ -184,7 +184,7 @@ const TableProcedure = ({ procedures }: any) => {
                 <Toolbar className="p-mb-4" left={leftToolbarTemplate} ></Toolbar>
                 {dataTable &&
                   <CustomDataTable
-                    titulo="PROCEDIMIENTOS"
+                    titulo="PROCEDIMIENTOS INTERACTIVOS"
                     value={dataTable}
                     selection={selectedItems}
                     onSelectionChange={(e: any) => setSelectedItems(e.value)}

@@ -198,7 +198,7 @@ const TableMap = ({ maps }: any) => {
                 <Toolbar className="p-mb-4" left={leftToolbarTemplate} ></Toolbar>
                 {dataTable &&
                   <CustomDataTable
-                    titulo="PLANOS"
+                    titulo="PLANOS INTERACTIVOS"
                     value={dataTable}
                     selection={selectedItems}
                     onSelectionChange={(e: any) => setSelectedItems(e.value)}
