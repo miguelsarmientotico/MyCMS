@@ -336,7 +336,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
           {
             levelData?.levels.map((level: LevelEstructure) => {
               return (
-                <div className='relative w-48 h-48 border border-gray-300 bg-gray-100 rounded-lg mx-2 my-2 active:border-blue-500 dark:border-white dark:bg-gray-400'
+                <div className='relative w-48 h-48 border border-gray-300 bg-gray-100 rounded-lg mx-2 my-2 active:border-blue-500 dark:border-white dark:bg-gray-400 cursor-pointer ring-gray-300 hover:ring-2'
                   onDoubleClick={() => {
                     router.push({
                       pathname: '/admin/interactivos/navigation',

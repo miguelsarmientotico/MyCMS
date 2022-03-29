@@ -7,7 +7,7 @@ import CustomInput from "components/evaluations/admin/forms/CustomInput";
 import { useRouter } from "next/router";
 import CustomInputArea from "components/evaluations/admin/forms/CustomInputArea";
 import CustomTextHtml from "components/evaluations/admin/forms/CustomTextHtml";
-import CustomInputImage from "components/evaluations/admin/forms/CustomInputImage";
+import CustomInputImage, { IMAGE_GIFT } from "components/evaluations/admin/forms/CustomInputImage";
 import { formToFormData } from "api/FetchData/Utils";
 
 
@@ -145,6 +145,7 @@ const FormCreateEquipment = ({ createData, reset }: any) => {
         setImageFile={setImageGift}
         error={imageGiftError}
         setError={setImageGiftError}
+        formatAccept={IMAGE_GIFT}
       />
       <CustomInputImage
         label="Imagen de Video"
