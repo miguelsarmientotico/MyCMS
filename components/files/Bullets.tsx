@@ -78,6 +78,7 @@ const Bullets = ({ files }: any) => {
                           <Image src="/icon-temp/desc_equi.png" loader={() => { return '/icon-temp/desc_equi.png' }} alt="Logo" layout="fill" objectFit="contain" className="" />
                         )
                       }
+                      <div className='absolute top-1 right-2 rounded-full w-6 h-6 text-center border align-middle text-sm text-white shadow-md font-bold'>{file.count_documents}</div>
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
                       <div className="flex items-center justify-center pb-6 h-1/5">
