@@ -44,7 +44,7 @@ export const dataPFD: ItemData[] = [
                 items: [
                     {
                         label: 'DIAGRAMA PFD ETAPA DE CAPTACIÓN DE AGUA DE MAR',
-                        url: '/planos_interactivos/pfds/aguamar',
+                        url: '/planos_interactivos/pfds/aguamar/index.html',
                     },
                 ]
             },
@@ -53,15 +53,15 @@ export const dataPFD: ItemData[] = [
                 items: [
                     {
                         label: 'CIRCUITO DE PRETRATAMIENTO',
-                        url: '/planos_interactivos/pfds/cirpretratamiento',
+                        url: '/planos_interactivos/pfds/cirpretratamiento/index.html',
                     },
                     {
                         label: 'DIAGRAMA PFD SISTEMA FAD',
-                        url: '/planos_interactivos/pfds/sistemafad',
+                        url: '/planos_interactivos/pfds/sistemafad/index.html',
                     },
                     {
                         label: 'TRATAMIENTO DE LODOS',
-                        url: '/planos_interactivos/pfds/tratlodos',
+                        url: '/planos_interactivos/pfds/tratlodos/index.html',
                     },
                 ]
             },
@@ -70,11 +70,11 @@ export const dataPFD: ItemData[] = [
                 items: [
                     {
                         label: 'CIRCUITO DE OPERACIÓN DE SWRO',
-                        url: '/planos_interactivos/pfds/ciroperaswro',
+                        url: '/planos_interactivos/pfds/ciroperaswro/index.html',
                     },
                     {
                         label: 'SUMIDERO Y RECHAZO DE SALMUERA',
-                        url: '/planos_interactivos/pfds/sumideroyrechazodesalmuera',
+                        url: '/planos_interactivos/pfds/sumideroyrechazodesalmuera/index.html',
                     },
                   
                 ]
@@ -84,11 +84,11 @@ export const dataPFD: ItemData[] = [
                 items: [
                     {
                         label: 'CIRCUITO DE OPERACIÓN DE POST TRATAMIENTO',
-                        url: '/planos_interactivos/pfds/ciroperaposttratamiento',
+                        url: '/planos_interactivos/pfds/ciroperaposttratamiento/index.html',
                     },
                     {
                         label: 'DIAGRAMA PFD ETAPA DE POST-TRATAMIENTO',
-                        url: '/planos_interactivos/pfds/etapaposttratamiento',
+                        url: '/planos_interactivos/pfds/etapaposttratamiento/index.html',
                     },
                   
                 ]
@@ -98,19 +98,19 @@ export const dataPFD: ItemData[] = [
                 items: [
                     {
                         label: 'CÍTRICO-ÁCIDO SULFÚRICO',
-                        url: '/planos_interactivos/pfds/ciacidosulfurico',
+                        url: '/planos_interactivos/pfds/ciacidosulfurico/index.html',
                     },
                     {
                         label: 'DIAGRAMA PFD DOSIFICACIÓN BIOCIDA-SMBS-HIDROXIDO DE SODIO',
-                        url: '/planos_interactivos/pfds/dosibiossodio',
+                        url: '/planos_interactivos/pfds/dosibiossodio/index.html',
                     },
                     {
                         label: 'DIAGRAMA PFD DOSIFICACIÓN DE CLORURO FÉRRICO – ANTIINCRUSTANTE – INHIBIDOR DE CORROSIÓN',
-                        url: '/planos_interactivos/pfds/dosicloruroferrerico',
+                        url: '/planos_interactivos/pfds/dosicloruroferrerico/index.html',
                     },
                     {
                         label: 'HIPOCLORITO DE SODIO',
-                        url: '/planos_interactivos/pfds/hipocloritosodio',
+                        url: '/planos_interactivos/pfds/hipocloritosodio/index.html',
                     },
                   
                 ]
