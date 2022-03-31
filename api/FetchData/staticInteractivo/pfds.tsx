@@ -26,7 +26,7 @@ export const dataPFD: ItemData[] = [
                 label: 'Molienda',
                 items: [
                     {
-                        label: 'Diagrama Molienda Y Retorno De Pebbles',
+                        label: 'Diagrama Molienda y Retorno De Pebbles',
                         url: '/planos_interactivos/pfds/diagrama_moliendapebbles/index.html',
                     },
                   
@@ -88,15 +88,6 @@ export const dataPFD: ItemData[] = [
             
 
           
-        ]
-    },
-    {
-        label: 'Sistema de Agua Recuperada',
-        items: [
-            {
-                label: 'General',
-                url: '/compilados/sistema-rar/index.html',
-            },
         ]
     },
     {
