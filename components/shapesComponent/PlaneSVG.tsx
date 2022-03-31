@@ -5,13 +5,13 @@ import { SetStateAction, useEffect, useState } from 'react';
 import { Dialog } from 'primereact/dialog';
 //import { ColorPicker } from 'primereact/colorpicker';
 import { useFormik } from 'formik';
-import useCustomSession from 'hooks/useCustomSession';
 import { useRouter } from 'next/router';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import { getMapWithShape, getShapeById } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { Shape } from 'types/ShapeType';
 import ModalInformationShape from './ModalInformationShape';
 import { GithubPicker } from 'react-color'
+import { useSession } from 'next-auth/react';
 
 const PlaneSVG = () => {
   const route = useRouter()
@@ -31,13 +31,14 @@ const PlaneSVG = () => {
     category_id: null,
   }
 
-  const { session } = useCustomSession("login");
+  const { data: session, status } = useSession()
+
   const southWest = L.latLng(0, 0)
   const northEast = L.latLng(1685, 2384);
   const bounds = L.latLngBounds(southWest, northEast);
 
   const [shapes, setShapes] = useState<any[]>([]);
-  
+
   const [viewModal, setViewModal] = useState(false);
   const [colorPick, setColorPick] = useState('#B80000');
   const [currentShape, setCurrentShape] = useState<Shape | any>(emptyShape);
@@ -74,12 +75,44 @@ const PlaneSVG = () => {
       const request = await getMapWithShape(map_id, session?.accessToken);
       const resp = await request.data;
       //setShapes(resp.data.shapes_child)
+      const shapesForDraw = resp?.data?.shapes_childs?.map((shape: any) => {
+        if (shape.type_shape == 1 || shape.type_shape == 2) {
+          let shapeForArray: any = null;
+          let b = shape?.coordinates_shape.replaceAll('\\', "")
+          let c = b.substring(1, b.length - 1)
+          let coordenada: any = JSON.parse(c);
+          let a = coordenada.data;
+          let json = JSON.stringify({
+            latlng: {
+              lat: a[0].y,
+              lng: a[0].x
+            },
+            radius: Math.sqrt(Math.pow((a[0].x - a[1].x), 2) + Math.pow((a[0].y - a[1].y), 2))
+          })
+          shapeForArray = {
+            shape: json,
+            type: "circle"
+          };
+          return {
+            id: shape.id,
+            shape: shapeForArray,
+            color: shape.color_shape,
+            item: shape.item_shape,
+            tag: shape.tag,
+            description: shape.description,
+            causes_shape: shape.causes_shape,
+            solution_shape: shape.solution_shape
+          }
+        }
+      })
+      //console.log(shapesForDraw)
+      setShapes(shapesForDraw)
       setMapUrl(resp.data.image_url)
       setTypeId(resp.data.type_id)
       // console.log(resp)
     }
   }
-  console.log(shapes)
+
 
   //Metodos para editar shape
   const getShapeId = async (id: any) => {
@@ -93,7 +126,7 @@ const PlaneSVG = () => {
     if (shapes.length == 0 || shapes) {
       getDataShape();
     }
-  }, [session])
+  }, [status])
 
 
   const CustomizationDetails = () => {
@@ -184,6 +217,7 @@ const PlaneSVG = () => {
         //layer.options.color = itemcolor;
         //layer.bindPopup("Dsadas");
         setCurrentShape({ shape: shape, type: type });
+        console.log({ coordinates_shape: shape, type: type })
         setViewModal(true);
       })
       setLoaded(true);
@@ -205,80 +239,84 @@ const PlaneSVG = () => {
     shapes?.map((e: any) => {
       let shape: any = null;
       // let esmarkador = 0;
-      let tipo = e?.shape?.type;
-      let coordenadas = JSON.parse(e?.shape?.shape);
-      // let color = "#" + e?.color //ColorPicker
-      let color = e?.color //React-color no necesita #
 
-      if (tipo == "polygon" || tipo == "rectangle") {
-        shape = L.polygon(coordenadas, {
-          color: color,
-          opacity: 1,
-          fillColor: color,
-          fillOpacity: 0.5,
-          className: "animate-flicker"
-        });
-      }
-      else if (tipo == "circle") {
-        shape = L.circle(coordenadas.latlng, {
-          radius: coordenadas.radius,
-          color: color,
-          opacity: 1,
-          fillColor: color,
-          fillOpacity: 0.5,
-          className: "animate-flicker"
-        });
-      }
+      if (e) {
+        console.log(e)
+        let tipo = e?.shape?.type;
+        let coordenadas = JSON.parse(e?.shape?.shape);
+        // let color = "#" + e?.color //ColorPicker
+        let color = e?.color //React-color no necesita #
 
-      shape?.bindPopup(e.tag);
+        if (tipo == "polygon" || tipo == "rectangle") {
+          shape = L.polygon(coordenadas, {
+            color: color,
+            opacity: 1,
+            fillColor: color,
+            fillOpacity: 0.5,
+            className: "animate-flicker"
+          });
+        }
+        else if (tipo == "circle") {
+          shape = L.circle(coordenadas.latlng, {
+            radius: coordenadas.radius,
+            color: color,
+            opacity: 1,
+            fillColor: color,
+            fillOpacity: 0.5,
+            className: "animate-flicker"
+          });
+        }
 
-      shape?.on('mouseover', (e: any) => {
-        shape?.openPopup();
-        shape?.setStyle({
-          opacity: 1,
-          fillOpacity: 0.3
-        });
-      })
+        shape?.bindPopup(e.tag);
 
-      shape?.on('mouseout', (e: any) => {
-        if (!(shapeSelected == shape)) {
-          shape?.closePopup();
+        shape?.on('mouseover', (e: any) => {
+          shape?.openPopup();
           shape?.setStyle({
-            opacity: 0,
-            fillOpacity: 0
+            opacity: 1,
+            fillOpacity: 0.3
           });
-        }
+        })
 
-      })
-      shape?.on('click', () => {
-        if (shapeSelected == shape) {
-          console.log(shapeSelected);
-          shapeSelected = null;
-          shape.setStyle({
-            opacity: 0,
-            fillOpacity: 0
-          });
-          shape.closePopup();
-          setVisibleInfo(true)
-          this
-        }
-        else {
-          console.log(shapeSelected);
-          if (shapeSelected) {
-            shapeSelected.setStyle({
+        shape?.on('mouseout', (e: any) => {
+          if (!(shapeSelected == shape)) {
+            shape?.closePopup();
+            shape?.setStyle({
               opacity: 0,
               fillOpacity: 0
             });
           }
-          shapeSelected = shape;
-          shapeSelected.setStyle({
-            opacity: 1,
-            fillOpacity: 0.3
-          });
-        }
 
-      })
-      shape?.addTo(map);
+        })
+        shape?.on('click', () => {
+          if (shapeSelected == shape) {
+            console.log(shapeSelected);
+            shapeSelected = null;
+            shape.setStyle({
+              opacity: 0,
+              fillOpacity: 0
+            });
+            shape.closePopup();
+            setVisibleInfo(true)
+            this
+          }
+          else {
+            console.log(shapeSelected);
+            if (shapeSelected) {
+              shapeSelected.setStyle({
+                opacity: 0,
+                fillOpacity: 0
+              });
+            }
+            shapeSelected = shape;
+            shapeSelected.setStyle({
+              opacity: 1,
+              fillOpacity: 0.3
+            });
+          }
+
+        })
+        shape?.addTo(map);
+      }
     })
 
     map.on('click', () => {
@@ -401,12 +439,12 @@ const PlaneSVG = () => {
           <SetEditSystem />
           <DrawShapes />
         </MapContainer>
-        <ModalInformationShape visible={visibleInfo} close={hideInfo}/>
+        <ModalInformationShape visible={visibleInfo} close={hideInfo} />
       </div >
     )
   }
 
-  if (type_id == 2) {
+  else if (type_id == 2) {
     return (
       <div>
         {/* Enclavamiento */}
@@ -496,6 +534,8 @@ const PlaneSVG = () => {
       </div >
     )
   }
+  else
+    return null;
 }
 
 export default PlaneSVG
