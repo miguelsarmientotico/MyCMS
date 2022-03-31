@@ -30,7 +30,7 @@ const CustomTextHtml = ({ label, value, onChange, errors }: any) => {
   }
   return (<div>
     <div className="mb-1">{label}</div>
-    <RichTextEditorComponent id="imageRTE"
+    <RichTextEditorComponent 
       ref={(richtexteditor) => { setRichText(richtexteditor) }}
       
      toolbarSettings={{

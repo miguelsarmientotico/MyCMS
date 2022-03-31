@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 // layout for page
 import MainMenu from 'components/layouts/menus/mainMenu';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
@@ -9,18 +9,26 @@ import { authOptions } from 'pages/api/auth/[...nextauth]';
 import { getMapsByProcedure } from 'api/FetchData/procedures/MapService';
 import TableMap from 'components/procedures/maps/tableMap';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
+import { HeaderTitleBread } from 'components/elements/breadcrumb/Breadcrumb';
+import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
   const procedure_id = context.query.procedure;
+  const file_id = context.query.file;
+
 
   if (session && procedure_id) {
+    const requestBread = await getBreadCrum(file_id, 2, session.accessToken)
+    const breadcrumb = await requestBread.data;
+
     const res = await getMapsByProcedure(procedure_id, session.accessToken);
     const data = await res.data;
     return {
       props: {
         maps: data.data,
+        breadcrumb: breadcrumb.data,
       }
     }
   }
@@ -33,18 +41,12 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     }
   }
 }
-const RegisterProcedure  = ({ maps }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-
+const RegisterProcedure  = ({ maps, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+  const [breadcrumbFile, setBreadcrumbFile] = useState<any>(breadcrumb);
   const { session, router } = useCustomSession('login')
   return (
     <div>
-      <div className='mx-6'>
-        <div className='text-3xl dark:text-white text-black font-bold'>Planos</div>
-        <div className='w-full h-1 dark:bg-white bg-gray-900'></div>
-        <div className='my-2 mb-5'>
-          <CustomButtonBack />
-        </div>
-      </div>  
+      <HeaderTitleBread title={'Planos Interactivos'} breadcrumbFile={breadcrumbFile} /> 
       <TableMap maps={maps} />
     </div>
   );
