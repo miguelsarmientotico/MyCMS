@@ -157,7 +157,7 @@ const FormCreateEquipment = ({ createData, reset }: any) => {
 
 
 
-      <div className='mt-5 flex space-x-3'>
+      <div className='mt-5 flex space-x-3 justify-end'>
         <Button label="GUARDAR" icon="pi pi-check" className="p-button-outlined p-button-success p-button-sm" onClick={() => formik.handleSubmit()} />
         <Button label="CANCELAR" icon="pi pi-times" className="p-button-outlined p-button-danger p-button-sm" onClick={resetForm} />
       </div>
