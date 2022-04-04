@@ -10,9 +10,10 @@ import * as Yup from 'yup'
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import CustomInputImageEdit from 'components/evaluations/admin/forms/CustomInputImageEdit';
 import { IMAGE_GIFT } from 'components/evaluations/admin/forms/CustomInputImage';
+import { Button } from 'primereact/button';
 
-const EditDataEquipment = ({ equipment, session }: any) => {
-  const setFormImageCurrent = (keyName: string, alt = "Imagen") => {
+const EditDataEquipment = ({ equipment, editData }: any) => {
+  const setFormImageCurrent = (keyName: string, alt = "") => {
     if (equipment[keyName]) {
       return {
         src: equipment[keyName],
@@ -30,7 +31,7 @@ const EditDataEquipment = ({ equipment, session }: any) => {
       url_iteractivo: equipment.url_iteractivo == null ? '' : equipment.url_iteractivo,
     },
     validationSchema: Yup.object({
-      
+
     }),
     onSubmit: (formulario) => {
       actualizarData(formulario);
@@ -39,7 +40,7 @@ const EditDataEquipment = ({ equipment, session }: any) => {
 
   const [description_1, setDescription_1] = useState<any>(equipment.description_1 == null ? '' : equipment.description_1);
   const [description_2, setDescription_2] = useState<any>(equipment.description_2 == null ? '' : equipment.description_2);
-  const [waitUpdate, setWaitUpdate] = useState(false);
+  
 
   const [image_main, setImageMain] = useState<File | null>();
   const [imageMainError, setImageMainError] = useState<string>("");
@@ -58,7 +59,7 @@ const EditDataEquipment = ({ equipment, session }: any) => {
 
 
   const toast = useRef<any>(null);
-  const updateEquipmentHandler = async (formulario:any) => {
+  const updateEquipmentHandler = async (formulario: any) => {
     let fullData = new FormData();
 
     if (formik.values.name != '')
@@ -84,30 +85,21 @@ const EditDataEquipment = ({ equipment, session }: any) => {
     if (video_imagen)
       fullData.append("video_imagen_new", video_imagen);
 
+    editData(fullData);
 
-
-    const requestUpdate = await updateEquipoInteractivo(equipment.id, fullData, session.accessToken);
-    console.log(requestUpdate);
+    //const requestUpdate = await updateEquipoInteractivo(equipment.id, fullData, session.accessToken);
+    //console.log(requestUpdate);
 
   }
 
-  const actualizarData = async (formulario:any) => {
-
-    setWaitUpdate(true);
-    try {
-      await updateEquipmentHandler(formulario);
-      toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
-      setWaitUpdate(false);
-    } catch (err) {
-      toast.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
-      setWaitUpdate(false);
-    }
-
+  const actualizarData = async (formulario: any) => {
+    updateEquipmentHandler(formulario);
   }
 
 
   return (
-    <div className='mt-0 overflow-y-auto'>
+    <div className='mt-0 '>
+         <div className='text-lg text-black dark:text-white font-semibold mb-2'>Actualizar Datos del Interactivo</div>
       <Toast ref={toast} position="top-right" />
 
       <CustomInput
@@ -209,16 +201,11 @@ const EditDataEquipment = ({ equipment, session }: any) => {
         setImageUrl={setImageUrlVideoImage}
       />
 
-      <div className='flex justify-end space-x-4'>
-        {
-          waitUpdate ?
-            <div className='text-white rounded-md px-2 py-1 bg-green-500'>
-              <i className="pi pi-spin pi-spinner" style={{ 'fontSize': '2em' }}></i>
-            </div>
-            :
-            <button className='text-white rounded-md px-2 py-1 bg-green-500' onClick={() => formik.handleSubmit()} >Actualizar</button>
-        }
-        <button className='text-black rounded-md px-2 py-1 border border-gray-400 dark:text-gray-200' onClick={() => { router.back() }}> Volver</button>
+      <div className='flex space-x-4 mt-5 justify-end'>
+        
+        <Button label="GUARDAR" icon="pi pi-check" className="p-button-outlined p-button-success p-button-sm" onClick={() => formik.handleSubmit()} />
+        <Button label="VOLVER" icon="pi pi-times" className="p-button-outlined p-button-danger p-button-sm" onClick={() => { router.back();} }/>
+        
       </div>
 
     </div>
