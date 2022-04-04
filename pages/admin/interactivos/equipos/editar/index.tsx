@@ -50,7 +50,7 @@ const tipo = [{ id: 0, value: "Editar Video" }, { id: 1, value: "Editar Datos" }
 const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const { session, router } = useCustomSession('login');
   const [equipment, setEquipment] = useState<Equipments>(data);
-  const [editType, setEditType] = useState<any>(tipo[0]);
+  const [editType, setEditType] = useState<any>(tipo[1]);
 
   return (
     <div>

@@ -1,137 +1,213 @@
 import React, { useState, DragEvent, useRef } from 'react'
-import { InputText } from 'primereact/inputtext';
-import { InputTextarea } from 'primereact/inputtextarea';
+
 import { useFormik } from 'formik';
 import DropZone from './DropZone';
 import { updateEquipoInteractivo } from 'api/FetchData/rest/InteractivosFetch';
 import { Toast } from 'primereact/toast';
 import router from 'next/router';
+import CustomInput from 'components/evaluations/admin/forms/CustomInput';
+import * as Yup from 'yup'
+import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
+import CustomInputImageEdit from 'components/evaluations/admin/forms/CustomInputImageEdit';
+import { IMAGE_GIFT } from 'components/evaluations/admin/forms/CustomInputImage';
 
 const EditDataEquipment = ({ equipment, session }: any) => {
-
+  const setFormImageCurrent = (keyName: string, alt = "Imagen") => {
+    if (equipment[keyName]) {
+      return {
+        src: equipment[keyName],
+        name: alt,
+      };
+    }
+    return null;
+  }
   const formik = useFormik({
     initialValues: {
-      desc1: equipment.description_1 == null ? '' : equipment.description_1,
-      desc2: equipment.description_2 == null ? '' : equipment.description_2,
       name: equipment.name == null ? '' : equipment.name,
-      name_eng: equipment.name_english == null ? '' : equipment.name_english,
+      name_english: equipment.name_english == null ? '' : equipment.name_english,
       code: equipment.code == null ? '' : equipment.code,
-      fileID: equipment.file_id == null ? '' : equipment.file_id,
-      pathInteractivo: equipment.url_iteractivo == null ? '' : equipment.url_iteractivo,
+      file_id: equipment.file_id == null ? '' : equipment.file_id,
+      url_iteractivo: equipment.url_iteractivo == null ? '' : equipment.url_iteractivo,
     },
-    onSubmit: (e) => {
-
+    validationSchema: Yup.object({
+      
+    }),
+    onSubmit: (formulario) => {
+      actualizarData(formulario);
     }
   })
 
-  const [imagenMain, setImagenMain] = useState<File | null>();
-  const [imagenCover, setImagenCover] = useState<File | null>();
-  const [imagenGif, setImagenGif] = useState<File | null>();
-  const [imagenVideo, setImagenVideo] = useState<File | null>();
+  const [description_1, setDescription_1] = useState<any>(equipment.description_1 == null ? '' : equipment.description_1);
+  const [description_2, setDescription_2] = useState<any>(equipment.description_2 == null ? '' : equipment.description_2);
   const [waitUpdate, setWaitUpdate] = useState(false);
 
+  const [image_main, setImageMain] = useState<File | null>();
+  const [imageMainError, setImageMainError] = useState<string>("");
+  const [image_cover, setImageCover] = useState<File | null>();
+  const [imageCoverError, setImageCoverError] = useState<string>("");
+  const [image_gift, setImageGift] = useState<File | null>();
+  const [imageGiftError, setImageGiftError] = useState<string>("");
+  const [video_imagen, setImageVideo] = useState<File | null>();
+  const [imageVideoError, setImageVideoError] = useState<string>("");
+
+  const [imageUrlMain, setImageUrlMain] = useState<any>(setFormImageCurrent('main'));
+  const [imageUrlCover, setImageUrlCover] = useState<any>(setFormImageCurrent('cover'))
+  const [imageUrlGift, setImageUrlGift] = useState<any>(setFormImageCurrent('gift'))
+  const [imageUrlVideoImage, setImageUrlVideoImage] = useState<any>(setFormImageCurrent('video_imagen'));
+
+
+
   const toast = useRef<any>(null);
-  const updateEquipmentHandler = async () => {
+  const updateEquipmentHandler = async (formulario:any) => {
     let fullData = new FormData();
+
     if (formik.values.name != '')
       fullData.append("name", formik.values.name);
     if (formik.values.code != '')
       fullData.append("code", formik.values.code);
-    if (formik.values.name_eng != '')
-      fullData.append("name_english", formik.values.name_eng);
-    if (formik.values.desc1 != '')
-      fullData.append("description_1", formik.values.desc1);
-    if (formik.values.desc2 != '')
-      fullData.append("description_2", formik.values.desc2);
-    if (formik.values.fileID && formik.values.fileID != '')
-      fullData.append("file_id", formik.values.fileID);
-    if (formik.values.pathInteractivo && formik.values.pathInteractivo != '')
-      fullData.append("url_iteractivo", formik.values.pathInteractivo);
-    if (imagenGif)
-      fullData.append("image_gift", imagenGif);
-    if (imagenMain)
-      fullData.append("image_main", imagenMain,);
-    if (imagenCover)
-      fullData.append("image_cover", imagenCover);
-    if (imagenVideo)
-      fullData.append("video_imagen_new", imagenVideo);
+    if (formik.values.name_english != '')
+      fullData.append("name_english", formik.values.name_english);
+    if (description_1 != '')
+      fullData.append("description_1", description_1);
+    if (description_2 != '')
+      fullData.append("description_2", description_2);
+    if (formik.values.file_id && formik.values.file_id != '')
+      fullData.append("file_id", formik.values.file_id);
+    if (formik.values.url_iteractivo && formik.values.url_iteractivo != '')
+      fullData.append("url_iteractivo", formik.values.url_iteractivo);
+    if (image_gift)
+      fullData.append("image_gift", image_gift);
+    if (image_main)
+      fullData.append("image_main", image_main,);
+    if (image_cover)
+      fullData.append("image_cover", image_cover);
+    if (video_imagen)
+      fullData.append("video_imagen_new", video_imagen);
+
+
 
     const requestUpdate = await updateEquipoInteractivo(equipment.id, fullData, session.accessToken);
     console.log(requestUpdate);
 
   }
 
+  const actualizarData = async (formulario:any) => {
+
+    setWaitUpdate(true);
+    try {
+      await updateEquipmentHandler(formulario);
+      toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
+      setWaitUpdate(false);
+    } catch (err) {
+      toast.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
+      setWaitUpdate(false);
+    }
+
+  }
 
 
   return (
-    <div className='mt-7 overflow-y-auto'>
+    <div className='mt-0 overflow-y-auto'>
       <Toast ref={toast} position="top-right" />
-      <div className='space-y-7'>
-        <div>
-          <span className="p-float-label">
-            <InputText id="name" value={formik.values.name} onChange={formik.handleChange} className='h-10' size={50} />
-            <label className="dark:text-white" htmlFor="name">Nombre</label>
-          </span>
-        </div>
-        <div>
-          <span className="p-float-label">
-            <InputText id="name_eng" value={formik.values.name_eng} onChange={formik.handleChange} className='h-10 text-gray-200' size={50} />
-            <label className="dark:text-white" htmlFor="name_eng">Nombre en Ingles</label>
-          </span>
-        </div>
-        <div>
-          <span className="p-float-label">
-            <InputText id="code" value={formik.values.code} onChange={formik.handleChange} className='h-10' size={50} />
-            <label className="dark:text-white" htmlFor="code">Código</label>
-          </span>
-        </div>
-        <div>
-          <span className="p-float-label">
-            <InputText id="pathInteractivo" value={formik.values.pathInteractivo} onChange={formik.handleChange} className='h-10' size={50} />
-            <label className="dark:text-white" htmlFor="pathInteractivo">Dirección del Interactivo</label>
-          </span>
-        </div>
-        <div>
-          <span className="p-float-label">
-            <InputText id="fileID" value={formik.values.fileID} onChange={formik.handleChange} className='h-10 ' size={50} />
-            <label className="dark:text-white" htmlFor="fileID">Folder Padre</label>
-          </span>
-        </div>
-        <div className='flex flex-col'>
-          <label className="dark:text-white font-semibold" htmlFor="desc1" >Descripción Primaria del Equipo</label>
-          <InputTextarea id={'desc1'} name='desc1' rows={2} cols={60} value={formik.values.desc1} onChange={formik.handleChange} autoResize />
-        </div>
-        <div className='flex flex-col'>
-          <label className="dark:text-white font-semibold" htmlFor="desc2" >Descripción Secundaria del Equipo</label>
-          <InputTextarea id={'desc2'} name='desc2' rows={2} cols={60} value={formik.values.desc2} onChange={formik.handleChange} autoResize />
-        </div>
-        <div>
-          <div className='flex-row flex items-center space-x-4 dark:text-white'>
-            <div className='w-40'>
-              Imagen Principal
-            </div>
-            <DropZone files={imagenMain} setFiles={setImagenMain} format={".jpg, .png, .jpeg, .gif |image/*"} size={12288000} />
-          </div>
-          <div className='flex-row flex items-center space-x-4 dark:text-white'>
-            <div className='w-40'>
-              Imagen Pre-visualización
-            </div>
-            <DropZone files={imagenCover} setFiles={setImagenCover} format={".jpg, .png, .jpeg, .gif |image/*"} size={12288000} />
-          </div>
-          <div className='flex-row flex items-center space-x-4 dark:text-white'>
-            <div className='w-40'>
-              Imagen Gif Animada
-            </div>
-            <DropZone files={imagenGif} setFiles={setImagenGif} format={".jpg, .png, .jpeg, .gif |image/*"} size={12288000} />
-          </div>
-          <div className='flex-row flex items-center space-x-4'>
-            <div className='w-40'>
-              Imagen de Video
-            </div>
-            <DropZone files={imagenVideo} setFiles={setImagenVideo} format={".jpg, .png, .jpeg, .gif |image/*"} />
-          </div>
-        </div>
+
+      <CustomInput
+        label="Código"
+        name="code"
+        value={formik.values.code}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        touchedError={formik.errors.code && formik.touched.code}
+        errors={formik.errors.code}
+      />
+      <CustomInput
+        label="Nombre"
+        name="name"
+        value={formik.values.name}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        touchedError={formik.errors.name && formik.touched.name}
+        errors={formik.errors.name}
+      />
+      <CustomInput
+        label="Nombre en Ingles"
+        name="name_english"
+        value={formik.values.name_english}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        touchedError={formik.errors.name_english && formik.touched.name_english}
+        errors={formik.errors.name_english}
+      />
+
+      <CustomInput
+        label="Dirección del Interactivo"
+        name="url_iteractivo"
+        value={formik.values.url_iteractivo}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        touchedError={formik.errors.url_iteractivo && formik.touched.url_iteractivo}
+        errors={formik.errors.url_iteractivo}
+      />
+      <CustomInput
+        label="Folder Padre"
+        name="file_id"
+        value={formik.values.file_id}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        touchedError={formik.errors.file_id && formik.touched.file_id}
+        errors={formik.errors.file_id}
+      />
+
+      <div className='mt-2'>
+        <CustomTextHtml
+          label="Descripcion Primaria del Equipo"
+          value={description_1}
+          onChange={(text: any) => setDescription_1(text)}
+        />
       </div>
+      <div className='mt-1'>
+        <CustomTextHtml
+          label="Descripcion Secundaria del Equipo"
+          value={description_2}
+          onChange={(text: any) => setDescription_2(text)}
+        />
+      </div>
+      <CustomInputImageEdit
+        label="Imagen Principal"
+        imageFile={image_main}
+        setImageFile={setImageMain}
+        error={imageMainError}
+        setError={setImageMainError}
+        imageUrl={imageUrlMain}
+        setImageUrl={setImageUrlMain} />
+
+      <CustomInputImageEdit
+        label="Imagen Pre-visualización"
+        imageFile={image_cover}
+        setImageFile={setImageCover}
+        error={imageCoverError}
+        setError={setImageCoverError}
+        imageUrl={imageUrlCover}
+        setImageUrl={setImageUrlCover} />
+
+      <CustomInputImageEdit
+        label="Imagen Gif Animada"
+        imageFile={image_gift}
+        setImageFile={setImageGift}
+        error={imageGiftError}
+        setError={setImageGiftError}
+        imageUrl={imageUrlGift}
+        setImageUrl={setImageUrlGift}
+        formatAccept={IMAGE_GIFT}
+      />
+      <CustomInputImageEdit
+        label="Imagen de Video"
+        imageFile={video_imagen}
+        setImageFile={setImageVideo}
+        error={imageVideoError}
+        setError={setImageVideoError}
+        imageUrl={imageUrlVideoImage}
+        setImageUrl={setImageUrlVideoImage}
+      />
 
       <div className='flex justify-end space-x-4'>
         {
@@ -140,17 +216,7 @@ const EditDataEquipment = ({ equipment, session }: any) => {
               <i className="pi pi-spin pi-spinner" style={{ 'fontSize': '2em' }}></i>
             </div>
             :
-            <button className='text-white rounded-md px-2 py-1 bg-green-500' onClick={async () => {
-              setWaitUpdate(true);
-              try {
-                await updateEquipmentHandler();
-                toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
-                setWaitUpdate(false);
-              } catch (err) {
-                toast.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
-                setWaitUpdate(false);
-              }
-            }} >Actualizar</button>
+            <button className='text-white rounded-md px-2 py-1 bg-green-500' onClick={() => formik.handleSubmit()} >Actualizar</button>
         }
         <button className='text-black rounded-md px-2 py-1 border border-gray-400 dark:text-gray-200' onClick={() => { router.back() }}> Volver</button>
       </div>
