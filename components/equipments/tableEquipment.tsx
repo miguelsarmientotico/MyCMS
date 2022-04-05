@@ -23,8 +23,8 @@ const TableEquipment = ({ equipments }: any) => {
     id: null,
     code: "",
     name: "",
-    name_english:"",
-    description_1:"",
+    name_english: "",
+    description_1: "",
     file_id: "",
   };
 
@@ -126,10 +126,10 @@ const TableEquipment = ({ equipments }: any) => {
   const leftToolbarTemplate = () => {
     return (
       <CustomTableToolbar>
-        <CustomButtonCreateLink   href={{
-            pathname: 'equipos/crear',
-            query: { file: router.query.id}
-          }}/>
+        <CustomButtonCreateLink href={{
+          pathname: 'equipos/crear',
+          query: { file: router.query.id }
+        }} />
         <CustomButtonDeleteToolbar onClick={showDeleteSelected} disabled={!selectedItems || !selectedItems.length} />
       </CustomTableToolbar>
     )
@@ -221,7 +221,10 @@ const TableEquipment = ({ equipments }: any) => {
                 createData={saveData}
                 close={hideCreate}
               />
-              <ModalDetailEquipment equipment={procedure} visible={visibleDetail} close={() => setVisibleDetail(false)} />
+              <ModalDetailEquipment
+                equipment={procedure}
+                visible={visibleDetail}
+                close={() => setVisibleDetail(false)} />
 
               <ModalDelete
                 item={procedure}

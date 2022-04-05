@@ -18,16 +18,17 @@ const ModalMultimedia = ({ multimedia, visible, close }: any) => {
     );
   }
 
-  return <Dialog dismissableMask={true} draggable={false} header="Recurso Multimedia" visible={visible} className='w-11/12 md:w-7/12 h-4/6 m-5' onHide={close}>
+  return <Dialog dismissableMask={true} draggable={false} header="Recurso Multimedia" visible={visible} className='w-11/12 md:w-7/12 m-5' onHide={close}>
     <div className='space-y-3 bg-gray-100'>
-      <div className='flex items-center justify-center'>
+      <div className='flex items-center justify-center align-center'>
         {
           multimedia.tipo == 0 ?
-            <div className='relative w-96 h-96'>
-              <ReactPlayer url={multimedia.link} controls={true} width="100%" height="100%"></ReactPlayer>
-            </div>
+            
+              <ReactPlayer url={multimedia.link} controls={true} width="100%" height="100%" className=""></ReactPlayer>
+          
             :
-            <div className='relative w-96 h-96'><Image src={multimedia.link} loader={() => multimedia.link} layout='fill'></Image></div>
+            <div className='flex items-center justify-center align-center' style={{minHeight:"24rem"}}><img src={multimedia.link}  /></div>
+           
         }
       </div>
       <div className='flex m-3 p-3 absolute bottom-0 right-0'>

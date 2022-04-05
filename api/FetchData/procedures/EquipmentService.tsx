@@ -18,3 +18,12 @@ export const createEquipment = async (map: any, token: any) => {
           }
       });
 }
+
+export const updateEquipmetById = async (id: any, body: any, token: any) => {
+    return axiosInstance.post(`/equipments/update/${id}`, body, {
+        headers: {
+            'Authorization': `Bearer ${token}`,
+        }
+    })
+}
+
