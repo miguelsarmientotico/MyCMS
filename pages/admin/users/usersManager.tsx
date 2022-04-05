@@ -19,6 +19,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
 import TableUser from 'components/users/tableUser';
+import { HeaderHr, HeaderTitle } from 'components/elements/breadcrumb/Breadcrumb';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
@@ -46,9 +47,9 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
  
   return (
     <div>
-      <div className='m-6'>
-        <div className='text-3xl dark:text-white text-black font-bold'>Usuarios</div>
-        <div className='w-full h-1 dark:bg-white bg-gray-900'></div>
+      <div className='mx-8 mb-5'>
+        <HeaderTitle title={"Usuarios"} />
+        <HeaderHr />
       </div>
       <TableUser users={dataUsers} />
     </div>

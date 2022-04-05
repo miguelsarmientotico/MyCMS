@@ -1,0 +1,118 @@
+import { ChevronRightIcon } from '@heroicons/react/solid';
+import { toStringBegindDateExamLocal, toStringEndDateExamLocal } from 'api/FetchData/evaluations/UtilDate';
+
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { Button } from 'primereact/button';
+import React from 'react'
+import { UrlObject } from 'url';
+import { CustomButtonBack } from '../buttons/CustomButtons';
+
+interface BreadCrumb {
+  id: number;
+  name: string;
+  type_data: number; // File o Nivel
+}
+interface PropsBread {
+  breadcrumb: BreadCrumb[];
+}
+
+
+const InteractivoBreadcrumb2 = ({ breadcrumb }: PropsBread) => {
+  const router = useRouter();
+  const redirect = (step: BreadCrumb) => {
+    if (step.type_data == LEVEL) {
+      router.push({
+        pathname: '/admin/interactivos/navigation',
+        query: { id: step.id }
+      })
+    }
+  }
+  return <div className="flex flex-row items-center space-x-1">
+    {
+      breadcrumb.map((enlace, index) => {
+        return (
+          <div key={index} className="flex flex-row items-center space-x-1 mt-2 ml-2">
+            {
+              index !== 0 ?
+                <span
+                  className="text-xs dark:text-white"
+                >
+                  <ChevronRightIcon className="w-4 h-4" />
+                </span>
+                :
+                null
+            }
+            <span
+              className="text-xs cursor-pointer dark:text-white"
+              onClick={() => redirect(enlace)}
+            >
+              {enlace.name}
+            </span>
+          </div>
+        );
+      })
+    }
+  </div>
+}
+
+
+const LEVEL = 1;
+const FILE = 2;
+export const InteractivoBreadcrumb = ({ breadcrumb }: PropsBread) => {
+
+  return <InteractivoBreadcrumb2 breadcrumb={breadcrumb} />;
+
+}
+
+export const InteractivoBreadcrumb1 = ({ breadcrumb }: PropsBread) => {
+  const router = useRouter();
+
+  const redirect = (step: BreadCrumb) => {
+    if (step.type_data == LEVEL) {
+      router.push({
+        pathname: '/admin/interactivos/navigation',
+        query: { id: step.id }
+      })
+    }
+  }
+
+  return <div className='text-black dark:text-white mt-2'>
+    {
+      breadcrumb.map((step) => {
+        return (
+          <>
+            <span className='hover:bg-gray-300 cursos-pointer' onClick={() => redirect(step)}>{step.name}</span>
+            <i className='pi pi-chevron-right'></i>
+          </>
+        )
+      })
+    }
+  </div>
+}
+
+interface PropsHeaderTitleBread extends PropsHeaderTitle{
+  breadcrumbFile?: BreadCrumb[];
+}
+interface PropsHeaderTitle {
+  title: string;
+  children?: any;
+}
+
+export const HeaderTitle = ({title, children}: PropsHeaderTitle)=>{
+  return <div className='text-xl font-extrabold font-nunito dark:text-white'>{title}{children}</div>
+}
+export const HeaderHr = ()=> {
+  return <div className='w-full h-1 dark:bg-white bg-gray-900'></div>
+}
+
+export const HeaderTitleBread = ({ title, breadcrumbFile }: PropsHeaderTitleBread) => {
+  return <div className='mx-6'>
+    <HeaderTitle title={title}/>
+    <HeaderHr />
+    <div className='my-2 mb-5'>
+      <CustomButtonBack />
+      {breadcrumbFile && <InteractivoBreadcrumb breadcrumb={breadcrumbFile}></InteractivoBreadcrumb>}
+    </div>
+  </div>
+}

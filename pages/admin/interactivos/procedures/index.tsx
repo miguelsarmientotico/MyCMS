@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 // layout for page
 import MainMenu from 'components/layouts/menus/mainMenu';
 import TableProcedure from 'components/procedures/tableProcedure';
@@ -11,6 +11,8 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import { getProceduresByFile } from 'api/FetchData/procedures/ProceduresService';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
+import { HeaderTitleBread } from 'components/elements/breadcrumb/Breadcrumb';
+import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
@@ -19,10 +21,13 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
   if (session && file_id) {
     const res = await getProceduresByFile(file_id, session.accessToken);
+    const requestBread = await getBreadCrum(file_id, 2, session.accessToken)
+    const breadcrumb = await requestBread.data;
     const data = await res.data;
     return {
       props: {
         procedures: data.data,
+        breadcrumb: breadcrumb.data,
       }
     }
   }
@@ -35,17 +40,14 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     }
   }
 }
-const RegisterProcedure  = ({ procedures }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const RegisterProcedure  = ({ procedures, breadcrumb}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
+  const [breadcrumbFile, setBreadcrumbFile] = useState<any>(breadcrumb);
   const { session, router } = useCustomSession('login')
   return (
     <div>
-      <div className='mx-6'>
-        <div className='text-3xl dark:text-white text-black font-bold'>Procedimientos</div>
-        <div className='w-full h-1 dark:bg-white bg-gray-900'></div>
-        <div className='my-2 mb-5'>
-          <CustomButtonBack />
-        </div>
+      <div>
+      <HeaderTitleBread title={'Procedimientos Interactivos'} breadcrumbFile={breadcrumbFile} />
       </div>  
       <TableProcedure procedures={procedures} />
     </div>

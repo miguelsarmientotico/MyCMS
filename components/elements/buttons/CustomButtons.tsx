@@ -1,10 +1,30 @@
 import { toStringBegindDateExamLocal, toStringEndDateExamLocal } from 'api/FetchData/evaluations/UtilDate';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Button } from 'primereact/button';
 import React from 'react'
+import { UrlObject } from 'url';
 interface PropsButtonCreate {
     onClick: any;
     label?: string;
+}
+interface PropsCustomButtonCreateLink {
+    href: UrlObject;
+    label?: string;
+}
+export const CustomButtonCreateLink = ({ href, label}: PropsCustomButtonCreateLink) => {
+    const labelText = () => {
+        return label ? label : "CREAR";
+    }
+    return (
+        <Link
+            href={href}
+        >
+                <a className="text-indigo-600 ">
+                <Button icon="pi pi-plus" label={labelText()} className="p-button-outlined p-button-success p-button-sm"  />
+                </a>
+        </Link>
+    )
 }
 export const CustomButtonCreate = ({ onClick, label }: PropsButtonCreate) => {
 

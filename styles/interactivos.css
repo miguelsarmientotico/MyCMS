@@ -46,11 +46,16 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
-
-
 .infoInteractivo.p-tooltip .p-tooltip-arrow {
     border-top-color: whitesmoke;
 }
+
 .infoInteractivo.p-tooltip .p-tooltip-text {
     background-color: white;
+}
+
+.iframe-container {
+    height: 100vh;
+    width: 100%;
+    position: static;
 }

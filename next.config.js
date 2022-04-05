@@ -65,6 +65,7 @@ module.exports = (phase) => {
         domains: ['relengapiv1.relengcorp.com', 'services-mlpinco.manualinteractivo.com'],
     };
 
+
     // next.config.js object
     return {
         env,
