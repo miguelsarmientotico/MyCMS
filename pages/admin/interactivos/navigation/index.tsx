@@ -30,7 +30,8 @@ const folderTypes = [
   { name: "Carpeta Despiece Interactivo", id: TIPO_INTERACTIVO },
   { name: "Carpeta Plano PFD's", id: TIPO_PFD },
   { name: "Carpeta Plano PID's", id: TIPO_PIDS },
-  { name: "Carpeta TroubleShooting", id: TIPO_TROUBLESHOOTING }
+  { name: "Carpeta TroubleShooting", id: TIPO_TROUBLESHOOTING },
+  { name: "Carpeta Plantas Virtuales", id: TIPO_PLANTA_VIRTUAL }
 ]
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -318,7 +319,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
                 <p className='text-folder-document'><i className='pi pi-stop bg-folder-document mr-2' style={{ "fontSize": "1rem" }} />Carpeta Contenedora de Documentos</p>
                 <p className='text-folder-video'><i className='pi pi-stop bg-folder-video mr-2' style={{ "fontSize": "1rem" }} />Carpeta Contenedora de Videos</p>
                 <p className='text-folder-equipo'><i className='pi pi-stop bg-folder-equipo mr-2' style={{ "fontSize": "1rem" }} />Equipos Interactivos</p>
-                {/*<p className='text-folder-planta'><i className='pi pi-stop bg-folder-planta mr-2' style={{ "fontSize": "1rem" }} />Plantas Virtuales Interactivas</p>*/}
+                {<p className='text-folder-planta'><i className='pi pi-stop bg-folder-planta mr-2' style={{ "fontSize": "1rem" }} />Plantas Virtuales</p>}
                 <p className='text-folder-pids'><i className='pi pi-stop bg-folder-pids mr-2' style={{ "fontSize": "1rem" }} />Planos Interactivos PID's</p>
                 <p className='text-folder-pfd'><i className='pi pi-stop bg-folder-pfd mr-2' style={{ "fontSize": "1rem" }} />Planos Interactivos PFD's</p>
               </div>
