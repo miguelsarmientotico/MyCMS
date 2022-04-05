@@ -237,7 +237,7 @@ const PlaneSVG = () => {
           <div className='space-y-3 mb-16'>
             <div className='flex'>
               <div className='font-semibold'>Seleccione el Color del Shape:</div>
-              <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} />
+              <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick("")} />
             </div>
             <div className='flex space-y-5'>
               <span className="p-float-label">
