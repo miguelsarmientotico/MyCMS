@@ -11,11 +11,12 @@ import ModalDelete from 'components/elements/modals/ModalDelete';
 import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected';
 
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableHeader, CustomTableToolbar } from 'components/elements/tables/CustomTable';
-import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
+import { CustomButtonDelete, CustomButtonEdit, CustomButtonShow, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
 import ModalEditPlant from './ModalEditPlant';
 import ModalCreatePlant from './ModalCreatePlant';
 import { createPlant, deletePlantById, editPlantById, getPlantsByFile } from 'api/FetchData/plantasvirtuales/PlantaVirtualService';
+import ModalDetailPlant from './ModalDetailPlant';
 const TablePlant = ({ plants }: any) => {
   const router = useRouter();
 
@@ -35,6 +36,7 @@ const TablePlant = ({ plants }: any) => {
   const session = useGetCustomSession();
   const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleEdit, setVisibleEdit] = useState(false);
+  const [visibleDetail, setVisibleDetail] = useState(false);
   const [visibleDelete, setVisibleDelete] = useState(false);
   const [visibleDeleteSelected, setVisibleDeleteSelected] = useState(false);
 
@@ -101,7 +103,6 @@ const TablePlant = ({ plants }: any) => {
     await getDataAll().catch(errorResponse);
     setStateLoading(false);
     setVisibleDelete(false);
-
   }
 
   const deleteSelectedData = async () => {
@@ -124,6 +125,11 @@ const TablePlant = ({ plants }: any) => {
   const showEdit = (plant: any) => {
     setCurrentItem({ ...plant });
     setVisibleEdit(true);
+  }
+
+  const showDetail = (plant: any) => {
+    setCurrentItem({ ...plant});
+    setVisibleDetail(true);
   }
   const showDelete = (plant: any) => {
     setCurrentItem({ ...plant });
@@ -150,13 +156,7 @@ const TablePlant = ({ plants }: any) => {
     //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
     return (
       <CustomTableActions>
-        <CustomButtonShowLink
-          href={{
-            pathname: '/shapes',
-            query: { map: rowData.id }
-          }}
-          label="Mostrar"
-        />
+        <CustomButtonShow onClick={()=>showDetail(rowData)}></CustomButtonShow>
         <CustomButtonEdit onClick={() => showEdit(rowData)} />
         <CustomButtonDelete onClick={() => showDelete(rowData)} />
       </CustomTableActions>
@@ -239,6 +239,10 @@ const TablePlant = ({ plants }: any) => {
                 editData={editData}
                 close={hideEdit}
               />
+              <ModalDetailPlant 
+              plant={currentIten} 
+              visible={visibleDetail} 
+              close={()=>setVisibleDetail(false)} />
 
               <ModalDelete
                 item={currentIten}
