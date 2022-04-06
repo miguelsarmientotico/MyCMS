@@ -289,7 +289,8 @@ const PlaneSVG = () => {
         })
         shape?.on('click', () => {
           if (shapeSelected == shape) {
-            console.log(shapeSelected);
+            console.log("ID DE SHAPE "+e.id)
+            //console.log(shapeSelected);
             shapeSelected = null;
             shape.setStyle({
               opacity: 0,
@@ -300,7 +301,7 @@ const PlaneSVG = () => {
             this
           }
           else {
-            console.log(shapeSelected);
+            //console.log(shapeSelected);
             if (shapeSelected) {
               shapeSelected.setStyle({
                 opacity: 0,
