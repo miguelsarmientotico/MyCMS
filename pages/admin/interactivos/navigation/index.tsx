@@ -88,9 +88,9 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const fileEmpty:any = {
-    name:"",
-    documentType:""
+  const fileEmpty: any = {
+    name: "",
+    documentType: ""
   };
   //Control
   const { session, router } = useCustomSession('login')
@@ -276,10 +276,10 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
       <Toast ref={toastOk} position="top-right" />
       <CustomSpinner state={stateLoading} />
       <ModalCreateFile
-                visible={visibleCreate}
-                saveData={saveDataFile}
-                close={()=>setVisibleCreate(false)}
-              />
+        visible={visibleCreate}
+        saveData={saveDataFile}
+        close={() => setVisibleCreate(false)}
+      />
 
       <Dialog header="Actualizar Folder" visible={displayUpdate} className='w-11/12 md:w-3/6 xl:2/5 h-5/6 m-5' onHide={() => setDisplayUpdate(false)} footer={footerUpdateFolder}>
         <div className='space-y-3'>
@@ -348,7 +348,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
 
       <div className='p-5 mx-5'>
 
-        <InteractivoTitle title="Interactivo" onClick={()=>setVisibleCreate(true)} />
+        <InteractivoTitle title="Interactivo" onClick={() => setVisibleCreate(true)} />
         <div className='my-2 mb-5'>
           {levelData.id != LEVEL_ROOT_ID && <CustomButtonBack />}
           <InteractivoBreadcrumb breadcrumb={breadcrumLvel} />
@@ -410,13 +410,13 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
               )
             })
           }
-           <ModalDelete
-                item={currentFile}
-                itemLabel={'name'}
-                deleteData={deleteDataFile}
-                visible={visibleDelete}
-                close={()=>setVisibleDelete(false)}
-              />
+          <ModalDelete
+            item={currentFile}
+            itemLabel={'name'}
+            deleteData={deleteDataFile}
+            visible={visibleDelete}
+            close={() => setVisibleDelete(false)}
+          />
         </div>
 
       </div>
