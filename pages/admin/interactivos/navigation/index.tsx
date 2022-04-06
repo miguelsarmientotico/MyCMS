@@ -21,6 +21,12 @@ import { useFormik } from 'formik';
 import { HeaderHr, HeaderTitle, InteractivoBreadcrumb } from 'components/elements/breadcrumb/Breadcrumb';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 import { LEVEL_ROOT_ID } from 'types/Constantes';
+import { PlusIcon } from '@heroicons/react/outline';
+import InteractivoTitle from 'components/navigation/InteractivoTitle';
+import ModalCreateFile from 'components/navigation/ModalCreateFile';
+import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
+import { createFile, deleteFileById } from 'api/FetchData/files/FileService';
+import ModalDelete from 'components/elements/modals/ModalDelete';
 
 const folderTypes = [
   { name: "Carpeta Contendedora de Documentos", id: TIPO_DOCUMENTO_CARPETA_CONTENEDORA },
@@ -30,7 +36,8 @@ const folderTypes = [
   { name: "Carpeta Despiece Interactivo", id: TIPO_INTERACTIVO },
   { name: "Carpeta Plano PFD's", id: TIPO_PFD },
   { name: "Carpeta Plano PID's", id: TIPO_PIDS },
-  { name: "Carpeta TroubleShooting", id: TIPO_TROUBLESHOOTING }
+  { name: "Carpeta TroubleShooting", id: TIPO_TROUBLESHOOTING },
+  { name: "Carpeta Plantas Virtuales", id: TIPO_PLANTA_VIRTUAL }
 ]
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -81,7 +88,10 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-
+  const fileEmpty: any = {
+    name: "",
+    documentType: ""
+  };
   //Control
   const { session, router } = useCustomSession('login')
 
@@ -96,13 +106,16 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
   const [displayIconsUpdate, setdisplayIconsUpdate] = useState(false);
 
   //Información Recabada por el Usuario
-  const [currentFile, setCurrentFile] = useState<FilesStructure>();
+  const [currentFile, setCurrentFile] = useState<FilesStructure>(fileEmpty);
   const [tipoFolder, setTipoFolder] = useState<any>();
   const [iconFocus, setIconFocus] = useState<IconStructure>();
   const [urlIcon, setUrlIcon] = useState<string>();
 
   const [orden, setOrden] = useState<string>();
   const [description, setDescription] = useState<string>();
+
+  const [stateLoading, setStateLoading] = useState<boolean>(false);
+  const [visibleCreate, setVisibleCreate] = useState(false);
   const formik = useFormik({
     initialValues: {
       nameFolder: "",
@@ -129,7 +142,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
     }
   })
 
-
+  const [visibleDelete, setVisibleDelete] = useState(false);
 
 
   useEffect(() => {
@@ -234,12 +247,40 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
     else
       return null;
   }
+  const errorResponse = (message: any) => {
+    setStateLoading(false);
+    toastOk.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
+  };
+  const saveDataFile = async (formData: any) => {
+    setStateLoading(true);
+    const responseOk = await createFile(formData, session?.accessToken).catch(errorResponse)
+    if (responseOk) {
+      await updateFiles();
+      setStateLoading(false);
+      setVisibleCreate(false);
+    }
+  }
+  const deleteDataFile = async () => {
+    setStateLoading(true);
+    await deleteFileById(currentFile.id, session?.accessToken).catch(errorResponse);
+    await updateFiles();
+    setStateLoading(false);
+    setVisibleDelete(false);
+
+  }
 
 
 
   return (
     <div className="bg-white dark:bg-dark-option-general">
       <Toast ref={toastOk} position="top-right" />
+      <CustomSpinner state={stateLoading} />
+      <ModalCreateFile
+        visible={visibleCreate}
+        saveData={saveDataFile}
+        close={() => setVisibleCreate(false)}
+      />
+
       <Dialog header="Actualizar Folder" visible={displayUpdate} className='w-11/12 md:w-3/6 xl:2/5 h-5/6 m-5' onHide={() => setDisplayUpdate(false)} footer={footerUpdateFolder}>
         <div className='space-y-3'>
           <div>Carpeta Seleccionada: {currentFile?.name}</div>
@@ -306,32 +347,13 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
       </Dialog>
 
       <div className='p-5 mx-5'>
-        <div>
-          <div className='text-3xl dark:text-white text-black font-bold'>
-           
-            <HeaderTitle title="Interactivos"> 
-            <i className='custom-tooltip-btn pi pi-info-circle ml-2' style={{ fontSize: "1.2rem" }}></i>
-            </HeaderTitle>
-           
-            <Tooltip target=".custom-tooltip-btn" className='infoInteractivo'>
-              <div className='font-semibold'>
-                <p className='text-folder-document'><i className='pi pi-stop bg-folder-document mr-2' style={{ "fontSize": "1rem" }} />Carpeta Contenedora de Documentos</p>
-                <p className='text-folder-video'><i className='pi pi-stop bg-folder-video mr-2' style={{ "fontSize": "1rem" }} />Carpeta Contenedora de Videos</p>
-                <p className='text-folder-equipo'><i className='pi pi-stop bg-folder-equipo mr-2' style={{ "fontSize": "1rem" }} />Equipos Interactivos</p>
-                {/*<p className='text-folder-planta'><i className='pi pi-stop bg-folder-planta mr-2' style={{ "fontSize": "1rem" }} />Plantas Virtuales Interactivas</p>*/}
-                <p className='text-folder-pids'><i className='pi pi-stop bg-folder-pids mr-2' style={{ "fontSize": "1rem" }} />Planos Interactivos PID's</p>
-                <p className='text-folder-pfd'><i className='pi pi-stop bg-folder-pfd mr-2' style={{ "fontSize": "1rem" }} />Planos Interactivos PFD's</p>
-              </div>
-            </Tooltip>
-          </div>
-          <HeaderHr />
-        </div>
+
+        <InteractivoTitle title="Interactivo" onClick={() => setVisibleCreate(true)} />
         <div className='my-2 mb-5'>
-        {
-            levelData.id != LEVEL_ROOT_ID  && <CustomButtonBack />}
-      <InteractivoBreadcrumb breadcrumb={breadcrumLvel}/>
-      </div>
-        
+          {levelData.id != LEVEL_ROOT_ID && <CustomButtonBack />}
+          <InteractivoBreadcrumb breadcrumb={breadcrumLvel} />
+        </div>
+
         <div className='flex flex-wrap p-1'>
           {
             levelData?.levels.map((level: LevelEstructure) => {
@@ -358,7 +380,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
                   label: 'Opciones',
                   items: [{
                     label: 'Actualizar Tipo',
-                    icon: 'pi pi-refresh',
+                    icon: 'pi pi-pencil',
                     command: () => {
                       setCurrentFile(file);
                       setDisplayUpdate(true);
@@ -372,6 +394,14 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
                       })
 
                     }
+                  },
+                  {
+                    label: 'Eliminar',
+                    icon: 'pi pi-trash',
+                    command: () => {
+                      setCurrentFile(file);
+                      setVisibleDelete(true);
+                    }
                   }]
                 }
               ]
@@ -380,7 +410,13 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
               )
             })
           }
-
+          <ModalDelete
+            item={currentFile}
+            itemLabel={'name'}
+            deleteData={deleteDataFile}
+            visible={visibleDelete}
+            close={() => setVisibleDelete(false)}
+          />
         </div>
 
       </div>
