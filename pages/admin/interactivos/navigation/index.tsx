@@ -18,6 +18,9 @@ import * as Yup from 'yup'
 import FolderItems from 'components/planosInteractivos/navigation/FolderItems';
 import { InputText } from 'primereact/inputtext';
 import { useFormik } from 'formik';
+import { HeaderHr, HeaderTitle, InteractivoBreadcrumb } from 'components/elements/breadcrumb/Breadcrumb';
+import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
+import { LEVEL_ROOT_ID } from 'types/Constantes';
 
 const folderTypes = [
   { name: "Carpeta Contendedora de Documentos", id: TIPO_DOCUMENTO_CARPETA_CONTENEDORA },
@@ -84,7 +87,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
 
   //Información para el usuario
   const [levelData, setLevelData] = useState<LevelEstructure>(data);
-  const [breadcrumLvel, setBreadcrumLvel] = useState<BreadcrumbStructure[]>(breadcrumb);
+  const [breadcrumLvel, setBreadcrumLvel] = useState<any[]>(breadcrumb);
   const [listIcon, setListIcon] = useState<IconStructure[]>();
 
   //Flags - Controladores de Eventos
@@ -305,8 +308,11 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
       <div className='p-5 mx-5'>
         <div>
           <div className='text-3xl dark:text-white text-black font-bold'>
-            Interactivos
-            <i className='custom-tooltip-btn pi pi-info-circle ml-3' style={{ fontSize: "1.3rem" }}></i>
+           
+            <HeaderTitle title="Interactivos"> 
+            <i className='custom-tooltip-btn pi pi-info-circle ml-2' style={{ fontSize: "1.2rem" }}></i>
+            </HeaderTitle>
+           
             <Tooltip target=".custom-tooltip-btn" className='infoInteractivo'>
               <div className='font-semibold'>
                 <p className='text-folder-document'><i className='pi pi-stop bg-folder-document mr-2' style={{ "fontSize": "1rem" }} />Carpeta Contenedora de Documentos</p>
@@ -318,36 +324,19 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
               </div>
             </Tooltip>
           </div>
-          <div className='w-full h-1 dark:bg-white bg-gray-900'></div>
+          <HeaderHr />
         </div>
-        <div className='my-2'>
-          {
-            levelData.id == 6 ?
-              null :
-              <button className='bg-blue-700 p-1 rounded-md' onClick={router.back}>
-                <i className='pi pi-chevron-left text-white' /><span className='text-white'>Atras</span>
-              </button>
-          }
-          <div className='text-black dark:text-white mt-2'>
-            {
-              breadcrumLvel?.map((step: BreadcrumbStructure) => {
-                return (
-                  <span className='hover:bg-gray-300' onClick={() => {
-                    router.push({
-                      pathname: '/admin/interactivos/navigation',
-                      query: { id: step.id }
-                    })
-                  }}>{step.name} <i className='pi pi-chevron-right'></i></span>
-                )
-              })
-            }
-          </div>
-        </div>
+        <div className='my-2 mb-5'>
+        {
+            levelData.id != LEVEL_ROOT_ID  && <CustomButtonBack />}
+      <InteractivoBreadcrumb breadcrumb={breadcrumLvel}/>
+      </div>
+        
         <div className='flex flex-wrap p-1'>
           {
             levelData?.levels.map((level: LevelEstructure) => {
               return (
-                <div className='relative w-48 h-48 border border-gray-300 bg-gray-100 rounded-lg mx-2 my-2 active:border-blue-500 dark:border-white dark:bg-gray-400'
+                <div className='relative w-48 h-48 border border-gray-300 bg-gray-100 rounded-lg mx-2 my-2 active:border-blue-500 dark:border-white dark:bg-gray-400 cursor-pointer ring-gray-300 hover:ring-2'
                   onDoubleClick={() => {
                     router.push({
                       pathname: '/admin/interactivos/navigation',
