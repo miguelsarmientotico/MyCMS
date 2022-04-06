@@ -103,7 +103,6 @@ const TablePlant = ({ plants }: any) => {
     await getDataAll().catch(errorResponse);
     setStateLoading(false);
     setVisibleDelete(false);
-
   }
 
   const deleteSelectedData = async () => {
