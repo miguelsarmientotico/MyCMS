@@ -8,6 +8,7 @@ import { bounds } from './Custom/StaticData';
 import CreateShape from './CreateShape';
 import ModalInformationShape from './ModalInformationShape';
 import { Dialog } from 'primereact/dialog';
+import ModalSaveShapes from './ModalSaveShapes';
 
 const PlaneSVG = () => {
   //const response = await getShapeById(id, session?.accessToken)
@@ -28,12 +29,7 @@ const PlaneSVG = () => {
 
   return (
     <div>
-      <div className="fixed top-1/2 left-5 z-100" onClick={() => { setSaveData(true) }}>
-        <i className="pi pi-save text-white bg-var2-pantone-inco p-2 rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer"
-          style={{ 'fontSize': '1.5em' }}
-        />
-      </div>
-      <Dialog onHide={() => setSaveData(false)} visible={saveData} ></Dialog>
+      <ModalSaveShapes shapes={shapes} setShapes={setShapes} displayModalShapeSave={saveData} setDisplayModalShapeSave={setSaveData}></ModalSaveShapes>
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
@@ -59,7 +55,7 @@ const PlaneSVG = () => {
         <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} />
         <DrawShapes shapes={shapes} shapeSelect={shapeSelect} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} />
       </MapContainer>
-      <CreateShape shapes={shapes} setShapes={setShapes} displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} />
+      <CreateShape shapes={shapes} setShapes={setShapes} displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={mapa_id} />
       <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} />
     </div >
   )

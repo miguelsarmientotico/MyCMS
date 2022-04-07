@@ -7,7 +7,7 @@ import { GithubPicker } from 'react-color'
 import { Shape } from 'types/ShapeType';
 import * as Yup from 'yup'
 
-const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateShape, currentShape }: any) => {
+const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateShape, currentShape, map }: any) => {
   const formik = useFormik({
     initialValues: {
       item: "",
@@ -33,9 +33,11 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
         description: formik.values.description,
         cause_shape: formik.values.causes_shape,
         solution_shape: formik.values.solution_shape,
-        instrument_shape: formik.values.instrument_shape
+        instrument_shape: formik.values.instrument_shape,
+        status: 0,
+        map_id: map
       }
-      console.log(readyShape)
+      console.log("ready", readyShape)
       setShapes([...shapes, readyShape]);
       formik.resetForm();
       setDisplayCreateShape(false);

@@ -88,7 +88,7 @@ export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCre
 
 }
 
-export const DrawShapes = ({ shapes, shapeSelected, shapeSelect, setShapeSelected, setDisplayInfoSidebar }: any) => {
+export const DrawShapes = ({ shapes, shapeSelect, shapeSelected, setShapeSelected, setDisplayInfoSidebar }: any) => {
   const map = useMap();
   let a = 0;
   map.eachLayer((layer: any) => {
@@ -170,14 +170,14 @@ export const DrawShapes = ({ shapes, shapeSelected, shapeSelect, setShapeSelecte
             });
           }
           //Se prende el shape seleccionado
-          setDisplayInfoSidebar(true)
+
           shapeSelect = shape;
           shapeSelect?.setStyle({
             opacity: 1,
             fillOpacity: 0.3
           });
           setShapeSelected(e)
-          //setDisplayInfoSidebar(true)
+          setDisplayInfoSidebar(true)
         }
 
       })
