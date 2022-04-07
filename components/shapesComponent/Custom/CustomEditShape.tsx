@@ -16,7 +16,7 @@ export const CustomizationDetails = () => {
   return null;
 }
 
-export const SetEditSystem = ({ loaded, updateLoader, updateShape, displayModal }: any | boolean) => {
+export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCreateShape }: any | boolean) => {
   if (!loaded) {
     const map = useMap();
     map.addLayer(new L.FeatureGroup())
@@ -79,7 +79,7 @@ export const SetEditSystem = ({ loaded, updateLoader, updateShape, displayModal 
       }
 
       updateShape({ shape: shape, type: type });
-      displayModal(true);
+      setDisplayCreateShape(true);
     })
     updateLoader(true);
   }
@@ -88,7 +88,7 @@ export const SetEditSystem = ({ loaded, updateLoader, updateShape, displayModal 
 
 }
 
-export const DrawShapes = ({ shapes, shapeSelected, setShapeSelected, setViewModal }: any) => {
+export const DrawShapes = ({ shapes, shapeSelected, shapeSelect, setShapeSelected, setViewModal }: any) => {
   const map = useMap();
   let a = 0;
   map.eachLayer((layer: any) => {
@@ -99,7 +99,6 @@ export const DrawShapes = ({ shapes, shapeSelected, setShapeSelected, setViewMod
 
   shapes?.map((e: any) => {
     let shape: L.Polygon | L.Circle | null = null;
-    // let esmarkador = 0;
 
     if (e) {
       let tipo = e?.shape?.type;
@@ -138,7 +137,7 @@ export const DrawShapes = ({ shapes, shapeSelected, setShapeSelected, setViewMod
       })
 
       shape?.on('mouseout', (e: any) => {
-        if (!(shapeSelected == shape)) {
+        if (!(shapeSelect == shape)) {
           shape?.closePopup();
           shape?.setStyle({
             opacity: 0,
@@ -150,8 +149,8 @@ export const DrawShapes = ({ shapes, shapeSelected, setShapeSelected, setViewMod
       shape?.on('click', () => {
         //Se ha seleccionado el mismo shape
         //Se apaga el shape seleccionado
-        if (shapeSelected == shape) {
-          shapeSelected = null;
+        if (shapeSelect == shape) {
+          shapeSelect = null;
           shape?.setStyle({
             opacity: 0,
             fillOpacity: 0
@@ -163,18 +162,19 @@ export const DrawShapes = ({ shapes, shapeSelected, setShapeSelected, setViewMod
         else {
           //Habia un shape seleccionado anteriormente
           //Se apaga el shape anterior
-          if (shapeSelected) {
-            shapeSelected.setStyle({
+          if (shapeSelect) {
+            shapeSelect?.setStyle({
               opacity: 0,
               fillOpacity: 0
             });
           }
           //Se prende el shape seleccionado
-          shapeSelected = shape;
-          shapeSelected?.setStyle({
+          shapeSelect = shape;
+          shapeSelect?.setStyle({
             opacity: 1,
             fillOpacity: 0.3
           });
+          setShapeSelected(e)
           setViewModal(true)
         }
 
@@ -184,13 +184,13 @@ export const DrawShapes = ({ shapes, shapeSelected, setShapeSelected, setViewMod
   })
 
   map.on('click', () => {
-    if (shapeSelected) {
-      shapeSelected.setStyle({
+    if (shapeSelect) {
+      shapeSelect?.setStyle({
         opacity: 0,
         fillOpacity: 0
       });
-      shapeSelected.closePopup();
-      shapeSelected = null;
+      shapeSelect?.closePopup();
+      shapeSelect = null;
       setViewModal(false)
     }
   })
