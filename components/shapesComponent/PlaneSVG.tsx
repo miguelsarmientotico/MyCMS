@@ -7,6 +7,7 @@ import { CustomizationDetails, DrawShapes, SetEditSystem } from './Custom/Custom
 import { bounds } from './Custom/StaticData';
 import CreateShape from './CreateShape';
 import ModalInformationShape from './ModalInformationShape';
+import { Dialog } from 'primereact/dialog';
 
 const PlaneSVG = () => {
   //const response = await getShapeById(id, session?.accessToken)
@@ -16,6 +17,7 @@ const PlaneSVG = () => {
   const [viewModal, setViewModal] = useState(false);
   const [currentShape, setCurrentShape] = useState<Shape | null>();
   const [loaded, setLoaded] = useState(false);
+  const [saveData, setSaveData] = useState(false)
 
   const [visibleInfo, setVisibleInfo] = useState(false);
   const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null)
@@ -26,6 +28,12 @@ const PlaneSVG = () => {
 
   return (
     <div>
+      <div className="fixed top-1/2 left-5 z-100" onClick={() => { setSaveData(true) }}>
+        <i className="pi pi-save text-white bg-var2-pantone-inco p-2 rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer"
+          style={{ 'fontSize': '1.5em' }}
+        />
+      </div>
+      <Dialog onHide={() => setSaveData(false)} visible={saveData} ></Dialog>
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
