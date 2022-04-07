@@ -24,7 +24,6 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
       tag: Yup.string().required("Escriba texto"),
     }),
     onSubmit: (values) => {
-      console.log(values);
       let readyShape = {
         id: Date.now(),
         coordinates_shape: currentShape,
@@ -36,9 +35,10 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
         solution_shape: formik.values.solution_shape,
         instrument_shape: formik.values.instrument_shape
       }
-      //setShapes([...shapes, readyShape]);
-      //formik.resetForm();
-      //setViewModal(false);
+      console.log(readyShape)
+      setShapes([...shapes, readyShape]);
+      formik.resetForm();
+      setDisplayCreateShape(false);
     }
   })
 
@@ -55,25 +55,23 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
     formik.values.instrument_shape = text;
   }
 
-  const FooterModal = () => {
-    return (
-      <div className='space-y-3 mb-16'>
-        <div className='flex space-y-5'>
-        </div>
-        <div className='flex m-3 p-3 absolute bottom-0 right-0'>
-          <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2'
-            onClick={() => { formik.handleSubmit() }} >
-            Agregar
-          </button>
-          <div className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2 cursor-pointer'
-            onClick={() => {
-              //formik.resetForm();
-              setDisplayCreateShape(false);
-            }}>Cancelar</div>
-        </div>
+  const FooterModal = (
+    <div className='space-y-3 mb-16'>
+      <div className='flex space-y-5'>
       </div>
-    )
-  }
+      <div className='flex m-3 p-3 absolute bottom-0 right-0'>
+        <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2'
+          onClick={() => { formik.handleSubmit() }} >
+          Agregar
+        </button>
+        <div className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2 cursor-pointer'
+          onClick={() => {
+            formik.resetForm();
+            setDisplayCreateShape(false);
+          }}>Cancelar</div>
+      </div>
+    </div>
+  )
 
   return (
     <div>

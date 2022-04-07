@@ -88,7 +88,7 @@ export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCre
 
 }
 
-export const DrawShapes = ({ shapes, shapeSelected, shapeSelect, setShapeSelected, setViewModal }: any) => {
+export const DrawShapes = ({ shapes, shapeSelected, shapeSelect, setShapeSelected, setDisplayInfoSidebar }: any) => {
   const map = useMap();
   let a = 0;
   map.eachLayer((layer: any) => {
@@ -101,8 +101,8 @@ export const DrawShapes = ({ shapes, shapeSelected, shapeSelect, setShapeSelecte
     let shape: L.Polygon | L.Circle | null = null;
 
     if (e) {
-      let tipo = e?.shape?.type;
-      let coordenadas = JSON.parse(e?.shape?.shape);
+      let tipo = e?.coordinates_shape?.type;
+      let coordenadas = JSON.parse(e?.coordinates_shape?.shape);
       // let color = "#" + e?.color //ColorPicker
       let color = e?.color //React-color no necesita #
 
@@ -150,13 +150,14 @@ export const DrawShapes = ({ shapes, shapeSelected, shapeSelect, setShapeSelecte
         //Se ha seleccionado el mismo shape
         //Se apaga el shape seleccionado
         if (shapeSelect == shape) {
+          setDisplayInfoSidebar(false)
           shapeSelect = null;
           shape?.setStyle({
             opacity: 0,
             fillOpacity: 0
           });
           shape?.closePopup();
-          setViewModal(false)
+          //setDisplayInfoSidebar(true)
         }
         //Se ha seleccionado un shape diferente al seleccionado anteriormente
         else {
@@ -169,13 +170,14 @@ export const DrawShapes = ({ shapes, shapeSelected, shapeSelect, setShapeSelecte
             });
           }
           //Se prende el shape seleccionado
+          setDisplayInfoSidebar(true)
           shapeSelect = shape;
           shapeSelect?.setStyle({
             opacity: 1,
             fillOpacity: 0.3
           });
           setShapeSelected(e)
-          setViewModal(true)
+          //setDisplayInfoSidebar(true)
         }
 
       })
@@ -185,13 +187,14 @@ export const DrawShapes = ({ shapes, shapeSelected, shapeSelect, setShapeSelecte
 
   map.on('click', () => {
     if (shapeSelect) {
+      setDisplayInfoSidebar(false)
       shapeSelect?.setStyle({
         opacity: 0,
         fillOpacity: 0
       });
       shapeSelect?.closePopup();
       shapeSelect = null;
-      setViewModal(false)
+      //setDisplayInfoSidebar(false)
     }
   })
   return null;

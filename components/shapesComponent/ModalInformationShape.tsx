@@ -3,7 +3,7 @@ import { useState } from "react"
 import ModalDeleteShape from "./ModalDeleteShape"
 import ModalEditShape from "./ModalEditShape"
 
-const ModalInformationShape = ({ visible, setViewModal }: any) => {
+const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected }: any) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
   const [visibleEdit, setVisibleEdit] = useState(false)
 
@@ -15,23 +15,13 @@ const ModalInformationShape = ({ visible, setViewModal }: any) => {
   }
 
   const close = () => {
-    setViewModal(false)
-  }
-  let shapeSelected = {
-    shape: [],
-    color: "#8b0002",
-    item: "formik.values.item",
-    instruments: "formik.values.isntruments",
-    tag: "formik.values.tag",
-    description: "formik.values.descriptionformik.values.description formik.values.description formik.values.description formik.values.description formik.values.descriptionformik.values.descriptionformik.values.descriptionformik.values.descriptionformik.values.description",
-    causes_shape: "formik.values.causes_shape formik.values.description formik.values.description  formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description formik.values.causes_shape formik.values.description formik.values.description ",
-    solution_shape: "formik.values.solution_shape"
+    setDisplayInfoSidebar(false)
   }
 
   return (
     <div>
       <Sidebar
-        visible={visible} //se pueda observar el modal
+        visible={displayInfoSidebar} //se pueda observar el modal
         onHide={close}
         closeOnEscape={true} //al presionar escape para cerrar modal
         modal={false} //sombrea de modal
@@ -43,23 +33,23 @@ const ModalInformationShape = ({ visible, setViewModal }: any) => {
           border: '1px solid #CECECE',
           backgroundColor: "#F0F0F0"
         }}>
-        <div className="p-3 text-xl text-right font-extrabold bg-pantone-325 text-white">Shape: {shapeSelected.tag}</div>
+        <div className="p-3 text-xl text-right font-extrabold bg-pantone-325 text-white">{shapeSelected?.tag}</div>
         <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
           <span className="text-lg text-pantone-325 font-medium">Instrumentos</span>
           <p>
-            {shapeSelected.instruments}
+            {shapeSelected?.instrument_shape}
           </p>
           <span className="text-lg text-pantone-325 font-medium">Descripción</span>
           <p>
-            {shapeSelected.description}
+            {shapeSelected?.description}
           </p>
           <span className="text-lg text-pantone-325 font-medium">Causas</span>
           <p>
-            {shapeSelected.causes_shape}
+            {shapeSelected?.cause_shape}
           </p>
           <span className="text-lg text-pantone-325 font-medium">Solución</span>
           <p>
-            {shapeSelected.solution_shape}
+            {shapeSelected?.solution_shape}
           </p>
         </div>
         <div>
