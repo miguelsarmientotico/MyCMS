@@ -24,8 +24,6 @@ const PlaneSVG = () => {
   let shapeSelect: L.Polygon | L.Circle | null = null;
   let mapa_id = 3;
 
-
-
   return (
     <div>
       <div className="fixed top-1/2 left-5 z-100" onClick={() => { setSaveData(true) }}>
