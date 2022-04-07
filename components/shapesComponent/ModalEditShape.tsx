@@ -7,7 +7,7 @@ import React from 'react';
 import { GithubPicker } from 'react-color';
 import * as Yup from 'yup'
 
-const ModalDeleteShape = ({ visible, setViewModal, shapeSelected }: any) => {
+const ModalEditShape = ({ visible, setViewModal, shapeSelected }: any) => {
 
   const formik = useFormik({
     initialValues: {
@@ -41,7 +41,7 @@ const ModalDeleteShape = ({ visible, setViewModal, shapeSelected }: any) => {
 
   const footer = (
     <React.Fragment>
-      <Button label="No" icon="pi pi-times" className="p-button-text" onClick={setViewModal} />
+      <Button label="No" icon="pi pi-times" className="p-button-text" onClick={() => setViewModal(false)} />
       <Button label="Si" icon="pi pi-check" className="p-button-text" />
     </React.Fragment>
   );
@@ -93,4 +93,4 @@ const ModalDeleteShape = ({ visible, setViewModal, shapeSelected }: any) => {
   );
 }
 
-export default ModalDeleteShape;
+export default ModalEditShape;

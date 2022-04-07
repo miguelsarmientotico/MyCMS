@@ -25,8 +25,6 @@ const PlaneSVG = () => {
   let shapeSelect: L.Polygon | L.Circle | null = null;
   let mapa_id = 3;
 
-
-
   return (
     <div>
       <ModalSaveShapes shapes={shapes} setShapes={setShapes} displayModalShapeSave={saveData} setDisplayModalShapeSave={setSaveData}></ModalSaveShapes>

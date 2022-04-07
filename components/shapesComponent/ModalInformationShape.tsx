@@ -7,13 +7,6 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
   const [visibleDelete, setVisibleDelete] = useState(false)
   const [visibleEdit, setVisibleEdit] = useState(false)
 
-  const hideDelete = () => {
-    setVisibleDelete(false)
-  }
-  const hideEdit = () => {
-    setVisibleEdit(false)
-  }
-
   const close = () => {
     setDisplayInfoSidebar(false)
   }
@@ -36,40 +29,23 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
         <div className="p-3 text-xl text-right font-extrabold bg-pantone-325 text-white">{shapeSelected?.tag}</div>
         <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
           <span className="text-lg text-pantone-325 font-medium">Instrumentos</span>
-          <p>
-            {shapeSelected?.instrument_shape}
-          </p>
+          <div dangerouslySetInnerHTML={{ __html: shapeSelected?.instrument_shape }} />
           <span className="text-lg text-pantone-325 font-medium">Descripción</span>
-          <p>
-            {shapeSelected?.description}
-          </p>
+          <div dangerouslySetInnerHTML={{ __html: shapeSelected?.description }} />
           <span className="text-lg text-pantone-325 font-medium">Causas</span>
-          <p>
-            {shapeSelected?.cause_shape}
-          </p>
+          <div dangerouslySetInnerHTML={{ __html: shapeSelected?.cause_shape }} />
           <span className="text-lg text-pantone-325 font-medium">Solución</span>
-          <p>
-            {shapeSelected?.solution_shape}
-          </p>
+          <div dangerouslySetInnerHTML={{ __html: shapeSelected?.solution_shape }} />
         </div>
         <div>
-          <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2'
-            onClick={() => {
-              setVisibleEdit(true)
-            }} >
-            Editar
-          </button>
-          <button className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2'
-            onClick={() => {
-              setVisibleDelete(true)
-            }} >
-            Eliminar
-          </button>
-          <ModalEditShape visible={visibleEdit} setViewModal={hideEdit} shapeSelected={shapeSelected} />
-          <ModalDeleteShape visible={visibleDelete} setViewModal={hideDelete} shapeSelected={shapeSelected} />
+          <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2' onClick={() => {setVisibleEdit(true) }}> Editar </button>
+          <button className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2' onClick={() => { setVisibleDelete(true) }}> Eliminar </button>
         </div>
+        <ModalEditShape visible={visibleEdit}  setViewModal={setVisibleEdit}  shapeSelected={shapeSelected}/>
+      <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected}/>
       </Sidebar>
     </div>
+    
   )
 }
 
