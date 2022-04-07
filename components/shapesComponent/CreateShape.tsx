@@ -10,31 +10,32 @@ import * as Yup from 'yup'
 const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateShape, currentShape, map }: any) => {
   const formik = useFormik({
     initialValues: {
-      item: "",
+      item_shape: "",
       color: "#B80000",
       tag: "",
       description: "",
-      instruments_shape: "",
-      causes_shape: "",
+      //instruments_shape: "",
+      cause_shape: "",
       solution_shape: "",
       instrument_shape: ""
     },
     validationSchema: Yup.object({
-      item: Yup.string().required("Ingrese el identificador"),
+      item_shape: Yup.string().required("Ingrese el identificador"),
       tag: Yup.string().required("Escriba texto"),
     }),
     onSubmit: (values) => {
+      console.log(values)
       let readyShape = {
         id: Date.now(),
         coordinates_shape: currentShape,
         color_shape: formik.values.color,
-        item_shape: formik.values.item,
+        item_shape: formik.values.item_shape,
+        name: formik.values.item_shape,
         tag: formik.values.tag,
         description: formik.values.description,
-        cause_shape: formik.values.causes_shape,
+        cause_shape: formik.values.cause_shape,
         solution_shape: formik.values.solution_shape,
         instrument_shape: formik.values.instrument_shape,
-        status: 0,
         map_id: map
       }
       console.log("ready", readyShape)
@@ -48,7 +49,7 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
     formik.values.description = text;
   }
   const handleChangeCausas = (text: any) => {
-    formik.values.causes_shape = text;
+    formik.values.cause_shape = text;
   }
   const handleChangeSolution = (text: any) => {
     formik.values.solution_shape = text;
@@ -62,7 +63,7 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
       <div className='flex space-y-5'>
       </div>
       <div className='flex m-3 p-3 absolute bottom-0 right-0'>
-        <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2'
+        <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2' type='button'
           onClick={() => { formik.handleSubmit() }} >
           Agregar
         </button>
@@ -88,12 +89,12 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
             onChange={updateColor => formik.setValues({ ...formik.values, color: updateColor.hex })} />
           <CustomInput
             label="Item"
-            name="item"
-            value={formik.values.item}
+            name="item_shape"
+            value={formik.values.item_shape}
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
-            touchedError={formik.errors.item && formik.touched.item}
-            errors={formik.errors.item}
+            touchedError={formik.errors.item_shape && formik.touched.item_shape}
+            errors={formik.errors.item_shape}
           />
           <CustomInput
             label="Tag"
@@ -111,7 +112,7 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
             <CustomTextHtml label="Descripción" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description}></CustomTextHtml>
           </div>
           <div className='w-full'>
-            <CustomTextHtml label="Causas" onChange={handleChangeCausas} errors={formik.errors.causes_shape} value={formik.values.causes_shape}></CustomTextHtml>
+            <CustomTextHtml label="Causas" onChange={handleChangeCausas} errors={formik.errors.cause_shape} value={formik.values.cause_shape}></CustomTextHtml>
           </div>
           <div className='w-full'>
             <CustomTextHtml label="Solución" onChange={handleChangeSolution} errors={formik.errors.solution_shape} value={formik.values.solution_shape}></CustomTextHtml>

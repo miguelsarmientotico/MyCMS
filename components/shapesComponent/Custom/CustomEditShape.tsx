@@ -101,10 +101,19 @@ export const DrawShapes = ({ shapes, shapeSelect, shapeSelected, setShapeSelecte
     let shape: L.Polygon | L.Circle | null = null;
 
     if (e) {
-      let tipo = e?.coordinates_shape?.type;
-      let coordenadas = JSON.parse(e?.coordinates_shape?.shape);
+      let tipo;
+      let coordenadas;
+      if (e?.map_id) {
+        tipo = e?.coordinates_shape?.type;
+        coordenadas = JSON.parse(e?.coordinates_shape?.shape);
+      }
+      else {
+        let json = e.coordinates_shape;
+        tipo = json.type;
+        coordenadas = JSON.parse(json.shape);
+      }
       // let color = "#" + e?.color //ColorPicker
-      let color = e?.color //React-color no necesita #
+      let color = e?.color_shape //React-color no necesita #
 
       if (tipo == "polygon" || tipo == "rectangle") {
         shape = L.polygon(coordenadas, {
@@ -176,7 +185,7 @@ export const DrawShapes = ({ shapes, shapeSelect, shapeSelected, setShapeSelecte
             opacity: 1,
             fillOpacity: 0.3
           });
-          setShapeSelected(e)
+          setShapeSelected({ ...e })
           setDisplayInfoSidebar(true)
         }
 

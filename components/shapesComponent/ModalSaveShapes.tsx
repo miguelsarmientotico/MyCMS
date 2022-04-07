@@ -1,3 +1,6 @@
+import { createShape, editeShape } from 'api/FetchData/maps_shapes/ShapesFetch';
+import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/router';
 import { Dialog } from 'primereact/dialog'
 import React from 'react'
 
@@ -11,15 +14,17 @@ function resolveAfter2Seconds(t: any) {
 
 const ModalSaveShapes = ({ shapes, setShapes, displayModalShapeSave, setDisplayModalShapeSave }: any) => {
 
+  const { data: session, status } = useSession()
+
   const updateStatus = (item: any, status: any) => {
+    console.log("antes", shapes)
     const newArray = shapes.map((sItem: any) => {
       if (item == sItem.id) {
         console.log(item)
         return { ...sItem, status: status }
       }
-      return { ...sItem, status: 1 };
+      return { ...sItem };
     })
-    console.log(newArray)
     setShapes(newArray);
   }
 
@@ -30,7 +35,7 @@ const ModalSaveShapes = ({ shapes, setShapes, displayModalShapeSave, setDisplayM
         status: 1
       }
     })
-    console.log(newArray);
+    console.log("loading", newArray);
     setShapes(newArray)
   }
 
@@ -44,21 +49,27 @@ const ModalSaveShapes = ({ shapes, setShapes, displayModalShapeSave, setDisplayM
     setShapes(newArray)
   }
 
+  const router = useRouter();
+
 
   const saveShapes = async () => {
     setLoading();
     await resolveAfter2Seconds(1500);
+    console.log("mas antes", shapes);
 
     for await (const shape of shapes) {
       try {
-        await resolveAfter2Seconds(2500);
-        updateStatus(shape.id, 2)
+        if (shape.map_id)
+          createShape(shape, session?.accessToken);
+        else
+          editeShape(shape.id, shape, session?.accessToken);
       } catch (error) {
         updateStatus(shape, 3)
       }
     }
-    await resolveAfter2Seconds(8000);
+
     setRestartStatus();
+    setDisplayModalShapeSave(false);
   }
 
   const Footer = (
@@ -83,6 +94,8 @@ const ModalSaveShapes = ({ shapes, setShapes, displayModalShapeSave, setDisplayM
     </div>
   )
 
+
+
   return (
     <div>
       <div className="fixed top-1/2 left-5 z-100" onClick={() => { setDisplayModalShapeSave(true) }}>
@@ -100,6 +113,10 @@ const ModalSaveShapes = ({ shapes, setShapes, displayModalShapeSave, setDisplayM
               shapes?.map((shape: any) => {
                 return (
                   <p>Forma Interactiva: <span className='font-semibold'>{shape.item_shape}</span>
+                    {shape?.status == 0 && <i className='pi pi-circle text-yellow-400' />}
+                    {shape?.status == 1 && <i className='pi pi-spin pi-spinner text-green-500' />}
+                    {shape?.status == 2 && <i className='pi pi-check text-green-500' />}
+                    {shape?.status == 3 && <i className='pi pi-times text-red-500' />}
                   </p>
                 )
               })

@@ -21,7 +21,7 @@ export const getShapeById = (shape_id: any, token: any) => {
 }
 
 export const createShape = async (shape: any, token: any) => {
-  return apiRest.post(`/shapes/create`, shape,
+  return apiRest.post(`/shapes/create/`, shape,
     {
       headers: {
         'Authorization': `Bearer ${token}`,
@@ -31,15 +31,14 @@ export const createShape = async (shape: any, token: any) => {
     });
 }
 
-export const editeShape = async (id: any, token: any) => {
-  return apiRest.post(`/shapes/update/${id}`, {
+export const editeShape = async (id: any, body: any, token: any) => {
+  return apiRest.put(`/shapes/update/${id}`, body, {
     headers: {
       'Authorization': `Bearer ${token}`,
       'Content-Type': 'application/json',
       accept: 'application/json',
     },
-  }
-  );
+  });
 }
 
 export const deleteShape = async (id: any, token: any) => {

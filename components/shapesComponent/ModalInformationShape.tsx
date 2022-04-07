@@ -3,7 +3,7 @@ import { useState } from "react"
 import ModalDeleteShape from "./ModalDeleteShape"
 import ModalEditShape from "./ModalEditShape"
 
-const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected }: any) => {
+const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, shapes, setShapes, setShapeSelected }: any) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
   const [visibleEdit, setVisibleEdit] = useState(false)
 
@@ -38,14 +38,14 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
           <div dangerouslySetInnerHTML={{ __html: shapeSelected?.solution_shape }} />
         </div>
         <div>
-          <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2' onClick={() => {setVisibleEdit(true) }}> Editar </button>
+          <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2' onClick={() => { setVisibleEdit(true) }}> Editar </button>
           <button className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2' onClick={() => { setVisibleDelete(true) }}> Eliminar </button>
         </div>
-        <ModalEditShape visible={visibleEdit}  setViewModal={setVisibleEdit}  shapeSelected={shapeSelected}/>
-      <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected}/>
+        <ModalEditShape visible={visibleEdit} setViewModal={setVisibleEdit} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} />
+        <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setDisplayInfoSidebar} />
       </Sidebar>
     </div>
-    
+
   )
 }
 

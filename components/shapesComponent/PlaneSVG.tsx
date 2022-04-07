@@ -9,10 +9,17 @@ import CreateShape from './CreateShape';
 import ModalInformationShape from './ModalInformationShape';
 import { Dialog } from 'primereact/dialog';
 import ModalSaveShapes from './ModalSaveShapes';
+import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
+import { useRouter } from 'next/router';
+import { useSession } from 'next-auth/react';
 
 const PlaneSVG = () => {
+  const { data: session, status } = useSession()
   //const response = await getShapeById(id, session?.accessToken)
   //const request = await getMapWithShape(map_id, session?.accessToken);
+
+  const router = useRouter();
+
 
   const [shapes, setShapes] = useState<any[]>([]);
   const [viewModal, setViewModal] = useState(false);
@@ -20,13 +27,38 @@ const PlaneSVG = () => {
   const [loaded, setLoaded] = useState(false);
   const [saveData, setSaveData] = useState(false)
 
+  const [maps_id, setMaps_id] = useState<any>();
+  const [mapUrl, setMapUrl] = useState<any>("")
+
   const [visibleInfo, setVisibleInfo] = useState(false);
   const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null)
   let shapeSelect: L.Polygon | L.Circle | null = null;
-  let mapa_id = 3;
+
+  useEffect(() => {
+    if (status == "authenticated" && router.query.map) {
+      requesMapData();
+      setMaps_id(router.query.map);
+    }
+  }, [router, status])
+
+
+  const requesMapData = async () => {
+    const request = await getMapWithShape(router.query.map, session?.accessToken);
+    const data = await request.data;
+    const payload = data?.data;
+    setMapUrl(payload?.image_url)
+    const rshape = payload?.shapes_childs.map((shape: any) => {
+      if (shape.coordinates_shape) {
+        return { ...shape, coordinates_shape: JSON.parse(shape.coordinates_shape) }
+      }
+    })
+    setShapes(rshape);
+
+  }
 
   return (
     <div>
+      {console.log(shapes)}
       <ModalSaveShapes shapes={shapes} setShapes={setShapes} displayModalShapeSave={saveData} setDisplayModalShapeSave={setSaveData}></ModalSaveShapes>
       <MapContainer
         crs={L.CRS.Simple}
@@ -44,7 +76,7 @@ const PlaneSVG = () => {
         className="bg-white"
       >
         <ImageOverlay
-          url={"/planos/PlanoPrueba.svg"}
+          url={mapUrl}
           bounds={bounds}
           opacity={0.9}
           zIndex={10}
@@ -53,8 +85,8 @@ const PlaneSVG = () => {
         <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} />
         <DrawShapes shapes={shapes} shapeSelect={shapeSelect} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} />
       </MapContainer>
-      <CreateShape shapes={shapes} setShapes={setShapes} displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={mapa_id} />
-      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} />
+      <CreateShape shapes={shapes} setShapes={setShapes} displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} />
+      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} />
     </div >
   )
 }
