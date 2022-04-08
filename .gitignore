@@ -49,3 +49,6 @@ yarn-error.log*
 /public/build
 /build
 /public/plantasvirtuales/
+
+#yarn
+yarn.lock
