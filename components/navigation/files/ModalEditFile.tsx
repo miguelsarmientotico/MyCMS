@@ -4,18 +4,15 @@ import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from 'yup'
 import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_DOCUMENTO_CARPETA_CONTENEDORA_VIDEOS, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_PLANTA_VIRTUAL, TIPO_SHARE_POINT, TIPO_SISTEMA_EVALUACION, TIPO_TROUBLESHOOTING } from "types/FolderTypes";
-import { FilesStructure, IconStructure } from "types/UsefullTypes";
-import { InputText } from "primereact/inputtext";
-
-import Image from "next/image";
+import { FilesStructure } from "types/UsefullTypes";
 import Select from 'react-select';
-import ModalSelectionIcon from "./ModalSelectionIcon";
+import CustomInput from "components/evaluations/admin/forms/CustomInput";
+import ButtonSelectionIcon from "./ButtonSelectionIcon";
 
 
 
 const ModalEditFile = ({ currentFile, visible, editData, close, icons, folderTypes }: any) => {
 
-  const [displayIconsUpdate, setdisplayIconsUpdate] = useState(false);
   const [tipoFolder, setTipoFolder] = useState<any>();
   const [urlIcon, setUrlIcon] = useState<string>();
 
@@ -101,20 +98,32 @@ const ModalEditFile = ({ currentFile, visible, editData, close, icons, folderTyp
   const CustomFolderFields = () => {
     if (tipoFolder?.id == TIPO_PFD || tipoFolder?.id == TIPO_PIDS)
       return (
-        <div className="field">
-          <label htmlFor="description" className="block text-gray-900">Dirección:</label>
-          <InputText id="description" value={formik.values.description} onChange={formik.handleChange} aria-describedby="path" className="block h-10" size={50} />
-          <small id="path" className="block text-gray-500">Ubicación del interactivo.</small>
-        </div>
+        <CustomInput
+          label="Dirección"
+          name="description"
+          value={formik.values.description}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          touchedError={formik.errors.description && formik.touched.description}
+          errors={formik.errors.description}
+          help={"Ubicación del interactivo."}
+        />
+
       )
     else if (tipoFolder?.id == TIPO_PLANTA_VIRTUAL)
       return (
         <>
-          <div className="field">
-            <label htmlFor="description" className="block text-gray-900">Ubicación:</label>
-            <InputText id="description" value={formik.values.description} onChange={formik.handleChange} aria-describedby="path" className="block h-10" size={50} />
-            <small id="path" className="block text-gray-500">Localización en el mapa.</small>
-          </div>
+          <CustomInput
+            label="Ubicación"
+            name="description"
+            value={formik.values.description}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            touchedError={formik.errors.description && formik.touched.description}
+            errors={formik.errors.description}
+            help={"Localización en el mapa."}
+          />
+
         </>
       )
     else
@@ -136,47 +145,39 @@ const ModalEditFile = ({ currentFile, visible, editData, close, icons, folderTyp
               getOptionLabel={(option) => option.name}
               getOptionValue={(option) => option.name}
               placeholder="Seleccione el Tipo de carpeta nuevo"
-              noOptionsMessage={() => (<div> No se encontraro resultados </div>)} />
+              noOptionsMessage={() => (<div> No se encontraron resultados </div>)} />
           </div>
-          <div className="field">
-            <label htmlFor="nameFolder" className="block text-gray-900">Nombre:</label>
-            <InputText id="nameFolder" value={formik.values.nameFolder} onChange={formik.handleChange} onBlur={formik.handleBlur} aria-describedby="nameFolder" className="block h-10" size={50} />
+          <CustomInput
+            label="Nombre"
+            name="nameFolder"
+            value={formik.values.nameFolder}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            touchedError={formik.errors.nameFolder && formik.touched.nameFolder}
+            errors={formik.errors.nameFolder}
+            help={"Ingresa el nombre del Folder."}
+          />
 
-            {
-              formik.errors.nameFolder && formik.touched.nameFolder ? (
-                <small id="username1-help" className="block text-red-500">{formik.errors.nameFolder + "*"}</small>
-              ) :
-                <small id="username1-help" className="block text-gray-500">Ingresa el nombre del Folder.</small>
-            }
-          </div>
-          <div className="field">
-            <label htmlFor="orden" className="block text-gray-900">Orden:</label>
-            <InputText id="orden" value={formik.values.orden} onChange={formik.handleChange} aria-describedby="nameFolder" className="block h-10" size={50} />
-            <small id="orden-label" className="block text-gray-500">Orden del Folder.</small>
-          </div>
-          <div className=''>
-            <button className='p-1 my-2 border-2 border-green-600 text-gray-900 rounded-md' onClick={() => { setdisplayIconsUpdate(true) }}>
-              Cambiar Icono
-            </button>
-            <div className='relative h-32 w-32 bg-gray-800'>
-              <Image src={urlIcon ? urlIcon : '/file/imagen.svg'} layout='fill' />
-            </div>
-          </div>
-          <CustomFolderFields />
-
+          <CustomInput
+            label="Orden"
+            name="orden"
+            value={formik.values.orden}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            touchedError={formik.errors.orden && formik.touched.orden}
+            errors={formik.errors.orden}
+            help={"Orden del Folder."}
+          />
+          <ButtonSelectionIcon
+            icons={icons}
+            urlIcon={urlIcon}
+            setUrlIcon={setUrlIcon}
+          />
+          {CustomFolderFields()}
         </div>
       </Dialog>
 
-      <ModalSelectionIcon
-        visible={displayIconsUpdate}
-        close={() => setdisplayIconsUpdate(false)}
-        icons={icons}
-        urlIcon={urlIcon}
-        setUrlIcon={setUrlIcon}
-      />
 
-    
-   
     </div>
   )
 }

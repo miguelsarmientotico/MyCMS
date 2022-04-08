@@ -1,17 +1,7 @@
-import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
-import { useFormik } from "formik";
-import * as Yup from 'yup'
-import CustomInput from "components/evaluations/admin/forms/CustomInput";
-import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_DOCUMENTO_CARPETA_CONTENEDORA_VIDEOS, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_PLANTA_VIRTUAL, TIPO_SHARE_POINT, TIPO_SISTEMA_EVALUACION, TIPO_TROUBLESHOOTING } from "types/FolderTypes";
-import { FilesStructure, IconStructure } from "types/UsefullTypes";
-import { InputText } from "primereact/inputtext";
-
+import { IconStructure } from "types/UsefullTypes";
 import Image from "next/image";
-import Select from 'react-select';
-
-
 
 const ModalSelectionIcon = ({ visible, close, icons, urlIcon, setUrlIcon }: any) => {
   const [iconFocus, setIconFocus] = useState<IconStructure>();
