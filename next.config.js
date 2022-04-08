@@ -62,7 +62,7 @@ module.exports = (phase) => {
     }
 
     const images = {
-        domains: ['relengapiv1.relengcorp.com', 'services-mlpinco.manualinteractivo.com'],
+        domains: ['relengapiv1.relengcorp.com', 'services-mlpinco.manualinteractivo.com', 'localhost'],
     };
 
 
