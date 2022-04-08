@@ -51,3 +51,7 @@ yarn-error.log*
 /public/plantavirtual/
 /public/test/
 /public/planos_interactivos/
+/public/plantasvirtuales/
+
+#yarn
+yarn.lock

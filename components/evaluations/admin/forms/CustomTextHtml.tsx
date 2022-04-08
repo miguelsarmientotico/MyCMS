@@ -21,28 +21,28 @@ const CustomTextHtml = ({ label, value, onChange, errors }: any) => {
   const quickToolbarSettings: QuickToolbarSettingsModel = {
     image: image
   }
-  const customOnChangeNotNull = (object:any)=>{
-      let value = object.value;
-      if(!value){
-        value = "";
-      } 
-      onChange(value);
+  const customOnChangeNotNull = (object: any) => {
+    let value = object.value;
+    if (!value) {
+      value = "";
+    }
+    onChange(value);
   }
   return (<div>
     <div className="mb-1">{label}</div>
-    <RichTextEditorComponent 
+    <RichTextEditorComponent
       ref={(richtexteditor) => { setRichText(richtexteditor) }}
-      
-     toolbarSettings={{
-       items:['Bold', 'Italic', 'Underline',
-       'FontName', 'FontSize', 'FontColor', 'BackgroundColor','Image',
-       'LowerCase', 'UpperCase', '|',
-       'Formats', 'Alignments', 'NumberFormatList', 'BulletFormatList',
-       'Outdent', 'Indent', 'SuperScript', 'SubScript', '|',
-       'CreateTable', 'CreateLink', '|', 'ClearFormat',
-       'SourceCode', '|', 'Undo', 'Redo'
-     ]
-     }}
+
+      toolbarSettings={{
+        items: ['Bold', 'Italic', 'Underline',
+          'FontName', 'FontSize', 'FontColor', 'BackgroundColor', 'Image',
+          'LowerCase', 'UpperCase', '|',
+          'Formats', 'Alignments', 'NumberFormatList', 'BulletFormatList',
+          'Outdent', 'Indent', 'SuperScript', 'SubScript', '|',
+          'CreateTable', 'CreateLink', '|', 'ClearFormat',
+          'SourceCode', '|', 'Undo', 'Redo'
+        ]
+      }}
       change={customOnChangeNotNull}
       insertImageSettings={{ saveFormat: 'Base64' }}
       value={value}

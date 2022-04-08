@@ -3,7 +3,7 @@ export  const IMAGE_JPG_PNG_JPEG = ".jpg, .png, .jpeg, |image/*";
 export const IMAGE_GIFT = ".gif, |image*";
 
 export const SIZE_MAX_IMAGE = 12288000; // 12 MB
-const DropZone = ({ file, setFile, format, onChange }: any) => {
+const DropZone = ({ file, setFile, format, onChange, error }: any) => {
   const [dropZoneActive, setDropZoneActive] = useState(false);
 
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
@@ -52,6 +52,7 @@ const DropZone = ({ file, setFile, format, onChange }: any) => {
                     handleFilesBrowser(e.target.files)
                 }}
                 accept={format} />
+                   {error && <div><small className="p-error p-d-block">{error}</small></div>}
             </>
         }
       </div>
@@ -77,12 +78,12 @@ const CustomInputImage = ({ label, imageFile, setImageFile, error, setError, for
       let err = '';
       console.log(file.size, file.type)
       if (file?.size && file?.size > sizeMaxFile) {
-        err = `El archivo debe tener un tamaño menor a ${sizeMaxFile / 1024000}MB`;
+        err = `El archivo debe tener un tamaño menor a ${sizeMaxFile / 1024000}MB. `;
       }
       const ext = file?.type.split("/")
       console.log(file.type)
       if (!formatAccept.toLowerCase().includes(ext[0]) || !formatAccept.toLowerCase().includes(ext[1])) {
-        err = err + ". No es un tipo de archivo valido"
+        err = err + "No es un tipo de archivo valido. "
       }
       if (err == '') {
         setError('')
@@ -95,8 +96,7 @@ const CustomInputImage = ({ label, imageFile, setImageFile, error, setError, for
 
   return <div className="p-field">
     <label className="my-1 block">{label}</label>
-    <DropZone file={imageFile} setFile={setImageFile} format={formatAccept} onChange={onChange} />
-    {error && <div><small className="p-error p-d-block">{error}</small></div>}
+    <DropZone file={imageFile} setFile={setImageFile} format={formatAccept} onChange={onChange} error={error} />
   </div>
 }
 

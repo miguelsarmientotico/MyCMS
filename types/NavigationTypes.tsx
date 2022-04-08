@@ -39,6 +39,7 @@ export interface FilesChild {
   count_equipments_recent: number;
   status: boolean;
   icon_url_offline: null | string;
+  count_maps_recent: number;
 }
 
 export interface FileFolder {

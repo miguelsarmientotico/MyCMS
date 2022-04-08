@@ -1,294 +1,93 @@
 import { MapContainer, useMap, ImageOverlay, useMapEvents, useMapEvent, TileLayer } from 'react-leaflet'
-import L, { DrawOptions, LeafletEvent } from "leaflet";
+import L from "leaflet";
 import 'leaflet-draw'
 import { useEffect, useState } from 'react';
+import { Shape } from 'types/ShapeType';
+import { CustomizationDetails, DrawShapes, SetEditSystem } from './Custom/CustomEditShape';
+import { bounds } from './Custom/StaticData';
+import CreateShape from './CreateShape';
+import ModalInformationShape from './ModalInformationShape';
 import { Dialog } from 'primereact/dialog';
-import { ColorPicker } from 'primereact/colorpicker';
-import { InputText } from 'primereact/inputtext';
-import { useFormik } from 'formik';
-import useCustomSession from 'hooks/useCustomSession';
-import { getAllIcons } from 'api/FetchData/rest/FilesFetch';
-import { getShapes } from 'api/FetchData/rest/MapsFetch';
-import { Shape } from 'types/ProcedureType';
+import ModalSaveShapes from './ModalSaveShapes';
+import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
+import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 
 const PlaneSVG = () => {
-  let a = 1;
-  const { session, router } = useCustomSession("login");
+  const { data: session, status } = useSession()
+  //const response = await getShapeById(id, session?.accessToken)
+  //const request = await getMapWithShape(map_id, session?.accessToken);
 
-
-  const southWest = L.latLng(0, 0)
-  const northEast = L.latLng(1685, 2384);
-  const bounds = L.latLngBounds(southWest, northEast);
+  const router = useRouter();
 
 
   const [shapes, setShapes] = useState<any[]>([]);
-
   const [viewModal, setViewModal] = useState(false);
-
-  const [colorPick, setColorPick] = useState("f00f0f");
-
-  const [currentShape, setCurrentShape] = useState<any>();
-
+  const [currentShape, setCurrentShape] = useState<Shape | null>();
   const [loaded, setLoaded] = useState(false);
+  const [saveData, setSaveData] = useState(false)
 
+  const [maps_id, setMaps_id] = useState<any>();
+  const [mapUrl, setMapUrl] = useState<any>("")
 
-  let shapeSelected: any = null;
-
-  const formik = useFormik({
-    initialValues: {
-      description: ''
-    },
-    onSubmit: (values) => {
-
-    }
-  })
-
-  const solicitud = async () => {
-    if (session) {
-      const request = await getShapes(3, session?.accessToken);
-      const resp = await request.data;
-      //setShapes(resp.data.shapes_child)
-    }
-  }
+  const [visibleInfo, setVisibleInfo] = useState(false);
+  const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null)
+  let shapeSelect: L.Polygon | L.Circle | null = null;
 
   useEffect(() => {
-    if (shapes.length == 0 || shapes) {
-      solicitud();
+    if (status == "authenticated" && router.query.map) {
+      requesMapData();
+      setMaps_id(router.query.map);
     }
-  }, [session])
+  }, [router, status])
 
 
-
-  const CustomizationDetails = () => {
-    const mapEvents = useMapEvents(
-      {
-        drag: () => {
-          mapEvents.panInsideBounds(bounds, { animate: false })
-        },
-      })
-    const map = useMap();
-    map.setMaxBounds(bounds);
-    map.fitBounds(bounds)
-    map.setView(L.latLng(800, 1200), -1)
-    return null;
-  }
-
-  const SetEditSystem = () => {
-    if (!loaded) {
-      const map = useMap();
-      map.addLayer(new L.FeatureGroup())
-      const itemcolor = "black";
-      const draw = {
-        polyline: {
-          shapeOptions: {
-            color: itemcolor,
-            weight: 5
-          }
-        },
-        polygon: {
-          allowIntersection: false, // Restricts shapes to simple polygons
-          drawError: {
-            color: itemcolor, // Color the shape will turn when intersects
-            message: '<strong>Oh snap!<strong> you can\'t draw that!' // Message that will show when intersect
-          },
-          shapeOptions: {
-            color: itemcolor
-          }
-        },
-        circle: {
-          shapeOptions: {
-            color: itemcolor,
-            fill: true,
-            weight: 8,
-            fillOpacity: 0.1,
-          }
-        }, // Turns off this drawing tool
-        rectangle: {
-          shapeOptions: {
-            color: itemcolor
-          }
-        }
-      }
-      const options: L.Control.DrawConstructorOptions = {
-        position: 'bottomright',
-        draw: draw,
-        edit: {
-          featureGroup: new L.FeatureGroup(), //REQUIRED!!
-        }
-      };
-      const drawer = new L.Control.Draw(options);
-      map.addControl(drawer)
-      map.on(L.Draw.Event.CREATED, (e: any) => {
-        let itemcolor = "000"
-        let type = e.layerType;//tipo
-        let layer = e.layer;
-        e.layer.options.color = itemcolor;
-        let shape, latlng, obj;
-
-        if (type == "marker") {
-          shape = JSON.stringify(layer._latlng);
-        }
-        else if (type == "polyline") {
-          shape = JSON.stringify(layer._latlngs);
-        }
-        else if (type == "polygon" || type == "rectangle") {
-          shape = JSON.stringify(layer._latlngs[0]);
-        }
-        else if (type == "circle") {
-          latlng = layer._latlng;
-          obj = { latlng, radius: layer._mRadius }
-          shape = JSON.stringify(obj);
-        }
-
-        //itemcolor = "#341";
-        //layer.addTo(map);
-        //layer.options.color = itemcolor;
-        //layer.bindPopup("Dsadas");
-        setCurrentShape({ shape: shape, type: type });
-        setViewModal(true);
-      })
-      setLoaded(true);
-    }
-
-    return null;
-
-  }
-
-  const DrawShapes = () => {
-    const map = useMap();
-    let a = 0;
-    map.eachLayer((layer: any) => {
-      if (a > 1)
-        map.removeLayer(layer)
-      a++;
-    })
-
-    shapes?.map((e: any) => {
-      let shape: any = null;
-      let esmarkador = 0;
-      let tipo = e?.shape?.type;
-      let coordenadas = JSON.parse(e?.shape?.shape);
-      let color = "#" + e?.color
-
-      if (tipo == "marker" || tipo == "") {
-        shape = L.marker(coordenadas);
-        esmarkador = 1;
-      } else if (tipo == "polyline") {
-        shape = L.polyline(coordenadas);
-      } else if (tipo == "polygon" || tipo == "rectangle") {
-        shape = L.polygon(coordenadas, { color: color, opacity: 1, fillColor: color, fillOpacity: 0.5, className: "animate-flicker" });
-      } else if (tipo == "circle") {
-        shape = L.circle(coordenadas.latlng, {
-          radius: coordenadas.radius,
-          color: color, opacity: 1, fillColor: color, fillOpacity: 0.5, className: "animate-flicker"
-        });
-      }
-      shape?.bindPopup(e.description);
-      shape?.on('mouseover', (e: any) => {
-        shape?.openPopup();
-        shape?.setStyle({ opacity: 1, fillOpacity: 0.3 });
-      })
-      shape?.on('mouseout', (e: any) => {
-        if (!(shapeSelected == shape)) {
-          shape?.closePopup();
-          shape?.setStyle({ opacity: 0, fillOpacity: 0 });
-        }
-
-      })
-      shape?.on('click', () => {
-        if (shapeSelected == shape) {
-          console.log(shapeSelected);
-          shapeSelected = null;
-          shape.setStyle({ opacity: 0, fillOpacity: 0 });
-          shape.closePopup();
-          setViewModal(true);
-          this
-        } else {
-          console.log(shapeSelected);
-          if (shapeSelected) {
-            shapeSelected.setStyle({ opacity: 0, fillOpacity: 0 });
-          }
-          shapeSelected = shape;
-          shapeSelected.setStyle({ opacity: 1, fillOpacity: 0.3 });
-        }
-
-      })
-      shape?.addTo(map);
-    })
-
-    map.on('click', () => {
-      if (shapeSelected) {
-        shapeSelected.setStyle({ opacity: 0, fillOpacity: 0 });
-        shapeSelected.closePopup();
-        shapeSelected = null;
+  const requesMapData = async () => {
+    const request = await getMapWithShape(router.query.map, session?.accessToken);
+    const data = await request.data;
+    const payload = data?.data;
+    setMapUrl(payload?.image_url)
+    const rshape = payload?.shapes_childs.map((shape: any) => {
+      if (shape.coordinates_shape) {
+        return { ...shape, coordinates_shape: JSON.parse(shape.coordinates_shape) }
       }
     })
-    return null;
+    setShapes(rshape);
+
   }
-
-
-
 
   return (
     <div>
-      <Dialog header={<div className='font-bold'>Información del Shape</div>} visible={viewModal} style={{ width: '50vw' }} onHide={() => setViewModal(false)}>
-        <div>
-          <div className='space-y-3 mb-16'>
-            <div className='flex'>
-              <div className='font-semibold'>Seleccione el Color del Shape:</div>
-              <ColorPicker format="hex" value={colorPick} onChange={(e) => setColorPick(e.value)} />
-            </div>
-            <div className='flex space-y-5'>
-              <span className="p-float-label">
-                <InputText id="description" value={formik.values.description} onChange={formik.handleChange} className='h-10' />
-                <label htmlFor="description">Descripción</label>
-              </span>
-            </div>
-          </div>
-          <div className='flex m-3 p-3 absolute bottom-0 right-0'>
-            <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-1 m-2'
-              onClick={async () => {
-                let readyShape = {
-                  id: Date.now(),
-                  shape: currentShape,
-                  color: colorPick,
-                  description: formik.values.description
-                }
-                setShapes([...shapes, readyShape]);
-                formik.resetForm();
-                setViewModal(false);
-              }} >
-              Añadir
-            </button>
-            <button className='text-white bg-red-500 rounded-md hover:bg-red-600 p-1 m-2'
-              onClick={() => {
-                setViewModal(false);
-              }}>Cancelar</button>
-          </div>
-        </div>
-      </Dialog>
-
+      {console.log(shapes)}
+      <ModalSaveShapes shapes={shapes} setShapes={setShapes} displayModalShapeSave={saveData} setDisplayModalShapeSave={setSaveData}></ModalSaveShapes>
       <MapContainer
         crs={L.CRS.Simple}
-        minZoom={-1}
-        maxZoom={3}
+        minZoom={-2}
+        maxZoom={1}
+        zoom={-1}
+
         zoomDelta={0.25}
+        zoomSnap={0.25}
+        zoomControl={false}
+        wheelPxPerZoomLevel={240}
         bounds={bounds}
+
         style={{ height: '100vh', width: '100wh' }}
         className="bg-white"
       >
         <ImageOverlay
-          url="/planos/PlanoPrueba.svg"
+          url={mapUrl}
           bounds={bounds}
           opacity={0.9}
           zIndex={10}
         />
         <CustomizationDetails />
-        <SetEditSystem />
-        <DrawShapes />
+        <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} />
+        <DrawShapes shapes={shapes} shapeSelect={shapeSelect} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} />
       </MapContainer>
-    </div>
+      <CreateShape shapes={shapes} setShapes={setShapes} displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} />
+      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} />
+    </div >
   )
 }
 
