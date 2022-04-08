@@ -15,6 +15,8 @@ import { Chart } from 'primereact/chart';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
 import { TabView, TabPanel } from 'primereact/tabview';
+import {DashboardService} from 'api/RelengAPI/DashboardControllers/DashboardController';
+import {DashboardSingle} from 'components/layouts/dashboards/DashboardSingle';
 
 declare module "primereact/dialog";
 
@@ -30,13 +32,30 @@ const endpointsFile = {
   others: `${process.env.RELENG_API_HOST}fileEspecific/`,
   post: `${process.env.RELENG_API_HOST}createFiles`
 };
-const DashboardInitial = () => {
 
+export async function getServerSideProps() {
+  // Fetch data from external API
+  const dashboard:DashboardService = new DashboardService();
+  const data:any = await dashboard.getAllAreas();
+  // Pass data to the page via props
+  return { props: { data } }
+}
+
+function DashboardInitial ({data}:any) {
+  const [data2, setData2] = React.useState<any>([]);
+  const dashboard:DashboardService = new DashboardService();
+  React.useEffect(()=>{
+    dashboard.getAllAreas().then((value:any)=>{
+      //console.log("value dash",value);
+      setData2(value);
+    });
+  },[]);
+  console.log("data", data);
   const menu = useRef<any>(null);
   const cm2 = useRef<any>(null);
 
   const [token, setToken] = useState<UserToken | null>(null);
-  const { data: session, status } = useSession();
+  //const { data: session, status } = useSession();
   const [endpoint, setEndpoint] = useState(endpointsLevel.init);
   const [id, setId] = useState("");
   const [type, setType] = useState<"level" | "file">("level");
@@ -46,20 +65,21 @@ const DashboardInitial = () => {
     type: type
   });
 
-  const { data, error, mutate, isValidating } = useSWR([enlace.endpoint, enlace.id, enlace.type, session], fetcher);
+  //const { data, error, mutate, isValidating } = useSWR([enlace.endpoint, enlace.id, enlace.type, session], fetcher);
+  //const { data, error, mutate, isValidating } = useSWR( [] ,dashboard.getFirstLevel);
 
   /**
    * issues: concatenacion de data */
-  const issues: Response | null = data ? data : null;
+  //const issues: any | null = data ? data : null;
+  // console.log("data",issues);
   /**
    * isEmpty: 
    * si data existe y [0] existe y si su tamaño es 0 return true */
-  const isEmpty = data?.levels?.length === 0;
   /**
    * isRefreshing: 
    * isValidating === true y data:existe y data.length === size
    */
-  const isRefreshing = isValidating && (typeof data !== 'undefined');
+  //const isRefreshing = isValidating && (typeof data !== 'undefined');
 
   /**Funcion de Historial de Navegación*/
   const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{ name: "Home", id: '', type: "level" }]);
@@ -75,7 +95,7 @@ const DashboardInitial = () => {
   React.useEffect(() => {
     setIsFolder(enlaceHistory.length !== 1);
     setIsFile(enlaceHistory[enlaceHistory.length - 1].type === "file");
-    mutate()
+    //mutate()
     console.log("hubo una actualizacion")
   }, [enlaceHistory]);
 
@@ -223,6 +243,7 @@ const DashboardInitial = () => {
   const [visible, setVisible] = React.useState(false);
   const [nestedVisible, setNestedVisible] = React.useState(false);
   //localStorage.theme = 'dark';
+  const data3:any = data2[0];
 
   return (
     <>
@@ -231,201 +252,12 @@ const DashboardInitial = () => {
         */}
       {/**Herramientas de la opcion*/}
       <div className="flex flex-col w-full h-full px-8 py-8 overflow-y-auto bg-gray-50">
-        <TabView>
-          <TabPanel header="Principal">
-            <div className="flex flex-row flex-wrap w-full">
-              <div className="w-full h-auto px-4 py-2 xl:w-1/4 lg:w-1/2">
-                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
-                  <div className="absolute right-3 top-3">
-                    <FcDocument className="w-12 h-12" />
-                  </div>
-                  <p className="w-4/5 text-sm font-semibold text-gray-600 align-middle min-h-8">
-                    Documentos Subidos
-                  </p>
-                  <p className="w-4/5 py-2 text-base font-bold text-gray-800 align-middle min-h-8">
-                    152
-                  </p>
-                  <p className="w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
-                    <span className="text-green-400">24 nuevos</span> subidos esta semana
-                  </p>
-                </div>
-              </div>
-              <div className="w-full h-auto px-4 py-2 xl:w-1/4 lg:w-1/2">
-                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
-                  <div className="absolute right-3 top-3">
-                    <FcClapperboard className="w-12 h-12" />
-                  </div>
-                  <p className="w-4/5 text-sm font-semibold text-gray-600 align-middle min-h-8">
-                    Videos Subidos
-                  </p>
-                  <p className="w-4/5 py-2 text-base font-bold text-gray-800 align-middle min-h-8">
-                    210
-                  </p>
-                  <p className="w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
-                    <span className="text-green-400">24 nuevos</span> subidos esta semana
-                  </p>
-                </div>
-              </div>
-              <div className="w-full h-auto px-4 py-2 xl:w-1/4 lg:w-1/2">
-                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl space-y-2">
-                  <div className="absolute right-3 top-3">
-                    <FcOrgUnit className="w-12 h-12" />
-                  </div>
-                  <p className="w-4/5 text-sm font-semibold text-gray-600 align-middle min-h-8">
-                    Videos Subidos
-                  </p>
-                  <p className="flex flex-row items-center w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
-                    <p className="w-4/5">
-                      Cantidad con Despiece:
-                    </p>
-                    <p className="w-1/5 font-semibold">
-                      12
-                    </p>
-                  </p>
-                  <p className="flex flex-row items-center w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
-                    <p className="w-4/5">
-                      Cantidad con Videos:
-                    </p>
-                    <p className="w-1/5 font-semibold">
-                      12
-                    </p>
-                  </p>
-                </div>
-              </div>
-              <div className="w-full h-auto px-4 py-2 xl:w-1/4 lg:w-1/2">
-                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
-                  <div className="absolute right-3 top-3">
-                    <FcMindMap className="w-12 h-12" />
-                  </div>
-                  <p className="w-4/5 text-sm font-semibold text-gray-600 align-middle min-h-8">
-                    Planos Subidos
-                  </p>
-                  <p className="w-4/5 py-2 text-base font-bold text-gray-800 align-middle min-h-8">
-                    152
-                  </p>
-                  <p className="w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
-                    <span className="text-green-400">24 nuevos</span> subidos esta semana
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="flex flex-row flex-wrap w-full">
-              <div className="w-full h-auto px-4 py-2 xl:w-1/2 lg:w-1/2">
-                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
-                  <p className="w-4/5 text-xl font-semibold text-gray-600 align-middle min-h-8">
-                    Documentos Recientes
-                  </p>
-                  <div className="p-6">
-                    <DataTable value={products} header="Documentos Subidos" responsiveLayout="scroll" scrollable scrollHeight="flex">
-                      <Column field="id" header="ID" />
-                      <Column field="nombre" header="Nombre" />
-                      <Column field="tipo" header="Tipo" />
-                    </DataTable>
-                  </div>
-                </div>
-              </div>
-              <div className="w-full h-auto px-4 py-2 xl:w-1/2 lg:w-1/2">
-                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
-                  <p className="w-4/5 text-xl font-semibold text-gray-600 align-middle min-h-8">
-                    Documentos-Videos-Interactivos
-                  </p>
-                  <div className="p-6">
-                    <Chart type="line" data={multiAxisData} options={multiAxisOptions} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </TabPanel>
-          <TabPanel header="Concentradora">
-            <div className="flex flex-row flex-wrap w-full">
-              <div className="w-full h-auto px-4 py-2 xl:w-1/4 lg:w-1/2">
-                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
-                  <div className="absolute right-3 top-3">
-                    <FcDocument className="w-12 h-12" />
-                  </div>
-                  <p className="w-4/5 text-sm font-semibold text-gray-600 align-middle min-h-8">
-                    Documentos Subidos
-                  </p>
-                  <p className="w-4/5 py-2 text-base font-bold text-gray-800 align-middle min-h-8">
-                    152
-                  </p>
-                  <p className="w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
-                    <span className="text-green-400">24 nuevos</span> subidos esta semana
-                  </p>
-                </div>
-              </div>
-              <div className="w-full h-auto px-4 py-2 xl:w-1/4 lg:w-1/2">
-                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
-                  <div className="absolute right-3 top-3">
-                    <FcClapperboard className="w-12 h-12" />
-                  </div>
-                  <p className="w-4/5 text-sm font-semibold text-gray-600 align-middle min-h-8">
-                    Videos Subidos
-                  </p>
-                  <p className="w-4/5 py-2 text-base font-bold text-gray-800 align-middle min-h-8">
-                    210
-                  </p>
-                  <p className="w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
-                    <span className="text-green-400">24 nuevos</span> subidos esta semana
-                  </p>
-                </div>
-              </div>
-              <div className="w-full h-auto px-4 py-2 xl:w-1/4 lg:w-1/2">
-                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl space-y-2">
-                  <div className="absolute right-3 top-3">
-                    <FcOrgUnit className="w-12 h-12" />
-                  </div>
-                  <p className="w-4/5 text-sm font-semibold text-gray-600 align-middle min-h-8">
-                    Videos Subidos
-                  </p>
-                  <p className="flex flex-row items-center w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
-                    <p className="w-4/5">
-                      Cantidad con Despiece:
-                    </p>
-                    <p className="w-1/5 font-semibold">
-                      12
-                    </p>
-                  </p>
-                  <p className="flex flex-row items-center w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
-                    <p className="w-4/5">
-                      Cantidad con Videos:
-                    </p>
-                    <p className="w-1/5 font-semibold">
-                      12
-                    </p>
-                  </p>
-                </div>
-              </div>
-              <div className="w-full h-auto px-4 py-2 xl:w-1/4 lg:w-1/2">
-                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
-                  <div className="absolute right-3 top-3">
-                    <FcMindMap className="w-12 h-12" />
-                  </div>
-                  <p className="w-4/5 text-sm font-semibold text-gray-600 align-middle min-h-8">
-                    Planos Subidos
-                  </p>
-                  <p className="w-4/5 py-2 text-base font-bold text-gray-800 align-middle min-h-8">
-                    152
-                  </p>
-                  <p className="w-4/5 text-sm font-medium text-gray-600 align-middle min-h-8">
-                    <span className="text-green-400">24 nuevos</span> subidos esta semana
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="flex flex-row flex-wrap w-full">
-              <div className="w-full h-auto px-4 py-2 xl:w-1/2 lg:w-1/2">
-                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
-                  <p className="w-4/5 text-xl font-semibold text-gray-600 align-middle min-h-8">
-                    Documentos-Videos-Interactivos
-                  </p>
-                  <div className="p-6">
-                    <Chart type="line" data={multiAxisData} options={multiAxisOptions} />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </TabPanel>
+        <TabView scrollable>
+          {data2.map((element:any, index:number)=>{
+            return(<TabPanel key={index} header={element.data.name} >
+              <DashboardSingle key={index} dashboardData={element.data}/>
+            </TabPanel>);
+          })}
         </TabView>
       </div>
     </>
