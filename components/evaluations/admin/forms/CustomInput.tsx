@@ -1,6 +1,6 @@
 import { InputText } from "primereact/inputtext";
 
-const CustomInput = ({ label, name, value, onChange, onBlur, errors, touchedError }: any) => {
+const CustomInput = ({ label, name, value, onChange, onBlur, errors, touchedError, help }: any) => {
 
   const closeModal = () => {
     close();
@@ -20,9 +20,10 @@ const CustomInput = ({ label, name, value, onChange, onBlur, errors, touchedErro
 
       {
         touchedError ? (
-          <small id="username2-help" className="p-error p-d-block">{errors}</small>
-        ) : null
+          <small  className="p-error p-d-block">{errors}</small>
+        ) :  <small  className="block text-gray-500">{help}</small>
       }
+       
     </div>
   )
 }
