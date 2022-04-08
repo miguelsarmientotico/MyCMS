@@ -1,43 +1,35 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { BreadcrumbStructure, FilesStructure, IconStructure, LevelEstructure } from 'types/UsefullTypes';
+import {  FilesStructure, IconStructure, LevelEstructure } from 'types/UsefullTypes';
 import { getAllIcons, getBreadCrum, updateTypeFolder } from 'api/FetchData/rest/FilesFetch';
-import { Dialog } from 'primereact/dialog';
-import Select from 'react-select';
 import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_DOCUMENTO_CARPETA_CONTENEDORA_VIDEOS, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_PLANTA_VIRTUAL, TIPO_SHARE_POINT, TIPO_SISTEMA_EVALUACION, TIPO_TROUBLESHOOTING } from 'types/FolderTypes';
-import FolderRowView from 'components/equipments/FolderRowView';
 import { Toast } from 'primereact/toast';
 import MainMenu from 'components/layouts/menus/mainMenu';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
 import { getLevelById, getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
-import { Tooltip } from 'primereact/tooltip';
-import * as Yup from 'yup'
 import FolderItems from 'components/planosInteractivos/navigation/FolderItems';
-import { InputText } from 'primereact/inputtext';
-import { useFormik } from 'formik';
-import { HeaderHr, HeaderTitle, InteractivoBreadcrumb } from 'components/elements/breadcrumb/Breadcrumb';
+import {  InteractivoBreadcrumb } from 'components/elements/breadcrumb/Breadcrumb';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 import { LEVEL_ROOT_ID } from 'types/Constantes';
-import { PlusIcon } from '@heroicons/react/outline';
 import InteractivoTitle from 'components/navigation/InteractivoTitle';
-import ModalCreateFile from 'components/navigation/ModalCreateFile';
+import ModalCreateFile from 'components/navigation/files/ModalCreateFile';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { createFile, deleteFileById } from 'api/FetchData/files/FileService';
 import ModalDelete from 'components/elements/modals/ModalDelete';
-import ModalEditFile from 'components/navigation/ModalEditFile';
+import ModalEditFile from 'components/navigation/files/ModalEditFile';
 
 const folderTypes = [
   { name: "Carpeta Contendedora de Documentos", id: TIPO_DOCUMENTO_CARPETA_CONTENEDORA },
   { name: "Carpeta Contendedora de Videos", id: TIPO_DOCUMENTO_CARPETA_CONTENEDORA_VIDEOS },
-//  { name: "Caperta SharePoint", id: TIPO_SHARE_POINT },
-//  { name: "Carpeta Evaluaciones", id: TIPO_SISTEMA_EVALUACION },
+  //  { name: "Caperta SharePoint", id: TIPO_SHARE_POINT },
+  //  { name: "Carpeta Evaluaciones", id: TIPO_SISTEMA_EVALUACION },
   { name: "Carpeta Despiece Interactivo", id: TIPO_INTERACTIVO },
   { name: "Carpeta Plano PFD's", id: TIPO_PFD },
   { name: "Carpeta Plano PID's", id: TIPO_PIDS },
-  { name: "Carpeta TroubleShooting", id: TIPO_TROUBLESHOOTING },
+  // { name: "Carpeta TroubleShooting", id: TIPO_TROUBLESHOOTING },
   { name: "Carpeta Plantas Virtuales", id: TIPO_PLANTA_VIRTUAL }
 ]
 export const getServerSideProps: GetServerSideProps = async (context) => {
@@ -103,18 +95,13 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
 
   //Flags - Controladores de Eventos
   const toastOk = useRef<any>(null);
-  const [displayUpdate, setDisplayUpdate] = useState(false);
 
   //Información Recabada por el Usuario
   const [currentFile, setCurrentFile] = useState<FilesStructure>(fileEmpty);
-
-
   const [stateLoading, setStateLoading] = useState<boolean>(false);
   const [visibleCreate, setVisibleCreate] = useState(false);
-
-
   const [visibleDelete, setVisibleDelete] = useState(false);
-
+  const [visibleEdit, setVisibleEdit] = useState(false);
 
   useEffect(() => {
     setBreadcrumLvel(breadcrumb)
@@ -122,24 +109,6 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
     setListIcon(icons);
   }, [data])
 
-
-  const updateFolderRequest = async (id: any, body: any) => {
-
-    try {
-      setStateLoading(true);
-      const request = await updateTypeFolder(currentFile?.id, body, session?.accessToken);
-      await updateFiles();
-     
-      toastOk.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
-    
-    } catch (err) {
-      toastOk.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
-    } finally {
-      setStateLoading(false);
-      setVisibleDelete(false);
-      setDisplayUpdate(false);
-    }
-  }
 
   const updateFiles = async () => {
     let dataSend;
@@ -167,17 +136,30 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
       setVisibleCreate(false);
     }
   }
-  
+
   const deleteDataFile = async () => {
     setStateLoading(true);
     await deleteFileById(currentFile.id, session?.accessToken).catch(errorResponse);
     await updateFiles();
     setStateLoading(false);
     setVisibleDelete(false);
-
   }
 
+  const editDataFile = async (id: any, body: any) => {
+    try {
+      setStateLoading(true);
+      const request = await updateTypeFolder(id, body, session?.accessToken);
+      await updateFiles();
+      toastOk.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
 
+    } catch (err) {
+      toastOk.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
+    } finally {
+      setStateLoading(false);
+      setVisibleDelete(false);
+      setVisibleEdit(false);
+    }
+  }
 
   return (
     <div className="bg-white dark:bg-dark-option-general">
@@ -190,15 +172,21 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
       />
       <ModalEditFile
         currentFile={currentFile}
-        visible={displayUpdate}
-        close={() => setDisplayUpdate(false)}
+        visible={visibleEdit}
+        close={() => setVisibleEdit(false)}
         icons={icons}
-        editData={updateFolderRequest}
-
-      ></ModalEditFile>
+        editData={editDataFile}
+        folderTypes={folderTypes}
+      />
+      <ModalDelete
+        item={currentFile}
+        itemLabel={'name'}
+        deleteData={deleteDataFile}
+        visible={visibleDelete}
+        close={() => setVisibleDelete(false)}
+      />
 
       <div className='p-5 mx-5'>
-
         <InteractivoTitle title="Interactivo" onClick={() => setVisibleCreate(true)} />
         <div className='my-2 mb-5'>
           {levelData.id != LEVEL_ROOT_ID && <CustomButtonBack />}
@@ -234,7 +222,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
                     icon: 'pi pi-pencil',
                     command: () => {
                       setCurrentFile(file);
-                      setDisplayUpdate(true);
+                      setVisibleEdit(true);
                     }
                   },
                   {
@@ -252,13 +240,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
               )
             })
           }
-          <ModalDelete
-            item={currentFile}
-            itemLabel={'name'}
-            deleteData={deleteDataFile}
-            visible={visibleDelete}
-            close={() => setVisibleDelete(false)}
-          />
+
         </div>
 
       </div>

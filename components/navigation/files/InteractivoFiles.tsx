@@ -13,7 +13,7 @@ import * as Yup from 'yup'
 import FolderItems from 'components/planosInteractivos/navigation/FolderItems';
 import { InputText } from 'primereact/inputtext';
 import { useFormik } from 'formik';
-import ModalCreateFile from 'components/navigation/ModalCreateFile';
+import ModalCreateFile from 'components/navigation/files/ModalCreateFile';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { createFile, deleteFileById } from 'api/FetchData/files/FileService';
 import ModalDelete from 'components/elements/modals/ModalDelete';
@@ -29,7 +29,6 @@ const folderTypes = [
     { name: "Carpeta TroubleShooting", id: TIPO_TROUBLESHOOTING },
     { name: "Carpeta Plantas Virtuales", id: TIPO_PLANTA_VIRTUAL }
 ]
-
 
 const InteractivoFiles = ({ data, icons }: any) => {
     const fileEmpty: any = {
@@ -193,7 +192,7 @@ const InteractivoFiles = ({ data, icons }: any) => {
         setStateLoading(false);
         toastOk.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
     };
-  
+
     const deleteDataFile = async () => {
         setStateLoading(true);
         await deleteFileById(currentFile.id, session?.accessToken).catch(errorResponse);
@@ -207,76 +206,57 @@ const InteractivoFiles = ({ data, icons }: any) => {
 
     return (
         <div className="">
-            
+
             <div className=''>
 
-            <Toast ref={toastOk} position="top-right" />
-            <CustomSpinner state={stateLoading} />
+                <Toast ref={toastOk} position="top-right" />
+                <CustomSpinner state={stateLoading} />
 
-            <Dialog header="Actualizar Folder" visible={displayUpdate} className='w-11/12 md:w-3/6 xl:2/5 h-5/6 m-5' onHide={() => setDisplayUpdate(false)} footer={footerUpdateFolder}>
-                <div className='space-y-3'>
-                    <div>Carpeta Seleccionada: {currentFile?.name}</div>
-                    <div>Tipo Actual: <span className='font-semibold'>{tipoFolder?.name} </span></div>
-                    <div>
-                        <Select
-                            className="z-20"
-                            options={folderTypes}
-                            value={tipoFolder}
-                            onChange={(option) => setTipoFolder(option)}
-                            getOptionLabel={(option) => option.name}
-                            getOptionValue={(option) => option.name}
-                            placeholder="Seleccione el Tipo de carpeta nuevo"
-                            noOptionsMessage={() => (<div> No se encontraro resultados </div>)} />
-                    </div>
-                    <div className="field">
-                        <label htmlFor="nameFolder" className="block text-gray-900">Nombre:</label>
-                        <InputText id="nameFolder" value={formik.values.nameFolder} onChange={formik.handleChange} onBlur={formik.handleBlur} aria-describedby="nameFolder" className="block h-10" size={50} />
-
-                        {
-                            formik.errors.nameFolder && formik.touched.nameFolder ? (
-                                <small id="username1-help" className="block text-red-500">{formik.errors.nameFolder + "*"}</small>
-                            ) :
-                                <small id="username1-help" className="block text-gray-500">Ingresa el nombre del Folder.</small>
-                        }
-                    </div>
-                    <div className="field">
-                        <label htmlFor="orden" className="block text-gray-900">Orden:</label>
-                        <InputText id="orden" value={formik.values.orden} onChange={formik.handleChange} aria-describedby="nameFolder" className="block h-10" size={50} />
-                        <small id="orden-label" className="block text-gray-500">Orden de lo Folder.</small>
-                    </div>
-                    <div className=''>
-                        <button className='p-1 my-2 border-2 border-green-600 text-gray-900 rounded-md' onClick={() => { setdisplayIconsUpdate(true) }}>
-                            Cambiar Icono
-                        </button>
-                        <div className='relative h-32 w-32 bg-gray-100'>
-                            <Image src={urlIcon ? urlIcon : '/file/imagen.svg'} layout='fill' />
+                <Dialog header="Actualizar Folder" visible={displayUpdate} className='w-11/12 md:w-3/6 xl:2/5 h-5/6 m-5' onHide={() => setDisplayUpdate(false)} footer={footerUpdateFolder}>
+                    <div className='space-y-3'>
+                        <div>Carpeta Seleccionada: {currentFile?.name}</div>
+                        <div>Tipo Actual: <span className='font-semibold'>{tipoFolder?.name} </span></div>
+                        <div>
+                            <Select
+                                className="z-20"
+                                options={folderTypes}
+                                value={tipoFolder}
+                                onChange={(option) => setTipoFolder(option)}
+                                getOptionLabel={(option) => option.name}
+                                getOptionValue={(option) => option.name}
+                                placeholder="Seleccione el Tipo de carpeta nuevo"
+                                noOptionsMessage={() => (<div> No se encontraro resultados </div>)} />
                         </div>
+                        <div className="field">
+                            <label htmlFor="nameFolder" className="block text-gray-900">Nombre:</label>
+                            <InputText id="nameFolder" value={formik.values.nameFolder} onChange={formik.handleChange} onBlur={formik.handleBlur} aria-describedby="nameFolder" className="block h-10" size={50} />
+
+                            {
+                                formik.errors.nameFolder && formik.touched.nameFolder ? (
+                                    <small id="username1-help" className="block text-red-500">{formik.errors.nameFolder + "*"}</small>
+                                ) :
+                                    <small id="username1-help" className="block text-gray-500">Ingresa el nombre del Folder.</small>
+                            }
+                        </div>
+                        <div className="field">
+                            <label htmlFor="orden" className="block text-gray-900">Orden:</label>
+                            <InputText id="orden" value={formik.values.orden} onChange={formik.handleChange} aria-describedby="nameFolder" className="block h-10" size={50} />
+                            <small id="orden-label" className="block text-gray-500">Orden de lo Folder.</small>
+                        </div>
+                        <div className=''>
+                            <button className='p-1 my-2 border-2 border-green-600 text-gray-900 rounded-md' onClick={() => { setdisplayIconsUpdate(true) }}>
+                                Cambiar Icono
+                            </button>
+                            <div className='relative h-32 w-32 bg-gray-100'>
+                                <Image src={urlIcon ? urlIcon : '/file/imagen.svg'} layout='fill' />
+                            </div>
+                        </div>
+                        <CustomFolderFields />
+
                     </div>
-                    <CustomFolderFields />
+                </Dialog>
 
-                </div>
-            </Dialog>
 
-            <Dialog header="Seleccionar Icono" footer={footerIconSelection} visible={displayIconsUpdate} className='w-11/12 md:w-3/6 xl:2/5 h-4/6 m-5' onHide={() => setdisplayIconsUpdate(false)}>
-                <div className='p-3'>
-                    <div className='flex flex-wrap h-auto w-auto'>
-                        {
-                            icons.map((icon: any) => {
-                                if (icon.url) {
-                                    return (
-                                        <div className={`relative w-28 h-28 bg-gray-300 m-1 rounded-sm ${icon.id == iconFocus?.id ? 'border-2 border-blue-700' : ''}`} onClick={() => {
-                                            setIconFocus(icon)
-                                        }}>
-                                            <Image src={icon.url} layout="fill" />
-                                        </div>
-                                    )
-                                }
-                            })
-                        }
-                    </div>
-
-                </div>
-            </Dialog>
 
                 <div className='flex flex-wrap p-1'>
                     {
