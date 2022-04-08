@@ -92,8 +92,8 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
                 {data?.description}
               </p>
             </div>
-            <div className='absolute w-full z-50 md:top-64 2xl:top-540 top-56 flex'>
-              <Carousel responsive={responsive} className="w-8/12 m-auto h-full px-8 py-2 bg-white border-2 shadow-2xl lg:p-4 border-gray-50 rounded-xl bg-opacity-90">
+            <div className='absolute w-full md:top-64 2xl:top-540 top-56 flex'>
+              <Carousel responsive={responsive} className="z-50 w-8/12 m-auto h-full px-8 py-2 bg-white border-2 shadow-2xl lg:p-4 border-gray-50 rounded-xl bg-opacity-90">
                 {
                   data?.levels.map((elem: any) => {
                     return (
