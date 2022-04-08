@@ -9,7 +9,7 @@ import { Menu } from '@headlessui/react';
 import { LevelEstructure } from 'types/UsefullTypes';
 import { getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
 import { useGetCustomSession } from 'hooks/useCustomSession';
-import {Dialog} from 'primereact/dialog';
+import { Dialog } from 'primereact/dialog';
 import ReadQR from 'components/elements/cameras/ReadQR';
 //NIVEL GENERAL
 
@@ -38,10 +38,10 @@ export const TopBanner = () => {
   }, [session]);
   return (
     <div>
-      <Dialog 
-        header="QR" 
-        visible={activeQR} 
-        style={{ width: '50vw' }} 
+      <Dialog
+        header="QR"
+        visible={activeQR}
+        style={{ width: '50vw' }}
         onHide={() => setActiveQR(false)}
       >
         <ReadQR />
@@ -49,7 +49,12 @@ export const TopBanner = () => {
 
       <AdminTopBanner />
       <div className={`flex items-center justify-between h-20 shadow-2xl bg-white ${isView ? "bg-opacity-70" : ""}`}>
-        <div className="relative h-10 mx-1 ml-3 w-36 lg:ml-8 lg:mx-3 lg:my-2 lg:h-12 lg:w-44">
+        <div className='flex justify-end w-auto'>
+          <div className='flex items-center lg:ml-8 lg:mx-3 mx-1 ml-3'>
+            <img className='w-6 h-4 cursor-pointer sm:h-8' src='/banner/left-arrow.png' />
+          </div>
+        </div>
+        <div className="relative h-10  w-36   lg:my-2 lg:h-12 lg:w-44">
           <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
         </div>
         <div className={`hidden items-center h-full w-full py-2 mr-10 font-semibold tracking-tighter lg:flex cursor-pointer ${isView ? "text-black" : "text-blue-900"} ${Router.pathname == "/main" ? "justify-end" : "justify-start"}`}>

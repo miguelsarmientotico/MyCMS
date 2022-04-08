@@ -36,6 +36,9 @@ export type FileFolder = {
   status: boolean,
   code_primary: string,
   code_secondary: string,
+  count_equipments_recent?: number,
+  count_maps_recent?: number,
+  count_documents_recent?:number,
   files: FilesStructure[]
 }
 export type FilesStructure = {
@@ -57,6 +60,10 @@ export type FilesStructure = {
   count_documents: number,
   code_primary: string,
   code_secondary: string,
+  count_equipments_recent?: number,
+  count_maps_recent?: number,
+  count_documents_recent?:number,
+
 }
 
 export type FileRecursiveStructure = {
@@ -78,6 +85,9 @@ export type FileRecursiveStructure = {
   count_documents: number,
   code_primary: string,
   code_secondary: string,
+  count_equipments_recent?:number,
+  count_maps_recent?:number,
+  count_documents_recent?:number,
   files: FileRecursiveStructure[]
 }
 
