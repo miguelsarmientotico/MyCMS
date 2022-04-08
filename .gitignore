@@ -48,3 +48,6 @@ yarn-error.log*
 /public/despieces/
 /public/build
 /build
+/public/plantavirtual/
+/public/test/
+/public/planos_interactivos/
