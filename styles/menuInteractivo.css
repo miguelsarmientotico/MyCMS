@@ -1,0 +1,114 @@
+.pfds-pids-custom .p-menubar {
+    background: #059bb4 !important;
+    color: white !important;
+    position: sticky !important;
+    top: 0px !important;
+    background-image: linear-gradient(to right, #22859efa 20%, #5cc3c0 65%) !important;
+    width: 100%;
+    z-index: 1000;
+    border: none !important;
+    border-radius: unset !important;
+    /* padding-top: 10px;
+    padding-bottom: 10px; */
+}
+
+@layer base {
+    @font-face {
+        font-family: "Lota-Grothesque";
+        src: url('/fonts/Lota-Grothesque/Los Andes - Lota Grotesque Regular.otf');
+    }
+}
+
+.pfds-pids-custom .p-menubar .p-menubar-root-list>.p-menuitem>.p-menuitem-link .p-menuitem-text {
+    color: white !important;
+    font-family: "Lota-Grothesque";
+}
+
+.pfds-pids-custom .p-menubar .p-menuitem.p-menuitem-active>.p-menuitem-link .p-menuitem-text {
+    color: white !important;
+    font-family: "Lota-Grothesque";
+}
+
+.pfds-pids-custom .p-menubar .p-menuitem-link .p-menuitem-text {
+    color: white !important;
+    font-family: "Lota-Grothesque";
+}
+
+.pfds-pids-custom .p-menubar .p-menuitem-link .p-menuitem-icon {
+    color: white !important;
+}
+
+.pfds-pids-custom .p-menubar .p-menubar-root-list>.p-menuitem>.p-menuitem-link .p-submenu-icon {
+    color: white !important;
+}
+
+.pfds-pids-custom .p-menubar .p-submenu-list .p-menuitem-link .p-submenu-icon {
+    color: white !important;
+}
+
+.pfds-pids-custom .p-submenu-list {
+    background: #5cc3c0 !important;
+}
+
+.pfds-pids-custom .p-menuitem-active>.p-menuitem-link,
+.pfds-pids-custom .p-menuitem-link:hover,
+.pfds-pids-custom .p-menubar-button:hover {
+    background-color: #0f6b82!important;
+    color: #fff !important;
+}
+
+.pfds-pids-custom .p-menuitem-text {
+    font-size: 1em !important;
+}
+
+@media (max-width: 960px) {
+    .pfds-pids-custom .p-menubar .p-menubar-button {
+        color: white !important;
+    }
+    .pfds-pids-custom .p-menubar-root-list {
+        background: #5cc3c0 !important;
+    }
+}
+
+.titulo-pfd-pids {
+    font-size: 1.2rem;
+    color: #0f6b82;
+    font-family: "Lota-Grothesque";
+    font-weight: bold;
+    text-align: right;
+}
+
+.pids-logo {
+    width: 10rem;
+    display: inline-block;
+}
+
+.pids-container-logo {
+    min-width: 12rem;
+    margin-right: 0.5rem;
+}
+
+.rota-horizontal {
+    transform: scaleX(-1);
+}
+
+
+/*IFRAME*/
+
+.iframe-container {
+    height: 100vh;
+    width: 100%;
+    position: static;
+}
+
+.iframe-container .miframe-header {
+    height: 96px;
+}
+
+.iframe-container .iframe-body {
+    height: calc(100vh - 96px);
+}
+
+.iframe-container .teck-pids .p-menubar {
+    height: 96px !important;
+}

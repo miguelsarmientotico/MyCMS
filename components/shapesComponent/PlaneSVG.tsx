@@ -58,7 +58,6 @@ const PlaneSVG = () => {
 
   return (
     <div>
-      {console.log(shapes)}
       <ModalSaveShapes shapes={shapes} setShapes={setShapes} displayModalShapeSave={saveData} setDisplayModalShapeSave={setSaveData}></ModalSaveShapes>
       <MapContainer
         crs={L.CRS.Simple}

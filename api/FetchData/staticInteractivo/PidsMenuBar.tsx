@@ -1,0 +1,57 @@
+
+import Router from 'next/router'
+import { MenuItem } from 'primereact/menuitem';
+import { dataPID, ItemData } from './pids';
+import { activeClassMenuBar, tituloNavbar } from './UtilMenuHeader';
+
+export const menuBarPID = (idArea: any, path: any) => {
+  let menu = generarMenuBar(idArea, dataPID);
+  activeClassMenuBar(menu, path, dataPID);
+  return menu;
+}
+
+export const tituloMenuBarPID = (path: any) => {
+  return tituloNavbar(path, dataPID);
+}
+
+const generarMenuBar = (idArea: any, items: ItemData[]) => {
+  let menu: MenuItem[] = [];
+  items.forEach(item => {
+    let menuItem = elementMenu(item, idArea);
+    menu.push(menuItem);
+  })
+  return menu;
+}
+
+const elementMenu = (data: ItemData, idArea: any): MenuItem => {
+  if (!data.items || data.items.length == 0) {
+    if (data.url) {
+      return {
+        label: data.label,
+        command: () => {
+          redirect(data.url, idArea);
+        }
+      };
+
+    } else {
+      return {
+        label: data.label,
+      };
+    }
+  }
+  let items: MenuItem[] = [];
+  data.items.forEach(i => {
+    let item = elementMenu(i, idArea);
+    items.push(item);
+  })
+
+  return {
+    label: data.label,
+    items: items
+  };
+}
+
+const redirect = (path: any, idArea: any,) => {
+  let url = `/pids?id=${idArea}&path=${path}`;
+  Router.push(url);
+}

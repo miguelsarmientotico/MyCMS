@@ -46,7 +46,7 @@ const SidebarNav = ({ session, origin }: any) => {
   const getTotalRecentDocuments = (files: any) => {
     let amount = 0;
     files.map((file: FilesChild) => {
-      amount = amount + file?.count_documents_recent + file?.count_equipments_recent;
+      amount = amount + file?.count_documents_recent + file?.count_equipments_recent + file?.count_maps_recent;
     })
     return amount;
   };
