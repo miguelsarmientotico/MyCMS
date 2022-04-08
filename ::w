@@ -1,0 +1,50 @@
+import {Releng} from 'api/RelengAPI/RelengAPI';
+export class DashboardService {
+  releng:Releng = new Releng();
+
+  async fetcher(request:any, settings:any):Promise<any>; 
+  async fetcher(request:any, settings:any, headers?:any):Promise<any>
+  {
+    settings = {
+      ...settings,
+      headers: {
+        ...headers!,
+        Authorization: `Bearer ${await this.releng.GetToken()}`,
+      },
+    };
+    const response = await fetch(request, settings)
+    return response;
+  }
+  async getFetcher(request:any):Promise<any>;
+  async getFetcher(request:any, settings?:any):Promise<any>{
+    const response = await this.fetcher(
+      request, 
+      {
+        ...settings!,
+        method: "GET"
+      }
+    ); 
+  }
+  async postFetcher(request:any, settings:any):Promise<any>
+  async postFetcher(request:any, settings:any, headers?:any):Promise<any>{
+    const response = await this.fetcher(
+      request, 
+      {
+        ...settings!,
+        method: "POST"
+      },
+      headers
+    ); 
+  }
+  async getFirstLevel(id:number) {
+    const fetcher = await this.getFetcher(`${process.env.RELENG_API_HOST}category/getEspecific/${id}`)
+    const respuesta = await fetcher.json();
+    let response:any = {
+      status: respuesta.status,
+      message: respuesta.message,
+      data: respuesta.data
+    }
+    return response;
+  }
+
+}

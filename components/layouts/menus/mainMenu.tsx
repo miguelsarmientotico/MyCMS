@@ -52,7 +52,7 @@ const ElementsMenu = [
   },
   {
     name: "Dashboard",
-    href: "/admin/Dashboard",
+    href: "/admin/Dashboard2",
     icon: <CloudIcon className="h-6 " />
   },
   {
