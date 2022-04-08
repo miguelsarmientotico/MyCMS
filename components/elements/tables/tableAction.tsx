@@ -11,7 +11,7 @@ import { Dialog } from 'primereact/dialog';
 import { InputText } from 'primereact/inputtext';
 import useSWR from 'swr';
 import {genericFetcher} from 'api/RelengAPI/RelengAPI';
-import type {Action} from 'types/ProcedureTypes';
+//import type {Action} from 'types/ProcedureTypes';
 
 import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 
@@ -21,7 +21,7 @@ const TableAction = () => {
   /**
    * Categoria Vacia
    */
-  let emptyProduct:Action = {
+  let emptyProduct:any = {
     id: null,
     title: "",
     content: "",
@@ -59,7 +59,7 @@ const TableAction = () => {
   /**
    * Action
    */
-  const [action, setAction] = useState<Action>(emptyProduct);
+  const [action, setAction] = useState<any>(emptyProduct);
   /**
    * Validacion de los Datos
    */
@@ -175,17 +175,17 @@ const TableAction = () => {
     setActionDialog(true);
   }
 
-  const viewAction = (action:Action) => {
+  const viewAction = (action:any) => {
     setSubmitted(false);
     setAction({...action});
     setViewDialog(true);
   }
-  const viewEditAction = (action:Action) => {
+  const viewEditAction = (action:any) => {
     setSubmitted(false);
     setAction({...action});
     setActionDialog(true);
   }
-  const viewDeleteAction = (action:Action) => {
+  const viewDeleteAction = (action:any) => {
     setSubmitted(false);
     setAction({...action});
     setDeleteActionDialog(true);

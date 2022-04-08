@@ -1,5 +1,5 @@
 import {Releng} from "api/RelengAPI/RelengAPI";
-import type { Shape, ShapeCreate } from 'types/ProcedureTypes'
+//import type { Shape, ShapeCreate } from 'types/ProcedureTypes'
 
 
 export class ShapeControllers {
@@ -40,9 +40,9 @@ export class ShapeControllers {
     return response;
   }
 
-  async createShape(shapeSend:Shape) {
+  async createShape(shapeSend:any) {
     //const {name}: ShapeCreate = shapeSend;
-    const shape: ShapeCreate = {
+    const shape: any = {
       item_shape: shapeSend.item_shape!,
       name: shapeSend.name!,
       category_id: shapeSend.category_id!,
@@ -77,9 +77,9 @@ export class ShapeControllers {
     return response;
   }
 
-  async updateShape(shapeSend:Shape) {
+  async updateShape(shapeSend:any) {
     //const{name, code}: ShapeCreate = shapeSend;
-    const shape: ShapeCreate ={
+    const shape: any ={
       item_shape: shapeSend.item_shape!,
       name: shapeSend.name!,
       category_id: shapeSend.category_id!,
@@ -114,7 +114,7 @@ export class ShapeControllers {
     return response;
   }
 
-  async deleteShape(shapeSend:Shape) {
+  async deleteShape(shapeSend:any) {
     const settings = {
       method: "DELETE",
       headers: {
