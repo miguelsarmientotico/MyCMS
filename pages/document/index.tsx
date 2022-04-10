@@ -50,7 +50,6 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
     if (files) {
       for (let element of files) {
         let doc = parseInt(element.documentType)
-        console.log(doc)
         if (doc >= 1 && doc < 7) {
           check = true;
           break

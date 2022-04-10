@@ -59,12 +59,14 @@ export const PDFViewer = ({ closeModal, fileInfo }: any) => {
             </div>
 
             <div className="flex">
+              
+              {/* Download file
               <a href={fileInfo.file_url} target="_blank" rel="noopener noreferrer" className="flex p-1 border-2 shadow-md border-ant-blue-400 rounded bg-white">
                 <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="#002c9a">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
                 <span className="p-0.5 text-ant-blue-400">Descargar</span>
-              </a>
+              </a> */}
               <div className="flex rounded border-2 border-ant-blue-400 shadow-md bg-white justify-self-center place-items-center ml-2 mr-2 p-1">
                 <EnterFullScreen>
                   {(props: any) => (
