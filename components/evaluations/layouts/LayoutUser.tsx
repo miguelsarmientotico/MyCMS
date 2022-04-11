@@ -10,14 +10,15 @@ const LayoutUser = ({ children }: { children: React.ReactNode }) => {
   const { session, router } = useCustomSession("/login");
   return (
     <div>
-      <NavigationMenuUser />
+      <div className="min-h-evaluacion">
+        <NavigationMenuUser />
 
-      <div className="mx-2 sm:mx-4 lg:mx-6 mt-10 mb-36">
-        {children}
+        <div className="mx-2 sm:mx-4 lg:mx-6 mt-10 mb-2" >
+          {children}
+        </div>
       </div>
-      <div className="fixed bottom-0 w-screen">
       <Footer />
-      </div>
+
     </div>
   )
 }
