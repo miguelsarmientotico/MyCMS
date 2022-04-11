@@ -38,8 +38,8 @@ interface PropsCustomDataTable {
     onSelectionChange: any,
     actions: any; // Acciones dentro de la tabla: Crear, Modificar ...
     colums: CustomDataTableColums[];
-    isSelection: boolean,
-    minWithActionBody: any;
+    isSelection?: boolean,
+    minWithActionBody?: any;
 
 }
 export interface CustomDataTableColums {
