@@ -22,14 +22,14 @@ function BreadCrum({ current, breadCrum }: any) {
     router.push(props)
   }
   return (
-    <div className="m-5 flex flex-wrap items-center">
+    <div className="m-5 flex flex-wrap items-center text-sm">
       {
         breadCrum?.map((slice: BreadcrumbStructure, index: any) => {
           return (
             <button className="flex items-center" onClick={() => navigationClick(slice)}>
               <span className="flex-initial pb-1 px-2 hover:bg-gray-200 rounded-md">{slice.name}</span>
 
-              {(index + 1) != breadCrum.length && <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 flex-initial" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              {(index + 1) != breadCrum.length && <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3 mb-1 flex-initial" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
               </svg>}
             </button>

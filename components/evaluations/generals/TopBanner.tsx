@@ -73,6 +73,7 @@ const TopBanner: React.FunctionComponent = () => {
                   <div className="hidden sm:block sm:ml-1">
                     <div className="flex space-x-4">
                       <Link href="/main">
+                        <a>
                         <button
                           className={classNames(false ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
                             'px-3 py-2 rounded-md text-sm font-medium'
@@ -81,9 +82,11 @@ const TopBanner: React.FunctionComponent = () => {
                         >
                           Inicio
                         </button>
+                        </a>
                       </Link>
                       {session?.rol == 'admin' && navigation.map((item) => (
                         <Link href={item.href}>
+                         <a>
                           <button
                             key={item.name}
                             className={classNames(
@@ -94,6 +97,7 @@ const TopBanner: React.FunctionComponent = () => {
                           >
                             {item.name}
                           </button>
+                          </a>
                         </Link>
                       ))}
                     </div>

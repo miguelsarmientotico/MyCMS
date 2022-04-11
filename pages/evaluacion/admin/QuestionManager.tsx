@@ -155,7 +155,7 @@ const QuestionManager = ({ dataLevel, payloadFileQuestion, dataBread, source }: 
   }
 
   return (
-    <div className="mt-10 max-w-4xl mx-auto">
+    <div className="mt-10 max-w-5xl mx-auto">
       <Toast ref={toast} />
       <QuestionCreateModal visible={stateCreate} close={closeModalCreate} onSuccess={() => onSuccessSave()} onError={errorToast}></QuestionCreateModal>
       <QuestionEditModal question={questionCurrent} visible={stateEdit} close={closeModalEdit} onSuccess={() => onSuccessSave()} onError={errorToast}></QuestionEditModal>

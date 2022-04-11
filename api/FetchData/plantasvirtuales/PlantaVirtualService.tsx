@@ -11,7 +11,7 @@ export const getPlants = (token: any) => {
 }
 
 export const getPlantsByFile = (file_id:any, token: any) => {
-  return axiosInstance.get(`/plants/getAllPlants`, {
+  return axiosInstance.get(`/plants/getFilePlant/${file_id}`, {
     headers: {
       'Authorization': `Bearer ${token}`,
       'Content-Type': 'application/json',
