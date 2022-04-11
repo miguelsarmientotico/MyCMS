@@ -2,7 +2,7 @@ import React from 'react'
 import { FilesStructure } from 'types/UsefullTypes'
 import Link from 'next/link'
 import Image from 'next/image'
-import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION } from 'types/FolderTypes';
+import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION, TIPO_PLANTA_VIRTUAL } from 'types/FolderTypes';
 import { useGetCustomSession } from 'hooks/useCustomSession';
 
 
@@ -33,6 +33,8 @@ const Bullets = ({ files }: any) => {
         return { path: "/troubleshooting", query: { id: file.id } }
       case TIPO_BUILDER:
         return { path: "/build/BuildContainer", query: { id: file.id, type: 1 } }
+      case TIPO_PLANTA_VIRTUAL:
+        return { path: "/virtualPlant", query: { area: file.id, location:file.description } }
       default: {
         if (file.is_pdf && !file.is_video)
           return { path: "/document", query: { id: file.id } }
