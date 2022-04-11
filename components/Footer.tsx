@@ -78,8 +78,8 @@ export const Footer = () => {
             <div className="flex items-center justify-center sm:justify-end">
                 <button className="p-3 rounded hover:bg-green-700" onClick={() => handleSignOut(session)}>
                     <div className="flex items-center">
-                        <LightningBoltIcon className="h-5" />
-                        <p className="text-sm font-semibold">Cerrar Sesion</p>
+                      
+                        <p className="text-sm font-semibold"><i className='pi pi-sign-out' style={{fontSize:'0.8rem'}}></i> Cerrar Sesion</p>
                     </div>
                 </button>
             </div>

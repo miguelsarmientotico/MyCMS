@@ -33,7 +33,7 @@ function FileSection() {
   );
 }
 
-FileSection.key=2;
+FileSection.key=4;
 FileSection.layout = MainMenu;
 
 export default FileSection;

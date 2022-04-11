@@ -22,7 +22,7 @@ const headerAdmin = () => {
   const items = [
     {
       label: 'Inicio',
-      icon: 'pi pi-refresh',
+      icon: 'pi pi-home',
       command: async () => {
         Router.push('/main');
       }
@@ -32,7 +32,7 @@ const headerAdmin = () => {
     },
     {
       label: 'Cerrar Sesion',
-      icon: 'pi pi-refresh',
+      icon: 'pi pi-sign-out',
       command: async () => {
         await LogOut();
       }
