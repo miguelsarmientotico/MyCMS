@@ -67,9 +67,9 @@ const RowItemNavigationFile = ({ files, update }: any) => {
   }
 
   return (
-    <div className="my-5 hover:bg-hover-skyblue flex cursor-pointer" >
+    <div className="my-2 hover:bg-hover-skyblue flex cursor-pointer" >
       <ResultActionWithResponse closeModal={closeModal} state={modal} response={resp} loading={loader} message={result} reset={reset} />
-      <div className="flex flex-initial ml-5" onClick={(e) => {
+      <div className="flex flex-initial ml-5 w-full" onClick={(e) => {
         router.push({
           pathname: '/evaluacion/admin/QuestionManager',
           query: { file: files.id }
