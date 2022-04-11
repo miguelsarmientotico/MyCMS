@@ -3,9 +3,9 @@ import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
 import { getResultExamById } from "api/FetchData/evaluations/ExamResultsService";
-import RadarChart from "./charts/RadarChart";
+import RadarChart from "../charts/RadarChart";
 import { EXAM_TYPE_AREA } from "types/Constantes";
-import OptionExam from "./common/OptionExam";
+import OptionExam from "../common/OptionExam";
 import { useGetCustomSession } from "hooks/useCustomSession";
 const ResultDetailQuestionModal = ({ data, visible, close, title }: { data: any, visible: any, close: any, title: any }) => {
 

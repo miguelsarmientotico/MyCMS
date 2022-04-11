@@ -76,3 +76,8 @@
     width: 200px;
     display: inline-block;
 }
+
+.min-h-evaluacion {
+    min-height: calc(100vh - 112px);
+    /*112px es el tamaños del footer*/
+}
