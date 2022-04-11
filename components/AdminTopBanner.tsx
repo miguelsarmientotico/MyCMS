@@ -76,18 +76,18 @@ export default function AdminTopBanner() {
                 <div className="hidden sm:block sm:ml-1">
                   <div className="flex space-x-4">
                     <Link href="/main">
-                      <button
+                      <a
                         className={classNames(false ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
                           'px-3 py-2 rounded-md text-sm font-medium'
                         )}
                         aria-current={false ? 'page' : undefined}
                       >
                         Inicio
-                      </button>
+                      </a>
                     </Link>
                     {session?.rol == 'admin' && navigation.map((item) => (
                       <Link href={item.href}>
-                        <button
+                        <a
                           key={item.name}
                           className={classNames(
                             item.current ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
@@ -96,7 +96,7 @@ export default function AdminTopBanner() {
                           aria-current={item.current ? 'page' : undefined}
                         >
                           {item.name}
-                        </button>
+                        </a>
                       </Link>
                     ))}
                   </div>
@@ -185,8 +185,10 @@ export default function AdminTopBanner() {
           <Disclosure.Panel className="sm:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navigation.map((item) => (
+                  <Link  key={item.name} href={{
+                    pathname: item.href,
+                  }}>
                 <a
-                  key={item.name}
                   href={item.href}
                   className={classNames(
                     item.current ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
@@ -194,8 +196,9 @@ export default function AdminTopBanner() {
                   )}
                   aria-current={item.current ? 'page' : undefined}
                 >
-                  {item.name}
+                  {item.name} sadsadsa
                 </a>
+                </Link>
               ))}
             </div>
           </Disclosure.Panel>

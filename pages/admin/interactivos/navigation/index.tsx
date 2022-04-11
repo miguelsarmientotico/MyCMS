@@ -250,5 +250,5 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
 
 
 Equipos.layout = MainMenu;
-Equipos.key = 15;
+Equipos.key = 9;
 export default Equipos;
