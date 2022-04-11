@@ -151,7 +151,7 @@ const TableMap = ({ maps }: any) => {
       <CustomTableActions>
         <CustomButtonShowLink
           href={{
-            pathname: '/shapes',
+            pathname: '/admin/interactivos/procedures/planeAlarm',
             query: { map: rowData.id }
           }}
           label="Mostrar"

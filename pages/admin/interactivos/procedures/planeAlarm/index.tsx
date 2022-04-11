@@ -4,7 +4,7 @@ import MainLayout from '../../../../../layouts/mainLayout';
 import dynamic from 'next/dynamic'
 
 const DynamicComponentWithNoSSR = dynamic(
-  () => import('../../../../../components/shapesComponent/PlaneSVG'),
+  () => import('components/shapesComponent/alarm/PlaneAlarm'),
   { ssr: false }
 )
 

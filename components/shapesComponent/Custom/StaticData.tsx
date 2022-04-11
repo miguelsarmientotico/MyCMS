@@ -1,4 +1,4 @@
-import L, { DrawOptions, LeafletEvent } from "leaflet";
+import L from "leaflet";
 
 export const southWest = L.latLng(0, 0)
 export const northEast = L.latLng(1685, 2384);
