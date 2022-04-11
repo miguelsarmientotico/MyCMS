@@ -47,6 +47,7 @@ const SidebarMenu:React.FC<PropsMenu> = (props:PropsMenu) => {
                   </span>
                   :
                   <Link href={element.href}>
+                    <a>
                     <button 
                       className={`${props!.option === index ? 'bg-pantone-3145 bg-opacity-20 text-pantone-325 dark:text-pantone-3145':'text-pantone-cool-gray-10 dark:text-dark-text'} flex flex-row items-center w-11/12 h-12 pl-4 py-4 rounded-xl hover:bg-black hover:bg-opacity-10 text-nunito space-x-1 focus:outline-none dark:hover:bg-white dark:hover:bg-opacity-10`}
                       onClick={()=> {
@@ -59,6 +60,7 @@ const SidebarMenu:React.FC<PropsMenu> = (props:PropsMenu) => {
                         {element.name}
                       </span>
                     </button>
+                    </a>
                   </Link>
               ))
             }
