@@ -13,7 +13,7 @@ const LayoutUser = ({ children }: { children: React.ReactNode }) => {
       <div className="min-h-evaluacion">
         <NavigationMenuUser />
 
-        <div className="mx-2 sm:mx-4 lg:mx-6 mt-10 mb-2" >
+        <div className="mx-2 sm:mx-4 lg:mx-6 mt-5 mb-5" >
           {children}
         </div>
       </div>

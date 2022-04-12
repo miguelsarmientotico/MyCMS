@@ -209,7 +209,7 @@ const TableExam = ({ exams }: any) => {
             <Toolbar className="p-mb-4" left={leftToolbarTemplate} ></Toolbar>
               {dataTable &&
                 <CustomDataTable
-                  titulo="EXAMENES"
+                  titulo="EXÁMENES"
                   value={dataTable}
                   selection={[]}
                   onSelectionChange={null}

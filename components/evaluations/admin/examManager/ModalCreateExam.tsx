@@ -215,7 +215,7 @@ const ModalCreateExam = ({ visible, close, createExam, onError}: any) => {
   }
 
   return (
-    <Dialog header="Examen" draggable={false} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
+    <Dialog header="Crear Examen" draggable={false} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
       <CustomSpinner state={loading}></CustomSpinner>
       <div className="flex flex-wrap w-full">
         <div className=" md:w-2/3 w-full">

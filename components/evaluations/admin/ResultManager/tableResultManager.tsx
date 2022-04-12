@@ -53,7 +53,7 @@ const TableResultManager = ({ results }: any) => {
 
     {
       name: 'exam.title',
-      title: 'Examen',
+      title: 'EXAMEN',
       minWidth: '10rem',
     },
     {
@@ -110,7 +110,7 @@ const TableResultManager = ({ results }: any) => {
 
               {dataTable &&
                 <CustomDataTable
-                  titulo="RESULTADOS DE LOS EXAMENES"
+                  titulo="RESULTADOS DE LOS EXÁMENES"
                   value={dataTable}
                   selection={[]}
                   onSelectionChange={null}

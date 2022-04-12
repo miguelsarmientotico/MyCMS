@@ -39,9 +39,9 @@ const ResultManager = ({ examResults }: InferGetServerSidePropsType<typeof getSe
 
 
   return (
-    <div className="mt-10 max-w-6xl mx-auto">
+    <div className="max-w-6xl mx-auto">
       <div className="font-bold text-2xl text-mainfontcolor mb-5">
-        Resultados de los Examenes
+        Resultados de los Exámenes
       </div>
       <TableResultManager results={examResults}></TableResultManager>
     </div >

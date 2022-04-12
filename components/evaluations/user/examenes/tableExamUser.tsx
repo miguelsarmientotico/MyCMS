@@ -93,7 +93,7 @@ const TableExamUser = ({ exams }: any) => {
 
               {dataTable &&
                 <CustomDataTable
-                  titulo="EXAMENES"
+                  titulo="EXÁMENES"
                   value={dataTable}
                   selection={[]}
                   onSelectionChange={null}
