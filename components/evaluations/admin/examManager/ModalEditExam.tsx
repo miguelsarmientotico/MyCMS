@@ -3,18 +3,19 @@ import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from 'yup'
-import CustomInput from "./forms/CustomInput";
-import CustomDropdown from "./forms/CustomDropdown";
-import CustomInputDate from "./forms/CustomInputDate";
 import moment from "moment";
-import { editExam, getAreaQuestionById, getExamById, getGeneralQuestions, getLevelsExam } from "api/FetchData/evaluations/ExamsService";
+import { getAreaQuestionById, getExamById, getGeneralQuestions, getLevelsExam } from "api/FetchData/evaluations/ExamsService";
 import { getTypeExamAll } from "api/FetchData/evaluations/TypeExamsService";
 import { begindDateExamLocal, endDateExamLocal, getTimeZone } from "api/FetchData/evaluations/UtilDate";
 import { EXAM_TYPE_AREA } from "types/Constantes";
-import CustomSpinner from "./utilities/CustomSpinner";
+
 import { useGetCustomSession } from "hooks/useCustomSession";
-const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
-  const session= useGetCustomSession();
+import CustomDropdown from "../forms/CustomDropdown";
+import CustomInput from "../forms/CustomInput";
+import CustomSpinner from "../utilities/CustomSpinner";
+import CustomInputDate from "../forms/CustomInputDate";
+const ModalEditExam = ({ exam, visible, close, editExam, onError }: any) => {
+  const session = useGetCustomSession();
   const [examTypes, setExamTypes] = useState<any[]>([]);
   const [levels, setLevels] = useState<any[]>([]);
   const [questions, setQuestions] = useState<any[]>([]);
@@ -63,10 +64,7 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
     });
     return isValid;
   }
-  const errorResponse = (errorMessage: any) => {
-    setLoading(false);
-    onError(errorMessage);
-  }
+
   const onSubmit = async (formulario: any) => {
 
     let preguntasValidas = validarQuestions();
@@ -87,12 +85,7 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
         data = { ...data, level_id: "" }
       }
       console.log("Editando un examen...", data);
-      setLoading(true);
-      editExam(exam.id, data, session?.accessToken).then(() => {
-        setLoading(false);
-        onSuccess();
-        closeModal();
-      }).catch(errorResponse);
+      editExam(exam.id, data)
 
     } else if (!preguntasMinimas) {
       onError("El examen debe contener al menos una pregunta")
@@ -203,7 +196,7 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
     const payloadLevelData2 = res2.data;
     const id = payloadLevelData2.data.questions_quantity_file[0]?.level_id;
     if (id) {
-      formik.values.level_id = id;
+      formik.setFieldValue('level_id', id);
       const res = await getAreaQuestionById(id, session?.accessToken);
       const payloadLevelData = await res.data;
 
@@ -247,16 +240,20 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
     formik.handleChange(e);
   }
 
+  const setForm = () => {
+    let begind_date_local = begindDateExamLocal(exam);
+    let end_date_local = endDateExamLocal(exam);
 
+    formik.setFieldValue('begind_date',moment(begind_date_local).format('YYYY-MM-DDTHH:mm') );   
+    formik.setFieldValue('end_date',moment(end_date_local).format('YYYY-MM-DDTHH:mm'));
+    formik.setFieldValue('title', exam.title);
+    formik.setFieldValue('exam_type_id', exam.exam_type.id);
+  
+  }
   useEffect(() => {
     if (visible) {
       resetForm();
-      let begind_date_local = begindDateExamLocal(exam);
-      let end_date_local = endDateExamLocal(exam);
-      formik.values.begind_date = moment(begind_date_local).format('YYYY-MM-DDTHH:mm')
-      formik.values.end_date = moment(end_date_local).format('YYYY-MM-DDTHH:mm')
-      formik.values.title = exam.title;
-      formik.values.exam_type_id = exam.exam_type.id;
+      setForm()
 
       getExamTypes();
       if (exam.exam_type_id == EXAM_TYPE_AREA) {
@@ -393,4 +390,4 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
 }
 
 
-export default ExamEditModal
+export default ModalEditExam 

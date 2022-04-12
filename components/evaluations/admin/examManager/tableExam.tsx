@@ -1,17 +1,18 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Toast } from 'primereact/toast';
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShow } from 'components/elements/buttons/CustomButtonActionsBody';
-import { CustomDataTable, CustomDataTableColums, CustomTableActions } from 'components/elements/tables/CustomTable';
+import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import DateExam from '../../admin/common/DateExam';
-import Link from 'next/link';
-import { begindDateExamLocal, endDateExamLocal } from 'api/FetchData/evaluations/UtilDate';
-import ButtonExamDate from 'components/evaluations/admin/common/ButtonExamDate';
 import { Badge } from 'primereact/badge';
-import { changeStateExamById, deleteExamById, getExamsAll } from 'api/FetchData/evaluations/ExamsService';
+import { changeStateExamById, createExam, deleteExamById, editExam, getExamsAll } from 'api/FetchData/evaluations/ExamsService';
 import { useGetCustomSession } from 'hooks/useCustomSession';
-import ExamDetailQuestionModal from '../ExamDetailQuestionModal';
+import ExamDetailQuestionModal from './ExamDetailQuestionModal';
 import ModalDelete from 'components/elements/modals/ModalDelete';
 import CustomSpinner from '../utilities/CustomSpinner';
+import ModalCreateExam from './ModalCreateExam';
+import { Toolbar } from 'primereact/toolbar';
+import { CustomButtonCreate } from 'components/elements/buttons/CustomButtons';
+import ModalEditExam from './ModalEditExam';
 
 
 
@@ -28,9 +29,8 @@ const TableExam = ({ exams }: any) => {
   const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleEdit, setVisibleEdit] = useState(false);
   const [visibleDelete, setVisibleDelete] = useState(false);
-  const [visibleDeleteSelected, setVisibleDeleteSelected] = useState(false);
   const [exam, setExam] = useState<any>(emptyProduct);
-  
+
   useEffect(() => {
     setDataTable(exams);
   }, [exams])
@@ -49,42 +49,43 @@ const TableExam = ({ exams }: any) => {
   const hideDelete = () => {
     setVisibleDelete(false);
   }
-  const hideDeleteSelected = () => {
-    setVisibleDeleteSelected(false);
+ 
+  const toastError = (message: any = "Ocurrio un error") => {
+    toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
   }
-
   const errorResponse = (message: any) => {
     setStateLoading(false);
-    toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
+    toastError(message);
+
   };
-  const saveData = async (user: any) => {
-    /*setStateLoading(true);
-    const responseOk = await createUser(user, session?.accessToken).catch(errorResponse)
+  const saveData = async (exam: any) => {
+    setStateLoading(true);
+    const responseOk = await createExam(exam, session?.accessToken).catch(errorResponse)
     if (responseOk) {
       await getDataAll().catch(errorResponse);
       setStateLoading(false);
       setVisibleCreate(false);
-    }*/
+    }
   }
 
-  const editData = async (id: any, user: any) => {
-    /*setStateLoading(true);
-    const responseOk = await editUser(id, user, session?.accessToken).catch(errorResponse);
+  const editData = async (id: any, exam: any) => {
+    setStateLoading(true);
+    const responseOk = await editExam(id, exam, session?.accessToken).catch(errorResponse);
     if (responseOk) {
       await getDataAll().catch(errorResponse);
       setStateLoading(false);
       setVisibleEdit(false);
-    }*/
+    }
   }
   const deleteData = async () => {
     setStateLoading(true);
     const responseOk = await deleteExamById(exam.id, session?.accessToken).catch(errorResponse);
-    if(responseOk) {
+    if (responseOk) {
       await getDataAll().catch(errorResponse);
       setStateLoading(false);
       setVisibleDelete(false);
     }
-   
+
   }
   const changeStateExam = async (examItem: any) => {
     let id = examItem.id;
@@ -100,16 +101,15 @@ const TableExam = ({ exams }: any) => {
 
 
   const showCreate = () => {
-    // setUser(emptyProduct);
     setVisibleCreate(true);
   }
 
   const showDetail = (exam: any) => {
-     setExam({ ...exam });
+    setExam({ ...exam });
     setVisibleDetail(true);
   }
-  const showEdit = (user: any) => {
-    //setUser({ ...user });
+  const showEdit = (exam: any) => {
+    setExam({ ...exam });
     setVisibleEdit(true);
   }
   const showDelete = (exam: any) => {
@@ -131,7 +131,13 @@ const TableExam = ({ exams }: any) => {
       </CustomTableActions>
     );
   }
-
+  const leftToolbarTemplate = () => {
+    return (
+      <CustomTableToolbar>
+        <CustomButtonCreate onClick={showCreate} />
+      </CustomTableToolbar>
+    )
+  }
 
   const columns: CustomDataTableColums[] = [
 
@@ -179,7 +185,7 @@ const TableExam = ({ exams }: any) => {
 
           <button className="text-sm bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded shadow"
             onClick={() => {
-                changeStateExam(rowData);
+              changeStateExam(rowData);
             }}
           >
             {rowData.state === 1 ? <>DESACTIVAR</> : <>ACTIVAR</>}
@@ -200,7 +206,7 @@ const TableExam = ({ exams }: any) => {
             <Toast ref={toast} />
             <CustomSpinner state={stateLoading} />
             <div className="card">
-
+            <Toolbar className="p-mb-4" left={leftToolbarTemplate} ></Toolbar>
               {dataTable &&
                 <CustomDataTable
                   titulo="EXAMENES"
@@ -210,20 +216,32 @@ const TableExam = ({ exams }: any) => {
                   actions={actionBody}
                   colums={columns}
                   isSelection={false}
-                  minWithActionBody="5rem"
+                  minWithActionBody="14rem"
                 >
                 </CustomDataTable>
               }
             </div>
-            <ExamDetailQuestionModal exam={exam} visible={visibleDetail} close={()=>setVisibleDetail(false)} />
+            <ExamDetailQuestionModal exam={exam} visible={visibleDetail} close={() => setVisibleDetail(false)} />
             <ModalDelete
-                item={exam}
-                itemLabel={'title'}
-                deleteData={deleteData}
-                visible={visibleDelete}
-                close={hideDelete}
+              item={exam}
+              itemLabel={'title'}
+              deleteData={deleteData}
+              visible={visibleDelete}
+              close={hideDelete}
+            />
+            <ModalCreateExam
+              visible={visibleCreate}
+              createExam={saveData}
+              close={hideCreate}
+              onError={toastError}
+            />
+              <ModalEditExam
+                exam={exam}
+                visible={visibleEdit}
+                editExam={editData}
+                close={hideEdit}
+                onError={toastError}
               />
-
           </div>
         </div>
       </div>

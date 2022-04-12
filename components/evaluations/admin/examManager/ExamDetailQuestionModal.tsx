@@ -7,7 +7,7 @@ import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
 import { EXAM_TYPE_AREA } from "types/Constantes";
-import QuestionsExam from "./common/QuestionsExam";
+import QuestionsExam from "../common/QuestionsExam";
 
 const ExamDetailQuestionModal = ({ exam, visible, close }: { exam: any, visible: any, close: any }) => {
   const session= useGetCustomSession();

@@ -3,21 +3,23 @@ import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from 'yup'
-import CustomInput from "./forms/CustomInput";
-import CustomDropdown from "./forms/CustomDropdown";
-import CustomInputDate from "./forms/CustomInputDate";
+
 import moment from "moment";
-import { createExam, getAreaQuestionById, getGeneralQuestions, getLevelsExam } from "api/FetchData/evaluations/ExamsService";
+import { getAreaQuestionById, getGeneralQuestions, getLevelsExam } from "api/FetchData/evaluations/ExamsService";
 import { getTypeExamAll } from "api/FetchData/evaluations/TypeExamsService";
 import { getTimeZone } from "api/FetchData/evaluations/UtilDate";
 import { EXAM_TYPE_AREA, NUMBER_QUESTIONS_DEFAULT } from "types/Constantes";
-import CustomSpinner from "./utilities/CustomSpinner";
+
 import { useGetCustomSession } from "hooks/useCustomSession";
+import CustomSpinner from "../utilities/CustomSpinner";
+import CustomInput from "../forms/CustomInput";
+import CustomDropdown from "../forms/CustomDropdown";
+import CustomInputDate from "../forms/CustomInputDate";
 
 
-const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
+const ModalCreateExam = ({ visible, close, createExam, onError}: any) => {
 
-  const session= useGetCustomSession();
+  const session = useGetCustomSession();
   const [examTypes, setExamTypes] = useState<any[]>([]);
   const [levels, setLevels] = useState<any[]>([]);
   const [questions, setQuestions] = useState<any[]>([]);
@@ -67,10 +69,7 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
     });
     return isValid;
   }
-  const errorResponse = () => {
-    setLoading(false);
-    onError();
-  }
+
   const onSubmit = async (formulario: any) => {
 
     let preguntasValidas = validarQuestions();
@@ -90,14 +89,7 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
         data = { ...data, level_id: "" }
       }
       console.log("Creando un examen...", data);
-      setLoading(true);
-      createExam(data, session?.accessToken).then(() => {
-        setLoading(false);
-        onSuccess();
-        closeModal();
-      }).catch(errorResponse);
-
-
+      createExam(data);
     } else if (!preguntasMinimas) {
       onError("El examen debe contener al menos una pregunta")
     } else {
@@ -193,6 +185,7 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
 
   useEffect(() => {
     if (visible) {
+      resetForm();
       setLoading(false);
       getExamTypes();
       getLevels();
@@ -321,4 +314,4 @@ const ExamCreateModal = ({ visible, close, onSuccess, onError }: any) => {
   )
 }
 
-export default ExamCreateModal
+export default ModalCreateExam
