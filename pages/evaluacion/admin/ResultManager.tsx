@@ -1,4 +1,4 @@
-import ResultDetailModal from 'components/evaluations/user/ResultDetailModal';
+import ResultDetailModal from 'components/evaluations/user/resultados/ResultDetailModal';
 import Pagination from 'components/evaluations/pagination/Pagination';
 import Layout from 'components/evaluations/layouts/Layout';
 import { useRouter } from 'next/router';

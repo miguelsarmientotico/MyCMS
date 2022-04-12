@@ -1,6 +1,6 @@
 import Pagination from 'components/evaluations/pagination/Pagination';
 import { useEffect, useState } from 'react';
-import ResultDetailModal from 'components/evaluations/user/ResultDetailModal';
+import ResultDetailModal from 'components/evaluations/user/resultados/ResultDetailModal';
 import { getExamsByUserId } from 'api/FetchData/evaluations/ExamsService';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import LayoutUser from 'components/evaluations/layouts/LayoutUser';
@@ -12,7 +12,7 @@ import { PAGE_SIZE } from 'types/Constantes';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
-import TableResultExam from 'components/evaluations/user/tableResultExam';
+import TableResultExam from 'components/evaluations/user/resultados/tableResultExam';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
