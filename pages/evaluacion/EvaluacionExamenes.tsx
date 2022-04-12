@@ -15,6 +15,7 @@ import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner'
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
+import TableExamUser from 'components/evaluations/user/examenes/tableExamUser';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
@@ -101,116 +102,10 @@ const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof ge
 
         </div>
       </div>
-      <div>
-        <div className="flex flex-col">
-          <div className="overflow-x-auto">
-            <div className="py-2 align-middle inline-block min-w-full px-1">
-              <div className="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
-                <table className="min-w-full divide-y divide-gray-200">
-                  <thead className="bg-gray-50">
-
-                    <tr>
-                      <th
-                        scope="col"
-                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-5/12"
-                      >
-                        Examen
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12"
-                      >
-                        Fechas
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-1/12"
-                      >
-                        Tipo
-                      </th>
-
-                      <th
-                        scope="col"
-                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12"
-                      >
-
-                      </th>
-                      <th
-                        scope="col"
-                        className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12"
-                      >
-                        Acciones
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
-                    {currentTableData && currentTableData.length == 0 && <tr>
-                      <td colSpan={5} className='text-center  text-gray-500 p-3'>No hay examenes pendientes para resolver</td>
-                    </tr>}
-                    {currentTableData.map((examItem) => (
-                      <tr>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <div className="flex items-center">
-                            <div className="">
-                              <div className="text-sm font-medium text-gray-900">{examItem.title}</div>
-                              <div className="text-sm text-gray-500"></div>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap">
-                          <DateExam exam={examItem}></DateExam>
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                          {examItem.exam_type?.title}
-                        </td>
-                        <td>
-
-                        </td>
-
-                        <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-
-
-                          <span className="mr-2">
-                            <Link href={{
-                              pathname: '/evaluacion/TestWork',
-                              query: { idExam: examItem.id }
-                            }}>
-                              {
-                                fechaValidaParaResolverExamen(examItem) ?
-                                  (
-                                    <button className="text-indigo-600 hover:text-indigo-900">
-                                      Resolver
-                                    </button>
-                                  )
-                                  :
-                                  (
-                                    <button className="disabled:text-gray-300 disabled:opacity-50 cursor-not-allowed" disabled >
-                                      Resolver
-                                    </button>
-                                  )
-                              }
-                            </Link> </span>
-
-                        </td>
-
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className='mt-2'>
+        <TableExamUser exams={exams}></TableExamUser>
       </div>
-      <div className="flex flex-wrap justify-center flex-1 mt-3">
-        <Pagination
-          className="pagination-bar"
-          currentPage={currentPage}
-          totalCount={exams.length}
-          pageSize={PAGE_SIZE}
-          onPageChange={(page: any) => setCurrentPage(page)}
-        />
-      </div>
+
 
     </div >
   )

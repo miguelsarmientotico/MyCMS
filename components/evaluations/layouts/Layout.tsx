@@ -26,7 +26,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
       {session && session.rol == 'admin' && <div>
         <div className="min-h-evaluacion">
           <NavigationMenu />
-          <div className="mx-2 sm:mx-4 lg:mx-6 mt-10 mb-2">
+          <div className="mx-2 sm:mx-4 lg:mx-6 mt-5 mb-5">
             {children}
           </div>
         </div>
