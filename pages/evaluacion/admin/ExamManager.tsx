@@ -18,6 +18,7 @@ import ExamDetailQuestionModal from 'components/evaluations/admin/ExamDetailQues
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
+import TableExam from 'components/evaluations/admin/examManager/tableExam';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
@@ -283,6 +284,9 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
       <ExamDetailQuestionModal exam={currentExam} visible={stateDetail} close={closeModalDetail} />
       <ExamCreateModal visible={stateCreate} close={closeModalCreate} onSuccess={() => onSuccessSave()} onError={errorToast}></ExamCreateModal>
       <ExamEditModal exam={currentExam} visible={stateEdit} close={closeModalEdit} onSuccess={() => onSuccessSave()} onError={errorToast}></ExamEditModal>
+
+      <TableExam exams={exams}></TableExam>
+
     </div >
   )
 }

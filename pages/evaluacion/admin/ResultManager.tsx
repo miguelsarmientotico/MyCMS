@@ -9,11 +9,11 @@ import { getResultExams } from 'api/FetchData/evaluations/ExamResultsService';
 import PageWithLayoutType from 'types/pageWithLayout';
 import DateExam from 'components/evaluations/admin/common/DateExam';
 import { PAGE_SIZE } from 'types/Constantes';
-import ResultDetailQuestionModal from 'components/evaluations/admin/ResultManager/ResultDetailQuestionModal';
+import ResultDetailQuestionModal from 'components/evaluations/admin/resultManager/ResultDetailQuestionModal';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
-import TableResultManager from 'components/evaluations/admin/ResultManager/tableResultManager';
+import TableResultManager from 'components/evaluations/admin/resultManager/tableResultManager';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
