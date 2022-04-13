@@ -3,7 +3,7 @@ import L from "leaflet";
 import 'leaflet-draw'
 import { useEffect, useState } from 'react';
 import { Shape } from 'types/ShapeType';
-import { CustomizationDetails, DrawShapes, SetEditSystem } from './Custom/CustomEditShape';
+import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
 import CreateShape from './CreateShape';
 import ModalInformationShape from './ModalInformationShape';
@@ -12,6 +12,7 @@ import ModalSaveShapes from './ModalSaveShapes';
 import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
+import { DrawShapes } from './Custom/DrawShape';
 
 const PlaneSVG = () => {
   const { data: session, status } = useSession()
