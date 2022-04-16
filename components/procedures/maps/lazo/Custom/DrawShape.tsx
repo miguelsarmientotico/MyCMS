@@ -4,7 +4,7 @@ import L, { DrawOptions, LeafletEvent } from "leaflet";
 
 
 
-export const DrawShapes = ({ shapes, shapeSelect, shapeSelected, setShapeSelected, setDisplayInfoSidebar }: any) => {
+export const DrawShapes = ({ shapes, shapeSelect, shapeSelected, setShapeSelected, setDisplayInfoSidebar, coordenadas, setCurrentCoordenada, infoShape}: any) => {
   const map = useMap();
   let a = 0;
   map.eachLayer((layer: any) => {
@@ -13,17 +13,17 @@ export const DrawShapes = ({ shapes, shapeSelect, shapeSelected, setShapeSelecte
     a++;
   })
 
-  const dibujar = (shapeInfo:any) => {
+  const dibujar = (coordShape: any, shapeInfo: any) => {
     let shape: L.Polygon | L.Circle | null = null;
     if (shapeInfo) {
       let tipo;
       let coordenadas;
       if (shapeInfo?.map_id) {
-        tipo = shapeInfo?.coordinates_shape?.type;
-        coordenadas = JSON.parse(shapeInfo?.coordinates_shape?.shape);
+        tipo = coordShape.type;
+        coordenadas = JSON.parse(coordShape.shape);
       }
       else {
-        let json = shapeInfo.coordinates_shape;
+        let json = coordShape;
         tipo = json.type;
         coordenadas = JSON.parse(json.shape);
       }
@@ -100,7 +100,8 @@ export const DrawShapes = ({ shapes, shapeSelect, shapeSelected, setShapeSelecte
             opacity: 1,
             fillOpacity: 0.3
           });
-          setShapeSelected({ ...shapeInfo })
+         // setShapeSelected({ ...shapeInfo })
+          setCurrentCoordenada(coordShape);
           setDisplayInfoSidebar(true)
         }
 
@@ -109,9 +110,14 @@ export const DrawShapes = ({ shapes, shapeSelect, shapeSelected, setShapeSelecte
     }
   }
 
-  shapes?.map((e: any) => {
-      dibujar(e);
-  })
+
+
+  if (infoShape) {
+      coordenadas.forEach((elemenCoor: any) => {
+        dibujar(elemenCoor, infoShape);
+      });
+  }
+
 
   map.on('click', () => {
     if (shapeSelect) {

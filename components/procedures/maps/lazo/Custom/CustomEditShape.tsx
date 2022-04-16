@@ -16,7 +16,7 @@ export const CustomizationDetails = () => {
   return null;
 }
 
-export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCreateShape }: any | boolean) => {
+export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCreateShape, addCoordenada, setShapes, shapes}: any | boolean) => {
   if (!loaded) {
     const map = useMap();
     map.addLayer(new L.FeatureGroup())
@@ -77,7 +77,9 @@ export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCre
         }
         shape = JSON.stringify(obj);
       }
+     
 
+      //addCoordenada({shape, type});
       updateShape({ shape: shape, type: type });
       setDisplayCreateShape(true);
     })

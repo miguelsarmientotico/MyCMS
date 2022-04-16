@@ -20,8 +20,6 @@ const PlaneSVG = () => {
   //const request = await getMapWithShape(map_id, session?.accessToken);
 
   const router = useRouter();
-
-
   const [shapes, setShapes] = useState<any[]>([]);
   const [viewModal, setViewModal] = useState(false);
   const [currentShape, setCurrentShape] = useState<Shape | null>();
@@ -34,6 +32,10 @@ const PlaneSVG = () => {
   const [visibleInfo, setVisibleInfo] = useState(false);
   const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null)
   let shapeSelect: L.Polygon | L.Circle | null = null;
+
+  const [coordenas, setCoordenass] = useState<any>([]);
+  const [currentCoordenada, setCurrentCoordenada] = useState<any>([]);
+  const [infoShape, setInfoShape] =  useState<Shape | null>();
 
   useEffect(() => {
     if (status == "authenticated" && router.query.map) {
@@ -55,18 +57,41 @@ const PlaneSVG = () => {
     })
     setShapes(rshape);
 
+    if(rshape.length > 0){
+      let shape = rshape[0];
+      setInfoShape({...shape});
+      setCoordenass([...shape.coordinates_shape]);
+    }
   }
+  const addCoordenada = (coordenada: any) => {
+    console.log(coordenada);
+    let data = [...coordenas];
+    data.push(coordenada);
+    setCoordenass(data);
+    console.log("Coordendas", coordenas);
+  }
+
+  const deleteCoordenada = () => {
+    console.log("Eliminando", currentCoordenada);
+    const newArray = coordenas.filter((sItem: any) => sItem !== currentCoordenada);
+    if(newArray == coordenas.length) {
+      
+    };
+    setCoordenass(newArray);
+  }
+
+  
+
 
   return (
     <div>
-      {console.log(shapes)}
+      {console.log(coordenas)}
       <ModalSaveShapes shapes={shapes} setShapes={setShapes} displayModalShapeSave={saveData} setDisplayModalShapeSave={setSaveData}></ModalSaveShapes>
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
         maxZoom={1}
         zoom={-1}
-
         zoomDelta={0.25}
         zoomSnap={0.25}
         zoomControl={false}
@@ -82,12 +107,16 @@ const PlaneSVG = () => {
           opacity={0.9}
           zIndex={10}
         />
+        <DrawShapes shapes={shapes} shapeSelect={shapeSelect} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} coordenadas={coordenas} setCurrentCoordenada={setCurrentCoordenada} infoShape={infoShape}/>
         <CustomizationDetails />
-        <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} />
-        <DrawShapes shapes={shapes} shapeSelect={shapeSelect} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} />
+        <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} setShapes={setCoordenass} shapes={coordenas} />
+
+
+
       </MapContainer>
-      <CreateShape shapes={shapes} setShapes={setShapes} displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} />
-      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} />
+
+      <CreateShape shapes={shapes} setShapes={setShapes} displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} coordenas={coordenas} addCoordenada={addCoordenada} />
+      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} coordenadas={coordenas} deleteCoordenada={deleteCoordenada} infoShape={infoShape} setInfoShape={setInfoShape} />
     </div >
   )
 }
