@@ -3,15 +3,21 @@ import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import { useFormik } from 'formik';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { GithubPicker } from 'react-color';
 import * as Yup from 'yup'
+import ModalActionsShape from './ModalActionsShape';
+import { SplitButton } from 'primereact/splitbutton';
+import { deleteActionById } from 'api/FetchData/procedures/ActionsService';
 
-const ModalEditShape = ({ shape, visible, close, editShape}: any) => {
 
+const ModalEditShape = ({ shape, visible, close, editShape, createAction, actions, deleteAction}: any) => {
+
+
+  const [visibleCreate, setVisibleCreate] = useState(false);
   const formik = useFormik({
     initialValues: {
-      id:"",
+      id: "",
       item_shape: "",
       color_shape: "#B80000",
       tag: "",
@@ -25,7 +31,7 @@ const ModalEditShape = ({ shape, visible, close, editShape}: any) => {
     }),
     onSubmit: (values) => {
       let readyShape = {
-        id:formik.values.id,
+        id: formik.values.id,
         color_shape: formik.values.color_shape,
         item_shape: formik.values.item_shape,
         tag: formik.values.tag,
@@ -53,7 +59,7 @@ const ModalEditShape = ({ shape, visible, close, editShape}: any) => {
   }
   const setFormikValues = () => {
     formik.setValues({
-      id:shape?.id,
+      id: shape?.id,
       item_shape: shape?.item_shape,
       color_shape: shape?.color_shape,
       tag: shape?.tag,
@@ -65,7 +71,7 @@ const ModalEditShape = ({ shape, visible, close, editShape}: any) => {
   useEffect(() => {
     if (visible) {
       setFormikValues()
-    
+
     } else {
       resetForm();
     }
@@ -87,7 +93,7 @@ const ModalEditShape = ({ shape, visible, close, editShape}: any) => {
       footer={footer}
       style={{ width: '60vw' }}
       onHide={close}
-    >
+    >   <Button label="Crear Acción" icon="pi pi-plus" className="p-button-sm p-button-success " onClick={() => setVisibleCreate(true)} />
       <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
       <GithubPicker
         triangle={"hide"}
@@ -112,17 +118,53 @@ const ModalEditShape = ({ shape, visible, close, editShape}: any) => {
         touchedError={formik.errors.tag && formik.touched.tag}
         errors={formik.errors.tag}
       />
-     
+
       <div className='w-full'>
         <CustomTextHtml label="Propósito" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description}></CustomTextHtml>
       </div>
-      <div className='w-full'> 
+      <div className='w-full'>
         <CustomTextHtml label="Estrategia" onChange={handleChangeCausas} errors={formik.errors.cause_shape} value={formik.values.cause_shape}></CustomTextHtml>
       </div>
       <div className='w-full'>
         <CustomTextHtml label="Control Automático" onChange={handleChangeSolution} errors={formik.errors.solution_shape} value={formik.values.solution_shape}></CustomTextHtml>
       </div>
+      <br></br>
+      {actions?.map((action: any) => {
 
+
+        const items = [
+          {
+            label: 'Update',
+            icon: 'pi pi-refresh',
+            command: () => {
+              
+              //toast.current.show({severity:'success', summary:'Updated', detail:'Data Updated'});
+            }
+          },
+          {
+            label: 'Delete',
+            icon: 'pi pi-times',
+            command: () => {
+              deleteAction(action.id);
+              //toast.current.show({ severity: 'success', summary: 'Delete', detail: 'Data Deleted' });
+            }
+          }];
+        return <div className='mr-2 mb-2 inline-block'>    <SplitButton label={action.title} model={items} className="p-button-sm"></SplitButton></div>
+      })}
+      <hr>
+      </hr>
+      <br></br>
+
+
+
+      <ModalActionsShape
+        visible={visibleCreate}
+        close={() => setVisibleCreate(false)}
+        saveData={async (data: any) => {
+          await createAction(data)
+          setVisibleCreate(false);
+        }}
+      />
     </Dialog>
   );
 }

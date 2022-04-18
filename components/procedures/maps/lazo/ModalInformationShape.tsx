@@ -1,11 +1,15 @@
+import { Button } from "primereact/button"
 import { Sidebar } from "primereact/sidebar"
 import { useState } from "react"
 import ModalDeleteShape from "./modals/ModalDeleteShape"
+import ModalDetailAction from "./modals/ModalDetailAction"
 import ModalEditShape from "./modals/ModalEditShape"
 
-const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, shapes, setShapes, setShapeSelected, coordenadas, deleteCoordenada, infoShape, setInfoShape }: any) => {
+const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, shapes, setShapes, setShapeSelected, coordenadas, deleteCoordenada, infoShape, setInfoShape, actions }: any) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
   const [visibleEdit, setVisibleEdit] = useState(false)
+  const [action, setAction] = useState<any>();
+  const [visibleAction, setVisibleAction] = useState(false);
 
   const close = () => {
     setDisplayInfoSidebar(false)
@@ -14,6 +18,10 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
   const editShape = (shape: any) => {
     setInfoShape(shape);
     setVisibleEdit(false);
+  }
+  const openAction = (action: any) => {
+    setAction(action);
+    setVisibleAction(true);
   }
   return (
     <div>
@@ -40,14 +48,19 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
           <div dangerouslySetInnerHTML={{ __html: infoShape?.solution_shape }} />
         </div>
         <div>
+          {actions?.map((action: any) => {
+            return <div className='mr-2 mb-2 inline-block'>    <Button label={action.title} className="p-button-sm" onClick={() => openAction(action)}></Button></div>
+          })}
+
+        </div>
+
+        <div>
           <button className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2' onClick={() => { setVisibleDelete(true) }}> Eliminar </button>
         </div>
-        <ModalEditShape
-          shape={infoShape}
-          visible={visibleEdit}
-          editShape={editShape}
-          close={() => setVisibleEdit(false)} />
+
         <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setDisplayInfoSidebar} coordenadas={coordenadas} deleteCoordenada={deleteCoordenada} />
+        <ModalDetailAction action={action} visible={visibleAction} close={() => setVisibleAction(false)} ></ModalDetailAction>
+
       </Sidebar>
     </div>
 
