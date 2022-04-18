@@ -13,7 +13,7 @@ const ModalEditShape = ({ shape, visible, close, editShape}: any) => {
     initialValues: {
       id:"",
       item_shape: "",
-      color: "#B80000",
+      color_shape: "#B80000",
       tag: "",
       description: "",
       cause_shape: "",
@@ -26,7 +26,7 @@ const ModalEditShape = ({ shape, visible, close, editShape}: any) => {
     onSubmit: (values) => {
       let readyShape = {
         id:formik.values.id,
-        color: formik.values.color,
+        color_shape: formik.values.color_shape,
         item_shape: formik.values.item_shape,
         tag: formik.values.tag,
         description: formik.values.description,
@@ -55,7 +55,7 @@ const ModalEditShape = ({ shape, visible, close, editShape}: any) => {
     formik.setValues({
       id:shape?.id,
       item_shape: shape?.item_shape,
-      color: shape?.color,
+      color_shape: shape?.color_shape,
       tag: shape?.tag,
       description: shape?.description,
       cause_shape: shape?.cause_shape,
@@ -91,9 +91,9 @@ const ModalEditShape = ({ shape, visible, close, editShape}: any) => {
       <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
       <GithubPicker
         triangle={"hide"}
-        color={formik.values.color}
+        color={formik.values.color_shape}
         colors={['#B80000', '#DB3E00', '#FCCB00', '#008B02', '#006B76', '#1273DE', '#004DCF']}
-        onChange={updateColor => formik.setValues({ ...formik.values, color: updateColor.hex })} />
+        onChange={updateColor => formik.setValues({ ...formik.values, color_shape: updateColor.hex })} />
       <CustomInput
         label="Item"
         name="item_shape"

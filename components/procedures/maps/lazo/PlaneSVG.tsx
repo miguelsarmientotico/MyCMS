@@ -1,7 +1,7 @@
 import { MapContainer, useMap, ImageOverlay, useMapEvents, useMapEvent, TileLayer } from 'react-leaflet'
 import L from "leaflet";
 import 'leaflet-draw'
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Shape } from 'types/ShapeType';
 import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
@@ -9,22 +9,34 @@ import CreateShape from './CreateShape';
 import ModalInformationShape from './ModalInformationShape';
 import { Dialog } from 'primereact/dialog';
 import ModalSaveShapes from './ModalSaveShapes';
-import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
+import { createShape, editeShape, getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
+import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
+import { route } from 'next/dist/server/router';
+import { Toast } from 'primereact/toast';
 
 const PlaneSVG = () => {
   const { data: session, status } = useSession()
   //const response = await getShapeById(id, session?.accessToken)
   //const request = await getMapWithShape(map_id, session?.accessToken);
+  let empty:any = {
+    id: "",
+    item_shape: "",
+    color_shape: "#B80000",
+    tag: "",
+    description: "",
+    cause_shape: "",
+    solution_shape: ""
+  } 
 
   const router = useRouter();
   const [shapes, setShapes] = useState<any[]>([]);
   const [viewModal, setViewModal] = useState(false);
   const [currentShape, setCurrentShape] = useState<Shape | null>();
   const [loaded, setLoaded] = useState(false);
-  const [saveData, setSaveData] = useState(false)
+  const [visibleSave, setVisitbleSave] = useState(false)
 
   const [maps_id, setMaps_id] = useState<any>();
   const [mapUrl, setMapUrl] = useState<any>("")
@@ -32,10 +44,12 @@ const PlaneSVG = () => {
   const [visibleInfo, setVisibleInfo] = useState(false);
   const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null)
   let shapeSelect: L.Polygon | L.Circle | null = null;
-
+  const [stateLoading, setStateLoading] = useState<boolean>(false);
   const [coordenas, setCoordenass] = useState<any>([]);
   const [currentCoordenada, setCurrentCoordenada] = useState<any>([]);
-  const [infoShape, setInfoShape] =  useState<Shape | null>();
+  const [infoShape, setInfoShape] = useState<Shape | null | any>(empty);
+  const toast = useRef<any>(null);
+
 
   useEffect(() => {
     if (status == "authenticated" && router.query.map) {
@@ -57,9 +71,9 @@ const PlaneSVG = () => {
     })
     setShapes(rshape);
 
-    if(rshape.length > 0){
+    if (rshape.length > 0) {
       let shape = rshape[0];
-      setInfoShape({...shape});
+      setInfoShape({ ...shape });
       setCoordenass([...shape.coordinates_shape]);
     }
   }
@@ -74,19 +88,62 @@ const PlaneSVG = () => {
   const deleteCoordenada = () => {
     console.log("Eliminando", currentCoordenada);
     const newArray = coordenas.filter((sItem: any) => sItem !== currentCoordenada);
-    if(newArray == coordenas.length) {
-      
+    if (newArray == coordenas.length) {
+
     };
     setCoordenass(newArray);
   }
 
+  const saveShape = async () => {
+    setStateLoading(true);
+    let idMapa = router.query.map;
+    let data = { ...infoShape, coordinates_shape: coordenas, map_id: idMapa };
+    console.log(infoShape);
+    try {
+      if (infoShape?.id) {
+        console.log("EDITAR");
+        await editeShape(infoShape?.id, data, session?.accessToken);
+        setVisitbleSave(false)
+        toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+
+      } else {
+        console.log("CREATE");
+        const response = await createShape(data, session?.accessToken);
+        const id_shape = response.data.data.id 
+        console.log(response.data.data.id);
+
+        setInfoShape({...infoShape, id: id_shape})
+        setVisitbleSave(false)
+        toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+      }
+    } catch (error) {
+      console.log("Ocurrion un error", error);
+      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+    } finally {
+      setStateLoading(false);
+    }
+  }
   
+ 
 
 
   return (
     <div>
+      <div className="fixed top-1/2 left-5 z-100" onClick={() => { setVisitbleSave(true) }}>
+        <i className="pi pi-save text-white bg-var2-pantone-inco p-2 rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer"
+          style={{ 'fontSize': '1.5em' }}
+        />
+      </div>
+      <Toast ref={toast} />
+      <CustomSpinner state={stateLoading} />
       {console.log(coordenas)}
-      <ModalSaveShapes shapes={shapes} setShapes={setShapes} displayModalShapeSave={saveData} setDisplayModalShapeSave={setSaveData}></ModalSaveShapes>
+      <ModalSaveShapes
+        saveShape={saveShape}
+        infoShape={infoShape}
+        visible={visibleSave}
+        close={() => setVisitbleSave(false)}
+
+      ></ModalSaveShapes>
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
@@ -107,7 +164,7 @@ const PlaneSVG = () => {
           opacity={0.9}
           zIndex={10}
         />
-        <DrawShapes shapes={shapes} shapeSelect={shapeSelect} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} coordenadas={coordenas} setCurrentCoordenada={setCurrentCoordenada} infoShape={infoShape}/>
+        <DrawShapes shapes={shapes} shapeSelect={shapeSelect} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} coordenadas={coordenas} setCurrentCoordenada={setCurrentCoordenada} infoShape={infoShape} />
         <CustomizationDetails />
         <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} setShapes={setCoordenass} shapes={coordenas} />
 
