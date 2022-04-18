@@ -1,31 +1,42 @@
 import { MapContainer, useMap, ImageOverlay, useMapEvents, useMapEvent, TileLayer } from 'react-leaflet'
 import L from "leaflet";
 import 'leaflet-draw'
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Shape } from 'types/ShapeType';
-import { CustomizationDetails, DrawShapes, SetEditSystem } from './Custom/CustomEditShape';
+import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
-import CreateShape from './CreateShape';
+import CreateShape from './modals/CreateShape';
 import ModalInformationShape from './ModalInformationShape';
 import { Dialog } from 'primereact/dialog';
-import ModalSaveShapes from './ModalSaveShapes';
-import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
+import ModalSaveShapes from './modals/ModalSaveShapes';
+import { createShape, editeShape, getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
-
+import { DrawShapes } from './Custom/DrawShape';
+import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
+import { route } from 'next/dist/server/router';
+import { Toast } from 'primereact/toast';
+import ModalEditShape from "./modals/ModalEditShape"
 const PlaneSVG = () => {
   const { data: session, status } = useSession()
   //const response = await getShapeById(id, session?.accessToken)
   //const request = await getMapWithShape(map_id, session?.accessToken);
+  let empty: any = {
+    id: "",
+    item_shape: "",
+    color_shape: "#B80000",
+    tag: "",
+    description: "",
+    cause_shape: "",
+    solution_shape: ""
+  }
 
   const router = useRouter();
-
-
   const [shapes, setShapes] = useState<any[]>([]);
   const [viewModal, setViewModal] = useState(false);
   const [currentShape, setCurrentShape] = useState<Shape | null>();
   const [loaded, setLoaded] = useState(false);
-  const [saveData, setSaveData] = useState(false)
+  const [visibleSave, setVisitbleSave] = useState(false)
 
   const [maps_id, setMaps_id] = useState<any>();
   const [mapUrl, setMapUrl] = useState<any>("")
@@ -33,6 +44,12 @@ const PlaneSVG = () => {
   const [visibleInfo, setVisibleInfo] = useState(false);
   const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null)
   let shapeSelect: L.Polygon | L.Circle | null = null;
+  const [stateLoading, setStateLoading] = useState<boolean>(false);
+  const [coordenas, setCoordenass] = useState<any>([]);
+  const [currentCoordenada, setCurrentCoordenada] = useState<any>([]);
+  const [infoShape, setInfoShape] = useState<Shape | null | any>(empty);
+  const toast = useRef<any>(null);
+  const [visibleEdit, setVisibleEdit] = useState(false)
 
   useEffect(() => {
     if (status == "authenticated" && router.query.map) {
@@ -54,18 +71,97 @@ const PlaneSVG = () => {
     })
     setShapes(rshape);
 
+    if (rshape.length > 0) {
+      let shape = rshape[0];
+      setInfoShape({ ...shape });
+      setCoordenass([...shape.coordinates_shape]);
+    }
   }
+  const addCoordenada = (coordenada: any) => {
+    console.log(coordenada);
+    let data = [...coordenas];
+    data.push(coordenada);
+    setCoordenass(data);
+    console.log("Coordendas", coordenas);
+  }
+
+  const deleteCoordenada = () => {
+    console.log("Eliminando", currentCoordenada);
+    const newArray = coordenas.filter((sItem: any) => sItem !== currentCoordenada);
+    if (newArray == coordenas.length) {
+
+    };
+    setCoordenass(newArray);
+  }
+
+  const saveShape = async () => {
+    setStateLoading(true);
+    let idMapa = router.query.map;
+    let data = { ...infoShape, coordinates_shape: coordenas, map_id: idMapa };
+    console.log(infoShape);
+    try {
+      if (infoShape?.id) {
+        console.log("EDITAR");
+        await editeShape(infoShape?.id, data, session?.accessToken);
+        setVisitbleSave(false)
+        toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+
+      } else {
+        console.log("CREATE");
+        const response = await createShape(data, session?.accessToken);
+        const id_shape = response.data.data.id
+        console.log(response.data.data.id);
+
+        setInfoShape({ ...infoShape, id: id_shape })
+        setVisitbleSave(false)
+        toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+      }
+    } catch (error) {
+      console.log("Ocurrion un error", error);
+      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+    } finally {
+      setStateLoading(false);
+    }
+  }
+
+  const editShape = (shape: any) => {
+    setInfoShape(shape);
+    setVisibleEdit(false);
+  }
+
 
   return (
     <div>
-      {console.log(shapes)}
-      <ModalSaveShapes shapes={shapes} setShapes={setShapes} displayModalShapeSave={saveData} setDisplayModalShapeSave={setSaveData}></ModalSaveShapes>
+
+      <div className="fixed top-button left-5 z-100" >
+        <div onClick={() => { setVisibleEdit(true) }}>
+          <i className="pi pi-pencil text-white bg-colorcardactivate1 p-2 rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer"
+            style={{ 'fontSize': '1.5em' }}
+
+          />
+        </div>
+        <div className='mt-2' onClick={() => { setVisitbleSave(true) }}>
+          <i className="pi pi-save text-white bg-var2-pantone-inco p-2 rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer"
+            style={{ 'fontSize': '1.5em' }}
+
+          />
+        </div>
+      </div>
+      <Toast ref={toast} />
+      <CustomSpinner state={stateLoading} />
+      {console.log(coordenas)}
+      <ModalSaveShapes
+        saveShape={saveShape}
+        infoShape={infoShape}
+        visible={visibleSave}
+        close={() => setVisitbleSave(false)}
+
+      ></ModalSaveShapes>
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
         maxZoom={1}
         zoom={-1}
-
         zoomDelta={0.25}
         zoomSnap={0.25}
         zoomControl={false}
@@ -81,12 +177,22 @@ const PlaneSVG = () => {
           opacity={0.9}
           zIndex={10}
         />
+        <DrawShapes shapes={shapes} shapeSelect={shapeSelect} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} coordenadas={coordenas} setCurrentCoordenada={setCurrentCoordenada} infoShape={infoShape} />
         <CustomizationDetails />
-        <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} />
-        <DrawShapes shapes={shapes} shapeSelect={shapeSelect} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} />
+        <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} setShapes={setCoordenass} shapes={coordenas} />
+
+
+
       </MapContainer>
-      <CreateShape shapes={shapes} setShapes={setShapes} displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} />
-      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} />
+
+      <CreateShape shapes={shapes} setShapes={setShapes} displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} coordenas={coordenas} addCoordenada={addCoordenada} />
+      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} coordenadas={coordenas} deleteCoordenada={deleteCoordenada} infoShape={infoShape} setInfoShape={setInfoShape} />
+      <ModalEditShape
+          shape={infoShape}
+          visible={visibleEdit}
+          editShape={editShape}
+          close={() => setVisibleEdit(false)} />
+  
     </div >
   )
 }

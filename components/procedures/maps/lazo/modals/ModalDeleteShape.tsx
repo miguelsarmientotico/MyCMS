@@ -4,17 +4,15 @@ import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React from 'react';
 
-const ModalDeleteShape = ({ visible, setViewModal, shapeSelected, shapes, setShapes, setShapeSelected, setDisplayInfoSidebar }: any) => {
+const ModalDeleteShape = ({ visible, setViewModal, shapeSelected, shapes, setShapes, setShapeSelected, setDisplayInfoSidebar, deleteCoordenada }: any) => {
   const { data: session, status } = useSession()
 
   const footer = (
     <React.Fragment>
       <Button label="No" icon="pi pi-times" className="p-button-text" onClick={() => setViewModal(false)} />
       <Button label="Si" icon="pi pi-check" className="p-button-text" onClick={async () => {
-        const newArray = shapes.filter((sItem: any) => sItem.id !== shapeSelected.id);
-        console.log("filter", newArray)
-        setShapes(newArray);
-        await deleteShape(shapeSelected.id, session?.accessToken);
+        const newArray = shapes.filter((sItem: any) => sItem !== shapeSelected);
+        deleteCoordenada();
         setShapeSelected(null);
         setDisplayInfoSidebar(false)
         setViewModal(false)

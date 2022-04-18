@@ -1,5 +1,5 @@
-import apiRest from "../AxiosInstance";
-
+//import apiRest from "../AxiosInstance";
+import apiRest from "../evaluations/AxiosInstance";
 export const getMapWithShape = (map_id: any, token: any) => {
   return apiRest.get(`/maps/mapShapes/${map_id}`, {
     headers: {
@@ -21,7 +21,7 @@ export const getShapeById = (shape_id: any, token: any) => {
 }
 
 export const createShape = async (shape: any, token: any) => {
-  return apiRest.post(`/shapes/create/`, shape,
+  return apiRest.post(`/shapes/create`, shape,
     {
       headers: {
         'Authorization': `Bearer ${token}`,
