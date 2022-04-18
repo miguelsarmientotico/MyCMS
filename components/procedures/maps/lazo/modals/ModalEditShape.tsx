@@ -81,7 +81,7 @@ const ModalEditShape = ({ shape, visible, close, editShape}: any) => {
   );
   return (
     <Dialog
-      closable={false}
+      draggable={false}
       header={<div className='font-bold'>Editar</div>}
       visible={visible}
       footer={footer}

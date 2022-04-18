@@ -1,7 +1,7 @@
 import { Sidebar } from "primereact/sidebar"
 import { useState } from "react"
-import ModalDeleteShape from "./ModalDeleteShape"
-import ModalEditShape from "./ModalEditShape"
+import ModalDeleteShape from "./modals/ModalDeleteShape"
+import ModalEditShape from "./modals/ModalEditShape"
 
 const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, shapes, setShapes, setShapeSelected, coordenadas, deleteCoordenada, infoShape, setInfoShape }: any) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
@@ -40,7 +40,6 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
           <div dangerouslySetInnerHTML={{ __html: infoShape?.solution_shape }} />
         </div>
         <div>
-          <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2' onClick={() => { setVisibleEdit(true) }}> Editar </button>
           <button className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2' onClick={() => { setVisibleDelete(true) }}> Eliminar </button>
         </div>
         <ModalEditShape
