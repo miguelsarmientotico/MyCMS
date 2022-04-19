@@ -17,7 +17,7 @@ import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner'
 import { route } from 'next/dist/server/router';
 import { Toast } from 'primereact/toast';
 import ModalEditShape from "./modals/ModalEditShape"
-import { createAction, deleteActionById } from 'api/FetchData/procedures/ActionsService';
+import { createAction, deleteActionById, editActionById } from 'api/FetchData/procedures/ActionsService';
 const PlaneSVG = () => {
   const { data: session, status } = useSession()
   //const response = await getShapeById(id, session?.accessToken)
@@ -93,6 +93,18 @@ const PlaneSVG = () => {
     data.push(action);
     setActions(data);
   }
+  const editActions = (action: any) => {
+    console.log("EDITAR ACTION", action);
+    let data = actions.map(item => {
+      if (item.id == action.id) {
+        return {...action};
+      }
+      return item;
+    });
+  
+    setActions(data);
+  }
+
   const deleteCoordenada = () => {
     console.log("Eliminando", currentCoordenada);
     const newArray = coordenas.filter((sItem: any) => sItem !== currentCoordenada);
@@ -152,6 +164,25 @@ const PlaneSVG = () => {
       setStateLoading(false);
     }
   }
+
+
+  const editAction = async (id: any, formData: any) => {
+    setStateLoading(true);
+    try {
+      const response = await editActionById(id, formData, session?.accessToken);
+      const action = response.data.data;
+      editActions(action);
+
+    } catch (error) {
+      console.log("Ocurrion un error", error);
+      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+    } finally {
+      setStateLoading(false);
+    }
+  }
+
+
+
   const deleteActions = (id: any) => {
     let data = actions.filter((item: any) => item.id != id);
     setActions(data);
@@ -235,6 +266,7 @@ const PlaneSVG = () => {
         createAction={saveAction}
         actions={actions}
         deleteAction={deleteAction}
+        editAction={editAction}
       />
 
     </div >

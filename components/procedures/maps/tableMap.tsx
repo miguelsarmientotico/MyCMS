@@ -100,7 +100,6 @@ const TableMap = ({ maps }: any) => {
     await getDataAll().catch(errorResponse);
     setStateLoading(false);
     setVisibleDelete(false);
-
   }
 
   const deleteSelectedData = async () => {

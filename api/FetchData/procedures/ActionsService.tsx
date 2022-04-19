@@ -20,8 +20,8 @@ export const createAction = async (action: any, token: any) => {
       });
 }
 
-export const editMapById = async (id: any, map: any, token: any) => {
-  return axiosInstance.post(`/maps/update/${id}`, map,
+export const editActionById = async (id: any, map: any, token: any) => {
+  return axiosInstance.post(`/actions/update/${id}`, map,
       {
           headers: {
               'Authorization': `Bearer ${token}`,

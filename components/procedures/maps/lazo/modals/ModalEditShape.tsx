@@ -6,15 +6,24 @@ import { Dialog } from 'primereact/dialog';
 import React, { useEffect, useState } from 'react';
 import { GithubPicker } from 'react-color';
 import * as Yup from 'yup'
-import ModalActionsShape from './ModalActionsShape';
 import { SplitButton } from 'primereact/splitbutton';
-import { deleteActionById } from 'api/FetchData/procedures/ActionsService';
+import ModalEditAction from './actions/ModalEditAction';
+import ModalCreateAction from './actions/ModalCreateAction';
+import ModalDetailAction from './actions/ModalDetailAction';
+import ModalDelete from 'components/elements/modals/ModalDelete';
 
 
-const ModalEditShape = ({ shape, visible, close, editShape, createAction, actions, deleteAction}: any) => {
+const ModalEditShape = ({ shape, visible, close, editShape, createAction, actions, deleteAction, editAction }: any) => {
 
-
+  const empty = {
+    title: "",
+    description: "",
+  }
+  const [action, setAction] = useState<any>(empty);
+  const [visibleEdit, setVisibleEdit] = useState(false);
   const [visibleCreate, setVisibleCreate] = useState(false);
+  const [visibleAction, setVisibleAction] = useState(false);
+  const [visibleDelete, setVisibleDelete] = useState(false);
   const formik = useFormik({
     initialValues: {
       id: "",
@@ -78,7 +87,20 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
 
   }, [visible])
 
+  const openEdit = (action: any) => {
+    setAction(action);
+    setVisibleEdit(true);
+  }
+  const openDetail = (action: any) => {
+    setAction(action);
+    setVisibleAction(true);
+  }
+  const openDelete = (action: any) => {
+    setAction(action);
+    setVisibleDelete(true);
+  }
 
+  
   const footer = (
     <React.Fragment>
       <Button label="No" icon="pi pi-times" className="p-button-text" onClick={close} />
@@ -134,30 +156,39 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
 
         const items = [
           {
-            label: 'Update',
-            icon: 'pi pi-refresh',
+            label: 'Editar',
+            icon: 'pi pi-pencil',
             command: () => {
-              
+              openEdit(action);
               //toast.current.show({severity:'success', summary:'Updated', detail:'Data Updated'});
             }
           },
           {
-            label: 'Delete',
-            icon: 'pi pi-times',
+            label: 'Eliminar',
+            icon: 'pi pi-trash',
             command: () => {
-              deleteAction(action.id);
+              openDelete(action);
               //toast.current.show({ severity: 'success', summary: 'Delete', detail: 'Data Deleted' });
             }
           }];
-        return <div className='mr-2 mb-2 inline-block'>    <SplitButton label={action.title} model={items} className="p-button-sm"></SplitButton></div>
+        return <div className='mr-2 mb-2 inline-block'>    <SplitButton label={action?.title} model={items} className="p-button-sm" onClick={() => openDetail(action)}></SplitButton></div>
       })}
       <hr>
       </hr>
       <br></br>
 
+      <ModalEditAction
+        action={action}
+        visible={visibleEdit}
+        editData={async (id: any, formData: any) => {
+          await editAction(id, formData);
+          setVisibleEdit(false)
+        }
+        }
+        close={() => setVisibleEdit(false)}
+      />
 
-
-      <ModalActionsShape
+      <ModalCreateAction
         visible={visibleCreate}
         close={() => setVisibleCreate(false)}
         saveData={async (data: any) => {
@@ -165,6 +196,24 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
           setVisibleCreate(false);
         }}
       />
+      <ModalDetailAction
+        action={action}
+        visible={visibleAction}
+        close={() => setVisibleAction(false)} >
+
+      </ModalDetailAction>
+
+      <ModalDelete
+        item={action}
+        itemLabel={'title'}
+        deleteData={async()=>{
+          await deleteAction(action.id);
+          setVisibleDelete(false);
+        }}
+        visible={visibleDelete}
+        close={()=>setVisibleDelete(false)}
+      />
+
     </Dialog>
   );
 }

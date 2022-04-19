@@ -1,8 +1,9 @@
+import Footer from "components/Footer"
 import { Button } from "primereact/button"
 import { Sidebar } from "primereact/sidebar"
 import { useState } from "react"
 import ModalDeleteShape from "./modals/ModalDeleteShape"
-import ModalDetailAction from "./modals/ModalDetailAction"
+import ModalDetailAction from "./modals/actions/ModalDetailAction"
 import ModalEditShape from "./modals/ModalEditShape"
 
 const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, shapes, setShapes, setShapeSelected, coordenadas, deleteCoordenada, infoShape, setInfoShape, actions }: any) => {
@@ -23,6 +24,7 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
     setAction(action);
     setVisibleAction(true);
   }
+  
   return (
     <div>
       <Sidebar
@@ -49,13 +51,12 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
         </div>
         <div>
           {actions?.map((action: any) => {
-            return <div className='mr-2 mb-2 inline-block'>    <Button label={action.title} className="p-button-sm" onClick={() => openAction(action)}></Button></div>
+            return <div className='mr-2 mb-2 inline-block'>    <Button label={action?.title} className="p-button-sm" onClick={() => openAction(action)}></Button></div>
           })}
 
         </div>
-
-        <div>
-          <button className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2' onClick={() => { setVisibleDelete(true) }}> Eliminar </button>
+        <div className="text-right text-xs absolute bottom-5 right-10">
+          <Button label="ELIMINAR" icon="pi pi-trash" className="p-button-sm p-button-danger" onClick={() => { setVisibleDelete(true) }} />
         </div>
 
         <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setDisplayInfoSidebar} coordenadas={coordenadas} deleteCoordenada={deleteCoordenada} />

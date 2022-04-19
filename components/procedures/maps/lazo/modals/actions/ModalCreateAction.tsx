@@ -15,7 +15,7 @@ interface ImageDrop {
   imageFile: any;
   error: string;
 }
-const ModalActionsShape = ({ visible, close, saveData }: any) => {
+const ModalCreateAction = ({ visible, close, saveData }: any) => {
 
   const [imageFile, setImageFile] = useState<File | null>();
   const [imageError, setImageError] = useState<string>("");
@@ -89,4 +89,4 @@ const ModalActionsShape = ({ visible, close, saveData }: any) => {
   );
 }
 
-export default ModalActionsShape;
+export default ModalCreateAction;
