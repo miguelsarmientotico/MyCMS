@@ -22,7 +22,7 @@ const ModalSaveShapes = ({  saveShape, infoShape, visible, close }: any) => {
             onClick={async () => {
               saveShape();
             }} >
-            Agregar
+            Guardar
           </div>
           <div className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2 cursor-pointer'
             onClick={close}>Cancelar</div>
@@ -36,11 +36,11 @@ const ModalSaveShapes = ({  saveShape, infoShape, visible, close }: any) => {
   return (
     <div>
       
-      <Dialog header={<div>Guardar Shape</div>} footer={Footer} onHide={close} visible={visible} style={{ width: '60vw' }} >
+      <Dialog header="Guardar" draggable={false} footer={Footer} onHide={close} visible={visible} style={{ width: '500px' }} >
         <div>
           <div>
             <div>
-              <p className='font-bold text-xl'>Se actualizara el Shape:</p>
+              <p className='font-bold '>Se actualizara la información y las formas del Plano:</p>
             </div>
             {
             

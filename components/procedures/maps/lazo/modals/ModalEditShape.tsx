@@ -11,8 +11,16 @@ import ModalEditAction from './actions/ModalEditAction';
 import ModalCreateAction from './actions/ModalCreateAction';
 import ModalDetailAction from './actions/ModalDetailAction';
 import ModalDelete from 'components/elements/modals/ModalDelete';
+import CustomColorPicker from 'components/elements/utils/CustomColorPicker';
 
-
+const htmlEditor = 
+['Bold', 'Italic', 'Underline',
+          'FontName', 'FontSize', 'FontColor', 'BackgroundColor', 'Image',
+          '|',
+          'Alignments', 'NumberFormatList', 'BulletFormatList',
+          'Outdent', 'Indent', '|',
+          'CreateTable', '|',
+        ]
 const ModalEditShape = ({ shape, visible, close, editShape, createAction, actions, deleteAction, editAction }: any) => {
 
   const empty = {
@@ -37,6 +45,9 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
     validationSchema: Yup.object({
       item_shape: Yup.string().required("Campo Requerido"),
       tag: Yup.string().required("Campo Requerido"),
+      description: Yup.string().required("Campo Requerido"),
+      cause_shape: Yup.string().required("Campo Requerido"),
+      solution_shape: Yup.string().required("Campo Requerido"),
     }),
     onSubmit: (values) => {
       let readyShape = {
@@ -100,7 +111,7 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
     setVisibleDelete(true);
   }
 
-  
+
   const footer = (
     <React.Fragment>
       <Button label="No" icon="pi pi-times" className="p-button-text" onClick={close} />
@@ -110,18 +121,21 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
   return (
     <Dialog
       draggable={false}
-      header={<div className='font-bold'>Editar</div>}
+      header="Editar"
       visible={visible}
       footer={footer}
       style={{ width: '60vw' }}
       onHide={close}
-    >   <Button label="Crear Acción" icon="pi pi-plus" className="p-button-sm p-button-success " onClick={() => setVisibleCreate(true)} />
-      <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
+
+    >
+
+      <div className='font-semibold mr-3'>Seleccione el Color del Shape <CustomColorPicker colorHex={formik.values.color_shape}/></div>
       <GithubPicker
         triangle={"hide"}
         color={formik.values.color_shape}
         colors={['#B80000', '#DB3E00', '#FCCB00', '#008B02', '#006B76', '#1273DE', '#004DCF']}
         onChange={updateColor => formik.setValues({ ...formik.values, color_shape: updateColor.hex })} />
+      
       <CustomInput
         label="Item"
         name="item_shape"
@@ -142,15 +156,27 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
       />
 
       <div className='w-full'>
-        <CustomTextHtml label="Propósito" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description}></CustomTextHtml>
+        <CustomTextHtml label="Propósito" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description} items={htmlEditor}></CustomTextHtml>
       </div>
       <div className='w-full'>
-        <CustomTextHtml label="Estrategia" onChange={handleChangeCausas} errors={formik.errors.cause_shape} value={formik.values.cause_shape}></CustomTextHtml>
+        <CustomTextHtml label="Estrategia" onChange={handleChangeCausas} errors={formik.errors.cause_shape} value={formik.values.cause_shape} items={htmlEditor}></CustomTextHtml>
       </div>
       <div className='w-full'>
-        <CustomTextHtml label="Control Automático" onChange={handleChangeSolution} errors={formik.errors.solution_shape} value={formik.values.solution_shape}></CustomTextHtml>
+        <CustomTextHtml label="Control Automático" onChange={handleChangeSolution} errors={formik.errors.solution_shape} value={formik.values.solution_shape} items={htmlEditor}></CustomTextHtml>
       </div>
-      <br></br>
+
+      <hr className='mt-5 mb-2'>
+      </hr>
+
+      <div className=' mb-2'>
+     
+        <Button label="CREAR ACCIÓN" icon="pi pi-plus" className="p-button-sm p-button-success text-xs " onClick={() => setVisibleCreate(true)} />
+
+      </div>
+      <hr className='mb-2'>
+      </hr>
+
+ 
       {actions?.map((action: any) => {
 
 
@@ -173,9 +199,11 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
           }];
         return <div className='mr-2 mb-2 inline-block'>    <SplitButton label={action?.title} model={items} className="p-button-sm" onClick={() => openDetail(action)}></SplitButton></div>
       })}
+
       <hr>
       </hr>
-      <br></br>
+
+      
 
       <ModalEditAction
         action={action}
@@ -206,12 +234,12 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
       <ModalDelete
         item={action}
         itemLabel={'title'}
-        deleteData={async()=>{
+        deleteData={async () => {
           await deleteAction(action.id);
           setVisibleDelete(false);
         }}
         visible={visibleDelete}
-        close={()=>setVisibleDelete(false)}
+        close={() => setVisibleDelete(false)}
       />
 
     </Dialog>

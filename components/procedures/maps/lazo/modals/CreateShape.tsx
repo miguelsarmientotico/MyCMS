@@ -1,19 +1,20 @@
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import { useFormik } from 'formik';
+
 import { Dialog } from 'primereact/dialog';
 import React from 'react'
 import { GithubPicker } from 'react-color'
 import { Shape } from 'types/ShapeType';
 import * as Yup from 'yup'
+import { ConfirmDialog, confirmDialog } from 'primereact/confirmdialog';
+const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateShape, currentShape, map, coordenas, setCoordenas, addCoordenada }: any) => {
 
-const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateShape, currentShape, map, coordenas, setCoordenas, addCoordenada}: any) => {
-  
-  const addShape = ()=> {
+  const addShape = () => {
     setDisplayCreateShape(false);
     addCoordenada(currentShape);
   }
-      
+
 
   const FooterModal = (
     <div className='space-y-3 mb-16'>
@@ -34,10 +35,19 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
 
   return (
     <div>
-      <Dialog draggable={false} header={<div className='font-bold'>Crear</div>} visible={displayCreateShape} footer={FooterModal} style={{ width: '60vw' }} onHide={() => setDisplayCreateShape(false)}>
+      <ConfirmDialog style={{ width: '450px' }} draggable={false} visible={displayCreateShape} onHide={() => setDisplayCreateShape(false)} message="¿Estás seguro de agregar esta forma al Plano?"
+        header="Confirmación" accept={()=>{
+          addShape() 
+        }} reject={()=>{
+          setDisplayCreateShape(false);
+        }}
+        acceptLabel="Si"
+        rejectLabel='No'
+        />
 
 
-      </Dialog>
+
+
     </div>
   )
 }
