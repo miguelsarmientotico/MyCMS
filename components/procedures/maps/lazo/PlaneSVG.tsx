@@ -17,6 +17,10 @@ import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner'
 import { route } from 'next/dist/server/router';
 import { Toast } from 'primereact/toast';
 import ModalEditShape from "./modals/ModalEditShape"
+import { createAction, deleteActionById, editActionById } from 'api/FetchData/procedures/ActionsService';
+import { SplitButton } from 'primereact/splitbutton';
+
+
 const PlaneSVG = () => {
   const { data: session, status } = useSession()
   //const response = await getShapeById(id, session?.accessToken)
@@ -51,6 +55,7 @@ const PlaneSVG = () => {
   const toast = useRef<any>(null);
   const [visibleEdit, setVisibleEdit] = useState(false)
 
+  const [actions, setActions] = useState<any[]>([]);
   useEffect(() => {
     if (status == "authenticated" && router.query.map) {
       requesMapData();
@@ -75,6 +80,7 @@ const PlaneSVG = () => {
       let shape = rshape[0];
       setInfoShape({ ...shape });
       setCoordenass([...shape.coordinates_shape]);
+      setActions([...shape.actions]);
     }
   }
   const addCoordenada = (coordenada: any) => {
@@ -83,6 +89,23 @@ const PlaneSVG = () => {
     data.push(coordenada);
     setCoordenass(data);
     console.log("Coordendas", coordenas);
+  }
+
+  const addActions = (action: any) => {
+    let data = [...actions];
+    data.push(action);
+    setActions(data);
+  }
+  const editActions = (action: any) => {
+    console.log("EDITAR ACTION", action);
+    let data = actions.map(item => {
+      if (item.id == action.id) {
+        return {...action};
+      }
+      return item;
+    });
+  
+    setActions(data);
   }
 
   const deleteCoordenada = () => {
@@ -97,7 +120,8 @@ const PlaneSVG = () => {
   const saveShape = async () => {
     setStateLoading(true);
     let idMapa = router.query.map;
-    let data = { ...infoShape, coordinates_shape: coordenas, map_id: idMapa };
+    let id_actions = actions.map((item: any) => item.id);
+    let data = { ...infoShape, coordinates_shape: coordenas, map_id: idMapa, actions: id_actions };
     console.log(infoShape);
     try {
       if (infoShape?.id) {
@@ -129,23 +153,80 @@ const PlaneSVG = () => {
     setVisibleEdit(false);
   }
 
+  const saveAction = async (formData: any) => {
+    setStateLoading(true);
+    try {
+      const response = await createAction(formData, session?.accessToken);
+      const action = response.data.data;
+      addActions(action);
 
+    } catch (error) {
+      console.log("Ocurrion un error", error);
+      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+    } finally {
+      setStateLoading(false);
+    }
+  }
+
+
+  const editAction = async (id: any, formData: any) => {
+    setStateLoading(true);
+    try {
+      const response = await editActionById(id, formData, session?.accessToken);
+      const action = response.data.data;
+      editActions(action);
+
+    } catch (error) {
+      console.log("Ocurrion un error", error);
+      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+    } finally {
+      setStateLoading(false);
+    }
+  }
+
+
+
+  const deleteActions = (id: any) => {
+    let data = actions.filter((item: any) => item.id != id);
+    setActions(data);
+  }
+  const deleteAction = async (id: any) => {
+    setStateLoading(true);
+    try {
+      await deleteActionById(id, session?.accessToken);
+      deleteActions(id);
+
+    } catch (error) {
+      console.log("Ocurrion un error", error);
+      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+    } finally {
+      setStateLoading(false);
+    }
+  }
+  const items = [
+    {
+      label: 'Editar',
+      icon: 'pi pi-pencil',
+      command: () => {
+        setVisibleEdit(true)
+      }
+    },
+    {
+      label: 'Guardar',
+      icon: 'pi pi-save',
+      command: () => {
+        setVisitbleSave(true)
+      }
+    }];
   return (
     <div>
 
       <div className="fixed top-button left-5 z-100" >
-        <div onClick={() => { setVisibleEdit(true) }}>
-          <i className="pi pi-pencil text-white bg-colorcardactivate1 p-2 rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer"
-            style={{ 'fontSize': '1.5em' }}
-
-          />
+       
+        <div id="acciones-plano-button" className='rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer'>
+        <SplitButton label={"Acciones"} model={items} className="p-button-sm " ></SplitButton>
         </div>
-        <div className='mt-2' onClick={() => { setVisitbleSave(true) }}>
-          <i className="pi pi-save text-white bg-var2-pantone-inco p-2 rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer"
-            style={{ 'fontSize': '1.5em' }}
-
-          />
-        </div>
+        
       </div>
       <Toast ref={toast} />
       <CustomSpinner state={stateLoading} />
@@ -186,13 +267,18 @@ const PlaneSVG = () => {
       </MapContainer>
 
       <CreateShape shapes={shapes} setShapes={setShapes} displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} coordenas={coordenas} addCoordenada={addCoordenada} />
-      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} coordenadas={coordenas} deleteCoordenada={deleteCoordenada} infoShape={infoShape} setInfoShape={setInfoShape} />
+      <ModalInformationShape actions={actions} displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} coordenadas={coordenas} deleteCoordenada={deleteCoordenada} infoShape={infoShape} setInfoShape={setInfoShape} />
       <ModalEditShape
-          shape={infoShape}
-          visible={visibleEdit}
-          editShape={editShape}
-          close={() => setVisibleEdit(false)} />
-  
+        shape={infoShape}
+        visible={visibleEdit}
+        editShape={editShape}
+        close={() => setVisibleEdit(false)}
+        createAction={saveAction}
+        actions={actions}
+        deleteAction={deleteAction}
+        editAction={editAction}
+      />
+
     </div >
   )
 }

@@ -1,3 +1,7 @@
 .top-button {
     top: 40%;
 }
+
+#acciones-plano-button .p-button {
+    background-color: #00758c;
+}
