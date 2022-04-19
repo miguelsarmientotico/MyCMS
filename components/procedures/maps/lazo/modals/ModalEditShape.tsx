@@ -11,7 +11,8 @@ import ModalEditAction from './actions/ModalEditAction';
 import ModalCreateAction from './actions/ModalCreateAction';
 import ModalDetailAction from './actions/ModalDetailAction';
 import ModalDelete from 'components/elements/modals/ModalDelete';
-import CustomColorPicker from 'components/elements/utils/CustomColorPicker';
+import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPicker';
+
 
 const htmlEditor = 
 ['Bold', 'Italic', 'Underline',
@@ -36,7 +37,7 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
     initialValues: {
       id: "",
       item_shape: "",
-      color_shape: "#B80000",
+      color_shape: "B80000",
       tag: "",
       description: "",
       cause_shape: "",
@@ -52,7 +53,7 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
     onSubmit: (values) => {
       let readyShape = {
         id: formik.values.id,
-        color_shape: formik.values.color_shape,
+        color_shape: getColorHex(),
         item_shape: formik.values.item_shape,
         tag: formik.values.tag,
         description: formik.values.description,
@@ -72,16 +73,30 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
   const handleChangeSolution = (text: any) => {
     formik.values.solution_shape = text;
   }
-
+  const getColorHex = () => {
+    let color = formik.values.color_shape;
+    if(color && color.indexOf("#") == -1){
+      return `#${color}`
+    }
+    return color;
+  }
+  const getColorInput = (colorShape:any)=>{
+    let color = colorShape;
+    if(color && color.indexOf("#") == 0){
+      color = color.substring(1);
+    }
+    return color;
+  }
 
   const resetForm = () => {
     formik.resetForm();
   }
+  
   const setFormikValues = () => {
     formik.setValues({
       id: shape?.id,
       item_shape: shape?.item_shape,
-      color_shape: shape?.color_shape,
+      color_shape: getColorInput(shape?.color_shape),
       tag: shape?.tag,
       description: shape?.description,
       cause_shape: shape?.cause_shape,
@@ -128,13 +143,10 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
       onHide={close}
 
     >
+      <CustomColorPicker name={"color_shape"} label="Seleccione Color de las formas" value={formik.values.color_shape} onChange={formik.handleChange}></CustomColorPicker>
+      
 
-      <div className='font-semibold mr-3'>Seleccione el Color del Shape <CustomColorPicker colorHex={formik.values.color_shape}/></div>
-      <GithubPicker
-        triangle={"hide"}
-        color={formik.values.color_shape}
-        colors={['#B80000', '#DB3E00', '#FCCB00', '#008B02', '#006B76', '#1273DE', '#004DCF']}
-        onChange={updateColor => formik.setValues({ ...formik.values, color_shape: updateColor.hex })} />
+     
       
       <CustomInput
         label="Item"

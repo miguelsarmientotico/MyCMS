@@ -18,6 +18,9 @@ import { route } from 'next/dist/server/router';
 import { Toast } from 'primereact/toast';
 import ModalEditShape from "./modals/ModalEditShape"
 import { createAction, deleteActionById, editActionById } from 'api/FetchData/procedures/ActionsService';
+import { SplitButton } from 'primereact/splitbutton';
+
+
 const PlaneSVG = () => {
   const { data: session, status } = useSession()
   //const response = await getShapeById(id, session?.accessToken)
@@ -200,23 +203,30 @@ const PlaneSVG = () => {
       setStateLoading(false);
     }
   }
-
+  const items = [
+    {
+      label: 'Editar',
+      icon: 'pi pi-pencil',
+      command: () => {
+        setVisibleEdit(true)
+      }
+    },
+    {
+      label: 'Guardar',
+      icon: 'pi pi-save',
+      command: () => {
+        setVisitbleSave(true)
+      }
+    }];
   return (
     <div>
 
       <div className="fixed top-button left-5 z-100" >
-        <div onClick={() => { setVisibleEdit(true) }}>
-          <i className="pi pi-pencil text-white bg-colorcardactivate1 p-2 rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer"
-            style={{ 'fontSize': '1.5em' }}
-
-          />
+       
+        <div id="acciones-plano-button" className='rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer'>
+        <SplitButton label={"Acciones"} model={items} className="p-button-sm " ></SplitButton>
         </div>
-        <div className='mt-2' onClick={() => { setVisitbleSave(true) }}>
-          <i className="pi pi-save text-white bg-var2-pantone-inco p-2 rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer"
-            style={{ 'fontSize': '1.5em' }}
-
-          />
-        </div>
+        
       </div>
       <Toast ref={toast} />
       <CustomSpinner state={stateLoading} />
