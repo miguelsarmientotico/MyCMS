@@ -77,7 +77,7 @@ const CreateShapePFD = ({ shapes, setShapes, displayCreateShape, setDisplayCreat
 
   return (
     <div>
-      <Dialog header={<div className='font-bold'>PLANO PFD - Crear Shape</div>} visible={displayCreateShape} footer={FooterModal} style={{ width: '60vw' }} onHide={() => setDisplayCreateShape(false)}>
+      <Dialog header={<div className='font-bold'>PFD - Crear Shape</div>} visible={displayCreateShape} footer={FooterModal} style={{ width: '60vw' }} onHide={() => setDisplayCreateShape(false)}>
 
         <div className='flex flex-col space-y-6'>
           <div className='mr-3'>Seleccione el color del Shape: </div>

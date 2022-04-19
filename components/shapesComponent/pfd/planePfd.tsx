@@ -6,7 +6,7 @@ import { Shape } from 'types/ShapeType';
 import { CustomizationDetails, DrawShapes, SetEditSystem } from '../Custom/CustomEditShape';
 import { bounds } from '../Custom/StaticData';
 import CreateShape from './CreateShapePFD';
-import ModalInformationShape from './ModalInformationShapePFD';
+import ModalInformationShape from './InformationShapePFD';
 import ModalSaveShapes from '../Custom/ModalSaveShapes';
 import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';

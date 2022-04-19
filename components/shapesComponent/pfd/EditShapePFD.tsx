@@ -7,7 +7,7 @@ import React, { useEffect } from 'react';
 import { GithubPicker } from 'react-color';
 import * as Yup from 'yup'
 
-const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShapes, setShapeSelected }: any) => {
+const ModalEditShapePFD = ({ visible, setViewModal, shapeSelected, shapes, setShapes, setShapeSelected }: any) => {
   useEffect(() => {
     formik.setValues({
       ...formik.values,
@@ -65,15 +65,15 @@ const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShape
   const handleChangeDescription = (text: any) => {
     formik.values.description = text;
   }
-  const handleChangeCausas = (text: any) => {
-    formik.values.cause_shape = text;
-  }
-  const handleChangeSolution = (text: any) => {
-    formik.values.solution_shape = text;
-  }
-  const handleChangeInstruments = (text: any) => {
-    formik.values.instrument_shape = text;
-  }
+  // const handleChangeCausas = (text: any) => {
+  //   formik.values.cause_shape = text;
+  // }
+  // const handleChangeSolution = (text: any) => {
+  //   formik.values.solution_shape = text;
+  // }
+  // const handleChangeInstruments = (text: any) => {
+  //   formik.values.instrument_shape = text;
+  // }
 
   const footer = (
     <React.Fragment>
@@ -84,13 +84,13 @@ const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShape
   return (
     <Dialog
       closable={false}
-      header={<div className='font-bold'>Editar</div>}
+      header={<div className='font-bold'>PFD - Editar Shape</div>}
       visible={visible}
       footer={footer}
       style={{ width: '60vw' }}
       onHide={() => setViewModal(false)}
     >
-      <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
+      <div>Seleccione el Color del Shape:</div>
       <GithubPicker
         triangle={"hide"}
         color={formik.values.color}
@@ -115,20 +115,10 @@ const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShape
         errors={formik.errors.tag}
       />
       <div className='w-full'>
-        <CustomTextHtml label="Instrumentos" onChange={handleChangeInstruments} errors={formik.errors.instrument_shape} value={formik.values.instrument_shape}></CustomTextHtml>
-      </div>
-      <div className='w-full'>
         <CustomTextHtml label="Descripción" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description}></CustomTextHtml>
       </div>
-      <div className='w-full'>
-        <CustomTextHtml label="Causas" onChange={handleChangeCausas} errors={formik.errors.cause_shape} value={formik.values.cause_shape}></CustomTextHtml>
-      </div>
-      <div className='w-full'>
-        <CustomTextHtml label="Solución" onChange={handleChangeSolution} errors={formik.errors.solution_shape} value={formik.values.solution_shape}></CustomTextHtml>
-      </div>
-
     </Dialog>
   );
 }
 
-export default ModalEditShape;
+export default ModalEditShapePFD;
