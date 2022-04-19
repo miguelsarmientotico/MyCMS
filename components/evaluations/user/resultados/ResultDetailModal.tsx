@@ -2,7 +2,7 @@
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
-import RadarChart from "./charts/RadarChart";
+import RadarChart from "../../admin/charts/RadarChart";
 import { getResultExamById } from "api/FetchData/evaluations/ExamResultsService";
 import { useGetCustomSession } from "hooks/useCustomSession";
 const ResultDetailModal = ({ data, visible, close, title }: any) => {

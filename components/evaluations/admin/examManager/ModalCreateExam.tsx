@@ -3,23 +3,29 @@ import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from 'yup'
-import CustomInput from "./forms/CustomInput";
-import CustomDropdown from "./forms/CustomDropdown";
-import CustomInputDate from "./forms/CustomInputDate";
+
 import moment from "moment";
-import { editExam, getAreaQuestionById, getExamById, getGeneralQuestions, getLevelsExam } from "api/FetchData/evaluations/ExamsService";
+import { getAreaQuestionById, getGeneralQuestions, getLevelsExam } from "api/FetchData/evaluations/ExamsService";
 import { getTypeExamAll } from "api/FetchData/evaluations/TypeExamsService";
-import { begindDateExamLocal, endDateExamLocal, getTimeZone } from "api/FetchData/evaluations/UtilDate";
-import { EXAM_TYPE_AREA } from "types/Constantes";
-import CustomSpinner from "./utilities/CustomSpinner";
+import { getTimeZone } from "api/FetchData/evaluations/UtilDate";
+import { EXAM_TYPE_AREA, NUMBER_QUESTIONS_DEFAULT } from "types/Constantes";
+
 import { useGetCustomSession } from "hooks/useCustomSession";
-const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
-  const session= useGetCustomSession();
+import CustomSpinner from "../utilities/CustomSpinner";
+import CustomInput from "../forms/CustomInput";
+import CustomDropdown from "../forms/CustomDropdown";
+import CustomInputDate from "../forms/CustomInputDate";
+
+
+const ModalCreateExam = ({ visible, close, createExam, onError}: any) => {
+
+  const session = useGetCustomSession();
   const [examTypes, setExamTypes] = useState<any[]>([]);
   const [levels, setLevels] = useState<any[]>([]);
   const [questions, setQuestions] = useState<any[]>([]);
   const [errorArea, setErrorArea] = useState<String>("");
   const [loading, setLoading] = useState<any>(false);
+
   const formik = useFormik({
     initialValues: {
       title: "",
@@ -49,12 +55,6 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
     })
     return data;
   }
-  const preguntasMinimasExamen = () => {
-    const isValid = questions.some((item) => {
-      return item.cantidad > 0;
-    });
-    return isValid;
-  };
 
   const validarQuestions = () => {
 
@@ -63,10 +63,13 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
     });
     return isValid;
   }
-  const errorResponse = (errorMessage: any) => {
-    setLoading(false);
-    onError(errorMessage);
+  const preguntasMinimasExamen = () => {
+    const isValid = questions.some((item) => {
+      return item.cantidad > 0;
+    });
+    return isValid;
   }
+
   const onSubmit = async (formulario: any) => {
 
     let preguntasValidas = validarQuestions();
@@ -78,7 +81,6 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
       let data = { ...formulario, parents: [...questions], begind_date, end_date, time_zone: getTimeZone() };
 
       if (formulario.exam_type_id == EXAM_TYPE_AREA) {
-
         if (!formulario.level_id) {
           setErrorArea("Seleccione un área");
           return
@@ -86,14 +88,8 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
       } else {
         data = { ...data, level_id: "" }
       }
-      console.log("Editando un examen...", data);
-      setLoading(true);
-      editExam(exam.id, data, session?.accessToken).then(() => {
-        setLoading(false);
-        onSuccess();
-        closeModal();
-      }).catch(errorResponse);
-
+      console.log("Creando un examen...", data);
+      createExam(data);
     } else if (!preguntasMinimas) {
       onError("El examen debe contener al menos una pregunta")
     } else {
@@ -104,13 +100,7 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
 
   const resetForm = () => {
     formik.resetForm();
-    formik.values.title = "",
-      formik.values.begind_date = "",
-      formik.values.end_date = "",
-      formik.values.exam_type_id = "",
-      formik.values.level_id = "",
-
-      setQuestions([]);
+    setQuestions([]);
     setErrorArea("");
     setLoading(false);
   }
@@ -132,13 +122,17 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
     const payloadLevelData = await res.data;
     setLevels(payloadLevelData.data);
   }
+
+  const defaultQuestionCount = (maxQuestionCount: any) => {
+    return Math.min(maxQuestionCount, NUMBER_QUESTIONS_DEFAULT);
+  }
   const questionsClear = (data: any[]) => {
 
     let questions = data.map((item) => {
       return {
         id: item.id,
         name: item.name,
-        cantidad: 0,
+        cantidad: defaultQuestionCount(item.questions_count),
         questions_count_max: item.questions_count,
         errorMessage: "",
       }
@@ -156,64 +150,6 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
     const res = await getAreaQuestionById(id, session?.accessToken);
     const payloadLevelData = await res.data;
     setQuestions(questionsClear(payloadLevelData.data));
-  }
-
-
-  const setQuestionsClear = (data: any[], current: any[]) => {
-
-    let questions = data.map((item) => {
-      let itemTotal = current.find((itemCurrent: any) => {
-        return itemCurrent.id == item.id;
-      });
-      if (itemTotal) {
-        return {
-          id: item.id,
-          name: item.name,
-          cantidad: itemTotal.number_questions,
-          questions_count_max: item.questions_count,
-          errorMessage: "",
-        }
-      } else {
-        return {
-          id: item.id,
-          name: item.name,
-          cantidad: 0,
-          questions_count_max: item.questions_count,
-          errorMessage: "",
-        }
-      }
-    });
-    return questions;
-  }
-  const setGeneral = async () => {
-    const res = await getGeneralQuestions(session?.accessToken);
-    const payloadLevelData = await res.data;
-    const res2 = await getExamById(exam.id, session?.accessToken);
-    const payloadLevelData2 = res2.data;
-    console.log("Gneral:", payloadLevelData2.data.questions_quantity_level);
-
-    let data = payloadLevelData.data;
-    let dataCurrent = payloadLevelData2.data.questions_quantity_level;
-    setQuestions(setQuestionsClear(data, dataCurrent));
-  }
-
-  const setArea = async () => {
-
-    const res2 = await getExamById(exam.id, session?.accessToken);
-    const payloadLevelData2 = res2.data;
-    const id = payloadLevelData2.data.questions_quantity_file[0]?.level_id;
-    if (id) {
-      formik.values.level_id = id;
-      const res = await getAreaQuestionById(id, session?.accessToken);
-      const payloadLevelData = await res.data;
-
-
-      let data = payloadLevelData.data;
-      let dataCurrent = payloadLevelData2.data.questions_quantity_file;
-      setQuestions(setQuestionsClear(data, dataCurrent));
-    }
-
-
   }
 
   const handleChangeArea = (e: any) => {
@@ -237,7 +173,6 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
 
     if (exam_type_id == EXAM_TYPE_AREA) {
       if (formik.values.level_id) {
-
         getArea(formik.values.level_id);
       }
 
@@ -251,21 +186,9 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
   useEffect(() => {
     if (visible) {
       resetForm();
-      let begind_date_local = begindDateExamLocal(exam);
-      let end_date_local = endDateExamLocal(exam);
-      formik.values.begind_date = moment(begind_date_local).format('YYYY-MM-DDTHH:mm')
-      formik.values.end_date = moment(end_date_local).format('YYYY-MM-DDTHH:mm')
-      formik.values.title = exam.title;
-      formik.values.exam_type_id = exam.exam_type.id;
-
+      setLoading(false);
       getExamTypes();
-      if (exam.exam_type_id == EXAM_TYPE_AREA) {
-        getLevels();
-        setArea();
-
-      } else {
-        setGeneral();
-      }
+      getLevels();
     }
 
   }, [visible])
@@ -292,7 +215,7 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
   }
 
   return (
-    <Dialog header="Examen" draggable={false} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
+    <Dialog header="Crear Examen" draggable={false} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={closeModal}>
       <CustomSpinner state={loading}></CustomSpinner>
       <div className="flex flex-wrap w-full">
         <div className=" md:w-2/3 w-full">
@@ -300,7 +223,6 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
             <CustomInput
               label="Nombre"
               name="title"
-              value={formik.values.title}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
               touchedError={formik.errors.title && formik.touched.title}
@@ -392,5 +314,4 @@ const ExamEditModal = ({ exam, visible, close, onSuccess, onError }: any) => {
   )
 }
 
-
-export default ExamEditModal
+export default ModalCreateExam

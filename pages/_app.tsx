@@ -2,6 +2,7 @@ import React, { ReactNode } from 'react';
 import Head from 'next/head'
 
 import '../styles/globals.css'
+import '../styles/customLeafLet.css'
 import '../styles/index.css'
 import '../styles/customRadio.css'
 import '../styles/text.css'

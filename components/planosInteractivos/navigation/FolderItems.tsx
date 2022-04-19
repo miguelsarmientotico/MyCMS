@@ -115,9 +115,9 @@ const FolderItems = ({ file, items }: any) => {
       )
     case TIPO_PLANTA_VIRTUAL:
       return (
-        <div className='relative w-48 h-48 border border-gray-300 bg-gray-100 rounded-lg mx-2 my-2 dark:border-white dark:bg-gray-800'
+        <div className='relative w-48 h-48 border border-gray-300 bg-gray-100 rounded-lg mx-2 my-2 dark:border-white dark:bg-gray-800 cursor-pointer ring-gray-300 hover:ring-2'
           onDoubleClick={() => {
-            //router.push({ pathname: '#', query: { id: file.id } })
+            router.push({ pathname: '/admin/interactivos/plantasvirtuales', query: { file: file.id } })
           }}>
           <div className='relative w-24 h-24 mx-auto'>
             <Image src={"/folder/fDarkGreen.svg"} layout='fill' />
