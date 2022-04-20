@@ -5,11 +5,21 @@ import { Dropdown } from "primereact/dropdown";
 import { InputText } from "primereact/inputtext";
 import { useState } from "react";
 import { RichTextEditorComponent, HtmlEditor, Inject, Toolbar, QuickToolbar, Image, Link, IToolbarItems, QuickToolbarSettingsModel, Count, Table, FileManager } from '@syncfusion/ej2-react-richtexteditor';
-const CustomTextHtml = ({ label, value, onChange, errors }: any) => {
+
+
+
+const CustomTextHtml = ({ label, value, onChange, errors, items = ['Bold', 'Italic', 'Underline',
+  'FontName', 'FontSize', 'FontColor', 'BackgroundColor', 'Image',
+  'LowerCase', 'UpperCase', '|',
+  'Formats', 'Alignments', 'NumberFormatList', 'BulletFormatList',
+  'Outdent', 'Indent', 'SuperScript', 'SubScript', '|',
+  'CreateTable', 'CreateLink', '|', 'ClearFormat',
+  'SourceCode', '|', 'Undo', 'Redo'
+] }: any) => {
   const [valueText, setValueText] = useState("");
   const [richText, setRichText] = useState<any>();
-  const image: (string | IToolbarItems)[] = ['Replace', 'Align', 'Caption', 'Remove', 'InsertLink', 'OpenImageLink', '-',
-    'EditImageLink', 'RemoveImageLink', 'Display', 'AltText', 'Dimension',
+  const image: (string | IToolbarItems)[] = ['Replace', 'Align', 'Caption', 'Remove',
+    'Display', 'AltText', 'Dimension',
     {
       tooltipText: 'Rotate Left',
       template: '<button class="e-tbar-btn e-btn" id="roatateLeft"><span class="e-btn-icon e-icons e-rotate-left"></span>'
@@ -34,14 +44,7 @@ const CustomTextHtml = ({ label, value, onChange, errors }: any) => {
       ref={(richtexteditor) => { setRichText(richtexteditor) }}
 
       toolbarSettings={{
-        items: ['Bold', 'Italic', 'Underline',
-          'FontName', 'FontSize', 'FontColor', 'BackgroundColor', 'Image',
-          'LowerCase', 'UpperCase', '|',
-          'Formats', 'Alignments', 'NumberFormatList', 'BulletFormatList',
-          'Outdent', 'Indent', 'SuperScript', 'SubScript', '|',
-          'CreateTable', 'CreateLink', '|', 'ClearFormat',
-          'SourceCode', '|', 'Undo', 'Redo'
-        ]
+        items: items
       }}
       change={customOnChangeNotNull}
       insertImageSettings={{ saveFormat: 'Base64' }}

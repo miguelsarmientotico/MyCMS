@@ -100,7 +100,6 @@ const TableMap = ({ maps }: any) => {
     await getDataAll().catch(errorResponse);
     setStateLoading(false);
     setVisibleDelete(false);
-
   }
 
   const deleteSelectedData = async () => {
@@ -147,13 +146,26 @@ const TableMap = ({ maps }: any) => {
    */
   const actionBody = (rowData: any) => {
     //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
+
+
+    const typeMap = (map: any) => {
+      let LAZO = 3;
+      let pathName = '/admin/interactivos/procedures/planeAlarm';
+      if (map.type_id == LAZO) {
+        pathName = '/admin/interactivos/procedures/maps/lazo'
+      }
+      return {
+        pathname: pathName,
+        query: {
+          map: map.id
+        }
+      }
+    }
+
     return (
       <CustomTableActions>
         <CustomButtonShowLink
-          href={{
-            pathname: '/admin/interactivos/procedures/planeAlarm',
-            query: { map: rowData.id }
-          }}
+          href={typeMap(rowData)}
           label="Mostrar"
         />
         <CustomButtonEdit onClick={() => showEdit(rowData)} />

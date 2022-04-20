@@ -1,5 +1,5 @@
 export interface Shape {
-  id?: number | null;
+  id?: number | null | any;
   item_shape: null | string;
   name: string | null;
   instrument_shape: null | string;
