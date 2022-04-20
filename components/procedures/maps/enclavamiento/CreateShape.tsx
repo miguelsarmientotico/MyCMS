@@ -26,7 +26,7 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
     onSubmit: (values) => {
       console.log(values)
       let readyShape = {
-        id: Date.now(),
+        id: "",
         coordinates_shape: currentShape,
         color_shape: formik.values.color,
         item_shape: formik.values.item_shape,
@@ -79,8 +79,6 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
   return (
     <div>
       <Dialog header={<div className='font-bold'>Crear</div>} visible={displayCreateShape} footer={FooterModal} style={{ width: '60vw' }} onHide={() => setDisplayCreateShape(false)}>
-
-        <div className='flex flex-col space-y-6'>
           <div className='mr-3'>Seleccione el Color del Shape</div>
           <GithubPicker
             triangle={"hide"}
@@ -105,19 +103,8 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
             touchedError={formik.errors.tag && formik.touched.tag}
             errors={formik.errors.tag}
           />
-          <div className='w-full'>
-            <CustomTextHtml label="Instrumentos" onChange={handleChangeInstruments} errors={formik.errors.instrument_shape} value={formik.values.instrument_shape}></CustomTextHtml>
-          </div>
-          <div className='w-full'>
-            <CustomTextHtml label="Descripción" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description}></CustomTextHtml>
-          </div>
-          <div className='w-full'>
-            <CustomTextHtml label="Causas" onChange={handleChangeCausas} errors={formik.errors.cause_shape} value={formik.values.cause_shape}></CustomTextHtml>
-          </div>
-          <div className='w-full'>
-            <CustomTextHtml label="Solución" onChange={handleChangeSolution} errors={formik.errors.solution_shape} value={formik.values.solution_shape}></CustomTextHtml>
-          </div>
-        </div>
+         
+    
 
       </Dialog>
     </div>

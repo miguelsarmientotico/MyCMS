@@ -64,7 +64,7 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
 
         <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setDisplayInfoSidebar} coordenadas={coordenadas} deleteCoordenada={deleteCoordenada} />
         <ModalDetailAction action={action} visible={visibleAction} close={() => setVisibleAction(false)} ></ModalDetailAction>
-
+          
       </Sidebar>
     </div>
 

@@ -1,29 +1,45 @@
 import { MapContainer, useMap, ImageOverlay, useMapEvents, useMapEvent, TileLayer } from 'react-leaflet'
 import L from "leaflet";
 import 'leaflet-draw'
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Shape } from 'types/ShapeType';
-import { CustomizationDetails, DrawShapes, SetEditSystem } from './Custom/CustomEditShape';
+import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
 import CreateShape from './CreateShape';
 import ModalInformationShape from './ModalInformationShape';
 import { Dialog } from 'primereact/dialog';
 import ModalSaveShapes from './ModalSaveShapes';
-import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
+import { createShape, editeShape, getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
+import { DrawShapes } from './Custom/DrawShape';
+import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
+import { Toast } from 'primereact/toast';
+import ConfirmSaveShape from './modals/ConfirmSaveShape';
+import { TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 
 const PlaneSVG = () => {
+  
+  let empty: any = {
+    id: "",
+    item_shape: "",
+    color_shape: "#B80000",
+    tag: "",
+    description: "",
+    cause_shape: "",
+    solution_shape: "",
+    type_shape: TYPE_INFORMATION_SHAPE
+  }
   const { data: session, status } = useSession()
   //const response = await getShapeById(id, session?.accessToken)
   //const request = await getMapWithShape(map_id, session?.accessToken);
-
+  const toast = useRef<any>(null);
   const router = useRouter();
-
+  const [stateLoading, setStateLoading] = useState<boolean>(false);
 
   const [shapes, setShapes] = useState<any[]>([]);
   const [viewModal, setViewModal] = useState(false);
-  const [currentShape, setCurrentShape] = useState<Shape | null>();
+  const [currentShape, setCurrentShape] = useState<Shape | null>(empty);
   const [loaded, setLoaded] = useState(false);
   const [saveData, setSaveData] = useState(false)
 
@@ -33,7 +49,7 @@ const PlaneSVG = () => {
   const [visibleInfo, setVisibleInfo] = useState(false);
   const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null)
   let shapeSelect: L.Polygon | L.Circle | null = null;
-
+  const [visibleSave, setVisibleSave] = useState(false)
   useEffect(() => {
     if (status == "authenticated" && router.query.map) {
       requesMapData();
@@ -55,9 +71,73 @@ const PlaneSVG = () => {
     setShapes(rshape);
 
   }
+  const addShapes = (shape: any) => {
+    let newCurrentShape = null;
+    let data = shapes.map(item => {
+      if (item == currentShape) {
+        newCurrentShape = {...item, id: shape.id};
+        return newCurrentShape;
+      }
+      return item;
+    });
+    setShapes(data);
+    setCurrentShape(newCurrentShape);
+  }
+
+  const editShapes = (shape: any) => {
+    let newCurrentShape = null;
+    let data = shapes.map(item => {
+      if (item.id == shape.id) {
+        newCurrentShape = {...item, id: shape.id};
+        return newCurrentShape;
+      }
+      return item;
+    });
+
+    setShapes(data);
+    setCurrentShape(newCurrentShape);
+
+  }
+
+  const saveShape = async () => {
+    setStateLoading(true);
+    let idMapa = router.query.map;
+    let data = { ...currentShape, map_id: idMapa};
+
+    try {
+      if (currentShape?.id) {
+        console.log("EDITAR");
+        const response = await editeShape(currentShape?.id, data, session?.accessToken);
+        const shape = response.data.data;
+        editShapes(shape);
+        
+       setVisibleSave(false)
+        toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+
+      } else {
+        console.log("CREATE");
+        const response = await createShape(data, session?.accessToken);
+        const shape = response.data.data;
+        addShapes(shape);
+
+
+      //  setInfoShape({ ...infoShape, id: id_shape })
+         setVisibleSave(false)
+        toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+      }
+    } catch (error) {
+      console.log("Ocurrion un error", error);
+      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+    } finally {
+      setStateLoading(false);
+    }
+  }
+
 
   return (
     <div>
+      <CustomSpinner state={stateLoading} />
+      <Toast ref={toast} />
       {console.log(shapes)}
       <ModalSaveShapes shapes={shapes} setShapes={setShapes} displayModalShapeSave={saveData} setDisplayModalShapeSave={setSaveData}></ModalSaveShapes>
       <MapContainer
@@ -83,10 +163,18 @@ const PlaneSVG = () => {
         />
         <CustomizationDetails />
         <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} />
-        <DrawShapes shapes={shapes} shapeSelect={shapeSelect} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} />
+        <DrawShapes shapes={shapes} shapeSelect={shapeSelect} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} setCurrentShape={setCurrentShape} />
       </MapContainer>
       <CreateShape shapes={shapes} setShapes={setShapes} displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} />
-      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} />
+      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} setVisibleSave={setVisibleSave}/>
+   
+      <ConfirmSaveShape
+        saveShape={saveShape}
+        infoShape={currentShape}
+        visible={visibleSave}
+        close={() => setVisibleSave(false)}
+      />
+   
     </div >
   )
 }
