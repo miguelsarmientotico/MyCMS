@@ -2,9 +2,15 @@ import { useMap, useMapEvents } from "react-leaflet";
 import { bounds } from "./StaticData";
 import L, { DrawOptions, LeafletEvent } from "leaflet";
 
+interface PropsDrawShapes {
+  shapeSelect:any;
+  setDisplayInfoSidebar:any;
+  coordenadas:any;
+  setCurrentCoordenada:any; 
+  infoShape:any
+}
 
-
-export const DrawShapes = ({ shapes, shapeSelect, shapeSelected, setShapeSelected, setDisplayInfoSidebar, coordenadas, setCurrentCoordenada, infoShape}: any) => {
+export const DrawShapes = ({ shapeSelect, setDisplayInfoSidebar, coordenadas, setCurrentCoordenada, infoShape}: PropsDrawShapes) => {
   const map = useMap();
   let a = 0;
   map.eachLayer((layer: any) => {

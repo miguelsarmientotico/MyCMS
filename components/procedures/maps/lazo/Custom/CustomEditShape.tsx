@@ -1,6 +1,7 @@
 import { useMap, useMapEvents } from "react-leaflet";
 import { bounds } from "./StaticData";
 import L, { DrawOptions, LeafletEvent } from "leaflet";
+import { COLOR_DRAW_SHAPE } from "types/ConstantesShape";
 
 export const CustomizationDetails = () => {
   const mapEvents = useMapEvents(
@@ -16,11 +17,17 @@ export const CustomizationDetails = () => {
   return null;
 }
 
-export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCreateShape, addCoordenada, setShapes, shapes}: any | boolean) => {
+interface PropsSetEditSystem {
+  loaded: any;
+  updateLoader: any;
+  updateShape: any;
+  setDisplayCreateShape: any
+}
+export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCreateShape}: PropsSetEditSystem) => {
   if (!loaded) {
     const map = useMap();
     map.addLayer(new L.FeatureGroup())
-    const itemcolor = "red";
+    const itemcolor = COLOR_DRAW_SHAPE;
     const draw: L.Control.DrawOptions = {
       polyline: false,
       marker: false,
@@ -77,7 +84,7 @@ export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCre
         }
         shape = JSON.stringify(obj);
       }
-     
+
 
       //addCoordenada({shape, type});
       updateShape({ shape: shape, type: type });

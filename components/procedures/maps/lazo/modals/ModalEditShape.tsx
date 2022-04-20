@@ -4,7 +4,6 @@ import { useFormik } from 'formik';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect, useState } from 'react';
-import { GithubPicker } from 'react-color';
 import * as Yup from 'yup'
 import { SplitButton } from 'primereact/splitbutton';
 import ModalEditAction from './actions/ModalEditAction';
@@ -12,16 +11,9 @@ import ModalCreateAction from './actions/ModalCreateAction';
 import ModalDetailAction from './actions/ModalDetailAction';
 import ModalDelete from 'components/elements/modals/ModalDelete';
 import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPicker';
+import { HTML_EDITOR_INFORMATION_SHAPE, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 
 
-const htmlEditor = 
-['Bold', 'Italic', 'Underline',
-          'FontName', 'FontSize', 'FontColor', 'BackgroundColor', 'Image',
-          '|',
-          'Alignments', 'NumberFormatList', 'BulletFormatList',
-          'Outdent', 'Indent', '|',
-          'CreateTable', '|',
-        ]
 const ModalEditShape = ({ shape, visible, close, editShape, createAction, actions, deleteAction, editAction }: any) => {
 
   const empty = {
@@ -60,6 +52,7 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
         cause_shape: formik.values.cause_shape,
         solution_shape: formik.values.solution_shape,
         name: formik.values.item_shape,
+        type_shape: TYPE_INFORMATION_SHAPE
       }
       editShape(readyShape);
     }
@@ -144,10 +137,7 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
 
     >
       <CustomColorPicker name={"color_shape"} label="Seleccione Color de las formas" value={formik.values.color_shape} onChange={formik.handleChange}></CustomColorPicker>
-      
-
-     
-      
+    
       <CustomInput
         label="Item"
         name="item_shape"
@@ -168,13 +158,13 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
       />
 
       <div className='w-full'>
-        <CustomTextHtml label="Propósito" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description} items={htmlEditor}></CustomTextHtml>
+        <CustomTextHtml label="Propósito" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
       </div>
       <div className='w-full'>
-        <CustomTextHtml label="Estrategia" onChange={handleChangeCausas} errors={formik.errors.cause_shape} value={formik.values.cause_shape} items={htmlEditor}></CustomTextHtml>
+        <CustomTextHtml label="Estrategia" onChange={handleChangeCausas} errors={formik.errors.cause_shape} value={formik.values.cause_shape} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
       </div>
       <div className='w-full'>
-        <CustomTextHtml label="Control Automático" onChange={handleChangeSolution} errors={formik.errors.solution_shape} value={formik.values.solution_shape} items={htmlEditor}></CustomTextHtml>
+        <CustomTextHtml label="Control Automático" onChange={handleChangeSolution} errors={formik.errors.solution_shape} value={formik.values.solution_shape} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
       </div>
 
       <hr className='mt-5 mb-2'>
@@ -198,7 +188,6 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
             icon: 'pi pi-pencil',
             command: () => {
               openEdit(action);
-              //toast.current.show({severity:'success', summary:'Updated', detail:'Data Updated'});
             }
           },
           {
@@ -206,7 +195,6 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
             icon: 'pi pi-trash',
             command: () => {
               openDelete(action);
-              //toast.current.show({ severity: 'success', summary: 'Delete', detail: 'Data Deleted' });
             }
           }];
         return <div className='mr-2 mb-2 inline-block'>    <SplitButton label={action?.title} model={items} className="p-button-sm" onClick={() => openDetail(action)}></SplitButton></div>

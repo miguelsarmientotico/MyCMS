@@ -1,17 +1,13 @@
-import { deleteShape } from 'api/FetchData/maps_shapes/ShapesFetch';
-import { useSession } from 'next-auth/react';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React from 'react';
 
-const ModalDeleteShape = ({ visible, setViewModal, shapeSelected, shapes, setShapes, setShapeSelected, setDisplayInfoSidebar, deleteCoordenada }: any) => {
-  const { data: session, status } = useSession()
-
+const ModalDeleteShape = ({ visible, setViewModal, shapeSelected, setShapeSelected, setDisplayInfoSidebar, deleteCoordenada }: any) => {
+  
   const footer = (
     <React.Fragment>
       <Button label="No" icon="pi pi-times" className="p-button-text" onClick={() => setViewModal(false)} />
       <Button label="Si" icon="pi pi-check" className="p-button-text" onClick={async () => {
-        const newArray = shapes.filter((sItem: any) => sItem !== shapeSelected);
         deleteCoordenada();
         setShapeSelected(null);
         setDisplayInfoSidebar(false)

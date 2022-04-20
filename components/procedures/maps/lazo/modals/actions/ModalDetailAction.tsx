@@ -1,4 +1,3 @@
-import { Badge } from "primereact/badge";
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
 
@@ -16,7 +15,7 @@ const ModalDetailAction = ({ action, visible, close }: any) => {
 
   return (
     <Dialog dismissableMask={true} draggable={false} header={action?.title} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={close}>
-      <div className='space-y-3 bg-gray-100'>
+      <div className='space-y-3 '>
         <div className='flex items-center justify-center align-center'>
           <div className='flex items-center justify-center align-center' style={{ minHeight: "24rem" }}><img src={action?.content} /></div>
         </div>
