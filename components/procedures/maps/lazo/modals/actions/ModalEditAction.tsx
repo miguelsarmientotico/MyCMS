@@ -12,11 +12,9 @@ import CustomTextHtml from "components/evaluations/admin/forms/CustomTextHtml";
 
 
 const ModalEditAction = ({ action, visible, editData, close }: any) => {
-  const session = useGetCustomSession();
   const [imageFile, setImageFile] = useState<File | null>();
   const [imageError, setImageError] = useState<string>("");
   const [imageUrl, setImageUrl] = useState<any>(null);
-  const router = useRouter();
   const formik = useFormik({
     initialValues: {
       title: "",

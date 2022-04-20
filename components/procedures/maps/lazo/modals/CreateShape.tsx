@@ -1,14 +1,14 @@
-import CustomInput from 'components/evaluations/admin/forms/CustomInput';
-import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
-import { useFormik } from 'formik';
-
-import { Dialog } from 'primereact/dialog';
 import React from 'react'
-import { GithubPicker } from 'react-color'
-import { Shape } from 'types/ShapeType';
-import * as Yup from 'yup'
-import { ConfirmDialog, confirmDialog } from 'primereact/confirmdialog';
-const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateShape, currentShape, map, coordenas, setCoordenas, addCoordenada }: any) => {
+import { ConfirmDialog } from 'primereact/confirmdialog';
+
+
+interface PropsCreateShape {
+  displayCreateShape: any;
+  setDisplayCreateShape: any;
+  currentShape: any;
+  addCoordenada:any;
+}
+const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, addCoordenada }: PropsCreateShape) => {
 
   const addShape = () => {
     setDisplayCreateShape(false);
@@ -36,14 +36,14 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
   return (
     <div>
       <ConfirmDialog style={{ width: '450px' }} draggable={false} visible={displayCreateShape} onHide={() => setDisplayCreateShape(false)} message="¿Estás seguro de agregar esta forma al Plano?"
-        header="Confirmación" accept={()=>{
-          addShape() 
-        }} reject={()=>{
+        header="Confirmación" accept={() => {
+          addShape()
+        }} reject={() => {
           setDisplayCreateShape(false);
         }}
         acceptLabel="Si"
         rejectLabel='No'
-        />
+      />
 
 
 

@@ -1,14 +1,11 @@
 import { formToFormData } from 'api/FetchData/Utils';
-import ButtonAddonDelete from 'components/evaluations/admin/forms/ButtonAddonDelete';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import CustomInputImage from 'components/evaluations/admin/forms/CustomInputImage';
-import CustomInputImageEdit from 'components/evaluations/admin/forms/CustomInputImageEdit';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import { useFormik } from 'formik';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect, useState } from 'react';
-import { GithubPicker } from 'react-color';
 import * as Yup from 'yup'
 
 interface ImageDrop {

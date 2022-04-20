@@ -1,16 +1,8 @@
-import { createShape, editeShape } from 'api/FetchData/maps_shapes/ShapesFetch';
-import { useSession } from 'next-auth/react';
-import { useRouter } from 'next/router';
 import { Dialog } from 'primereact/dialog'
 import React, { useState } from 'react'
 
 
-const INICIO = 1;
-const CARGANDO = 2;
-const EXITO = 3;
-const FALLO = 4;
-
-const ModalSaveShapes = ({  saveShape, infoShape, visible, close }: any) => {
+const ConfirmSaveShape = ({  saveShape, infoShape, visible, close }: any) => {
 
   const Footer = (
     <div>
@@ -58,4 +50,4 @@ const ModalSaveShapes = ({  saveShape, infoShape, visible, close }: any) => {
   )
 }
 
-export default ModalSaveShapes
+export default ConfirmSaveShape

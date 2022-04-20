@@ -1,30 +1,33 @@
-import Footer from "components/Footer"
 import { Button } from "primereact/button"
 import { Sidebar } from "primereact/sidebar"
 import { useState } from "react"
 import ModalDeleteShape from "./modals/ModalDeleteShape"
 import ModalDetailAction from "./modals/actions/ModalDetailAction"
-import ModalEditShape from "./modals/ModalEditShape"
 
-const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, shapes, setShapes, setShapeSelected, coordenadas, deleteCoordenada, infoShape, setInfoShape, actions }: any) => {
+interface PropsModalInformationShape {
+  displayInfoSidebar: any;
+  setDisplayInfoSidebar: any;
+  shapeSelected: any;
+  setShapeSelected: any;
+  coordenadas: any;
+  deleteCoordenada: any;
+  infoShape: any;
+  actions: any;
+}
+
+const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, setShapeSelected, coordenadas, deleteCoordenada, infoShape, actions }: PropsModalInformationShape) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
-  const [visibleEdit, setVisibleEdit] = useState(false)
   const [action, setAction] = useState<any>();
   const [visibleAction, setVisibleAction] = useState(false);
 
   const close = () => {
     setDisplayInfoSidebar(false)
   }
-
-  const editShape = (shape: any) => {
-    setInfoShape(shape);
-    setVisibleEdit(false);
-  }
   const openAction = (action: any) => {
     setAction(action);
     setVisibleAction(true);
   }
-  
+
   return (
     <div>
       <Sidebar
@@ -59,7 +62,7 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
           <Button label="ELIMINAR" icon="pi pi-trash" className="p-button-sm p-button-danger" onClick={() => { setVisibleDelete(true) }} />
         </div>
 
-        <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setDisplayInfoSidebar} coordenadas={coordenadas} deleteCoordenada={deleteCoordenada} />
+        <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setDisplayInfoSidebar} coordenadas={coordenadas} deleteCoordenada={deleteCoordenada} />
         <ModalDetailAction action={action} visible={visibleAction} close={() => setVisibleAction(false)} ></ModalDetailAction>
 
       </Sidebar>
