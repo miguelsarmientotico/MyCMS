@@ -150,9 +150,13 @@ const TableMap = ({ maps }: any) => {
 
     const typeMap = (map: any) => {
       let LAZO = 3;
+      let ENCLAVAMIENTO = 2;
       let pathName = '/admin/interactivos/procedures/planeAlarm';
       if (map.type_id == LAZO) {
         pathName = '/admin/interactivos/procedures/maps/lazo'
+      }
+      if (map.type_id == ENCLAVAMIENTO) {
+        pathName = '/admin/interactivos/procedures/maps/enclavamiento'
       }
       return {
         pathname: pathName,

@@ -1,8 +1,9 @@
 import { Button } from "primereact/button"
 import { Sidebar } from "primereact/sidebar"
 import { useState } from "react"
-import ModalDeleteShape from "./modals/ModalDeleteShape"
-import ModalDetailAction from "./modals/actions/ModalDetailAction"
+import ModalDeleteShape from "./ModalDeleteShape"
+import ModalDetailAction from "./actions/ModalDetailAction"
+import { ShapeButtonDelete } from "components/elements/buttons/CustomButtonsShape"
 
 interface PropsModalInformationShape {
   displayInfoSidebar: any;
@@ -58,13 +59,14 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
           })}
 
         </div>
-        <div className="text-right text-xs absolute bottom-5 right-10">
-          <Button label="ELIMINAR" icon="pi pi-trash" className="p-button-sm p-button-danger" onClick={() => { setVisibleDelete(true) }} />
+        <div className="text-right absolute bottom-5 right-10">
+          
+          <ShapeButtonDelete onClick={() => { setVisibleDelete(true) }} />
         </div>
 
         <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setDisplayInfoSidebar} coordenadas={coordenadas} deleteCoordenada={deleteCoordenada} />
         <ModalDetailAction action={action} visible={visibleAction} close={() => setVisibleAction(false)} ></ModalDetailAction>
-
+          
       </Sidebar>
     </div>
 
