@@ -1,8 +1,8 @@
 import { Button } from "primereact/button"
 import { Sidebar } from "primereact/sidebar"
 import { useState } from "react"
-import ModalDeleteShape from "./modals/ModalDeleteShape"
-import ModalDetailAction from "./modals/actions/ModalDetailAction"
+import ModalDeleteShape from "./ModalDeleteShape"
+import ModalDetailAction from "./actions/ModalDetailAction"
 import { ShapeButtonDelete } from "components/elements/buttons/CustomButtonsShape"
 
 interface PropsModalInformationShape {

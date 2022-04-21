@@ -5,12 +5,16 @@ import { useFormik } from 'formik';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect } from 'react';
-import { GithubPicker } from 'react-color';
 import { HTML_EDITOR_INFORMATION_SHAPE, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import * as Yup from 'yup'
 
-const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShapes, setShapeSelected, edit, currentShape }: any) => {
-
+interface PropsModalEditShape {
+  visible: any;
+  setViewModal: any;
+  edit: any;
+  currentShape:any;
+}
+const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModalEditShape) => {
 
   const setFormikValues = () => {
     formik.setValues({
@@ -47,24 +51,19 @@ const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShape
       }
 
       edit(currentShape.id, readyShape);
-      //setShapeSelected(readyShape);
-      //setShapes(newArray);
-      // setShapes([...shapes, readyShape]);
-      //formik.resetForm();
-      //setViewModal(false);
     }
   })
 
   const getColorHex = () => {
     let color = formik.values.color_shape;
-    if(color && color.indexOf("#") == -1){
+    if (color && color.indexOf("#") == -1) {
       return `#${color}`
     }
     return color;
   }
-  const getColorInput = (colorShape:any)=>{
+  const getColorInput = (colorShape: any) => {
     let color = colorShape;
-    if(color && color.indexOf("#") == 0){
+    if (color && color.indexOf("#") == 0) {
       color = color.substring(1);
     }
     return color;
@@ -122,7 +121,7 @@ const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShape
         touchedError={formik.errors.tag && formik.touched.tag}
         errors={formik.errors.tag}
       />
-      
+
       <div className='w-full'>
         <CustomTextHtml label="Descripción" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
       </div>

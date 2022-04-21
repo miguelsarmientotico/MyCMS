@@ -4,7 +4,18 @@ import { useEffect, useState } from "react"
 import ModalDeleteShape from "./ModalDeleteShape"
 import ModalEditShape from "./ModalEditShape"
 
-const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, shapes, setShapes, setShapeSelected, setVisibleSave, deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: any) => {
+interface PropsModalInformationShape {
+  displayInfoSidebar: any;
+  setDisplayInfoSidebar: any;
+  shapeSelected: any;
+  setShapeSelected: any;
+  deleteShape: any;
+  edit: any;
+  currentShape: any;
+  visibleEdit: any;
+  setVisibleEdit: any;
+}
+const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, setShapeSelected,  deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
 
 
@@ -36,14 +47,15 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
           <div dangerouslySetInnerHTML={{ __html: currentShape?.solution_shape }} />
         </div>
         <div>
-          <div className="flex-row space-x-2 ">
-            <ShapeButtonEdit onClick={() => { setVisibleEdit(true) }} />
-            <ShapeButtonDelete onClick={() => { setVisibleDelete(true) }} />
+          <div className="text-right absolute bottom-3 right-10">
+            <div className="flex-row space-x-2 ">
+              <ShapeButtonEdit onClick={() => { setVisibleEdit(true) }} />
+              <ShapeButtonDelete onClick={() => { setVisibleDelete(true) }} />
+            </div>
           </div>
-
         </div>
-        <ModalEditShape visible={visibleEdit} setViewModal={setVisibleEdit} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} edit={edit} currentShape={currentShape} />
-        <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setDisplayInfoSidebar} deleteShape={deleteShape} />
+        <ModalEditShape visible={visibleEdit} setViewModal={setVisibleEdit} edit={edit} currentShape={currentShape} />
+        <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setDisplayInfoSidebar} deleteShape={deleteShape} />
       </Sidebar>
     </div>
 

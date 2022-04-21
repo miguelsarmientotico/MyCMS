@@ -5,12 +5,18 @@ import { useFormik } from 'formik';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect } from 'react'
-import { GithubPicker } from 'react-color'
 import { HTML_EDITOR_INFORMATION_SHAPE, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
-import { Shape } from 'types/ShapeType';
 import * as Yup from 'yup'
 
-const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateShape, currentShape, map, save }: any) => {
+
+interface PropsCreateShape {
+  displayCreateShape: any;
+  setDisplayCreateShape: any;
+  currentShape: any;
+  map: any;
+  save: any
+}
+const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, map, save }: PropsCreateShape) => {
   const formik = useFormik({
     initialValues: {
       item_shape: "",
@@ -80,7 +86,7 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
     </React.Fragment>
   );
 
- 
+
 
   return (
     <div>
