@@ -103,6 +103,7 @@ export const DrawShapes = ({ shapes, shapeSelect, shapeSelected, setShapeSelecte
           setShapeSelected(e)
           setDisplayInfoSidebar(true)
           setCurrentShape(e);
+          console.log("CURRENT ");
         }
 
       })

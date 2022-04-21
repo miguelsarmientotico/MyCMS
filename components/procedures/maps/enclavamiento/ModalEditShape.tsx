@@ -7,25 +7,27 @@ import React, { useEffect } from 'react';
 import { GithubPicker } from 'react-color';
 import * as Yup from 'yup'
 
-const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShapes, setShapeSelected }: any) => {
-  useEffect(() => {
-    formik.setValues({
-      ...formik.values,
-      item_shape: shapeSelected?.item_shape,
-      color: shapeSelected?.color,
-      tag: shapeSelected?.tag,
-      description: shapeSelected?.description,
-      instrument_shape: shapeSelected?.instrument_shape,
-      cause_shape: shapeSelected?.cause_shape,
-      solution_shape: shapeSelected?.solution_shape
-    })
-  }, [shapeSelected, shapes])
+const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShapes, setShapeSelected, edit, currentShape }: any) => {
+ 
 
+  const setFormikValues = () => {
+    formik.setValues({
+      id: currentShape?.id,
+      item_shape: currentShape?.item_shape,
+      color_shape:currentShape?.color_shape,
+      tag: currentShape?.tag,
+      description: currentShape?.description,
+      instrument_shape: currentShape?.instrument_shape,
+      cause_shape: currentShape?.cause_shape,
+      solution_shape: currentShape?.solution_shape
+    })
+  }
 
   const formik = useFormik({
     initialValues: {
+      id:"",
       item_shape: "",
-      color: "#B80000",
+      color_shape: "#B80000",
       tag: "",
       description: "",
       instrument_shape: "",
@@ -38,8 +40,8 @@ const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShape
     }),
     onSubmit: (values) => {
       let readyShape = {
-        ...shapeSelected,
-        color: formik.values.color,
+        ...currentShape,
+        color_shape: formik.values.color_shape,
         item_shape: formik.values.item_shape,
         tag: formik.values.tag,
         description: formik.values.description,
@@ -55,11 +57,12 @@ const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShape
         }
         return sItem;
       })
-      setShapeSelected(readyShape);
-      setShapes(newArray);
+      edit(currentShape.id, readyShape);
+      //setShapeSelected(readyShape);
+      //setShapes(newArray);
       // setShapes([...shapes, readyShape]);
-      formik.resetForm();
-      setViewModal(false);
+      //formik.resetForm();
+      //setViewModal(false);
     }
   })
   const handleChangeDescription = (text: any) => {
@@ -74,6 +77,18 @@ const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShape
   const handleChangeInstruments = (text: any) => {
     formik.values.instrument_shape = text;
   }
+  const resetForm = () => {
+    formik.resetForm();
+  }
+  useEffect(() => {
+    if (visible) {
+      setFormikValues()
+
+    } else {
+      resetForm();
+    }
+
+  }, [visible])
 
   const footer = (
     <React.Fragment>
@@ -89,13 +104,14 @@ const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShape
       footer={footer}
       style={{ width: '60vw' }}
       onHide={() => setViewModal(false)}
+      draggable={false}
     >
       <div className='font-semibold mr-3'>Seleccione el Color del Shape</div>
       <GithubPicker
         triangle={"hide"}
-        color={formik.values.color}
+        color={formik.values.color_shape}
         colors={['#B80000', '#DB3E00', '#FCCB00', '#008B02', '#006B76', '#1273DE', '#004DCF']}
-        onChange={updateColor => formik.setValues({ ...formik.values, color: updateColor.hex })} />
+        onChange={updateColor => formik.setValues({ ...formik.values, color_shape: updateColor.hex })} />
       <CustomInput
         label="Item"
         name="item_shape"

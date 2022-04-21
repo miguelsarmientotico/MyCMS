@@ -9,7 +9,7 @@ import CreateShape from './CreateShape';
 import ModalInformationShape from './ModalInformationShape';
 import { Dialog } from 'primereact/dialog';
 import ModalSaveShapes from './ModalSaveShapes';
-import { createShape, editeShape, getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
+import { createShape, deleteShape, editeShape, getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
@@ -19,7 +19,7 @@ import ConfirmSaveShape from './modals/ConfirmSaveShape';
 import { TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 
 const PlaneSVG = () => {
-  
+
   let empty: any = {
     id: "",
     item_shape: "",
@@ -57,7 +57,7 @@ const PlaneSVG = () => {
     }
   }, [router, status])
 
-
+  const [visibleEdit, setVisibleEdit] = useState(false)
   const requesMapData = async () => {
     const request = await getMapWithShape(router.query.map, session?.accessToken);
     const data = await request.data;
@@ -72,37 +72,71 @@ const PlaneSVG = () => {
 
   }
   const addShapes = (shape: any) => {
-    let newCurrentShape = null;
-    let data = shapes.map(item => {
-      if (item == currentShape) {
-        newCurrentShape = {...item, id: shape.id};
-        return newCurrentShape;
-      }
-      return item;
-    });
+    let data = [...shapes];
+    data.push(shape);
     setShapes(data);
-    setCurrentShape(newCurrentShape);
   }
 
   const editShapes = (shape: any) => {
+   
     let newCurrentShape = null;
     let data = shapes.map(item => {
       if (item.id == shape.id) {
-        newCurrentShape = {...item, id: shape.id};
+        newCurrentShape = { ...shape};
         return newCurrentShape;
       }
       return item;
     });
-
+    console.log("Sincronizando", newCurrentShape);
     setShapes(data);
     setCurrentShape(newCurrentShape);
-
   }
+
+  const save = async (shape: any) => {
+    setStateLoading(true);
+    let idMapa = router.query.map;
+    let data = { ...shape, map_id: idMapa };
+
+    try {
+      const response = await createShape(data, session?.accessToken);
+      data = { ...data, id: response.data.data.id };
+      addShapes(data);
+      setViewModal(false)
+      toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+
+    } catch (error) {
+      console.log("Ocurrion un error", error);
+      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+    } finally {
+      setStateLoading(false);
+    }
+  }
+
+  const edit = async (id: any, shape: any) => {
+    setStateLoading(true);
+    let idMapa = router.query.map;
+    let data = { ...shape, map_id: idMapa };
+
+    try {
+      console.log("EDITAR");
+      const response = await editeShape(id, data, session?.accessToken);
+      editShapes(data);
+      setVisibleEdit(false)
+      toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+
+    } catch (error) {
+      console.log("Ocurrion un error", error);
+      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+    } finally {
+      setStateLoading(false);
+    }
+  }
+
 
   const saveShape = async () => {
     setStateLoading(true);
     let idMapa = router.query.map;
-    let data = { ...currentShape, map_id: idMapa};
+    let data = { ...currentShape, map_id: idMapa };
 
     try {
       if (currentShape?.id) {
@@ -110,8 +144,8 @@ const PlaneSVG = () => {
         const response = await editeShape(currentShape?.id, data, session?.accessToken);
         const shape = response.data.data;
         editShapes(shape);
-        
-       setVisibleSave(false)
+
+        setVisibleSave(false)
         toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
 
       } else {
@@ -121,8 +155,8 @@ const PlaneSVG = () => {
         addShapes(shape);
 
 
-      //  setInfoShape({ ...infoShape, id: id_shape })
-         setVisibleSave(false)
+        //  setInfoShape({ ...infoShape, id: id_shape })
+        setVisibleSave(false)
         toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
       }
     } catch (error) {
@@ -133,12 +167,33 @@ const PlaneSVG = () => {
     }
   }
 
+  const deleteShapes = () => {
+    const newArray = shapes.filter((shape: any) => shape !== currentShape);
+    setShapes(newArray);
+  }
 
+  const shapeDelete = async () => {
+    setStateLoading(true);
+    try {
+      if (currentShape?.id) {
+        await deleteShape(currentShape?.id, session?.accessToken);
+        deleteShapes();
+      } else {
+        deleteShapes();
+      }
+
+    } catch (error) {
+      console.log("Ocurrion un error", error);
+      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+    } finally {
+      setStateLoading(false);
+    }
+  }
   return (
     <div>
+      {console.log(currentShape)}
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
-      {console.log(shapes)}
       <ModalSaveShapes shapes={shapes} setShapes={setShapes} displayModalShapeSave={saveData} setDisplayModalShapeSave={setSaveData}></ModalSaveShapes>
       <MapContainer
         crs={L.CRS.Simple}
@@ -165,16 +220,16 @@ const PlaneSVG = () => {
         <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} />
         <DrawShapes shapes={shapes} shapeSelect={shapeSelect} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} setCurrentShape={setCurrentShape} />
       </MapContainer>
-      <CreateShape shapes={shapes} setShapes={setShapes} displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} />
-      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} setVisibleSave={setVisibleSave}/>
-   
+      <CreateShape shapes={shapes} setShapes={setShapes} displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} save={save} />
+      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} shapes={shapes} setShapes={setShapes} setShapeSelected={setShapeSelected} setVisibleSave={setVisibleSave} deleteShape={shapeDelete} edit={edit} currentShape={currentShape} visibleEdit={visibleEdit} setVisibleEdit={setVisibleEdit}/>
+
       <ConfirmSaveShape
         saveShape={saveShape}
         infoShape={currentShape}
         visible={visibleSave}
         close={() => setVisibleSave(false)}
       />
-   
+
     </div >
   )
 }

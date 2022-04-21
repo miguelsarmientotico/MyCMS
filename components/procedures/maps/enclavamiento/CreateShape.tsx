@@ -2,12 +2,12 @@ import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import { useFormik } from 'formik';
 import { Dialog } from 'primereact/dialog';
-import React from 'react'
+import React, { useEffect } from 'react'
 import { GithubPicker } from 'react-color'
 import { Shape } from 'types/ShapeType';
 import * as Yup from 'yup'
 
-const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateShape, currentShape, map }: any) => {
+const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateShape, currentShape, map, save}: any) => {
   const formik = useFormik({
     initialValues: {
       item_shape: "",
@@ -38,12 +38,18 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
         instrument_shape: formik.values.instrument_shape,
         map_id: map
       }
-      console.log("ready", readyShape)
-      setShapes([...shapes, readyShape]);
-      formik.resetForm();
-      setDisplayCreateShape(false);
+      save(readyShape);
     }
   })
+
+  useEffect(() => {
+    if (displayCreateShape) {
+      resetForm();
+    }
+
+  }, [displayCreateShape]);
+
+
 
   const handleChangeDescription = (text: any) => {
     formik.values.description = text;
@@ -57,6 +63,10 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
   const handleChangeInstruments = (text: any) => {
     formik.values.instrument_shape = text;
   }
+  const resetForm = () => {
+    formik.resetForm();
+  }
+  
 
   const FooterModal = (
     <div className='space-y-3 mb-16'>
@@ -78,7 +88,7 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
 
   return (
     <div>
-      <Dialog header={<div className='font-bold'>Crear</div>} visible={displayCreateShape} footer={FooterModal} style={{ width: '60vw' }} onHide={() => setDisplayCreateShape(false)}>
+      <Dialog draggable={false} header="Crear" visible={displayCreateShape} footer={FooterModal} style={{ width: '60vw' }} onHide={() => setDisplayCreateShape(false)}>
           <div className='mr-3'>Seleccione el Color del Shape</div>
           <GithubPicker
             triangle={"hide"}
