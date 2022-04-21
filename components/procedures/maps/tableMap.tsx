@@ -150,7 +150,7 @@ console.log(dataTable)
 
     const typeMap = (map: any) => {
       let LAZO = 3;
-      let pathName = '/admin/interactivos/procedures/planeAlarm';
+      let pathName = '/admin/interactivos/procedures/maps/alarm';
       if (map.type_id == LAZO) {
         pathName = '/admin/interactivos/procedures/maps/lazo'
       }

@@ -1,10 +1,10 @@
 import React from 'react'
-import PageWithLayoutType from '../../../../../types/pageWithLayout';
-import MainLayout from '../../../../../layouts/mainLayout';
+import PageWithLayoutType from '../../../../../../types/pageWithLayout';
+import MainLayout from '../../../../../../layouts/mainLayout';
 import dynamic from 'next/dynamic'
 
 const DynamicComponentWithNoSSR = dynamic(
-  () => import('components/shapesComponent/alarma/planeAlarma'),
+  () => import('components/procedures/maps/pfd/planePfd'),
   { ssr: false }
 )
 
