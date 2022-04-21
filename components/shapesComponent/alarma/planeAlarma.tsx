@@ -3,17 +3,17 @@ import L from "leaflet";
 import 'leaflet-draw'
 import { useEffect, useState } from 'react';
 import { Shape } from 'types/ShapeType';
-import { CustomizationDetails, DrawShapes, SetEditSystem } from './Custom/CustomEditShape';
-import { bounds } from './Custom/StaticData';
-import CreateShape from './CreateShape';
-import ModalInformationShape from './ModalInformationShape';
+import { CustomizationDetails, DrawShapes, SetEditSystem } from '../Custom/CustomEditShape';
+import { bounds } from '../Custom/StaticData';
+import CreateShape from './CreateShapeAlarma';
+import ModalInformationShape from './InformationShapeAlarma';
 import { Dialog } from 'primereact/dialog';
-import ModalSaveShapes from './ModalSaveShapes';
+import ModalSaveShapes from '../Custom/ModalSaveShapes';
 import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 
-const PlaneSVG = () => {
+const PlaneAlarm = () => {
   const { data: session, status } = useSession()
   //const response = await getShapeById(id, session?.accessToken)
   //const request = await getMapWithShape(map_id, session?.accessToken);
@@ -91,4 +91,4 @@ const PlaneSVG = () => {
   )
 }
 
-export default PlaneSVG
+export default PlaneAlarm

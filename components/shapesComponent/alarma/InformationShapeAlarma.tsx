@@ -1,7 +1,7 @@
 import { Sidebar } from "primereact/sidebar"
 import { useState } from "react"
-import ModalDeleteShape from "./ModalDeleteShape"
-import ModalEditShape from "./ModalEditShape"
+import ModalDeleteShape from "../Custom/ModalDeleteShape"
+import ModalEditShape from "./EditShapeAlarma"
 
 const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, shapes, setShapes, setShapeSelected }: any) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
@@ -26,18 +26,18 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
           border: '1px solid #CECECE',
           backgroundColor: "#F0F0F0"
         }}>
-        <div className="p-3 text-xl text-right font-extrabold bg-pantone-325 text-white">{shapeSelected?.tag}</div>
-        <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
-          <span className="text-lg text-pantone-325 font-medium">Instrumentos</span>
-          <div dangerouslySetInnerHTML={{ __html: shapeSelected?.instrument_shape }} />
-          <span className="text-lg text-pantone-325 font-medium">Descripción</span>
-          <div dangerouslySetInnerHTML={{ __html: shapeSelected?.description }} />
-          <span className="text-lg text-pantone-325 font-medium">Causas</span>
-          <div dangerouslySetInnerHTML={{ __html: shapeSelected?.cause_shape }} />
-          <span className="text-lg text-pantone-325 font-medium">Solución</span>
-          <div dangerouslySetInnerHTML={{ __html: shapeSelected?.solution_shape }} />
+        <div className="p-3 text-xl text-right font-extrabold bg-pantone-325 text-white rounded-md">{shapeSelected?.tag}</div>
+        <div className="mt-4 mb-4 pb-2 border-t-4 border-b-2 border-var2-pantone-inco">
+          <div className="text-lg text-pantone-325 font-medium underline">Instrumentos:</div>
+            <div dangerouslySetInnerHTML={{ __html: shapeSelected?.instrument_shape }} />
+          <div className="text-lg text-pantone-325 font-medium pt-2 underline">Descripción:</div>
+            <div dangerouslySetInnerHTML={{ __html: shapeSelected?.description }} />
+          <div className="text-lg text-pantone-325 font-medium pt-2 underline">Causas:</div>
+            <div dangerouslySetInnerHTML={{ __html: shapeSelected?.cause_shape }} />
+          <div className="text-lg text-pantone-325 font-medium pt-2 underline">Solución:</div>
+            <div dangerouslySetInnerHTML={{ __html: shapeSelected?.solution_shape }} />
         </div>
-        <div>
+        <div className="text-right">
           <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2' onClick={() => { setVisibleEdit(true) }}> Editar </button>
           <button className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2' onClick={() => { setVisibleDelete(true) }}> Eliminar </button>
         </div>

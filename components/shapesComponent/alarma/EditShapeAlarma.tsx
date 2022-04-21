@@ -84,7 +84,7 @@ const ModalEditShape = ({ visible, setViewModal, shapeSelected, shapes, setShape
   return (
     <Dialog
       closable={false}
-      header={<div className='font-bold'>Editar</div>}
+      header={<div className='font-bold'>ALARMAS - Editar Shape</div>}
       visible={visible}
       footer={footer}
       style={{ width: '60vw' }}

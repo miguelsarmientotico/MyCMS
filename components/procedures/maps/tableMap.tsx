@@ -40,7 +40,7 @@ const TableMap = ({ maps }: any) => {
   const [dataTable, setDataTable] = useState(maps);
   const [currentIten, setCurrentItem] = useState<any>(emptyProduct);
   const [selectedItems, setSelectedItems] = useState<any>([]);
-
+console.log(dataTable)
 
   const toast = useRef<any>(null);
   const dt = useRef(null);

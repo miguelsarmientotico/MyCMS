@@ -44,7 +44,7 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
       setDisplayCreateShape(false);
     }
   })
-
+  console.log(map)
   const handleChangeDescription = (text: any) => {
     formik.values.description = text;
   }
@@ -78,10 +78,10 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
 
   return (
     <div>
-      <Dialog header={<div className='font-bold'>Crear</div>} visible={displayCreateShape} footer={FooterModal} style={{ width: '60vw' }} onHide={() => setDisplayCreateShape(false)}>
+      <Dialog header={<div className='font-bold'>ALARMAS - Crear Shape</div>} visible={displayCreateShape} footer={FooterModal} style={{ width: '60vw' }} onHide={() => setDisplayCreateShape(false)}>
 
         <div className='flex flex-col space-y-6'>
-          <div className='mr-3'>Seleccione el Color del Shape</div>
+          <div className='mr-3'>Seleccione el color del Shape: </div>
           <GithubPicker
             triangle={"hide"}
             color={formik.values.color}
