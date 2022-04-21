@@ -22,20 +22,19 @@ const ModalDeleteShape = ({ visible, setViewModal, shapeSelected, shapes, setSha
 
   return (
     <>
-      <Dialog
-        draggable={false}
+     <Dialog
         visible={visible}
-        style={{ width: '400px', height: '250px', }}
+        style={{ width: '450px' }}
         header="Confirmación"
-        closable={false}
         footer={footer}
         onHide={() => setViewModal(false)}
         baseZIndex={10}
+        draggable={false}
       >
         <div className="confirmation-content">
-          <i className="pi pi-exclamation-triangle mr-3" />
-          <span className=''>¿Está seguro que desea eliminar?</span><br />
-          <div className='text-pantone-325 p-2 text-center font-semibold'>{shapeSelected?.tag}</div>
+          <i className="pi pi-exclamation-triangle p-mr-3 mr-2" />
+          ¿Estas Seguro de Eliminar este Registro?
+          <div className='ml-5 mt-3'>Registro a eliminar: <b>{shapeSelected?.tag}</b></div>
         </div>
       </Dialog>
     </>

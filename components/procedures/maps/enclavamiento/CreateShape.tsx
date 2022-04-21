@@ -1,23 +1,26 @@
+import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPicker';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import { useFormik } from 'formik';
+import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect } from 'react'
 import { GithubPicker } from 'react-color'
+import { HTML_EDITOR_INFORMATION_SHAPE, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import { Shape } from 'types/ShapeType';
 import * as Yup from 'yup'
 
-const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateShape, currentShape, map, save}: any) => {
+const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateShape, currentShape, map, save }: any) => {
   const formik = useFormik({
     initialValues: {
       item_shape: "",
-      color: "#B80000",
+      color_shape: "B80000",
       tag: "",
       description: "",
       //instruments_shape: "",
       cause_shape: "",
       solution_shape: "",
-      instrument_shape: ""
+      instrument_shape: "",
     },
     validationSchema: Yup.object({
       item_shape: Yup.string().required("Ingrese el identificador"),
@@ -28,7 +31,7 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
       let readyShape = {
         id: "",
         coordinates_shape: currentShape,
-        color_shape: formik.values.color,
+        color_shape: getColorHex(),
         item_shape: formik.values.item_shape,
         name: formik.values.item_shape,
         tag: formik.values.tag,
@@ -36,7 +39,8 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
         cause_shape: formik.values.cause_shape,
         solution_shape: formik.values.solution_shape,
         instrument_shape: formik.values.instrument_shape,
-        map_id: map
+        map_id: map,
+        type_shape: TYPE_INFORMATION_SHAPE
       }
       save(readyShape);
     }
@@ -50,71 +54,65 @@ const CreateShape = ({ shapes, setShapes, displayCreateShape, setDisplayCreateSh
   }, [displayCreateShape]);
 
 
-
+  const getColorHex = () => {
+    let color = formik.values.color_shape;
+    if (color && color.indexOf("#") == -1) {
+      return `#${color}`
+    }
+    return color;
+  }
   const handleChangeDescription = (text: any) => {
     formik.values.description = text;
-  }
-  const handleChangeCausas = (text: any) => {
-    formik.values.cause_shape = text;
   }
   const handleChangeSolution = (text: any) => {
     formik.values.solution_shape = text;
   }
-  const handleChangeInstruments = (text: any) => {
-    formik.values.instrument_shape = text;
-  }
   const resetForm = () => {
     formik.resetForm();
   }
-  
+  const footer = (
+    <React.Fragment>
+      <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={() => {
+        formik.resetForm();
+        setDisplayCreateShape(false);
+      }} />
+      <Button label="Agregar" icon="pi pi-save" className="p-button-text" onClick={() => { formik.handleSubmit() }} />
+    </React.Fragment>
+  );
 
-  const FooterModal = (
-    <div className='space-y-3 mb-16'>
-      <div className='flex space-y-5'>
-      </div>
-      <div className='flex m-3 p-3 absolute bottom-0 right-0'>
-        <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2' type='button'
-          onClick={() => { formik.handleSubmit() }} >
-          Agregar
-        </button>
-        <div className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2 cursor-pointer'
-          onClick={() => {
-            formik.resetForm();
-            setDisplayCreateShape(false);
-          }}>Cancelar</div>
-      </div>
-    </div>
-  )
+ 
 
   return (
     <div>
-      <Dialog draggable={false} header="Crear" visible={displayCreateShape} footer={FooterModal} style={{ width: '60vw' }} onHide={() => setDisplayCreateShape(false)}>
-          <div className='mr-3'>Seleccione el Color del Shape</div>
-          <GithubPicker
-            triangle={"hide"}
-            color={formik.values.color}
-            colors={['#B80000', '#DB3E00', '#FCCB00', '#008B02', '#006B76', '#1273DE', '#004DCF']}
-            onChange={updateColor => formik.setValues({ ...formik.values, color: updateColor.hex })} />
-          <CustomInput
-            label="Item"
-            name="item_shape"
-            value={formik.values.item_shape}
-            onChange={formik.handleChange}
-            onBlur={formik.handleBlur}
-            touchedError={formik.errors.item_shape && formik.touched.item_shape}
-            errors={formik.errors.item_shape}
-          />
-          <CustomInput
-            label="Tag"
-            name="tag"
-            value={formik.values.tag}
-            onChange={formik.handleChange}
-            onBlur={formik.handleBlur}
-            touchedError={formik.errors.tag && formik.touched.tag}
-            errors={formik.errors.tag}
-          />
-         
-    
+      <Dialog draggable={false} header="Crear" visible={displayCreateShape} footer={footer} style={{ width: '60vw' }} onHide={() => setDisplayCreateShape(false)}>
+
+        <CustomColorPicker name={"color_shape"} label="Seleccione Color de las formas" value={formik.values.color_shape} onChange={formik.handleChange} />
+        <CustomInput
+          label="Item"
+          name="item_shape"
+          value={formik.values.item_shape}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          touchedError={formik.errors.item_shape && formik.touched.item_shape}
+          errors={formik.errors.item_shape}
+        />
+        <CustomInput
+          label="Tag"
+          name="tag"
+          value={formik.values.tag}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          touchedError={formik.errors.tag && formik.touched.tag}
+          errors={formik.errors.tag}
+        />
+
+        <div className='w-full'>
+          <CustomTextHtml label="Descripción" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
+        </div>
+        <div className='w-full'>
+          <CustomTextHtml label="Consecuencia" onChange={handleChangeSolution} errors={formik.errors.solution_shape} value={formik.values.solution_shape} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
+        </div>
+
 
       </Dialog>
     </div>

@@ -194,7 +194,7 @@ const PlaneSVG = () => {
       {console.log(currentShape)}
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
-      <ModalSaveShapes shapes={shapes} setShapes={setShapes} displayModalShapeSave={saveData} setDisplayModalShapeSave={setSaveData}></ModalSaveShapes>
+     
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
