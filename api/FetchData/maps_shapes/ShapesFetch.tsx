@@ -48,3 +48,44 @@ export const deleteShape = async (id: any, token: any) => {
     }
   });
 }
+export const getMapWithShapeEnclavamientoChild = (map_id: any, token: any) => {
+  return apiRest.get(`/maps/mapShapes/${map_id}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      accept: 'application/json',
+    }
+  }).then((response: any) => {
+    let results = response.data.data;
+    parseCoordenadas(results);
+    return response;
+  });;
+}
+
+const parseCoordenadas = (data: any) => {
+  let shapes_enclavamiento_childs: any[] = [];
+  data?.shapes_childs.forEach((shape: any) => {
+    if (shape.coordinates_shape) {
+      shape.coordinates_shape = JSON.parse(shape.coordinates_shape);
+      if (shape.child_shapes) {
+        parseJson(shape.child_shapes);
+        /* Elemenos Unicos Shapes */
+        let childShapesUnico = shape.child_shapes.filter((item: any) => {
+          return !shapes_enclavamiento_childs.some((element: any) => element.id == item.id);
+        })
+        shapes_enclavamiento_childs = shapes_enclavamiento_childs.concat(childShapesUnico);
+      }
+    }
+  })
+  data.shapes_enclavamiento_childs = shapes_enclavamiento_childs;
+};
+
+const parseJson = (data: any) => {
+  data.forEach((shape: any) => {
+    if (shape.coordinates_shape) {
+      shape.coordinates_shape = JSON.parse(shape.coordinates_shape);
+    }
+  });
+}
+
+

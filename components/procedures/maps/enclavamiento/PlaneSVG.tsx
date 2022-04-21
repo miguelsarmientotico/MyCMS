@@ -14,6 +14,7 @@ import { DrawShapes } from './Custom/DrawShape';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { Toast } from 'primereact/toast';
 import { TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import ActionsButtonEnclavamiento from './Custom/ActionsButtonEnclavamiento';
 
 const PlaneSVG = () => {
 
@@ -110,8 +111,8 @@ const PlaneSVG = () => {
 
   const edit = async (id: any, shape: any) => {
     setStateLoading(true);
-    let idMapa = router.query.map;
-    let data = { ...shape, map_id: idMapa };
+
+    let data = { ...shape};
 
     try {
       const response = await editeShape(id, data, session?.accessToken);
@@ -153,7 +154,7 @@ const PlaneSVG = () => {
     <div>
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
-     
+     <ActionsButtonEnclavamiento></ActionsButtonEnclavamiento>
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
