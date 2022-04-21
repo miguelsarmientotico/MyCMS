@@ -6,7 +6,7 @@ import { Shape } from 'types/ShapeType';
 import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
 import CreateShape from './modals/CreateShape';
-import ModalInformationShape from './ModalInformationShape';
+import ModalInformationShape from './modals/ModalInformationShape';
 import { createShape, editeShape, getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
