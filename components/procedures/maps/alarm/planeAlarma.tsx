@@ -1,18 +1,16 @@
-import { MapContainer, useMap, ImageOverlay, useMapEvents, useMapEvent, TileLayer } from 'react-leaflet'
+import { MapContainer, ImageOverlay } from 'react-leaflet'
 import L from "leaflet";
 import 'leaflet-draw'
 import { useEffect, useState } from 'react';
 import { Shape } from 'types/ShapeType';
-import { CustomizationDetails, DrawShapes, SetEditSystem } from '../Custom/CustomEditShape';
-import { bounds } from '../Custom/StaticData';
 import CreateShape from './CreateShapeAlarma';
 import ModalInformationShape from './InformationShapeAlarma';
-import { Dialog } from 'primereact/dialog';
-import ModalSaveShapes from '../Custom/ModalSaveShapes';
 import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
-
+import ModalSaveShapes from './Custom/ModalSaveShapes';
+import { bounds } from './Custom/StaticData';
+import { CustomizationDetails, DrawShapes, SetEditSystem } from './Custom/CustomEditShape';
 const PlaneAlarm = () => {
   const { data: session, status } = useSession()
   //const response = await getShapeById(id, session?.accessToken)

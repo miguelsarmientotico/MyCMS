@@ -3,11 +3,11 @@ import L from "leaflet";
 import 'leaflet-draw'
 import { useEffect, useState } from 'react';
 import { Shape } from 'types/ShapeType';
-import { CustomizationDetails, DrawShapes, SetEditSystem } from '../Custom/CustomEditShape';
-import { bounds } from '../Custom/StaticData';
+import { CustomizationDetails, DrawShapes, SetEditSystem } from '../alarm/Custom/CustomEditShape';
+import { bounds } from '../alarm/Custom/StaticData';
 import CreateShape from './CreateShapePFD';
 import ModalInformationShape from './InformationShapePFD';
-import ModalSaveShapes from '../Custom/ModalSaveShapes';
+import ModalSaveShapes from '../alarm/Custom/ModalSaveShapes';
 import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';

@@ -1,6 +1,6 @@
 import { Sidebar } from "primereact/sidebar"
 import { useState } from "react"
-import ModalDeleteShape from "../Custom/ModalDeleteShape"
+import ModalDeleteShape from "../alarm/Custom/ModalDeleteShape"
 import ModalEditShape from "./EditShapePFD"
 
 const ModalInformationShapePFD = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, shapes, setShapes, setShapeSelected }: any) => {

@@ -6,6 +6,7 @@ export interface Procedure{
   deleted_at?: string|null;
   created_at?: string;
   updated_at?: string;
+  filter_maps?: Map[]
 }
 export interface ProcedureCreate{
   name: string;
