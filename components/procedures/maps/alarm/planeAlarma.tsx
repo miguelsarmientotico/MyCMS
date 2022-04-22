@@ -11,6 +11,7 @@ import { useSession } from 'next-auth/react';
 import ModalSaveShapes from './Custom/ModalSaveShapes';
 import { bounds } from './Custom/StaticData';
 import { CustomizationDetails, DrawShapes, SetEditSystem } from './Custom/CustomEditShape';
+import ActionsButtonAlarm from './Custom/ActionsButtonAlarm';
 const PlaneAlarm = () => {
   const { data: session, status } = useSession()
   //const response = await getShapeById(id, session?.accessToken)
@@ -57,6 +58,7 @@ const PlaneAlarm = () => {
   return (
     <div>
       {console.log(shapes)}
+      <ActionsButtonAlarm></ActionsButtonAlarm>
       <ModalSaveShapes shapes={shapes} setShapes={setShapes} displayModalShapeSave={saveData} setDisplayModalShapeSave={setSaveData}></ModalSaveShapes>
       <MapContainer
         crs={L.CRS.Simple}
