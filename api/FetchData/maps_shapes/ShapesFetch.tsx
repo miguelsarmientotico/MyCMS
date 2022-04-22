@@ -48,6 +48,11 @@ export const deleteShape = async (id: any, token: any) => {
     }
   });
 }
+
+// data.shapes_childs; Array de Shapes de Informacion del Mapa
+// data.shapes_enclavamiento_childs; Array de Shapes SIN INFORMACION del Mapa
+// data.shapes_enclavamiento_childs[].shapes_parents; Array de IDs de Shapes de Informacion con los cuales esta relacionado
+
 export const getMapWithShapeEnclavamientoChild = (map_id: any, token: any) => {
   return apiRest.get(`/maps/mapShapes/${map_id}`, {
     headers: {
@@ -70,10 +75,17 @@ const parseCoordenadas = (data: any) => {
       if (shape.child_shapes) {
         parseJson(shape.child_shapes);
         /* Elemenos Unicos Shapes */
-        let childShapesUnico = shape.child_shapes.filter((item: any) => {
-          return !shapes_enclavamiento_childs.some((element: any) => element.id == item.id);
-        })
-        shapes_enclavamiento_childs = shapes_enclavamiento_childs.concat(childShapesUnico);
+        shape.child_shapes.forEach((element: any) => {
+          element.shapes_parents = [shape.id];
+          let index = shapes_enclavamiento_childs.findIndex((unique: any) => unique.id == element.id);
+          if (index < 0) {
+            shapes_enclavamiento_childs.push(element);
+          } else {
+            if (shapes_enclavamiento_childs[index].shapes_parents.indexOf(shape.id) < 0) {
+              shapes_enclavamiento_childs[index].shapes_parents.push(shape.id);
+            }
+          }
+        });
       }
     }
   })

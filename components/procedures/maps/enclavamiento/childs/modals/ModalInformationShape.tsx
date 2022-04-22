@@ -1,4 +1,5 @@
 import { ShapeButtonEdit, ShapeButtonDelete } from "components/elements/buttons/CustomButtonsShape"
+import { info } from "console"
 import { Sidebar } from "primereact/sidebar"
 import { useEffect, useState } from "react"
 import ModalDeleteShape from "./ModalDeleteShape"
@@ -33,7 +34,7 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
         modal={false} //sombrea de modal
         showCloseIcon={false} // icono de X para cerrar modal
         style={{
-          width: '35vw',
+          width: '300px',
           height: '85vh',
           borderRadius: '0px 10px 10px 0px',
           border: '1px solid #CECECE',
@@ -42,10 +43,15 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
         <div className="p-3 text-xl text-right font-extrabold bg-pantone-325 text-white">{currentShape?.tag}</div>
         <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
 
-          <span className="text-lg text-pantone-325 font-medium">Descripción</span>
-          <div dangerouslySetInnerHTML={{ __html: currentShape?.description }} />
-          <span className="text-lg text-pantone-325 font-medium">Consecuencia</span>
-          <div dangerouslySetInnerHTML={{ __html: currentShape?.solution_shape }} />
+          <span className="text-lg text-pantone-325 font-medium">Formas Asociadas</span>
+            <ul>
+          {shapesInfo?.map((info:any)=> {
+            let index = currentShape?.shapes_parents?.findIndex((id: any) => id == info.id);
+            if(index >= 0){
+              return <li>{info.item_shape}</li>
+            } return null;
+          })}
+          </ul>
         </div>
         <div>
           <div className="text-right absolute bottom-3 right-10">

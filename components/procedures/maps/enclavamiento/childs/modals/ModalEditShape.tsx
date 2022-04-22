@@ -2,6 +2,7 @@ import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPic
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import { useFormik } from 'formik';
+import { set } from 'nprogress';
 import { Button } from 'primereact/button';
 import { Checkbox } from 'primereact/checkbox';
 import { Dialog } from 'primereact/dialog';
@@ -14,7 +15,7 @@ interface PropsModalEditShape {
   setViewModal: any;
   edit: any;
   currentShape: any;
-  shapesInfo:any;
+  shapesInfo: any;
 }
 const ModalEditShape = ({ visible, setViewModal, edit, currentShape, shapesInfo }: PropsModalEditShape) => {
   const [parentShapes, setParentShapes] = useState<any>([]);
@@ -25,6 +26,7 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape, shapesInfo 
       item_shape: currentShape?.item_shape,
       color_shape: getColorInput(currentShape?.color_shape),
     })
+    setParentShapes(currentShape.shapes_parents);
   }
 
   const onParentChange = (e: any) => {
@@ -54,7 +56,8 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape, shapesInfo 
           item_shape: formik.values.item_shape,
           tag: formik.values.item_shape,
           name: formik.values.item_shape,
-          type_shape: TYPE_VOID_SHAPE
+          type_shape: TYPE_VOID_SHAPE,
+          shapes_parents: parentShapes,
         }
         setError("");
         edit(currentShape.id, readyShape);
@@ -119,19 +122,19 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape, shapesInfo 
         touchedError={formik.errors.item_shape && formik.touched.item_shape}
         errors={formik.errors.item_shape}
       />
-        <div className="p-field">
-          <label className="my-1 block">Seleccionar formas padre</label>
-          {error && <small className="p-error p-d-block">{error}</small>}
-          <div className='ml-2'>
-            {shapesInfo?.map((item: any) => {
-              return <div className="my-1">
-                <Checkbox inputId={`cb1${item?.id}`} value={item?.id} onChange={(e) => {
-                  onParentChange(e);
-                }} className='mb-0.5 mr-1.5' checked={parentShapes.indexOf(item.id) !== -1}></Checkbox><label htmlFor={`cb1${item.id}`}>{item?.item_shape}</label>
-              </div>
-            })}
-          </div>
+      <div className="p-field">
+        <label className="my-1 block">Seleccionar formas padre</label>
+        {error && <small className="p-error p-d-block">{error}</small>}
+        <div className='ml-2'>
+          {shapesInfo?.map((item: any) => {
+            return <div className="my-1">
+              <Checkbox inputId={`cb1${item?.id}`} value={item?.id} onChange={(e) => {
+                onParentChange(e);
+              }} className='mb-0.5 mr-1.5' checked={parentShapes.indexOf(item.id) !== -1}></Checkbox><label htmlFor={`cb1${item.id}`}>{item?.item_shape}</label>
+            </div>
+          })}
         </div>
+      </div>
 
     </Dialog>
   );
