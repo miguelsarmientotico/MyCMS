@@ -1,4 +1,5 @@
 import { formToFormData } from 'api/FetchData/Utils';
+import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 import ButtonAddonDelete from 'components/evaluations/admin/forms/ButtonAddonDelete';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import CustomInputImage from 'components/evaluations/admin/forms/CustomInputImage';
@@ -18,7 +19,10 @@ interface PropsActionButtonLazo {
 }
 const ActionsButtonLazo = ({ actions }: PropsActionButtonLazo) => {
 
-  return (
+  return (<div>
+    <div className="fixed top-2 left-4 z-100" >
+      <CustomButtonBack></CustomButtonBack>
+    </div>
     <div className="fixed top-button left-5 z-100" >
 
       <div id="acciones-plano-button" className='rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer'>
@@ -26,6 +30,7 @@ const ActionsButtonLazo = ({ actions }: PropsActionButtonLazo) => {
       </div>
 
     </div>
+  </div>
   );
 }
 
