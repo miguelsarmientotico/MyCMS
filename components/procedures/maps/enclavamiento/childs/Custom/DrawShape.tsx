@@ -8,8 +8,9 @@ interface PropsDrawShape {
   setShapeSelected: any;
   setDisplayInfoSidebar: any;
   setCurrentShape: any;
+  shapesInfo: any;
 }
-export const DrawShapes = ({ shapes, shapeSelect, setShapeSelected, setDisplayInfoSidebar, setCurrentShape }: PropsDrawShape) => {
+export const DrawShapes = ({ shapes, shapeSelect, setShapeSelected, setDisplayInfoSidebar, setCurrentShape, shapesInfo }: PropsDrawShape) => {
   const map = useMap();
   let a = 0;
   map.eachLayer((layer: any) => {
@@ -106,6 +107,7 @@ export const DrawShapes = ({ shapes, shapeSelect, setShapeSelected, setDisplayIn
             opacity: 1,
             fillOpacity: 0.3
           });
+          dibujarPadres(shapeSelect, e);
           setShapeSelected(e)
           setDisplayInfoSidebar(true)
           setCurrentShape(e);
@@ -117,6 +119,64 @@ export const DrawShapes = ({ shapes, shapeSelect, setShapeSelected, setDisplayIn
     }
   })
 
+  const dibujarPadres = (shapeSelect:any, shapeChild:any) => {
+    let shapesInfoParent = shapesInfo?.filter((info:any)=> {
+        if(shapeChild.shapes_parents?.indexOf(info.id) < 0){
+          return false;
+        }
+      return true;
+    } );
+
+    shapesInfoParent?.map((e: any) => {
+      if (shapeSelect) {
+  
+        let shape: L.Polygon | L.Circle | null = null;
+  
+        if (e) {
+          let tipo;
+          let coordenadas;
+          if (e?.map_id) {
+            tipo = e?.coordinates_shape?.type;
+            coordenadas = JSON.parse(e?.coordinates_shape?.shape);
+          }
+          else {
+            let json = e.coordinates_shape;
+            tipo = json.type;
+            coordenadas = JSON.parse(json.shape);
+          }
+          // let color = "#" + e?.color //ColorPicker
+          let color = e?.color_shape //React-color no necesita #
+  
+          if (tipo == "polygon" || tipo == "rectangle") {
+            shape = L.polygon(coordenadas, {
+              color: color,
+              opacity: 1,
+              fillColor: color,
+              fillOpacity: 0.3,
+              className: "animate-flicker"
+            });
+          }
+          else if (tipo == "circle") {
+            shape = L.circle(coordenadas.latlng, {
+              radius: coordenadas.radius,
+              color: color,
+              opacity: 1,
+              fillColor: color,
+              fillOpacity: 0.3,
+              className: "animate-flicker"
+            });
+          }
+  
+          shape?.bindPopup(e.tag);
+  
+  
+  
+          shape?.addTo(map);
+        }
+      }
+    })
+  }
+  
   map.on('click', () => {
     if (shapeSelect) {
       setDisplayInfoSidebar(false)

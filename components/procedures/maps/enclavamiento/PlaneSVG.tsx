@@ -7,7 +7,7 @@ import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
 import CreateShape from './modals/CreateShape';
 import ModalInformationShape from './modals/ModalInformationShape';
-import { createShape, deleteShape, editeShape, getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
+import { createShape, deleteShape, editeShape, getMapWithShape, getMapWithShapeEnclavamientoChild } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
@@ -58,15 +58,11 @@ const PlaneSVG = () => {
 
   
   const requesMapData = async () => {
-    const request = await getMapWithShape(router.query.map, session?.accessToken);
+    const request = await getMapWithShapeEnclavamientoChild(router.query.map, session?.accessToken);
     const data = await request.data;
     const payload = data?.data;
     setMapUrl(payload?.image_url)
-    const rshape = payload?.shapes_childs.map((shape: any) => {
-      if (shape.coordinates_shape) {
-        return { ...shape, coordinates_shape: JSON.parse(shape.coordinates_shape) }
-      }
-    })
+    const rshape = payload?.shapes_childs;
     setShapes(rshape);
 
   }

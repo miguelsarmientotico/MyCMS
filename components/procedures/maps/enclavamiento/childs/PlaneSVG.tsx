@@ -175,9 +175,9 @@ const PlaneSVG = () => {
         />
         <CustomizationDetails />
         <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} />
-        <DrawShapes shapes={shapes} shapeSelect={shapeSelect} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} setCurrentShape={setCurrentShape} />
+        <DrawShapes shapes={shapes} shapeSelect={shapeSelect} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} setCurrentShape={setCurrentShape} shapesInfo={shapesInfo} />
       </MapContainer>
-      <CreateShape displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} save={save} shapes={shapesInfo}/>
+      <CreateShape displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} save={save} shapes={shapesInfo} />
       <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} deleteShape={shapeDelete} edit={edit} currentShape={currentShape} visibleEdit={visibleEdit} setVisibleEdit={setVisibleEdit} shapesInfo={shapesInfo}/>
 
      
