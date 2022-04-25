@@ -40,7 +40,7 @@ const TableMap = ({ maps }: any) => {
   const [dataTable, setDataTable] = useState(maps);
   const [currentIten, setCurrentItem] = useState<any>(emptyProduct);
   const [selectedItems, setSelectedItems] = useState<any>([]);
-console.log(dataTable)
+  console.log(dataTable)
 
   const toast = useRef<any>(null);
   const dt = useRef(null);
@@ -149,10 +149,13 @@ console.log(dataTable)
 
 
     const typeMap = (map: any) => {
+      let ALARMA = 1;
       let LAZO = 3;
       let ENCLAVAMIENTO = 2;
       let pathName = '/admin/interactivos/procedures/maps/alarm';
-      
+      if (map.type_id == ALARMA) {
+        pathName = '/admin/interactivos/procedures/maps/alarma'
+      }
       if (map.type_id == LAZO) {
         pathName = '/admin/interactivos/procedures/maps/lazo'
       }
