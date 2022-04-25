@@ -1,3 +1,4 @@
+import { parseTextArea } from "api/Utils/ParseTextArea"
 import { ShapeButtonEdit, ShapeButtonDelete } from "components/elements/buttons/CustomButtonsShape"
 import { Sidebar } from "primereact/sidebar"
 import { useEffect, useState } from "react"
@@ -38,7 +39,7 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
           border: '1px solid #CECECE',
           backgroundColor: "#F0F0F0"
         }}>
-        <div className="p-3 text-xl text-right font-extrabold bg-pantone-325 text-white">{currentShape?.tag}</div>
+        <div className="p-3 text-xl text-right font-extrabold bg-pantone-325 text-white"> <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.tag) }} /></div>
         <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
 
           <span className="text-lg text-pantone-325 font-medium">Instrumentos</span>

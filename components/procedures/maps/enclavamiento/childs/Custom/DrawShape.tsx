@@ -57,7 +57,7 @@ export const DrawShapes = ({ shapes, shapeSelect, setShapeSelected, setDisplayIn
         });
       }
 
-      shape?.bindPopup(e.tag);
+      shape?.bindPopup(e.tag+"");
 
       shape?.on('mouseover', (e: any) => {
         shape?.openPopup();

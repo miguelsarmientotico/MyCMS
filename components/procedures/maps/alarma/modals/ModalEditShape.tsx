@@ -1,5 +1,6 @@
 import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPicker';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
+import CustomInputArea from 'components/evaluations/admin/forms/CustomInputArea';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import { useFormik } from 'formik';
 import { Button } from 'primereact/button';
@@ -124,7 +125,7 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModa
         touchedError={formik.errors.item_shape && formik.touched.item_shape}
         errors={formik.errors.item_shape}
       />
-      <CustomInput
+      <CustomInputArea
         label="Tag"
         name="tag"
         value={formik.values.tag}
