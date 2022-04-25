@@ -10,18 +10,12 @@ type InfoPanelProps = {
 const InfoShape = ({visible, setVisible,shapeSelected} : InfoPanelProps) =>{
   return (
     <div className='sidebar-maps'>
-      <div className={`z-1000 h-10/12 bg-gray-50 rounded-r-md w-10 ${visible ? 'hidden' : 'fixed'}`} style={{ top: '15%' }}>
-        <div className='w-10 h-10 hover:bg-gray-300 cursor-pointer flex justify-center items-center rounded-tr-md' onClick={() => { setVisible(true) }}>
-          <i className='pi pi-bars text-gray-800' style={{ fontSize: '1rem' }} />
-        </div>
-        
-      </div>
       <Sidebar
         icons={() => (
           <React.Fragment >
             <div className="text-left text-white font-extrabold text-lg w-full flex">
-              <span className='flex-none text-shadow-titleMap'>{shapeSelected?.tag}</span>
-              <span className='flex justify-end w-full items-center text-shadow-titleMap cursor-pointer' onClick={() => { setVisible(false) }}>
+              <span className='flex-none text-shadow-titleMap p-1.5'>{shapeSelected?.tag}</span>
+              <span className='flex justify-end w-full items-center text-shadow-titleMap cursor-pointer px-2' onClick={() => { setVisible(false) }}>
                 <i className='pi pi-chevron-left text-left' />
               </span>
             </div>

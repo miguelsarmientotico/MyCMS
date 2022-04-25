@@ -8,12 +8,13 @@ type InfoPanelProps = {
   visible: boolean,
   setVisible: React.Dispatch<React.SetStateAction<boolean>>,
   fullMaps: Map[]
-  mapUrl:string,
+  mapUrl:any
 }
 const InfoPanel = ({ visible, setVisible, fullMaps, mapUrl }: InfoPanelProps) => {
   const [showInfoType, setShowInfoType] = useState<boolean>(false);
   const [selectedMap, setSelectedMap] = useState<Map>();
-  const [image_url,setImageUrl] = useState(mapUrl)
+
+  
   console.log(selectedMap)
   const header = (
     <div className="flex w-full">
@@ -42,8 +43,8 @@ const InfoPanel = ({ visible, setVisible, fullMaps, mapUrl }: InfoPanelProps) =>
         icons={() => (
           <React.Fragment >
             <div className="text-left text-white font-extrabold text-lg w-full flex">
-              <span className='flex-none text-shadow-titleMap'>Arbol de Navegación</span>
-              <span className='flex justify-end w-full items-center text-shadow-titleMap cursor-pointer' onClick={() => { setVisible(false) }}>
+              <span className='flex-none text-shadow-titleMap p-1.5'>Arbol de Navegación</span>
+              <span className='flex justify-end w-full items-center text-shadow-titleMap cursor-pointer px-2' onClick={() => { setVisible(false) }}>
                 <i className='pi pi-chevron-left text-left' />
               </span>
             </div>
@@ -74,11 +75,10 @@ const InfoPanel = ({ visible, setVisible, fullMaps, mapUrl }: InfoPanelProps) =>
           panelStyle={{width:'20%'}}
           placeholder={"Planos"}
           onChange={(e) => setSelectedMap(e.value)}
-          // onMouseDown={() => setImageUrl(selectedMap.image_url)}
+          // onMouseDown={() => mapUrl(selectedMap.image_url)}
         />
 
       </Sidebar>
-     {console.log(mapUrl)}
     </div>
   )
 }

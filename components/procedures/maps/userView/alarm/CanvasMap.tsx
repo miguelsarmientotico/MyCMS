@@ -19,7 +19,8 @@ const CanvasMap = () => {
   const [fullMaps, setFullMaps] = useState<Map[]>([])
   const [showSideInfo, setShowSideInfo] = useState(false)
   const [showInfoShape, setShowInfoShape] = useState(false)
-  const mapUrl = ""
+  //url de mapa de alarma
+  const [mapUrl, setMapUrl] = useState();
 
   useEffect(() => {
     if (status == "authenticated" && router.query.file && router.query.type) {
@@ -27,6 +28,12 @@ const CanvasMap = () => {
     }
   }, [router, status])
 
+  //activa panel de info de shape
+  const visibleInfoShape = () =>{
+    setShowInfoShape(true)
+    console.log("Active info shape")
+    console.log(showInfoShape)
+  }
 
   const requesMapData = async () => {
     const file_id = router.query.file;
@@ -46,8 +53,9 @@ const CanvasMap = () => {
 
   return (
     <div>
-      <InfoPanel visible={showSideInfo} setVisible={setShowSideInfo} fullMaps={fullMaps} mapUrl={mapUrl} />
-      {/* <InfoShape visible={showInfoShape} setVisible={setShowInfoShape} shapeSelected={undefined} /> */}
+      <button onClick={visibleInfoShape} className='border-4 p-3'>Click</button>
+      <InfoPanel visible={showSideInfo} setVisible={setShowSideInfo} fullMaps={fullMaps} mapUrl={setMapUrl} />
+      <InfoShape visible={showInfoShape} setVisible={setShowInfoShape} shapeSelected={undefined} />
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
