@@ -13,7 +13,7 @@ type DrawShapeLazoParameter = {
   current: any,
 }
 
-export const DrawLazoShapes = ({ shapes, shapeSelect, setShapeSelect, currentInfo, current, statusView, setStatusView }: DrawShapeLazoParameter) => {
+export const DrawLazoShapes = ({ shapes, shapeSelect, setShapeSelect, currentInfo, current, statusView, setStatusView }: any) => {
 
   const map = useMap();
   let a = 0;
@@ -29,10 +29,11 @@ export const DrawLazoShapes = ({ shapes, shapeSelect, setShapeSelect, currentInf
     if (e) {
       let tipo;
       let coordenadas;
-      tipo = e?.type;
-      coordenadas = JSON.parse(e?.shape);
-      // let color = "#" + e?.color //ColorPicker
+
       let color = e?.color_shape //React-color no necesita #
+
+      tipo = e?.coordinates_shape?.type;
+      coordenadas = JSON.parse(e?.coordinates_shape?.shape);
 
       if (tipo == "polygon" || tipo == "rectangle") {
         shape = L.polygon(coordenadas, {
@@ -54,7 +55,7 @@ export const DrawLazoShapes = ({ shapes, shapeSelect, setShapeSelect, currentInf
         });
       }
 
-      shape?.bindPopup(currentInfo?.tag + "");
+      shape?.bindPopup(e?.tag + "");
 
       shape?.on('mouseover', (e: any) => {
         shape?.openPopup();

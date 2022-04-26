@@ -9,9 +9,9 @@ import { bounds } from '../../alarm/Custom/StaticData';
 import { getMapTypes, getProcedureByIdType } from 'api/FetchData/procedures/MapService';
 import { InformationLazo, Map, Procedure } from 'types/ProcedureTypes';
 import InfoPanel from './components/InfoPanel';
-import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
-import { DrawLazoShapes } from './components/DrawLazoShapes';
+import { getMapWithShape, getMapWithShapeEnclavamientoChild } from 'api/FetchData/maps_shapes/ShapesFetch';
 import InfoShapePanel from './components/InfoShapePanel';
+import { DrawLazoShapes } from './components/DrawLazoShapes';
 
 const CanvasMap = () => {
   const { data: session, status } = useSession()
@@ -27,7 +27,7 @@ const CanvasMap = () => {
   const [shapeSelect, setShapeSelect] = useState<any>();
   const [showShapeInfo, setShowShapeInfo] = useState(false);
   let shapeSelected: any = null;
-
+ 
   const handleSetShape = (e: any) => {
     setShapeSelect(e)
   }
@@ -63,19 +63,18 @@ const CanvasMap = () => {
   const requestShapesFromMap = async () => {
     if (currentMap) {
       setLoader(true);
-      const request = await getMapWithShape(currentMap?.id, session?.accessToken);
+      const request = await  getMapWithShapeEnclavamientoChild(currentMap?.id, session?.accessToken);
       const response = await request.data.data;
-      const resShapes: Shape = response.shapes_childs[0];
-      let coordinates = JSON.parse(resShapes.coordinates_shape + "");
-      setCurrenMapShapes(coordinates);
-      setCurrentInfo({
+      const resShapes: Shape[] = response.shapes_childs;
+      setCurrenMapShapes(resShapes);
+     /* setCurrentInfo({
         color: resShapes.color_shape,
         tag: resShapes.tag,
         strategy: resShapes.cause_shape,
         purpose: resShapes.description,
         autoControl: resShapes.solution_shape,
         actions: resShapes.actions
-      })
+      })*/
       setLoader(false)
     }
   }
@@ -126,15 +125,13 @@ const CanvasMap = () => {
           opacity={0.9}
           zIndex={10}
         />
-        <DrawLazoShapes
+
+      <DrawLazoShapes
           shapes={currenMapShapes}
           shapeSelect={shapeSelect}
-          setShapeSelect={handleSetShape}
-          currentInfo={currentInfo}
-          current={shapeSelected}
-          statusView={showShapeInfo}
           setStatusView={setShowShapeInfo}
         />
+     
       </MapContainer>
     </div >
   )
