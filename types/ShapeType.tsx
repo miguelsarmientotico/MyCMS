@@ -14,7 +14,8 @@ export interface Shape {
   color_shape?: string | null;
   category_id: string | null;
   pivot?: Pivot | null;
-  map_id?: number | null
+  map_id?: number | null;
+  actions?: Action[];
 }
 
 export interface Pivot {

@@ -16,6 +16,7 @@ import ModalEditMap from './ModalEditMap';
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableHeader, CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
+import { ALARMA, ENCLAVAMIENTO, LAZO } from 'types/ConstantesShape';
 const TableMap = ({ maps }: any) => {
   const router = useRouter();
 
@@ -170,11 +171,41 @@ const TableMap = ({ maps }: any) => {
       }
     }
 
+    const typeMapUser = (map: any) => {
+     
+      let type = 0;
+      let pathName = '/planosInteractivos/enclavamientos';
+      if (map.type_id == ALARMA) {
+        pathName = '/planosInteractivos/alarmas'
+        type = ALARMA;
+      }
+      if (map.type_id == LAZO) {
+        pathName = '/planosInteractivos/lazosControl'
+        type = LAZO;
+      }
+      if (map.type_id == ENCLAVAMIENTO) {
+        pathName = '/planosInteractivos/enclavamientos'
+        type = ENCLAVAMIENTO;
+      }
+      return {
+        pathname: pathName,
+        query: {
+          type,
+          file:router.query.file
+        }
+      }
+    }
+
+
     return (
       <CustomTableActions>
         <CustomButtonShowLink
           href={typeMap(rowData)}
           label="Mostrar"
+        />
+         <CustomButtonShowLink
+          href={typeMapUser(rowData)}
+          label="Detalles"
         />
         <CustomButtonEdit onClick={() => showEdit(rowData)} />
         <CustomButtonDelete onClick={() => showDelete(rowData)} />
@@ -224,6 +255,7 @@ const TableMap = ({ maps }: any) => {
                     onSelectionChange={(e: any) => setSelectedItems(e.value)}
                     actions={actionBody}
                     colums={columns}
+                    minWithActionBody="18rem"
                   >
                   </CustomDataTable>
                 }
