@@ -58,7 +58,7 @@ const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProp
             }
           </div>
 
-          <Dialog header={"Acción: " + currentInfoAction?.title} style={{ width: '80vw' }} visible={dialogVisible} onHide={() => { setDialogVisible(false) }}>
+          <Dialog dismissableMask={true} draggable={false} footer={<></>} header={"Acción: " + currentInfoAction?.title} style={{ width: '80vw' }} visible={dialogVisible} onHide={() => { setDialogVisible(false) }}>
             <img src={currentInfoAction?.content} alt="" width='100%' height={'auto'} />
             <div dangerouslySetInnerHTML={{ __html: currentInfoAction?.description + "" }} />
           </Dialog>

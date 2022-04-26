@@ -170,11 +170,43 @@ const TableMap = ({ maps }: any) => {
       }
     }
 
+    const typeMapUser = (map: any) => {
+      let ALARMA = 1;
+      let LAZO = 3;
+      let ENCLAVAMIENTO = 2;
+      let type = 0;
+      let pathName = '/planosInteractivos/enclavamientos';
+      if (map.type_id == ALARMA) {
+        pathName = '/planosInteractivos/alarmas'
+        type = ALARMA;
+      }
+      if (map.type_id == LAZO) {
+        pathName = '/planosInteractivos/lazosControl'
+        type = LAZO;
+      }
+      if (map.type_id == ENCLAVAMIENTO) {
+        pathName = '/planosInteractivos/enclavamientos'
+        type = ENCLAVAMIENTO;
+      }
+      return {
+        pathname: pathName,
+        query: {
+          type,
+          file:router.query.file
+        }
+      }
+    }
+
+
     return (
       <CustomTableActions>
         <CustomButtonShowLink
           href={typeMap(rowData)}
           label="Mostrar"
+        />
+         <CustomButtonShowLink
+          href={typeMapUser(rowData)}
+          label="MostrarUser"
         />
         <CustomButtonEdit onClick={() => showEdit(rowData)} />
         <CustomButtonDelete onClick={() => showDelete(rowData)} />
@@ -224,6 +256,7 @@ const TableMap = ({ maps }: any) => {
                     onSelectionChange={(e: any) => setSelectedItems(e.value)}
                     actions={actionBody}
                     colums={columns}
+                    minWithActionBody="18rem"
                   >
                   </CustomDataTable>
                 }
