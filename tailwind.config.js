@@ -13,7 +13,9 @@ module.exports = {
       '50': 50,
       '75': 75,
       '100': 100,
-      '1000': 1000
+      '1000': 1000,
+      '1100': 1100,
+      '1200': 1200,
     },
     fontFamily: {
       'nunito': ['Helvetica'],
@@ -80,6 +82,7 @@ module.exports = {
         '10/12': '83.1%',
         '11/12': '91.3%',
         '12/12': '100%',
+        'nav-h': '78px'
       },
       inset: {
         "1/6": '17%'
@@ -92,6 +95,14 @@ module.exports = {
           'planta': '#1abc9c',
           'pfd': '#e74c3c',
           'pids': '#9b59b6'
+        },
+        navbar: {
+          'pantone-325': '#00778b',
+          'pantone-3145': '#64ccc9',
+          'pantone-124': '#eaaa00',
+          'pantone-1725': '#d22630',
+          'pantone-cool-gray-10': '#4d4d4d',
+          'dark-text': '#919EAB',
         }
       },
       maxHeight: {
