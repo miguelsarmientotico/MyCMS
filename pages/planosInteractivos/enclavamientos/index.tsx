@@ -19,7 +19,7 @@ type MenuItemsNavbar = {
 type SeparatorMenu = { separator: boolean }
 
 const DynamicComponentWithNoSSR = dynamic(
-  () => import('components/procedures/maps/userView/lazo/CanvasMap'),
+  () => import('components/procedures/maps/userView/enclavamiento/CanvasMap'),
   { ssr: false }
 )
 
