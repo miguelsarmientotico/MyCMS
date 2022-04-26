@@ -1,53 +1,49 @@
-import { Sidebar } from "primereact/sidebar"
-import React from "react"
+import React from 'react'
+import { Sidebar } from 'primereact/sidebar';
 
-type InfoPanelProps = {
+type InfoPanelShapeProps = {
   visible: boolean,
   setVisible: React.Dispatch<React.SetStateAction<boolean>>,
-  shapeSelected: any
+  information?: any;
 }
+const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProps) => {
 
-const InfoShape = ({visible, setVisible,shapeSelected} : InfoPanelProps) =>{
   return (
     <div className='sidebar-maps'>
+
       <Sidebar
         icons={() => (
           <React.Fragment >
-            <div className="text-left text-white font-extrabold text-lg w-full flex">
-              <span className='flex-none text-shadow-titleMap p-1.5'>{shapeSelected?.tag}</span>
-              <span className='flex justify-end w-full items-center text-shadow-titleMap cursor-pointer px-2' onClick={() => { setVisible(false) }}>
+            <div className="text-left text-white font-extrabold text-lg w-full flex p-2">
+              <span className='flex-none text-shadow-titleMap'>ALARMAS</span>
+              <span className='flex justify-end w-full items-center text-shadow-titleMap cursor-pointer' onClick={() => { setVisible(false) }}>
                 <i className='pi pi-chevron-left text-left' />
               </span>
             </div>
           </React.Fragment>
         )}
-        
         showCloseIcon={false}
         visible={visible}
         position="left"
         onHide={() => setVisible(false)}
         modal={false}
         className="sidebar-maps"
-        style={{
-          height: '83.1%',
-          top: '6%',
-          width: '25%',
-          'box-shadow': '0 0 6px 2px rgba(92, 195, 192)',
-          'border-radius': '10px',
-        }}>
-        <div className="mt-4 mb-4 pb-2 border-t-4 border-b-2 border-var2-pantone-inco">
-          <div className="text-lg text-pantone-325 font-medium underline">Instrumentos:</div>
-            <div dangerouslySetInnerHTML={{ __html: shapeSelected?.instrument_shape }} />
-          <div className="text-lg text-pantone-325 font-medium pt-2 underline">Descripción:</div>
-            <div dangerouslySetInnerHTML={{ __html: shapeSelected?.description }} />
-          <div className="text-lg text-pantone-325 font-medium pt-2 underline">Causas:</div>
-            <div dangerouslySetInnerHTML={{ __html: shapeSelected?.cause_shape }} />
-          <div className="text-lg text-pantone-325 font-medium pt-2 underline">Solución:</div>
-            <div dangerouslySetInnerHTML={{ __html: shapeSelected?.solution_shape }} />
+        style={{ height: '83.1%', 'box-shadow': '0 0 6px 2px rgba(92, 195, 192)', 'border-radius': '10px', top: '6%', width: '25%' }}>
+        <div className='mt-4'>
+          <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
+            <span className="text-lg text-pantone-325 font-medium">Instrumentos:</span>
+            <div dangerouslySetInnerHTML={{ __html: information?.instrument_shape + "" }} />
+            <span className="text-lg text-pantone-325 font-medium">Descripción:</span>
+            <div dangerouslySetInnerHTML={{ __html: information?.description + "" }} />
+            <span className="text-lg text-pantone-325 font-medium">Causas:</span>
+            <div dangerouslySetInnerHTML={{ __html: information?.cause_shape + "" }} />
+            <span className="text-lg text-pantone-325 font-medium">Consecuencias:</span>
+            <div dangerouslySetInnerHTML={{ __html: information?.solution_shape + "" }} />
+          </div>
         </div>
       </Sidebar>
-      
     </div>
   )
 }
-export default InfoShape
+
+export default InfoShapePanel

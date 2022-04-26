@@ -6,10 +6,13 @@ import { Shape } from 'types/ShapeType';
 import L from "leaflet";
 import 'leaflet-draw'
 import { bounds } from '../../alarm/Custom/StaticData';
-import { getMapTypes, getProcedureByIdType } from 'api/FetchData/procedures/MapService';
+import { getProcedureByIdType } from 'api/FetchData/procedures/MapService';
 import { Map, Procedure } from 'types/ProcedureTypes';
-import InfoPanel from '../alarm/components/InfoPanel';
-import InfoShape from './components/InfoShape';
+import InfoPanel from './components/InfoPanel';
+import { getMapWithShapeEnclavamientoChild } from 'api/FetchData/maps_shapes/ShapesFetch';
+import InfoShapePanel from './components/InfoShape';
+import { DrawAlarmShapes } from './components/DrawAlarmShapes';
+import { ALARMA } from 'types/ConstantesShape';
 
 const CanvasMap = () => {
   const { data: session, status } = useSession()
@@ -18,44 +21,84 @@ const CanvasMap = () => {
   const router = useRouter();
   const [fullMaps, setFullMaps] = useState<Map[]>([])
   const [showSideInfo, setShowSideInfo] = useState(false)
-  const [showInfoShape, setShowInfoShape] = useState(false)
-  //url de mapa de alarma
-  const [mapUrl, setMapUrl] = useState();
+  const [currentMap, setCurrentMap] = useState<Map | null>();
+  const [currenMapShapes, setCurrenMapShapes] = useState<any[]>([]);
+  const [currentShape, setCurrentShape] = useState<any>(null);
+  const [loader, setLoader] = useState(true);
+  const [shapeSelect, setShapeSelect] = useState<any>();
+  const [showShapeInfo, setShowShapeInfo] = useState(false);
+  let shapeSelected: any = null;
+
+  const handleSetShape = (e: any) => {
+    setShapeSelect(e)
+  }
 
   useEffect(() => {
-    if (status == "authenticated" && router.query.file && router.query.type) {
+    setShapeSelect(shapeSelected)
+
+  }, [shapeSelected])
+
+  useEffect(() => {
+    if (status == "authenticated" && router.query.file) {
+      setShowShapeInfo(false);
       requesMapData();
     }
   }, [router, status])
 
-  //activa panel de info de shape
-  const visibleInfoShape = () =>{
-    setShowInfoShape(true)
-    console.log("Active info shape")
-    console.log(showInfoShape)
-  }
-
   const requesMapData = async () => {
     const file_id = router.query.file;
-    const type_id = router.query.type;
-    const request = await getProcedureByIdType(file_id, type_id, session?.accessToken);
+    const request = await getProcedureByIdType(file_id, ALARMA, session?.accessToken);
     const payload: Procedure[] = await request.data.data;
+
     let flistMap: Map[] = [];
     payload.map((procedure: Procedure, index) => {
-      console.log(procedure)
       if (procedure.filter_maps) {
         for (const mapa of procedure?.filter_maps)
           flistMap.push(mapa)
       }
     })
     setFullMaps(flistMap);
+    setCurrentMap(flistMap[0]);
   }
 
+  const requestShapesFromMap = async () => {
+    if (currentMap) {
+      setLoader(true);
+      const request = await getMapWithShapeEnclavamientoChild(currentMap?.id, session?.accessToken);
+      const response = await request.data.data;
+      const resShapes: Shape[] = response.shapes_childs;
+      setCurrenMapShapes(resShapes);
+      setLoader(false)
+    }
+  }
+
+  useEffect(() => {
+    if (showShapeInfo) {
+      setShowSideInfo(false)
+    }
+    if (showSideInfo) {
+      setShowShapeInfo(false)
+    }
+  }, [showShapeInfo, showSideInfo])
+
+
   return (
+
     <div>
-      <button onClick={visibleInfoShape} className='border-4 p-3'>Click</button>
-      <InfoPanel visible={showSideInfo} setVisible={setShowSideInfo} fullMaps={fullMaps} mapUrl={setMapUrl} />
-      <InfoShape visible={showInfoShape} setVisible={setShowInfoShape} shapeSelected={undefined} />
+      <div id="map" className={`preloader ${loader ? 'z-1100' : 'complete z-0'}`}></div>
+      <InfoPanel
+        visible={showSideInfo}
+        setVisible={setShowSideInfo}
+        mapas={fullMaps}
+        currentMap={currentMap}
+        setCurrentMap={setCurrentMap}
+        requestShape={requestShapesFromMap}
+      />
+      <InfoShapePanel
+        information={currentShape}
+        visible={showShapeInfo}
+        setVisible={setShowShapeInfo}
+      />
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
@@ -67,16 +110,23 @@ const CanvasMap = () => {
         zoomControl={false}
         wheelPxPerZoomLevel={240}
         bounds={bounds}
-
-        style={{ height: '100vh', width: '100wh' }}
+        style={{ height: 'calc(100vh - 80px)', width: '100vw' }}
         className="bg-white"
       >
         <ImageOverlay
-          url={"/planos/PlanoPrueba.svg"}
+          url={currentMap?.image_url + ""}
           bounds={bounds}
           opacity={0.9}
           zIndex={10}
         />
+
+        <DrawAlarmShapes
+          shapes={currenMapShapes}
+          shapeSelect={shapeSelect}
+          setStatusView={setShowShapeInfo}
+          setCurrentShape={setCurrentShape}
+        />
+
       </MapContainer>
     </div >
   )
