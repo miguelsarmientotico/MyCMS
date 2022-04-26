@@ -7,13 +7,14 @@ import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
 import CreateShape from './modals/CreateShape';
 import ModalInformationShape from './modals/ModalInformationShape';
-import { createShape, deleteShape, editeShape, getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
+import { createShape, deleteShape, editeShape, getMapWithShape, getMapWithShapeEnclavamientoChild } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { Toast } from 'primereact/toast';
 import { TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import ActionsButtonEnclavamiento from './Custom/ActionsButtonEnclavamiento';
 
 const PlaneSVG = () => {
 
@@ -57,15 +58,11 @@ const PlaneSVG = () => {
 
   
   const requesMapData = async () => {
-    const request = await getMapWithShape(router.query.map, session?.accessToken);
+    const request = await getMapWithShapeEnclavamientoChild(router.query.map, session?.accessToken);
     const data = await request.data;
     const payload = data?.data;
     setMapUrl(payload?.image_url)
-    const rshape = payload?.shapes_childs.map((shape: any) => {
-      if (shape.coordinates_shape) {
-        return { ...shape, coordinates_shape: JSON.parse(shape.coordinates_shape) }
-      }
-    })
+    const rshape = payload?.shapes_childs;
     setShapes(rshape);
 
   }
@@ -110,8 +107,8 @@ const PlaneSVG = () => {
 
   const edit = async (id: any, shape: any) => {
     setStateLoading(true);
-    let idMapa = router.query.map;
-    let data = { ...shape, map_id: idMapa };
+
+    let data = { ...shape};
 
     try {
       const response = await editeShape(id, data, session?.accessToken);
@@ -153,7 +150,7 @@ const PlaneSVG = () => {
     <div>
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
-     
+     <ActionsButtonEnclavamiento></ActionsButtonEnclavamiento>
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
