@@ -16,6 +16,7 @@ import ModalEditMap from './ModalEditMap';
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableHeader, CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
+import { ALARMA, ENCLAVAMIENTO, LAZO } from 'types/ConstantesShape';
 const TableMap = ({ maps }: any) => {
   const router = useRouter();
 
@@ -171,9 +172,7 @@ const TableMap = ({ maps }: any) => {
     }
 
     const typeMapUser = (map: any) => {
-      let ALARMA = 1;
-      let LAZO = 3;
-      let ENCLAVAMIENTO = 2;
+     
       let type = 0;
       let pathName = '/planosInteractivos/enclavamientos';
       if (map.type_id == ALARMA) {
@@ -206,7 +205,7 @@ const TableMap = ({ maps }: any) => {
         />
          <CustomButtonShowLink
           href={typeMapUser(rowData)}
-          label="MostrarUser"
+          label="Detalles"
         />
         <CustomButtonEdit onClick={() => showEdit(rowData)} />
         <CustomButtonDelete onClick={() => showDelete(rowData)} />

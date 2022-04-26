@@ -13,7 +13,7 @@ type DrawShapeLazoParameter = {
   current: any,
 }
 
-export const DrawLazoShapes = ({ shapes, shapeSelect, setShapeSelect, currentInfo, current, statusView, setStatusView }: any) => {
+export const DrawLazoShapes = ({ shapes, shapeSelect, setShapeSelect, currentInfo, current, statusView, setStatusView, setCurrentShape}: any) => {
 
   const map = useMap();
   let a = 0;
@@ -107,6 +107,9 @@ export const DrawLazoShapes = ({ shapes, shapeSelect, setShapeSelect, currentInf
             opacity: 1,
             fillOpacity: 0.3
           });
+          console.log("Dibujar Hijos", e);
+          dibujarHijos(e);
+          setCurrentShape(e);
           setStatusView(true)
         }
 
@@ -114,7 +117,54 @@ export const DrawLazoShapes = ({ shapes, shapeSelect, setShapeSelect, currentInf
       shape?.addTo(map);
     }
   })
-
+  const dibujarHijos = (shapeParent:any) => {
+    shapeParent?.child_shapes?.map((e: any) => {
+      if (current) {
+        let shape: L.Polygon | L.Circle | null = null;
+        if (e) {
+          let tipo;
+          let coordenadas;
+          if (e?.map_id) {
+            tipo = e?.coordinates_shape?.type;
+            coordenadas = JSON.parse(e?.coordinates_shape?.shape);
+          }
+          else {
+            let json = e.coordinates_shape;
+            tipo = json.type;
+            coordenadas = JSON.parse(json.shape);
+          }
+          // let color = "#" + e?.color //ColorPicker
+          let color = e?.color_shape //React-color no necesita #
+  
+          if (tipo == "polygon" || tipo == "rectangle") {
+            shape = L.polygon(coordenadas, {
+              color: color,
+              opacity: 1,
+              fillColor: color,
+              fillOpacity: 0.3,
+              className: "animate-flicker"
+            });
+          }
+          else if (tipo == "circle") {
+            shape = L.circle(coordenadas.latlng, {
+              radius: coordenadas.radius,
+              color: color,
+              opacity: 1,
+              fillColor: color,
+              fillOpacity: 0.3,
+              className: "animate-flicker"
+            });
+          }
+  
+          shape?.bindPopup(e.tag);
+  
+  
+  
+          shape?.addTo(map);
+        }
+      }
+    })
+  }
   map.on('click', () => {
     if (current) {
       setStatusView(false)

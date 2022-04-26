@@ -9,6 +9,7 @@ import { getNavigationData } from 'api/FetchData/rest/LevelsFetch';
 import { FilesChild, Navigation } from 'types/NavigationTypes';
 import Image from 'next/image';
 import { Menubar } from 'primereact/menubar';
+import { ALARMA, LAZO } from 'types/ConstantesShape';
 
 type MenuItemsNavbar = {
   label: string,
@@ -30,7 +31,7 @@ const Enclavamientos: React.FunctionComponent = () => {
 
 
   useEffect(() => {
-    if (status == "authenticated" && router.query.file && router.query.type) {
+    if (status == "authenticated" && router.query.file) {
       requestHeaderData();
     }
   }, [router, status])
@@ -52,16 +53,19 @@ const Enclavamientos: React.FunctionComponent = () => {
               {
                 label: "Alarmas",
                 command: () => {
-
+                  router.push({ pathname: "/planosInteractivos/alarmas", query: { file: file.id, type: ALARMA  } })
                 }
               },
               {
-                label: "Enclavamientos"
+                label: "Enclavamientos",
+                command:()=>{
+                  router.push({ pathname: "/planosInteractivos/enclavamientos", query: { file: file.id } })
+                }
               },
               {
                 label: "Lazos de Control",
                 command: () => {
-                  router.push({ pathname: "/planosInteractivos/lazosControl", query: { file: file.id, type: 3 } })
+                  router.push({ pathname: "/planosInteractivos/lazosControl", query: { file: file.id, type: LAZO } })
                 }
               }
             ]
