@@ -407,8 +407,12 @@
     color: #00778D !important;
 }
 
-.custom-active-item .p-menuitem-link{
+.custom-active-item .p-menuitem-link {
     background-color: #00778D !important;
     color: white !important;
 }
 
+.gradient-for-customNav {
+    background: rgb(0, 119, 139);
+    background: linear-gradient(90deg, rgba(0, 119, 139, 1) 0%, rgba(100, 204, 201, 1) 45%, rgba(209, 213, 219, 1) 100%);
+}

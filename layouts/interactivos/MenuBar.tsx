@@ -116,7 +116,7 @@ const MenuBar = ({ children }: { children: React.ReactNode }) => {
   }
   return (
     <div>
-      <div className='relative bg-gradient-to-r from-navbar-pantone-325 via-navbar-pantone-3145 to-gray-300' style={{ height: '80px', zIndex: 1100 }}>
+      <div className='relative gradient-for-customNav' style={{ height: '80px', zIndex: 1100 }}>
         <div className='flex justify-start items-center h-full'>
           <img src='/banner/left-arrow.png' className='h-8 w-auto mx-2 cursor-pointer' onClick={() => { router.back() }} />
           <div className='relative w-52 h-14 mx-5'>
