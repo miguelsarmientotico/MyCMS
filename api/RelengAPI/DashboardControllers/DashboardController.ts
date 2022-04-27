@@ -64,9 +64,13 @@ export class DashboardService {
 
   async getAllAreas() {
     const firstLevel = await this.getFirstLevel();
-    //console.log("first level",firstLevel);
-    const levels = await firstLevel.data[0].levels;
-    //console.log("levels", levels);
+    console.log("first level",firstLevel);
+    let levels = await firstLevel.data[0].levels;
+    levels = [
+      firstLevel.data[0],
+      ...levels
+    ];
+    console.log("levels", levels);
     let areas:any[] = [];
     await Promise.all(levels.map(async(level:any)=>{
       let area = await this.getEspecificArea(level.id);
