@@ -17,6 +17,7 @@ import QuestionDeleteModal from 'components/evaluations/admin/QuestionDeleteModa
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
+import { LEVEL_ROOT_ID } from 'types/Constantes';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const level = context.query.level;
@@ -47,12 +48,18 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     return { props: { payloadFileQuestion, dataBread, source: 1, session } }
   }
   else if (session) {
-    const resLevel = await getLevel(6, session?.accessToken);
+    const resLevel = await getLevel(LEVEL_ROOT_ID, session?.accessToken);
     const payloadLevel = await resLevel.data;
     const dataLevel: LevelEstructure = payloadLevel.data[0];
+
+    const resBread = await getBreadCrumEvaluations(LEVEL_ROOT_ID, 1, session?.accessToken)
+    const payloadBread = await resBread.data;
+
+    const dataBread: BreadcrumbStructure[] = payloadBread.data;
     return {
       props: {
-        dataLevel, source: 2, session
+        dataLevel, source: 2, session,
+        dataBread
       }
     }
   }
@@ -155,7 +162,7 @@ const QuestionManager = ({ dataLevel, payloadFileQuestion, dataBread, source }: 
   }
 
   return (
-    <div className="mt-10 max-w-4xl mx-auto">
+    <div className="max-w-5xl mx-auto">
       <Toast ref={toast} />
       <QuestionCreateModal visible={stateCreate} close={closeModalCreate} onSuccess={() => onSuccessSave()} onError={errorToast}></QuestionCreateModal>
       <QuestionEditModal question={questionCurrent} visible={stateEdit} close={closeModalEdit} onSuccess={() => onSuccessSave()} onError={errorToast}></QuestionEditModal>
@@ -164,7 +171,7 @@ const QuestionManager = ({ dataLevel, payloadFileQuestion, dataBread, source }: 
         Gestor de Preguntas
       </div>
       <BreadCrum breadCrum={breadcrum} current={ldata} />
-      <div className="border-2 rounded-lg shadow-lg bg-white mb-5">
+      <div className="border-2 rounded-lg shadow-lg bg-white">
         <div className="grid grid-flow-col justify-items-end m-4">
           <div className="justify-self-start">
             {

@@ -11,7 +11,7 @@ import { Dialog } from 'primereact/dialog';
 import { InputText } from 'primereact/inputtext';
 import useSWR from 'swr';
 import {genericFetcher} from 'api/RelengAPI/RelengAPI';
-import type {Shape} from 'types/ProcedureTypes';
+//import type {Shape} from 'types/ProcedureTypes';
 
 import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 
@@ -21,7 +21,7 @@ const TableShape = () => {
   /**
    * Categoria Vacia
    */
-  let emptyProduct:Shape = {
+  let emptyProduct:any = {
     id: null,
     item_shape: null,
     name: null,
@@ -69,7 +69,7 @@ const TableShape = () => {
   /**
    * Shape
    */
-  const [shape, setShape] = useState<Shape>(emptyProduct);
+  const [shape, setShape] = useState<any>(emptyProduct);
   /**
    * Validacion de los Datos
    */
@@ -186,17 +186,17 @@ const TableShape = () => {
     setShapeDialog(true);
   }
 
-  const viewShape = (shape:Shape) => {
+  const viewShape = (shape:any) => {
     setSubmitted(false);
     setShape({...shape});
     setViewDialog(true);
   }
-  const viewEditShape = (shape:Shape) => {
+  const viewEditShape = (shape:any) => {
     setSubmitted(false);
     setShape({...shape});
     setShapeDialog(true);
   }
-  const viewDeleteShape = (shape:Shape) => {
+  const viewDeleteShape = (shape:any) => {
     setSubmitted(false);
     setShape({...shape});
     setDeleteShapeDialog(true);

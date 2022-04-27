@@ -69,42 +69,42 @@
     }
     
     @keyframes flickerAnimation {
-      0%   { opacity:1.0; stroke-width: 2px;}
-      20%  { opacity:0.9; stroke-width: 4px;}
-      40%  { opacity:0.8; stroke-width: 6px;}
-      60%  { opacity:0.6; stroke-width: 7px;}
-      80%  { opacity:0.4; stroke-width: 8px;}
-      100% { opacity:0.2; stroke-width: 9px;}
+      0%   { opacity:1.0; stroke-width: 1px;}
+      20%  { opacity:0.9; stroke-width: 2px;}
+      40%  { opacity:0.8; stroke-width: 3px;}
+      60%  { opacity:0.6; stroke-width: 4px;}
+      80%  { opacity:0.4; stroke-width: 5px;}
+      100% { opacity:0.2; stroke-width: 6px;}
     }
     @-o-keyframes flickerAnimation{
-      0%   { opacity:1.0; stroke-width: 2px;}
-      20%  { opacity:0.9; stroke-width: 4px;}
-      40%  { opacity:0.8; stroke-width: 6px;}
-      60%  { opacity:0.6; stroke-width: 7px;}
-      80%  { opacity:0.4; stroke-width: 8px;}
-      100% { opacity:0.2; stroke-width: 9px;}
+      0%   { opacity:1.0; stroke-width: 1px;}
+      20%  { opacity:0.9; stroke-width: 2px;}
+      40%  { opacity:0.8; stroke-width: 3px;}
+      60%  { opacity:0.6; stroke-width: 4px;}
+      80%  { opacity:0.4; stroke-width: 5px;}
+      100% { opacity:0.2; stroke-width: 6px;}
     }
     @-moz-keyframes flickerAnimation{
-      0%   { opacity:1.0; stroke-width: 2px;}
-      20%  { opacity:0.9; stroke-width: 4px;}
-      40%  { opacity:0.8; stroke-width: 6px;}
-      60%  { opacity:0.6; stroke-width: 7px;}
-      80%  { opacity:0.4; stroke-width: 8px;}
-      100% { opacity:0.2; stroke-width: 9px;}
+      0%   { opacity:1.0; stroke-width: 1px;}
+      20%  { opacity:0.9; stroke-width: 2px;}
+      40%  { opacity:0.8; stroke-width: 3px;}
+      60%  { opacity:0.6; stroke-width: 4px;}
+      80%  { opacity:0.4; stroke-width: 5px;}
+      100% { opacity:0.2; stroke-width: 6px;}
     }
     @-webkit-keyframes flickerAnimation{
-      0%   { opacity:1.0; stroke-width: 2px;}
-      20%  { opacity:0.9; stroke-width: 4px;}
-      40%  { opacity:0.8; stroke-width: 6px;}
-      60%  { opacity:0.6; stroke-width: 7px;}
-      80%  { opacity:0.4; stroke-width: 8px;}
-      100% { opacity:0.2; stroke-width: 9px;}
+      0%   { opacity:1.0; stroke-width: 1px;}
+      20%  { opacity:0.9; stroke-width: 2px;}
+      40%  { opacity:0.8; stroke-width: 3px;}
+      60%  { opacity:0.6; stroke-width: 4px;}
+      80%  { opacity:0.4; stroke-width: 5px;}
+      100% { opacity:0.2; stroke-width: 6px;}
     }
     .animate-flicker {
-       -webkit-animation: flickerAnimation 0.8s infinite;
-       -moz-animation: flickerAnimation 0.8s infinite;
-       -o-animation: flickerAnimation 0.8s infinite;
-        animation: flickerAnimation 0.8s infinite;
+       -webkit-animation: flickerAnimation 1s infinite;
+       -moz-animation: flickerAnimation 1s infinite;
+       -o-animation: flickerAnimation 1s infinite;
+        animation: flickerAnimation 1s infinite;
     }
     @keyframes flickerAnimation2 {
       0%   { opacity:1.0;}

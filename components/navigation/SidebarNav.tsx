@@ -46,7 +46,7 @@ const SidebarNav = ({ session, origin }: any) => {
   const getTotalRecentDocuments = (files: any) => {
     let amount = 0;
     files.map((file: FilesChild) => {
-      amount = amount + file?.count_documents_recent + file?.count_equipments_recent;
+      amount = amount + file?.count_documents_recent + file?.count_equipments_recent + file?.count_maps_recent;
     })
     return amount;
   };
@@ -108,6 +108,7 @@ const SidebarNav = ({ session, origin }: any) => {
           position="left"
           onHide={() => setVisible(false)}
           style={{ height: '90%', 'box-shadow': '0 0 6px 2px rgba(92, 195, 192)', 'border-radius': '10px' }}
+          modal={false}
         >
           <Accordion activeIndex={1}>
             {
@@ -124,7 +125,7 @@ const SidebarNav = ({ session, origin }: any) => {
                               <div className="mt-2 flex flex-col space-y-1">
                                 {
                                   subNav?.files_childs.map((file: FilesChild, index: number) => {
-                                    let recentDocs = file.count_documents_recent + file.count_equipments_recent;
+                                    let recentDocs = file.count_documents_recent + file.count_equipments_recent + file?.count_maps_recent;
                                     if (origin.from == 2 && breadcrum[3] && file.id == breadcrum[3].id)
                                       return (
                                         <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
@@ -161,7 +162,7 @@ const SidebarNav = ({ session, origin }: any) => {
                     <div className="mt-2 flex flex-col space-y-1">
                       {
                         nav?.files_childs.map((file: FilesChild, index: number) => {
-                          let recentDocs = file.count_documents_recent + file.count_equipments_recent;
+                          let recentDocs = file.count_documents_recent + file.count_equipments_recent + file?.count_maps_recent;
                           if (origin.from == 2 && breadcrum[2] && file.id == breadcrum[2].id)
                             return (
                               <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">
@@ -197,7 +198,7 @@ const SidebarNav = ({ session, origin }: any) => {
           <div className="mt-2 flex flex-col space-y-1">
             {
               navigationData?.files_childs.map((file: FilesChild, index: number) => {
-                let recentDocs = file.count_documents_recent + file.count_equipments_recent;
+                let recentDocs = file.count_documents_recent + file.count_equipments_recent + file?.count_maps_recent;
                 if (origin.from == 2 && breadcrum[1] && file.id == breadcrum[1].id)
                   return (
                     <div className="p-3 text-white bg-gray-700 border-l-2 border-gray-900 flex text-sm">

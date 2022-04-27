@@ -16,6 +16,7 @@ import ModalEditMap from './ModalEditMap';
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableHeader, CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
+import { ALARMA, ENCLAVAMIENTO, LAZO } from 'types/ConstantesShape';
 const TableMap = ({ maps }: any) => {
   const router = useRouter();
 
@@ -40,7 +41,7 @@ const TableMap = ({ maps }: any) => {
   const [dataTable, setDataTable] = useState(maps);
   const [currentIten, setCurrentItem] = useState<any>(emptyProduct);
   const [selectedItems, setSelectedItems] = useState<any>([]);
-
+  console.log(dataTable)
 
   const toast = useRef<any>(null);
   const dt = useRef(null);
@@ -100,7 +101,6 @@ const TableMap = ({ maps }: any) => {
     await getDataAll().catch(errorResponse);
     setStateLoading(false);
     setVisibleDelete(false);
-
   }
 
   const deleteSelectedData = async () => {
@@ -147,14 +147,65 @@ const TableMap = ({ maps }: any) => {
    */
   const actionBody = (rowData: any) => {
     //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
+
+
+    const typeMap = (map: any) => {
+      let ALARMA = 1;
+      let LAZO = 3;
+      let ENCLAVAMIENTO = 2;
+      let pathName = '/admin/interactivos/procedures/maps/alarm';
+      if (map.type_id == ALARMA) {
+        pathName = '/admin/interactivos/procedures/maps/alarma'
+      }
+      if (map.type_id == LAZO) {
+        pathName = '/admin/interactivos/procedures/maps/lazo'
+      }
+      if (map.type_id == ENCLAVAMIENTO) {
+        pathName = '/admin/interactivos/procedures/maps/enclavamiento'
+      }
+      return {
+        pathname: pathName,
+        query: {
+          map: map.id
+        }
+      }
+    }
+
+    const typeMapUser = (map: any) => {
+     
+      let type = 0;
+      let pathName = '/planosInteractivos/enclavamientos';
+      if (map.type_id == ALARMA) {
+        pathName = '/planosInteractivos/alarmas'
+        type = ALARMA;
+      }
+      if (map.type_id == LAZO) {
+        pathName = '/planosInteractivos/lazosControl'
+        type = LAZO;
+      }
+      if (map.type_id == ENCLAVAMIENTO) {
+        pathName = '/planosInteractivos/enclavamientos'
+        type = ENCLAVAMIENTO;
+      }
+      return {
+        pathname: pathName,
+        query: {
+          type,
+          file:router.query.file
+        }
+      }
+    }
+
+
     return (
       <CustomTableActions>
         <CustomButtonShowLink
-          href={{
-            pathname: '/shapes',
-            query: { map: rowData.id }
-          }}
+          href={typeMap(rowData)}
           label="Mostrar"
+        />
+         <CustomButtonShowLink
+          href={typeMapUser(rowData)}
+          label="Detalles"
         />
         <CustomButtonEdit onClick={() => showEdit(rowData)} />
         <CustomButtonDelete onClick={() => showDelete(rowData)} />
@@ -204,6 +255,7 @@ const TableMap = ({ maps }: any) => {
                     onSelectionChange={(e: any) => setSelectedItems(e.value)}
                     actions={actionBody}
                     colums={columns}
+                    minWithActionBody="18rem"
                   >
                   </CustomDataTable>
                 }

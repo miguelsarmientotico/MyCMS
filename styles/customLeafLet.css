@@ -1,0 +1,410 @@
+/*LeafLet custom styles*/
+
+.mapas-planta-virtual .leaflet-container {
+    background: #000 !important;
+}
+
+.leaflet-popup-content-wrapper {
+    background: #004582;
+    color: #fff;
+    text-shadow: 0 0 3px #a0a6ff, 0 0 5px white;
+    font-size: 16px;
+    line-height: 24px;
+    border-radius: 10px;
+    top: 50px;
+}
+
+.leaflet-popup-content-wrapper a {
+    color: rgba(255, 255, 255, 0.1);
+}
+
+.custom-popup .leaflet-popup-tip-container {
+    width: 30px;
+    height: 15px;
+}
+
+.leaflet-popup-tip {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+@keyframes flickerAnimation {
+    0% {
+        opacity: 1.0;
+        stroke-width: 2px;
+    }
+
+    20% {
+        opacity: 0.9;
+        stroke-width: 4px;
+    }
+
+    40% {
+        opacity: 0.8;
+        stroke-width: 6px;
+    }
+
+    60% {
+        opacity: 0.6;
+        stroke-width: 7px;
+    }
+
+    80% {
+        opacity: 0.4;
+        stroke-width: 8px;
+    }
+
+    100% {
+        opacity: 0.2;
+        stroke-width: 9px;
+    }
+}
+
+@-o-keyframes flickerAnimation {
+    0% {
+        opacity: 1.0;
+        stroke-width: 2px;
+    }
+
+    20% {
+        opacity: 0.9;
+        stroke-width: 4px;
+    }
+
+    40% {
+        opacity: 0.8;
+        stroke-width: 6px;
+    }
+
+    60% {
+        opacity: 0.6;
+        stroke-width: 7px;
+    }
+
+    80% {
+        opacity: 0.4;
+        stroke-width: 8px;
+    }
+
+    100% {
+        opacity: 0.2;
+        stroke-width: 9px;
+    }
+}
+
+@-moz-keyframes flickerAnimation {
+    0% {
+        opacity: 1.0;
+        stroke-width: 2px;
+    }
+
+    20% {
+        opacity: 0.9;
+        stroke-width: 4px;
+    }
+
+    40% {
+        opacity: 0.8;
+        stroke-width: 6px;
+    }
+
+    60% {
+        opacity: 0.6;
+        stroke-width: 7px;
+    }
+
+    80% {
+        opacity: 0.4;
+        stroke-width: 8px;
+    }
+
+    100% {
+        opacity: 0.2;
+        stroke-width: 9px;
+    }
+}
+
+@-webkit-keyframes flickerAnimation {
+    0% {
+        opacity: 1.0;
+        stroke-width: 2px;
+    }
+
+    20% {
+        opacity: 0.9;
+        stroke-width: 4px;
+    }
+
+    40% {
+        opacity: 0.8;
+        stroke-width: 6px;
+    }
+
+    60% {
+        opacity: 0.6;
+        stroke-width: 7px;
+    }
+
+    80% {
+        opacity: 0.4;
+        stroke-width: 8px;
+    }
+
+    100% {
+        opacity: 0.2;
+        stroke-width: 9px;
+    }
+}
+
+.animate-flicker {
+    -webkit-animation: flickerAnimation 0.8s infinite;
+    -moz-animation: flickerAnimation 0.8s infinite;
+    -o-animation: flickerAnimation 0.8s infinite;
+    animation: flickerAnimation 0.8s infinite;
+}
+
+@keyframes flickerAnimation2 {
+    0% {
+        opacity: 1.0;
+    }
+
+    20% {
+        opacity: 1.0;
+    }
+
+    40% {
+        opacity: 1.0;
+    }
+
+    60% {
+        opacity: 0.0;
+    }
+
+    80% {
+        opacity: 0.0;
+    }
+
+    100% {
+        opacity: 0.0;
+    }
+}
+
+@-o-keyframes flickerAnimation2 {
+    0% {
+        opacity: 1.0;
+    }
+
+    20% {
+        opacity: 1.0;
+    }
+
+    40% {
+        opacity: 1.0;
+    }
+
+    60% {
+        opacity: 0.0;
+    }
+
+    80% {
+        opacity: 0.0;
+    }
+
+    100% {
+        opacity: 0.0;
+    }
+}
+
+@-moz-keyframes flickerAnimation2 {
+    0% {
+        opacity: 1.0;
+    }
+
+    20% {
+        opacity: 1.0;
+    }
+
+    40% {
+        opacity: 1.0;
+    }
+
+    60% {
+        opacity: 0.0;
+    }
+
+    80% {
+        opacity: 0.0;
+    }
+
+    100% {
+        opacity: 0.0;
+    }
+}
+
+@-webkit-keyframes flickerAnimation2 {
+    0% {
+        opacity: 1.0;
+    }
+
+    20% {
+        opacity: 1.0;
+    }
+
+    40% {
+        opacity: 1.0;
+    }
+
+    60% {
+        opacity: 0.0;
+    }
+
+    80% {
+        opacity: 0.0;
+    }
+
+    100% {
+        opacity: 0.0;
+    }
+}
+
+.animate-interlug {
+    -webkit-animation: flickerAnimation2 0.8s infinite;
+    -moz-animation: flickerAnimation2 0.8s infinite;
+    -o-animation: flickerAnimation2 0.8s infinite;
+    animation: flickerAnimation2 0.8s infinite;
+}
+
+
+
+.place-detail {
+    width: 300px;
+    bottom: 27px;
+}
+
+.place-detail .leaflet-popup-content-wrapper {
+    border-radius: 0px;
+    padding: 0px;
+}
+
+.place-detail .leaflet-popup-content {
+    margin: 0px 0px;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+    background: #0065bd;
+    padding: 20px;
+}
+
+.place-detail .place-title {
+    display: block;
+    color: white;
+    background: #0065bd;
+    padding: 8px 0px;
+    font-size: 15px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.place-detail .place-title:hover {
+    cursor: pointer;
+    color: #98c2da;
+}
+
+.place-detail .place-icon {
+    width: 100%;
+    display: block;
+}
+
+
+.leaflet-marker-icon {
+    position: absolute;
+    top: -50px;
+    left: -25px;
+}
+
+.leaflet-container {
+    background: #100800;
+    outline: 0;
+}
+
+.mapa-menu {
+    position: absolute;
+    top: 10px;
+    /* left: 10px; */
+    left: 50px;
+    display: block;
+    z-index: 1000;
+}
+
+.mapa-menu>div {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #0065bdad;
+    cursor: pointer;
+    color: #fff;
+    font: 12px "Helvetica Neue", Arial, Helvetica, sans-serif;
+}
+
+.mapa-menu>div:hover {
+    background: #0065bd;
+}
+
+.atras:hover {
+    background: #ff5722;
+}
+
+
+
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /*background: #000;*/
+    transition: 1s;
+}
+
+.preloader:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: #2B4552;
+    transition: 1s;
+}
+
+.preloader.complete:before {
+    left: -50%;
+}
+
+.preloader:after {
+    content: '';
+    position: absolute;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: #2B4552;
+    transition: 1s;
+}
+
+.preloader.complete:after {
+    right: -50%;
+}
+
+.menubarpids-pdf {
+    background-color: transparent !important;
+    border: none !important;
+}
+
+.menubarpids-pdf+.p-menuitem-text {
+    color: white !important;
+}
+
+.menubarpids-pdf .p-menuitem-text {
+    color: #00778D !important;
+}
+
+.menubarpids-pdf .p-menuitem {}

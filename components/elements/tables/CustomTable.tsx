@@ -20,7 +20,7 @@ export const CustomTableHeader = ({ setGlobalFilter, title }: PropsTableHeader) 
         <h5 className="text-gray-600">{title}</h5>
         <span className="p-input-icon-left">
             <i className="pi pi-search" />
-            <InputText type="search" onInput={setGlobalFilter} className="p-inputtext-sm" placeholder="Buscar..." />
+            <InputText type="search" onInput={setGlobalFilter} className="p-inputtext-sm w-full" placeholder="Buscar..." />
         </span>
     </div>
 }
@@ -34,10 +34,12 @@ interface PropsCustomDataTable {
     titulo: string,
     children: any,
     value: any,
-    selection: any[],
+    selection: any[] | null,
     onSelectionChange: any,
     actions: any; // Acciones dentro de la tabla: Crear, Modificar ...
     colums: CustomDataTableColums[];
+    isSelection?: boolean,
+    minWithActionBody?: any;
 
 }
 export interface CustomDataTableColums {
@@ -47,7 +49,7 @@ export interface CustomDataTableColums {
     body?:any
 }
 
-export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, actions, colums }: PropsCustomDataTable) => {
+export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, actions, colums, isSelection = true, minWithActionBody = '14rem' }: PropsCustomDataTable) => {
 
     const dt = useRef(null);
     const [globalFilter, setGlobalFilter] = useState<null | string>();
@@ -72,7 +74,8 @@ export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, a
             responsiveLayout={tableResponsiveLayout}
             size={tableSize}
         >
-            <Column selectionMode="multiple" headerStyle={{ width: '2rem' }}></Column>
+            
+            {isSelection && <Column selectionMode="multiple" headerStyle={{ width: '2rem' }}></Column>}
             {colums.map(item => {
                 if(item.body){
                     return CustomColumnBody(item.name, item.title, item.body, item.minWidth)
@@ -81,7 +84,7 @@ export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, a
                 }
                 
             })}
-            <Column header="ACCIONES" body={(rowData) => actions(rowData)} exportable={false} style={{ fontSize: FONT_SIZE_TABLE, minWidth: '14rem', padding: PADDING_TABLE_CELL }}></Column>
+            <Column header="ACCIONES" body={(rowData) => actions(rowData)} exportable={false} style={{ fontSize: FONT_SIZE_TABLE, minWidth: minWithActionBody, padding: PADDING_TABLE_CELL }}></Column>
 
         </DataTable>
     </>

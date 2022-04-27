@@ -2,7 +2,7 @@ import React from 'react'
 import { FilesStructure } from 'types/UsefullTypes'
 import Link from 'next/link'
 import Image from 'next/image'
-import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION } from 'types/FolderTypes';
+import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION, TIPO_PLANTA_VIRTUAL } from 'types/FolderTypes';
 import { useGetCustomSession } from 'hooks/useCustomSession';
 
 
@@ -24,7 +24,7 @@ const Bullets = ({ files }: any) => {
       case TIPO_INTERACTIVO:
         return { path: "/interactivo", query: { id: file.id } }
       case TIPO_PFD:
-        return { path: "/pfds", query: { id: file.id, path:file.description } }
+        return { path: "/pfds", query: { id: file.id, path: file.description } }
       case TIPO_PIDS:
         return { path: file.description, query: { id: file.id } }
       case TIPO_INTERACTIVO_DE_PROCEDIMIENTO:
@@ -33,6 +33,8 @@ const Bullets = ({ files }: any) => {
         return { path: "/troubleshooting", query: { id: file.id } }
       case TIPO_BUILDER:
         return { path: "/build/BuildContainer", query: { id: file.id, type: 1 } }
+      case TIPO_PLANTA_VIRTUAL:
+        return { path: "/virtualPlant", query: { area: file.id, location:file.description } }
       default: {
         if (file.is_pdf && !file.is_video)
           return { path: "/document", query: { id: file.id } }
@@ -55,6 +57,15 @@ const Bullets = ({ files }: any) => {
       </div>
     )
   }
+
+  const getFullCountRecent = (file: FilesStructure) => {
+    let total = 0;
+    if (file?.count_equipments_recent) total = total + file?.count_equipments_recent;
+    if (file?.count_documents_recent) total = total + file?.count_documents_recent;
+    if (file?.count_maps_recent) total = total + file?.count_maps_recent;
+    return total == 0 ? null : total;
+  }
+
   return (
     <div className="flex-1 w-full h-full lg:h-0">
       <div className="flex flex-wrap justify-center h-full px-4 pt-2 overflow-y-auto border border-gray-200 rounded-lg shadow-xl lg:pt-12">
@@ -62,6 +73,7 @@ const Bullets = ({ files }: any) => {
           files.map((file: FilesStructure) => {
             if (file.documentType == 1 || file.documentType == 0 || file.documentType >= 7) {
               const resp = link_tipo_documento(file.documentType, file);
+              const countDoc = getFullCountRecent(file);
               return (
                 <Link href={{
                   pathname: resp.path,
@@ -77,6 +89,12 @@ const Bullets = ({ files }: any) => {
                         ) : (
                           <Image src="/icon-temp/desc_equi.png" loader={() => { return '/icon-temp/desc_equi.png' }} alt="Logo" layout="fill" objectFit="contain" className="" />
                         )
+                      }
+                      {
+                        countDoc &&
+                        <div className='absolute top-1 right-2 rounded-full w-6 h-6 text-center border align-middle text-sm text-white shadow-md font-bold'>
+                          {countDoc}
+                        </div>
                       }
                     </div>
                     <div className="flex flex-col items-center justify-center flex-1 w-full h-full">
