@@ -26,7 +26,7 @@ const Bullets = ({ files }: any) => {
       case TIPO_PFD:
         return { path: "/pfds", query: { id: file.id, path: file.description } }
       case TIPO_PIDS:
-        return { path: file.description, query: { id: file.id } }
+        return { path: "/planosInteractivos/alarmas", query: { file: file.id, type: 1 } }
       case TIPO_INTERACTIVO_DE_PROCEDIMIENTO:
         return { path: "", query: { id: file.id } }
       case TIPO_TROUBLESHOOTING:
@@ -34,7 +34,7 @@ const Bullets = ({ files }: any) => {
       case TIPO_BUILDER:
         return { path: "/build/BuildContainer", query: { id: file.id, type: 1 } }
       case TIPO_PLANTA_VIRTUAL:
-        return { path: "/virtualPlant", query: { area: file.id, location:file.description } }
+        return { path: "/virtualPlant", query: { area: file.id, location: file.description } }
       default: {
         if (file.is_pdf && !file.is_video)
           return { path: "/document", query: { id: file.id } }

@@ -407,4 +407,8 @@
     color: #00778D !important;
 }
 
-.menubarpids-pdf .p-menuitem {}
+.custom-active-item .p-menuitem-link{
+    background-color: #00778D !important;
+    color: white !important;
+}
+
