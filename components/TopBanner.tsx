@@ -51,7 +51,7 @@ export const TopBanner = () => {
       <div className={`flex items-center justify-between h-20 shadow-2xl bg-white ${isView ? "bg-opacity-70" : ""}`}>
         <div className='flex justify-end w-auto'>
           <div className='flex items-center lg:ml-8 lg:mx-3 mx-1 ml-3'>
-            <img className='w-6 h-4 cursor-pointer sm:h-8' src='/banner/left-arrow.png' />
+            <img className='w-6 h-4 cursor-pointer sm:h-8' src='/banner/left-arrow.png' onClick={()=>{Router.back()}}/>
           </div>
         </div>
         <div className="relative h-10  w-36   lg:my-2 lg:h-12 lg:w-44">

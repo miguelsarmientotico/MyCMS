@@ -5,7 +5,7 @@ import HeaderNav from './HeaderNav';
 import { getNavigationData } from 'api/FetchData/rest/LevelsFetch';
 import { Navigation, FilesChild } from 'types/NavigationTypes';
 import { useRouter } from 'next/router';
-import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION } from 'types/FolderTypes';
+import { TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_INTERACTIVO_DE_PROCEDIMIENTO, TIPO_TROUBLESHOOTING, TIPO_BUILDER, TIPO_SISTEMA_EVALUACION, TIPO_PLANTA_VIRTUAL } from 'types/FolderTypes';
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 
 const SidebarNav = ({ session, origin }: any) => {
@@ -66,15 +66,17 @@ const SidebarNav = ({ session, origin }: any) => {
       case TIPO_INTERACTIVO:
         return { path: "/interactivo", query: { id: file.id } }
       case TIPO_PFD:
-        return { path: file.description, query: { id: file.id } }
+        return { path: "/pfds", query: { id: file.id, path: file.description } }
       case TIPO_PIDS:
-        return { path: "", query: { id: file.id } }
+        return { path: "/planosInteractivos/alarmas", query: { file: file.id, type: 1 } }
       case TIPO_INTERACTIVO_DE_PROCEDIMIENTO:
         return { path: "", query: { id: file.id } }
       case TIPO_TROUBLESHOOTING:
         return { path: "/troubleshooting", query: { id: file.id } }
       case TIPO_BUILDER:
         return { path: "/build/BuildContainer", query: { id: file.id, type: 1 } }
+      case TIPO_PLANTA_VIRTUAL:
+        return { path: "/virtualPlant", query: { area: file.id, location: file.description } }
       default: {
         if (file.is_pdf && !file.is_video)
           return { path: "/document", query: { id: file.id } }
