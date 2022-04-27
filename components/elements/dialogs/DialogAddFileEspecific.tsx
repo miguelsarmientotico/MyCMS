@@ -33,7 +33,6 @@ interface AddFileEspecific {
   secondaryCode: string;
   orden: number;
   file: any|null;
-  images?: any|null;
 }
 
 const audio:string = "audio/basic,audio/aiff,audio/mpeg,application/ogg,audio/midi,audio/wave";
@@ -56,67 +55,11 @@ const IdTypeDocument = (typefile:string):number => {
   return 0;
 }
 
-const fileRequests = new WeakMap();
-
-const uploadFileChunks = (file:any, options:any) => {
-		const formData = new FormData();
-		const req = new XMLHttpRequest();
-		const chunk = file.slice(options.startingByte);
-		
-		formData.append('chunk', chunk, file.name);
-		formData.append('fileId', options.fileId);
-		
-		req.open('POST', options.url, true);
-		req.setRequestHeader('Content-Range', `bytes=${options.startingByte}-${options.startingByte+chunk.size}/${file.size}`);
-		req.setRequestHeader('X-File-Id', options.fileId);
-		
-		req.onload = (e) => {
-			// it is possible for load to be called when the request status is not 200
-			// this will treat 200 only as success and everything else as failure
-			if (req.status === 200) {
-				options.onComplete(e, file);
-			} else {
-				//options.onError(e, file);
-			}
-		}
-		
-		req.upload.onprogress = (e) => {
-			const loaded = options.startingByte + e.loaded;
-			//options.onProgress({...e,
-				//loaded,
-				//total: file.size,
-				//percentage: loaded * 100 / file.size
-			//}, file);
-		}
-		
-		req.ontimeout = (e) => options.onError(e, file);
-		
-		req.onabort = (e) => options.onAbort(e, file);
-		
-		//req.onerror = (e) => options.onError(e, file);
-		
-		fileRequests.get(file).request = req;
-		
-		req.send(formData);
-	};
-
-  const defaultOptions = {
-    url: `${process.env.RELENG_API_HOST}createFilesStorage`,
-    startingByte: 0,
-    fileId: '',
-    onAbort() {},
-    onProgress() {},
-    onError() {},
-    onComplete() {}
-  };
-
 async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecific, setLoading: any){ 
   const formData = new FormData();
   console.log("file",fileParams)
   console.log("file especific",fileParamsEspecific)
-  const token = await GetToken();
   const file = fileParamsEspecific.file.current.files[0];
-  const attachments = fileParamsEspecific.images.current.files;
   //const documentType:number = 1;
   const documentType:number = IdTypeDocument(file.type);
   //console.log("tipo de documento: "+files[0].type);
@@ -134,40 +77,8 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   formData.append("documentType", `${documentType}`);
   //console.log("documentType", `${documentType}`);
   formData.append("level_id", '');
-  return fetch(`${process.env.RELENG_API_HOST}createFilesStorage`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${token}`,
-    },
-    body: JSON.stringify({
-      parent_id: fileParams.history[fileParams.history.length-1].id,
-      documentType: documentType,
-      level_id: '',
-      code_primary: fileParamsEspecific.primaryCode,
-      code_secondary: fileParamsEspecific.secondaryCode,
-      description: fileParamsEspecific.description,
-      slug: ` ${fileParamsEspecific.orden.toString()} `,
-      file: file
-    })
-  })
-  .then(res => res.json())
-  .then(res => {
-    let options = {
-      url: `${process.env.RELENG_API_HOST}createFilesStorage`,
-      startingByte: 0,
-
-    }
-    //options = {...options, ...res};
-    //fileRequests.set(file, {request: null, options});
-
-    //uploadFileChunks(file, options);
-  })
-  .catch(e => {
-    console.log(e);
-  })
   //console.log("formData", formData);
-  //const token = await GetToken();
+  const token = await GetToken();
   //console.log('uso de la aplicacion resumable')
   let resumable = new Resumable({
     target: `${process.env.RELENG_API_HOST}createFilesStorage`,
@@ -181,7 +92,7 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
       description: fileParamsEspecific.description,
       slug: ` ${fileParamsEspecific.orden.toString()} `,
     } ,// CSRF token
-    fileType: ['pdf', 'jpg'],
+    fileType: ['pdf'],
     headers: {
       'Accept' : 'application/json',
       'Authorization': `Bearer ${token}`
@@ -192,7 +103,6 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
 
   //resumable.assignBrowse(file,true);
   resumable.addFile(file);
-  //resumable.addFiles(images);
 
   resumable.on('fileAdded', function (file:any) { // trigger when file picked
     //showProgress();
@@ -269,7 +179,6 @@ const renderFooter = (addFile: any, addFileEspecific:any, setDialogState:any, Se
               SetError('errorFileFile');
               return ;
             }
-            console.log("espppppspecific",addFileEspecific);
             setDialogState(true);
             await postFile(addFile, addFileEspecific, setLoading)
             await addFile.actualizar();
@@ -326,7 +235,6 @@ const DialogAddFile = (addFileParams: AddFile) => {
   const [totalSize, setTotalSize] = useState(0);
   const toast = useRef(null);
   const fileUploadRef = useRef(null);
-  const imagesUploadRef = useRef(null);
 
   const handleChange = (event:any, name:string) => {
     try{
@@ -349,7 +257,6 @@ const DialogAddFile = (addFileParams: AddFile) => {
     }
   }
   const refUploadFile = useRef<any|null>(null);
-  const refUploadImages = useRef<any|null>(null);
 
   const [infoFile, setInfoFile] = useState<AddFileEspecific>({
     name: '',
@@ -357,8 +264,7 @@ const DialogAddFile = (addFileParams: AddFile) => {
     primaryCode: '',
     secondaryCode: '',
     orden: 0,
-    file: refUploadFile,
-    images: refUploadImages
+    file: refUploadFile
   });
   console.log(addFileParams.history);
   const [newFolder, setNewFolder] = React.useState<string>("");
@@ -396,7 +302,6 @@ const DialogAddFile = (addFileParams: AddFile) => {
       secondaryCode: '',
       orden: 0,
       file: refUploadFile,
-      images: refUploadImages,
     });
   },[addFileParams.estado]);
 
@@ -491,39 +396,6 @@ const DialogAddFile = (addFileParams: AddFile) => {
                 onSelect={(e)=>selectFile(e, refUploadFile)}
                 //uploadHandler={(e)=>uploadFile(e, addFileParams)}
                 ref={refUploadFile}
-              />
-            </div>
-
-            {errors['errorFileFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorFileFile'].message}</span>}
-          </div>
-          <div className="flex flex-col w-full space-y-1">
-            <div className="card">
-              <FileUpload 
-                name="files[]" 
-                url="https://primefaces.org/primereact/showcase/upload.php" 
-                mode="advanced"
-                multiple 
-                accept=".jpg"
-                //onUpload={onUpload} 
-                chooseOptions={{style:{backgroundColor:"#4d4d4d", borderColor:"#4d4d4d"}}}
-                cancelOptions={cancelOptions}
-                uploadOptions={uploadOptions}
-                chooseLabel="Anadir"
-                uploadLabel="Subir"
-                cancelLabel="Cancelar"
-                previewWidth={100}
-                customUpload={true}
-                emptyTemplate={
-                  <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
-                }
-                progressBarTemplate={
-                  <ProgressBar mode="indeterminate" style={{ height: '6px' }}></ProgressBar>
-                }
-                itemTemplate={null}
-                headerTemplate={null}
-                //onSelect={(e)=>refUploadFile)}
-                //uploadHandler={(e)=>uploadFile(e, addFileParams)}
-                ref={refUploadImages}
               />
             </div>
 
