@@ -6,17 +6,21 @@ export const CustomizationDetails = () => {
   const mapEvents = useMapEvents(
     {
       drag: () => {
-   //      mapEvents.panInsideBounds(bounds, { animate: false })
+        //      mapEvents.panInsideBounds(bounds, { animate: false })
       },
     })
   const map = useMap();
- // map.setMaxBounds(bounds);
+  // map.setMaxBounds(bounds);
   //map.fitBounds(bounds)
   //map.setView(L.latLng(800, 1200), -1)
   return null;
 }
-
-export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCreateShape }: any | boolean) => {
+export interface PropsSetEditSystem {
+  loaded: boolean;
+  setLoaded: any;
+  openCreate: (coordinates: any) => void;
+}
+export const SetEditSystem = ({ loaded, setLoaded, openCreate }: PropsSetEditSystem) => {
   if (!loaded) {
     const map = useMap();
     map.addLayer(new L.FeatureGroup())
@@ -77,11 +81,9 @@ export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCre
         }
         shape = JSON.stringify(obj);
       }
-
-      updateShape({ shape: shape, type: type });
-      setDisplayCreateShape(true);
+      openCreate({ shape: shape, type: type });
     })
-    updateLoader(true);
+    setLoaded(true);
   }
 
   return null;

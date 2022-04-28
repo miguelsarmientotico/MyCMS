@@ -23,7 +23,7 @@ const PlaneSVG = () => {
     item_shape: "",
     color_shape: "#B80000",
     tag: "",
-    instrument_shape:"",
+    instrument_shape: "",
     description: "",
     cause_shape: "",
     solution_shape: "",
@@ -44,7 +44,8 @@ const PlaneSVG = () => {
   const [currentShape, setCurrentShape] = useState<Shape | null>(empty);
 
   const [mapUrl, setMapUrl] = useState<any>("")
-  
+
+  const [coordinates, setCoordinates] = useState<any>(null);
   const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null)
   let shapeSelect: L.Polygon | L.Circle | null = null;
 
@@ -54,7 +55,7 @@ const PlaneSVG = () => {
     }
   }, [router, status])
 
-  
+
   const requesMapData = async () => {
     const request = await getMapWithShape(router.query.map, session?.accessToken);
     const data = await request.data;
@@ -79,7 +80,7 @@ const PlaneSVG = () => {
     let newCurrentShape = null;
     let data = shapes.map(item => {
       if (item.id == shape.id) {
-        newCurrentShape = { ...shape};
+        newCurrentShape = { ...shape };
         return newCurrentShape;
       }
       return item;
@@ -90,8 +91,9 @@ const PlaneSVG = () => {
 
   const save = async (shape: any) => {
     setStateLoading(true);
-    let idMapa = router.query.map;
-    let data = { ...shape, map_id: idMapa };
+    let map_id = router.query.map;
+    let coordinates_shape = coordinates;
+    let data = { ...shape, map_id, coordinates_shape };
 
     try {
       const response = await createShape(data, session?.accessToken);
@@ -110,8 +112,7 @@ const PlaneSVG = () => {
   const edit = async (id: any, shape: any) => {
     setStateLoading(true);
 
-    let data = { ...shape};
-
+    let data = { ...shape };
     try {
       const response = await editeShape(id, data, session?.accessToken);
       editShapes(data);
@@ -131,6 +132,10 @@ const PlaneSVG = () => {
     setShapes(newArray);
   }
 
+  const openCreate = (coordinates: any) => {
+    setCoordinates(coordinates);
+    setVisibleCreate(true);
+  }
   const shapeDelete = async () => {
     setStateLoading(true);
     try {
@@ -138,7 +143,7 @@ const PlaneSVG = () => {
         await deleteShape(currentShape?.id, session?.accessToken);
         deleteShapes();
         setVisibleInfo(false);
-      } 
+      }
 
     } catch (error) {
       console.log("Ocurrion un error", error);
@@ -151,7 +156,7 @@ const PlaneSVG = () => {
     <div>
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
-     <ActionsButtonEnclavamiento></ActionsButtonEnclavamiento>
+      <ActionsButtonEnclavamiento></ActionsButtonEnclavamiento>
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
@@ -174,13 +179,27 @@ const PlaneSVG = () => {
           zIndex={10}
         />
         <CustomizationDetails />
-        <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setVisibleCreate} />
-        <DrawShapes shapes={shapes} shapeSelect={shapeSelect} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} setCurrentShape={setCurrentShape} />
+        <SetEditSystem loaded={loaded} setLoaded={setLoaded} openCreate={openCreate} />
+        <DrawShapes shapes={shapes}
+          shapeSelect={shapeSelect}
+          setShapeSelected={setShapeSelected}
+          setDisplayInfoSidebar={setVisibleInfo}
+          setCurrentShape={setCurrentShape} />
       </MapContainer>
-      <CreateShape displayCreateShape={visibleCreate} setDisplayCreateShape={setVisibleCreate} currentShape={currentShape} save={save} />
-      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} deleteShape={shapeDelete} edit={edit} currentShape={currentShape} visibleEdit={visibleEdit} setVisibleEdit={setVisibleEdit}/>
-
+      
+      <CreateShape visible={visibleCreate}
+        close={() => setVisibleCreate(false)}
+        save={save} />
      
+      <ModalInformationShape visible={visibleInfo}
+        close={() => setVisibleInfo(false)}
+        deleteShape={shapeDelete}
+        edit={edit}
+        currentShape={currentShape}
+        visibleEdit={visibleEdit}
+        setVisibleEdit={setVisibleEdit} />
+
+
     </div >
   )
 }

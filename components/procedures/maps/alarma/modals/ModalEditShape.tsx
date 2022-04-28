@@ -11,11 +11,11 @@ import * as Yup from 'yup'
 
 interface PropsModalEditShape {
   visible: any;
-  setViewModal: any;
+  close: () => void;
   edit: any;
   currentShape: any;
 }
-const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModalEditShape) => {
+const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditShape) => {
 
   const setFormikValues = () => {
     formik.setValues({
@@ -102,7 +102,7 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModa
 
   const footer = (
     <React.Fragment>
-      <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={() => setViewModal(false)} />
+      <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={close} />
       <Button label="Guardar" icon="pi pi-save" className="p-button-text" onClick={() => { formik.handleSubmit() }} />
     </React.Fragment>
   );
@@ -112,7 +112,7 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModa
       visible={visible}
       footer={footer}
       style={{ width: '60vw' }}
-      onHide={() => setViewModal(false)}
+      onHide={close}
       draggable={false}
     >
       <CustomColorPicker name={"color_shape"} label="Seleccione Color de las formas" value={formik.values.color_shape} onChange={formik.handleChange} />

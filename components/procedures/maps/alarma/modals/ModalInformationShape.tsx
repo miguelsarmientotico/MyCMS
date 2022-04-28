@@ -6,26 +6,22 @@ import ModalDeleteShape from "./ModalDeleteShape"
 import ModalEditShape from "./ModalEditShape"
 
 interface PropsModalInformationShape {
-  displayInfoSidebar: any;
-  setDisplayInfoSidebar: any;
+  visible: boolean;
+  close: ()=>void;
   deleteShape: any;
   edit: any;
   currentShape: any;
   visibleEdit: any;
   setVisibleEdit: any;
 }
-const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
+const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
 
-
-  const close = () => {
-    setDisplayInfoSidebar(false)
-  }
 
   return (
     <div>
       <Sidebar
-        visible={displayInfoSidebar} //se pueda observar el modal
+        visible={visible} //se pueda observar el modal
         onHide={close}
         closeOnEscape={true} //al presionar escape para cerrar modal
         modal={false} //sombrea de modal
@@ -57,8 +53,8 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, dele
             </div>
           </div>
         </div>
-        <ModalEditShape visible={visibleEdit} setViewModal={setVisibleEdit} edit={edit} currentShape={currentShape} />
-        <ModalDeleteShape visible={visibleDelete} close={()=>setVisibleDelete(false)} currentShape={currentShape}  deleteShape={deleteShape} />
+        <ModalEditShape visible={visibleEdit} close={() => setVisibleEdit(false)} edit={edit} currentShape={currentShape} />
+        <ModalDeleteShape visible={visibleDelete} close={() => setVisibleDelete(false)} currentShape={currentShape} deleteShape={deleteShape} />
       </Sidebar>
     </div>
 
