@@ -1,6 +1,7 @@
 import React, { ChangeEvent, DragEvent, useState } from 'react'
 export  const IMAGE_JPG_PNG_JPEG = ".jpg, .png, .jpeg, |image/*";
 export const IMAGE_GIFT = ".gif, |image*";
+export const IMAGE_SVG = ".svg, svg+xml, |image*";
 
 export const SIZE_MAX_IMAGE = 12288000; // 12 MB
 const DropZone = ({ file, setFile, format, onChange, error }: any) => {
