@@ -3,6 +3,7 @@ import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import CustomInputArea from 'components/evaluations/admin/forms/CustomInputArea';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import { useFormik } from 'formik';
+import { useRouter } from 'next/router';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect } from 'react'
@@ -14,10 +15,12 @@ interface PropsCreateShape {
   displayCreateShape: any;
   setDisplayCreateShape: any;
   currentShape: any;
-  map: any;
   save: any
 }
-const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, map, save }: PropsCreateShape) => {
+const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, save }: PropsCreateShape) => {
+ 
+  const router = useRouter();
+  
   const formik = useFormik({
     initialValues: {
       item_shape: "",
@@ -34,6 +37,7 @@ const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, 
     }),
     onSubmit: (values) => {
       console.log(values)
+      let map_id = router.query.map;
       let readyShape = {
         id: "",
         coordinates_shape: currentShape,
@@ -45,7 +49,7 @@ const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, 
         cause_shape: formik.values.cause_shape,
         solution_shape: formik.values.solution_shape,
         instrument_shape: formik.values.instrument_shape,
-        map_id: map,
+        map_id: map_id,
         type_shape: TYPE_INFORMATION_SHAPE
       }
       save(readyShape);

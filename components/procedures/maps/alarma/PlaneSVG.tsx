@@ -34,18 +34,16 @@ const PlaneSVG = () => {
   const toast = useRef<any>(null);
   const router = useRouter();
   const [stateLoading, setStateLoading] = useState<boolean>(false);
-
-  const [shapes, setShapes] = useState<any[]>([]);
-  const [viewModal, setViewModal] = useState(false);
-  const [visibleInfo, setVisibleInfo] = useState(false);
-  const [visibleEdit, setVisibleEdit] = useState(false)
-
-  const [currentShape, setCurrentShape] = useState<Shape | null>(empty);
   const [loaded, setLoaded] = useState(false);
 
-  const [maps_id, setMaps_id] = useState<any>();
-  const [mapUrl, setMapUrl] = useState<any>("")
+  const [shapes, setShapes] = useState<any[]>([]);
+  const [visibleCreate, setVisibleCreate] = useState(false);
+  const [visibleEdit, setVisibleEdit] = useState(false)
 
+  const [visibleInfo, setVisibleInfo] = useState(false);
+  const [currentShape, setCurrentShape] = useState<Shape | null>(empty);
+
+  const [mapUrl, setMapUrl] = useState<any>("")
   
   const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null)
   let shapeSelect: L.Polygon | L.Circle | null = null;
@@ -53,7 +51,6 @@ const PlaneSVG = () => {
   useEffect(() => {
     if (status == "authenticated" && router.query.map) {
       requesMapData();
-      setMaps_id(router.query.map);
     }
   }, [router, status])
 
@@ -100,7 +97,7 @@ const PlaneSVG = () => {
       const response = await createShape(data, session?.accessToken);
       data = { ...data, id: response.data.data.id };
       addShapes(data);
-      setViewModal(false)
+      setVisibleCreate(false)
       toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
 
     } catch (error) {
@@ -130,7 +127,7 @@ const PlaneSVG = () => {
   }
 
   const deleteShapes = () => {
-    const newArray = shapes.filter((shape: any) => shape !== currentShape);
+    const newArray = shapes.filter((shape: any) => shape.id !== currentShape?.id);
     setShapes(newArray);
   }
 
@@ -140,9 +137,8 @@ const PlaneSVG = () => {
       if (currentShape?.id) {
         await deleteShape(currentShape?.id, session?.accessToken);
         deleteShapes();
-      } else {
-        deleteShapes();
-      }
+        setVisibleInfo(false);
+      } 
 
     } catch (error) {
       console.log("Ocurrion un error", error);
@@ -178,11 +174,11 @@ const PlaneSVG = () => {
           zIndex={10}
         />
         <CustomizationDetails />
-        <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} />
+        <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setVisibleCreate} />
         <DrawShapes shapes={shapes} shapeSelect={shapeSelect} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} setCurrentShape={setCurrentShape} />
       </MapContainer>
-      <CreateShape displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} save={save} />
-      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} deleteShape={shapeDelete} edit={edit} currentShape={currentShape} visibleEdit={visibleEdit} setVisibleEdit={setVisibleEdit}/>
+      <CreateShape displayCreateShape={visibleCreate} setDisplayCreateShape={setVisibleCreate} currentShape={currentShape} save={save} />
+      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} deleteShape={shapeDelete} edit={edit} currentShape={currentShape} visibleEdit={visibleEdit} setVisibleEdit={setVisibleEdit}/>
 
      
     </div >

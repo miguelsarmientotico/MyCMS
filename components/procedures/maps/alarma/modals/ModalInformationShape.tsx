@@ -8,15 +8,13 @@ import ModalEditShape from "./ModalEditShape"
 interface PropsModalInformationShape {
   displayInfoSidebar: any;
   setDisplayInfoSidebar: any;
-  shapeSelected: any;
-  setShapeSelected: any;
   deleteShape: any;
   edit: any;
   currentShape: any;
   visibleEdit: any;
   setVisibleEdit: any;
 }
-const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, setShapeSelected,  deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
+const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
 
 
@@ -60,7 +58,7 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
           </div>
         </div>
         <ModalEditShape visible={visibleEdit} setViewModal={setVisibleEdit} edit={edit} currentShape={currentShape} />
-        <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setDisplayInfoSidebar} deleteShape={deleteShape} />
+        <ModalDeleteShape visible={visibleDelete} close={()=>setVisibleDelete(false)} currentShape={currentShape}  deleteShape={deleteShape} />
       </Sidebar>
     </div>
 
