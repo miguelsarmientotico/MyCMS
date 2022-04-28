@@ -9,7 +9,7 @@ export const HTML_EDITOR_INFORMATION_SHAPE =
     ['Bold', 'Italic', 'Underline',
         'FontName', 'FontSize', 'FontColor', 'BackgroundColor', 'Image',
         '|',
-        'Alignments', 'NumberFormatList', 'BulletFormatList',
+        'Alignments', 'NumberFormatList', 'BulletFormatList', 'SuperScript', 'SubScript',
         'Outdent', 'Indent', '|',
         'CreateTable', '|',
     ];
