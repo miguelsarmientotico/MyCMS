@@ -7,7 +7,7 @@ import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
 import CreateShape from './modals/CreateShape';
 import ModalInformationShape from './modals/ModalInformationShape';
-import { createShape, deleteShape, editeShape, getMapWithShape, getMapWithShapeEnclavamientoChild } from 'api/FetchData/maps_shapes/ShapesFetch';
+import { createShape, deleteShape, editeShape, getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
@@ -16,19 +16,18 @@ import { Toast } from 'primereact/toast';
 import { TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import ActionsButtonEnclavamiento from './Custom/ActionsButtonAlarma';
 
+export const emptyAlarma: any = {
+  id: "",
+  item_shape: "",
+  color_shape: "#B80000",
+  tag: "",
+  instrument_shape: "",
+  description: "",
+  cause_shape: "",
+  solution_shape: "",
+  type_shape: TYPE_INFORMATION_SHAPE
+}
 const PlaneSVG = () => {
-
-  let empty: any = {
-    id: "",
-    item_shape: "",
-    color_shape: "#B80000",
-    tag: "",
-    instrument_shape: "",
-    description: "",
-    cause_shape: "",
-    solution_shape: "",
-    type_shape: TYPE_INFORMATION_SHAPE
-  }
 
   const { data: session, status } = useSession()
   const toast = useRef<any>(null);
@@ -41,13 +40,11 @@ const PlaneSVG = () => {
   const [visibleEdit, setVisibleEdit] = useState(false)
 
   const [visibleInfo, setVisibleInfo] = useState(false);
-  const [currentShape, setCurrentShape] = useState<Shape | null>(empty);
+  const [currentShape, setCurrentShape] = useState<Shape | null>(emptyAlarma);
 
   const [mapUrl, setMapUrl] = useState<any>("")
 
   const [coordinates, setCoordinates] = useState<any>(null);
-  const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null)
-  let shapeSelect: L.Polygon | L.Circle | null = null;
 
   useEffect(() => {
     if (status == "authenticated" && router.query.map) {
@@ -67,13 +64,13 @@ const PlaneSVG = () => {
       }
     })
     setShapes(rshape);
-
   }
 
   const addShapes = (shape: any) => {
     let data = [...shapes];
     data.push(shape);
     setShapes(data);
+    setCurrentShape(shape);
   }
 
   const editShapes = (shape: any) => {
@@ -94,34 +91,38 @@ const PlaneSVG = () => {
     let map_id = router.query.map;
     let coordinates_shape = coordinates;
     let data = { ...shape, map_id, coordinates_shape };
-
     try {
       const response = await createShape(data, session?.accessToken);
       data = { ...data, id: response.data.data.id };
       addShapes(data);
       setVisibleCreate(false)
-      toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+      toastShowOk();
 
     } catch (error) {
-      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+      toastShowError();
     } finally {
       setStateLoading(false);
     }
   }
+  const toastShowOk = () => {
+    toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+  }
+  const toastShowError = () => {
+    toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+  }
 
   const edit = async (id: any, shape: any) => {
     setStateLoading(true);
-
     let data = { ...shape };
     try {
       const response = await editeShape(id, data, session?.accessToken);
       editShapes(data);
       setVisibleEdit(false)
-      toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+      toastShowOk();
 
     } catch (error) {
       console.log("Ocurrion un error", error);
-      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+      toastShowError();
     } finally {
       setStateLoading(false);
     }
@@ -143,11 +144,12 @@ const PlaneSVG = () => {
         await deleteShape(currentShape?.id, session?.accessToken);
         deleteShapes();
         setVisibleInfo(false);
+        toastShowOk();
       }
 
     } catch (error) {
       console.log("Ocurrion un error", error);
-      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+      toastShowError();
     } finally {
       setStateLoading(false);
     }
@@ -180,17 +182,17 @@ const PlaneSVG = () => {
         />
         <CustomizationDetails />
         <SetEditSystem loaded={loaded} setLoaded={setLoaded} openCreate={openCreate} />
-        <DrawShapes shapes={shapes}
-          shapeSelect={shapeSelect}
-          setShapeSelected={setShapeSelected}
+        <DrawShapes
+          shapes={shapes}
+          currentShape={currentShape}
           setDisplayInfoSidebar={setVisibleInfo}
           setCurrentShape={setCurrentShape} />
       </MapContainer>
-      
+
       <CreateShape visible={visibleCreate}
         close={() => setVisibleCreate(false)}
         save={save} />
-     
+
       <ModalInformationShape visible={visibleInfo}
         close={() => setVisibleInfo(false)}
         deleteShape={shapeDelete}
@@ -198,7 +200,6 @@ const PlaneSVG = () => {
         currentShape={currentShape}
         visibleEdit={visibleEdit}
         setVisibleEdit={setVisibleEdit} />
-
 
     </div >
   )
