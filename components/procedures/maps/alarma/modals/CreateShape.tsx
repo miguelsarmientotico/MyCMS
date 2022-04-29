@@ -15,10 +15,8 @@ interface PropsCreateShape {
   visible: boolean;
   close: any;
   save: any;
-  modeMap:any;
-  currentShape:any;
 }
-const CreateShape = ({ visible, close, save, modeMap, currentShape}: PropsCreateShape) => {
+const CreateShape = ({ visible, close, save}: PropsCreateShape) => {
 
   const router = useRouter();
 

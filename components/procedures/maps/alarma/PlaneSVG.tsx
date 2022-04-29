@@ -16,6 +16,7 @@ import { Toast } from 'primereact/toast';
 import { MAP_MODE_CREATE, MAP_MODE_EDITION, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import ActionsButtonEnclavamiento from './Custom/ActionsButtonAlarma';
 import ActionsButtonAlarma from './Custom/ActionsButtonAlarma';
+import ModalEditOnlyShape from './modals/ModalEditOnlyShape';
 
 export const emptyAlarma: any = {
   id: "",
@@ -42,6 +43,7 @@ const PlaneSVG = () => {
   const [shapes, setShapes] = useState<any[]>([]);
   const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleEdit, setVisibleEdit] = useState(false)
+  const [visibleOnlyShapeEdit, setVisibleOnlyShapeEdit] = useState(false)
 
   const [visibleInfo, setVisibleInfo] = useState(false);
   const [currentShape, setCurrentShape] = useState<Shape | null>(emptyAlarma);
@@ -61,7 +63,7 @@ const PlaneSVG = () => {
   }, [router, status])
 
   const changeModeMap = (modo: any) => {
-    
+
     setModeMap(modo);
     if (modo == MAP_MODE_CREATE) {
       toast.current.show({ severity: 'info', summary: 'Modo Creación', detail: '', life: 1200 });
@@ -112,8 +114,9 @@ const PlaneSVG = () => {
     try {
       const response = await createShape(data, session?.accessToken);
       data = { ...data, id: response.data.data.id };
-      addShapes(data);
       setVisibleCreate(false)
+      addShapes(data);
+
       toastShowOk();
 
     } catch (error) {
@@ -146,6 +149,27 @@ const PlaneSVG = () => {
     }
   }
 
+  const editOnlyShape = async (id: any, values: any) => {
+    setStateLoading(true);
+    let coordinates_shape = coordinates;;
+    let dataSimple = { ...values, coordinates_shape };
+    let data = {...currentShape, ...dataSimple};
+    try {
+      const response = await editeShape(id, dataSimple, session?.accessToken);
+      editShapes(data);
+      setVisibleOnlyShapeEdit(false)
+      toastShowOk();
+
+    } catch (error) {
+      console.log("Ocurrion un error", error);
+      toastShowError();
+    } finally {
+      setStateLoading(false);
+    }
+  }
+
+
+
   const deleteShapes = () => {
     const newArray = shapes.filter((shape: any) => shape.id !== currentShape?.id);
     setShapes(newArray);
@@ -158,21 +182,24 @@ const PlaneSVG = () => {
         setVisibleCreate(true);
       }
       if (modeMap == MAP_MODE_EDITION) {
-       // setVisibleInfo(true);
-        if(currentShape?.id){
-          setVisibleEdit(true);
+        // setVisibleInfo(true);
+        if (currentShape?.id) {
+          console.log("ABRIR");
+          setVisibleOnlyShapeEdit(true);
         }
-         else {
+        else {
           toast.current.show({ severity: 'error', summary: 'Seleccione Forma a Editar', detail: 'Seleccione una forma antes de dibujar', life: 2000 })
-         }
-        
+        }
+
       }
     }
-    if (!visibleCreate || !visibleEdit) {
+    if (!visibleCreate || !visibleOnlyShapeEdit) {
       setOpenModal(false);
     }
-  }, [openModal, visibleCreate, visibleEdit])
 
+  }, [openModal, visibleCreate, visibleOnlyShapeEdit])
+
+ 
 
   const openCreate = (coordinates: any) => {
     setCoordinates(coordinates);
@@ -204,7 +231,7 @@ const PlaneSVG = () => {
       <Toast ref={toast} />
       <ActionsButtonAlarma changeModeMap={changeModeMap} modeMap={modeMap}></ActionsButtonAlarma>
       <div className="fixed top-10 left-4 z-100" >
-        <button className='bg-blue-700'>IsDrawing: </button><b>{isDrawing ? "TRUE" : "FALSE"}</b>
+        <button className='bg-blue-700' onClick={() => setVisibleOnlyShapeEdit(!visibleOnlyShapeEdit)}>IsDrawing: </button><b>{isDrawing ? "TRUE" : "FALSE"}</b>
       </div>
 
       <MapContainer
@@ -243,9 +270,6 @@ const PlaneSVG = () => {
       <CreateShape visible={visibleCreate}
         close={() => setVisibleCreate(false)}
         save={save}
-        modeMap={modeMap}
-        currentShape={currentShape}
-
       />
 
       <ModalInformationShape visible={visibleInfo}
@@ -255,9 +279,15 @@ const PlaneSVG = () => {
         currentShape={currentShape}
         visibleEdit={visibleEdit}
         setVisibleEdit={setVisibleEdit}
-
-
       />
+      <ModalEditOnlyShape
+        visible={visibleOnlyShapeEdit}
+        close={() => setVisibleOnlyShapeEdit(false)}
+        edit={editOnlyShape}
+        currentShape={currentShape}
+      ></ModalEditOnlyShape>
+
+
 
     </div >
   )

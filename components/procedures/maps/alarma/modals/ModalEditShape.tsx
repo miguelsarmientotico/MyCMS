@@ -6,7 +6,7 @@ import { useFormik } from 'formik';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect } from 'react';
-import { HTML_EDITOR_INFORMATION_SHAPE, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import { HTML_EDITOR_INFORMATION_SHAPE, REGEX_COLOR_HEXADECIMAL, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import * as Yup from 'yup'
 
 interface PropsModalEditShape {
@@ -42,6 +42,10 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
     validationSchema: Yup.object({
       item_shape: Yup.string().required("Ingrese el identificador"),
       tag: Yup.string().required("Escriba texto"),
+      color_shape: Yup.string().required("Campo Requerido").matches(
+        REGEX_COLOR_HEXADECIMAL,
+        "Color Hexadecimal invalido"
+      )
     }),
     onSubmit: (values) => {
       let readyShape = {
@@ -115,7 +119,15 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
       onHide={close}
       draggable={false}
     >
-      <CustomColorPicker name={"color_shape"} label="Seleccione Color de las formas" value={formik.values.color_shape} onChange={formik.handleChange} />
+       <CustomColorPicker
+          name={"color_shape"}
+          label="Seleccione Color de las formas"
+          value={formik.values.color_shape}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          touchedError={formik.errors.color_shape && formik.touched.color_shape}
+          errors={formik.errors.color_shape}
+        />
       <CustomInput
         label="Item"
         name="item_shape"
