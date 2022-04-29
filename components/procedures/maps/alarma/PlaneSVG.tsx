@@ -50,7 +50,7 @@ const PlaneSVG = () => {
 
   const [coordinates, setCoordinates] = useState<any>(null);
 
-  const [lockedMap, setLockedMap] = useState(false);
+  const [isDrawing, setDrawing] = useState(false);
 
   const [modeMap, setModeMap] = useState(MAP_MODE_CREATE);
 
@@ -60,14 +60,14 @@ const PlaneSVG = () => {
     }
   }, [router, status])
 
-  const changeModeMap = (modo:any)=> {
-  
+  const changeModeMap = (modo: any) => {
+    
     setModeMap(modo);
-    if(modo == MAP_MODE_CREATE ){
-      toast.current.show({ severity: 'info', summary: 'Modo Creación', detail: '', life: 1500 });
-    } 
-    if(modo == MAP_MODE_EDITION){
-      toast.current.show({ severity: 'info', summary: 'Modo Edición', detail: '', life: 1500 });
+    if (modo == MAP_MODE_CREATE) {
+      toast.current.show({ severity: 'info', summary: 'Modo Creación', detail: '', life: 1200 });
+    }
+    if (modo == MAP_MODE_EDITION) {
+      toast.current.show({ severity: 'info', summary: 'Modo Edición', detail: '', life: 1200 });
     }
   }
 
@@ -150,10 +150,34 @@ const PlaneSVG = () => {
     const newArray = shapes.filter((shape: any) => shape.id !== currentShape?.id);
     setShapes(newArray);
   }
+  const [openModal, setOpenModal] = useState(false);
+
+  useEffect(() => {
+    if (openModal) {
+      if (modeMap == MAP_MODE_CREATE) {
+        setVisibleCreate(true);
+      }
+      if (modeMap == MAP_MODE_EDITION) {
+       // setVisibleInfo(true);
+        if(currentShape?.id){
+          setVisibleEdit(true);
+        }
+         else {
+          toast.current.show({ severity: 'error', summary: 'Seleccione Forma a Editar', detail: 'Seleccione una forma antes de dibujar', life: 2000 })
+         }
+        
+      }
+    }
+    if (!visibleCreate || !visibleEdit) {
+      setOpenModal(false);
+    }
+  }, [openModal, visibleCreate, visibleEdit])
+
 
   const openCreate = (coordinates: any) => {
     setCoordinates(coordinates);
-    setVisibleCreate(true);
+    setOpenModal(true);
+    // setVisibleEdit(true);
   }
   const shapeDelete = async () => {
     setStateLoading(true);
@@ -172,9 +196,7 @@ const PlaneSVG = () => {
       setStateLoading(false);
     }
   }
-  const changeState = (valor: any) => {
-    setLockedMap(valor);
-  }
+
   return (
     <div>
 
@@ -182,7 +204,7 @@ const PlaneSVG = () => {
       <Toast ref={toast} />
       <ActionsButtonAlarma changeModeMap={changeModeMap} modeMap={modeMap}></ActionsButtonAlarma>
       <div className="fixed top-10 left-4 z-100" >
-        <button className='bg-blue-700' onClick={() => setLockedMap(!lockedMap)}>Mapa Bloqueado: </button><b>{lockedMap ? "TRUE" : "FALSE"}</b>
+        <button className='bg-blue-700'>IsDrawing: </button><b>{isDrawing ? "TRUE" : "FALSE"}</b>
       </div>
 
       <MapContainer
@@ -207,19 +229,24 @@ const PlaneSVG = () => {
           zIndex={10}
         />
         <CustomizationDetails />
-        <SetEditSystem loaded={loaded} setLoaded={setLoaded} openCreate={openCreate} setLockedMap={setLockedMap} />
+        <SetEditSystem loaded={loaded} setLoaded={setLoaded} openCreate={openCreate} setDrawing={setDrawing} />
         <DrawShapes
           shapes={shapes}
           currentShape={currentShape}
           setDisplayInfoSidebar={setVisibleInfo}
           setCurrentShape={setCurrentShape}
-          lockedMap={lockedMap}
+          isDrawing={isDrawing}
+          modeMap={modeMap}
         />
       </MapContainer>
 
       <CreateShape visible={visibleCreate}
         close={() => setVisibleCreate(false)}
-        save={save} />
+        save={save}
+        modeMap={modeMap}
+        currentShape={currentShape}
+
+      />
 
       <ModalInformationShape visible={visibleInfo}
         close={() => setVisibleInfo(false)}
@@ -227,11 +254,10 @@ const PlaneSVG = () => {
         edit={edit}
         currentShape={currentShape}
         visibleEdit={visibleEdit}
-        setVisibleEdit={setVisibleEdit} 
-        setLockedMap={setLockedMap}
-        lockedMap={lockedMap}
-        
-        />
+        setVisibleEdit={setVisibleEdit}
+
+
+      />
 
     </div >
   )

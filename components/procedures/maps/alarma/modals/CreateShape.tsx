@@ -15,8 +15,10 @@ interface PropsCreateShape {
   visible: boolean;
   close: any;
   save: any;
+  modeMap:any;
+  currentShape:any;
 }
-const CreateShape = ({ visible, close, save }: PropsCreateShape) => {
+const CreateShape = ({ visible, close, save, modeMap, currentShape}: PropsCreateShape) => {
 
   const router = useRouter();
 
@@ -63,6 +65,7 @@ const CreateShape = ({ visible, close, save }: PropsCreateShape) => {
     }
 
   }, [visible]);
+ 
 
 
   const getColorHex = () => {
@@ -98,11 +101,11 @@ const CreateShape = ({ visible, close, save }: PropsCreateShape) => {
   );
 
 
+  
 
   return (
     <div>
       <Dialog draggable={false} header="Crear" visible={visible} footer={footer} style={{ width: '60vw' }} onHide={close}>
-
         <CustomColorPicker
           name={"color_shape"}
           label="Seleccione Color de las formas"

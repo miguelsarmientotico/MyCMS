@@ -1,6 +1,7 @@
 import { useMap, useMapEvents } from "react-leaflet";
 import { bounds } from "./StaticData";
 import L, { DrawOptions, LeafletEvent } from "leaflet";
+import { MAP_MODE_CREATE, MAP_MODE_EDITION } from "types/ConstantesShape";
 
 export const CustomizationDetails = () => {
   const mapEvents = useMapEvents(
@@ -19,9 +20,9 @@ export interface PropsSetEditSystem {
   loaded: boolean;
   setLoaded: any;
   openCreate: (coordinates: any) => void;
-  setLockedMap:any;
+  setDrawing: (boolean:any)=>void;
 }
-export const SetEditSystem = ({ loaded, setLoaded, openCreate, setLockedMap}: PropsSetEditSystem) => {
+export const SetEditSystem = ({ loaded, setLoaded, openCreate, setDrawing}: PropsSetEditSystem) => {
   if (!loaded) {
 
     const map = useMap();
@@ -66,12 +67,10 @@ export const SetEditSystem = ({ loaded, setLoaded, openCreate, setLockedMap}: Pr
     const drawer = new L.Control.Draw(options);
     map.addControl(drawer)
     map.on(L.Draw.Event.DRAWSTART, (e: any) => {
-      console.log("Locked Map");
-      setLockedMap(true);
+      setDrawing(true);
     });
     map.on(L.Draw.Event.DRAWSTOP, (e: any) => {
-      console.log("Unlocked Map");
-      setLockedMap(false);
+      setDrawing(false);
     });
     map.on(L.Draw.Event.CREATED, (e: any) => {
       console.log("CREANDO");
@@ -93,6 +92,7 @@ export const SetEditSystem = ({ loaded, setLoaded, openCreate, setLockedMap}: Pr
         shape = JSON.stringify(obj);
       }
       openCreate({ shape: shape, type: type });
+      console.log()
     })
     setLoaded(true);
   }

@@ -7,21 +7,20 @@ import ModalEditShape from "./ModalEditShape"
 
 interface PropsModalInformationShape {
   visible: boolean;
-  close: ()=>void;
+  close: () => void;
   deleteShape: any;
   edit: any;
   currentShape: any;
   visibleEdit: any;
   setVisibleEdit: any;
-  lockedMap:any;
-  setLockedMap:any
 }
-const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape, visibleEdit, setVisibleEdit, lockedMap, setLockedMap }: PropsModalInformationShape) => {
+const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
 
 
   return (
     <div>
+      <ModalEditShape visible={visibleEdit} close={() => setVisibleEdit(false)} edit={edit} currentShape={currentShape} />
       <Sidebar
         visible={visible} //se pueda observar el modal
         onHide={close}
@@ -55,7 +54,7 @@ const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape
             </div>
           </div>
         </div>
-        <ModalEditShape visible={visibleEdit} close={() => setVisibleEdit(false)} edit={edit} currentShape={currentShape} />
+
         <ModalDeleteShape visible={visibleDelete} close={() => setVisibleDelete(false)} currentShape={currentShape} deleteShape={deleteShape} />
       </Sidebar>
     </div>
