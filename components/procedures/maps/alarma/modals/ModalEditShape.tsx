@@ -32,7 +32,7 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
   const formik = useFormik({
     initialValues: {
       item_shape: "",
-      color_shape: "B80000",
+      color_shape: "FFE100",
       tag: "",
       instrument_shape: "",
       description: "",

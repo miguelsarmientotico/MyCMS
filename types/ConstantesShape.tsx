@@ -16,3 +16,5 @@ export const HTML_EDITOR_INFORMATION_SHAPE =
 export const ALARMA = 1;
 export const ENCLAVAMIENTO = 2;
 export const LAZO = 3;
+
+export const REGEX_COLOR_HEXADECIMAL = /^([a-fA-F0-9]){6}$/;
