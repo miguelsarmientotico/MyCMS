@@ -13,8 +13,10 @@ interface PropsModalInformationShape {
   currentShape: any;
   visibleEdit: any;
   setVisibleEdit: any;
+  lockedMap:any;
+  setLockedMap:any
 }
-const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
+const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape, visibleEdit, setVisibleEdit, lockedMap, setLockedMap }: PropsModalInformationShape) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
 
 

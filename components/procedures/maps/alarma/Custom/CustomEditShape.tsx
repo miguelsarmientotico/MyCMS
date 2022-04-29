@@ -19,9 +19,11 @@ export interface PropsSetEditSystem {
   loaded: boolean;
   setLoaded: any;
   openCreate: (coordinates: any) => void;
+  setLockedMap:any;
 }
-export const SetEditSystem = ({ loaded, setLoaded, openCreate }: PropsSetEditSystem) => {
+export const SetEditSystem = ({ loaded, setLoaded, openCreate, setLockedMap}: PropsSetEditSystem) => {
   if (!loaded) {
+
     const map = useMap();
     map.addLayer(new L.FeatureGroup())
     const itemcolor = "red";
@@ -63,7 +65,16 @@ export const SetEditSystem = ({ loaded, setLoaded, openCreate }: PropsSetEditSys
 
     const drawer = new L.Control.Draw(options);
     map.addControl(drawer)
+    map.on(L.Draw.Event.DRAWSTART, (e: any) => {
+      console.log("Locked Map");
+      setLockedMap(true);
+    });
+    map.on(L.Draw.Event.DRAWSTOP, (e: any) => {
+      console.log("Unlocked Map");
+      setLockedMap(false);
+    });
     map.on(L.Draw.Event.CREATED, (e: any) => {
+      console.log("CREANDO");
       let itemcolor = "000"
       let type = e.layerType;//tipo
       let layer = e.layer;

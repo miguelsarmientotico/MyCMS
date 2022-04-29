@@ -13,8 +13,9 @@ import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { Toast } from 'primereact/toast';
-import { TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import { MAP_MODE_CREATE, MAP_MODE_EDITION, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import ActionsButtonEnclavamiento from './Custom/ActionsButtonAlarma';
+import ActionsButtonAlarma from './Custom/ActionsButtonAlarma';
 
 export const emptyAlarma: any = {
   id: "",
@@ -27,7 +28,10 @@ export const emptyAlarma: any = {
   solution_shape: "",
   type_shape: TYPE_INFORMATION_SHAPE
 }
+
 const PlaneSVG = () => {
+
+
 
   const { data: session, status } = useSession()
   const toast = useRef<any>(null);
@@ -46,12 +50,26 @@ const PlaneSVG = () => {
 
   const [coordinates, setCoordinates] = useState<any>(null);
 
+  const [lockedMap, setLockedMap] = useState(false);
+
+  const [modeMap, setModeMap] = useState(MAP_MODE_CREATE);
+
   useEffect(() => {
     if (status == "authenticated" && router.query.map) {
       requesMapData();
     }
   }, [router, status])
 
+  const changeModeMap = (modo:any)=> {
+  
+    setModeMap(modo);
+    if(modo == MAP_MODE_CREATE ){
+      toast.current.show({ severity: 'info', summary: 'Modo Creación', detail: '', life: 1500 });
+    } 
+    if(modo == MAP_MODE_EDITION){
+      toast.current.show({ severity: 'info', summary: 'Modo Edición', detail: '', life: 1500 });
+    }
+  }
 
   const requesMapData = async () => {
     const request = await getMapWithShape(router.query.map, session?.accessToken);
@@ -154,11 +172,19 @@ const PlaneSVG = () => {
       setStateLoading(false);
     }
   }
+  const changeState = (valor: any) => {
+    setLockedMap(valor);
+  }
   return (
     <div>
+
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
-      <ActionsButtonEnclavamiento></ActionsButtonEnclavamiento>
+      <ActionsButtonAlarma changeModeMap={changeModeMap} modeMap={modeMap}></ActionsButtonAlarma>
+      <div className="fixed top-10 left-4 z-100" >
+        <button className='bg-blue-700' onClick={() => setLockedMap(!lockedMap)}>Mapa Bloqueado: </button><b>{lockedMap ? "TRUE" : "FALSE"}</b>
+      </div>
+
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
@@ -181,12 +207,14 @@ const PlaneSVG = () => {
           zIndex={10}
         />
         <CustomizationDetails />
-        <SetEditSystem loaded={loaded} setLoaded={setLoaded} openCreate={openCreate} />
+        <SetEditSystem loaded={loaded} setLoaded={setLoaded} openCreate={openCreate} setLockedMap={setLockedMap} />
         <DrawShapes
           shapes={shapes}
           currentShape={currentShape}
           setDisplayInfoSidebar={setVisibleInfo}
-          setCurrentShape={setCurrentShape} />
+          setCurrentShape={setCurrentShape}
+          lockedMap={lockedMap}
+        />
       </MapContainer>
 
       <CreateShape visible={visibleCreate}
@@ -199,7 +227,11 @@ const PlaneSVG = () => {
         edit={edit}
         currentShape={currentShape}
         visibleEdit={visibleEdit}
-        setVisibleEdit={setVisibleEdit} />
+        setVisibleEdit={setVisibleEdit} 
+        setLockedMap={setLockedMap}
+        lockedMap={lockedMap}
+        
+        />
 
     </div >
   )
