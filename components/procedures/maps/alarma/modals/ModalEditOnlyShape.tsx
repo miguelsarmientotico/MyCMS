@@ -76,7 +76,7 @@ const ModalEditOnlyShape = ({ visible, close, edit, currentShape }: PropsModalEd
   );
   return (
     <Dialog
-      header={<div className='font-bold'>Editar</div>}
+      header={<div className='font-bold'>Editar: {currentShape?.item_shape}</div>}
       visible={visible}
       footer={footer}
       style={{ width: '450px' }}

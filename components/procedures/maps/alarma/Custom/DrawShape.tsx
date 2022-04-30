@@ -27,6 +27,7 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
   })
 
   console.log("render");
+  if(!isDrawEditionShape()){
   shapes?.map((shapeInfo: any) => {
     let shape: L.Polygon | L.Circle | null = null;
 
@@ -65,16 +66,16 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
         });
       }
 
-      shape?.bindPopup(parseTextArea(shapeInfo.tag));
+      shape?.bindPopup(parseTextArea(shapeInfo?.item_shape));
 
       shape?.on('mouseover', (e: any) => {
-        if (!isDrawEditionShape() || shapeInfo.id != currentShape?.id) {
+      
           shape?.openPopup();
           shape?.setStyle({
             opacity: 1,
             fillOpacity: 0.3
           });
-        }
+        
 
       })
 
@@ -96,7 +97,7 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
       shape?.addTo(map);
     }
   })
-
+  }
 
 
   map.on('click', () => {

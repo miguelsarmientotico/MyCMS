@@ -114,9 +114,9 @@ const PlaneSVG = () => {
     try {
       const response = await createShape(data, session?.accessToken);
       data = { ...data, id: response.data.data.id };
-      setVisibleCreate(false)
       addShapes(data);
-
+      setVisibleCreate(false)
+      setVisibleInfo(true);
       toastShowOk();
 
     } catch (error) {
@@ -158,6 +158,7 @@ const PlaneSVG = () => {
       const response = await editeShape(id, dataSimple, session?.accessToken);
       editShapes(data);
       setVisibleOnlyShapeEdit(false)
+      setVisibleInfo(true);
       toastShowOk();
 
     } catch (error) {

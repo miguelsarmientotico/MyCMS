@@ -112,22 +112,22 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
   );
   return (
     <Dialog
-      header={<div className='font-bold'>Editar</div>}
+      header={<div className='font-bold'>Editar: {currentShape?.item_shape}</div>}
       visible={visible}
       footer={footer}
       style={{ width: '60vw' }}
       onHide={close}
       draggable={false}
     >
-       <CustomColorPicker
-          name={"color_shape"}
-          label="Seleccione Color de las formas"
-          value={formik.values.color_shape}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
-          touchedError={formik.errors.color_shape && formik.touched.color_shape}
-          errors={formik.errors.color_shape}
-        />
+      <CustomColorPicker
+        name={"color_shape"}
+        label="Seleccione Color de las formas"
+        value={formik.values.color_shape}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        touchedError={formik.errors.color_shape && formik.touched.color_shape}
+        errors={formik.errors.color_shape}
+      />
       <CustomInput
         label="Item"
         name="item_shape"
