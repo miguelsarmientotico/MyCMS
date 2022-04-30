@@ -1,7 +1,6 @@
 import { useMap, useMapEvents } from "react-leaflet";
 import { bounds } from "./StaticData";
 import L, { DrawOptions, LeafletEvent } from "leaflet";
-import { MAP_MODE_CREATE, MAP_MODE_EDITION } from "types/ConstantesShape";
 
 export const CustomizationDetails = () => {
   const mapEvents = useMapEvents(
@@ -67,9 +66,11 @@ export const SetEditSystem = ({ loaded, setLoaded, openCreate, setDrawing}: Prop
     const drawer = new L.Control.Draw(options);
     map.addControl(drawer)
     map.on(L.Draw.Event.DRAWSTART, (e: any) => {
+      console.log("Drawing")
       setDrawing(true);
     });
     map.on(L.Draw.Event.DRAWSTOP, (e: any) => {
+      console.log("Drawing OFF")
       setDrawing(false);
     });
     map.on(L.Draw.Event.CREATED, (e: any) => {

@@ -23,3 +23,7 @@
     background-color: #00758c;
     color: white;
 }
+
+.custom-z-max {
+    z-index: 3000;
+}

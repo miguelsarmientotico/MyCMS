@@ -11,12 +11,13 @@ import { createShape, deleteShape, editeShape, getMapWithShape } from 'api/Fetch
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
-import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
+import CustomSpinner, { CustomLoadMap } from 'components/evaluations/admin/utilities/CustomSpinner';
 import { Toast } from 'primereact/toast';
-import { MAP_MODE_CREATE, MAP_MODE_EDITION, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import { MapMode, MAP_MODE_CREATE, MAP_MODE_EDIT, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import ActionsButtonEnclavamiento from './Custom/ActionsButtonAlarma';
 import ActionsButtonAlarma from './Custom/ActionsButtonAlarma';
 import ModalEditOnlyShape from './modals/ModalEditOnlyShape';
+import { set } from 'nprogress';
 
 export const emptyAlarma: any = {
   id: "",
@@ -53,8 +54,9 @@ const PlaneSVG = () => {
   const [coordinates, setCoordinates] = useState<any>(null);
 
   const [isDrawing, setDrawing] = useState(false);
+  const [load, setLoad] = useState(true);
+  const [modeMap, setModeMap] = useState<MapMode>(MapMode.CREATE);
 
-  const [modeMap, setModeMap] = useState(MAP_MODE_CREATE);
 
   useEffect(() => {
     if (status == "authenticated" && router.query.map) {
@@ -62,15 +64,27 @@ const PlaneSVG = () => {
     }
   }, [router, status])
 
-  const changeModeMap = (modo: any) => {
-
+  const changeModeMap = (modo: MapMode) => {
+   
     setModeMap(modo);
-    if (modo == MAP_MODE_CREATE) {
-      toast.current.show({ severity: 'info', summary: 'Modo Creación', detail: '', life: 1200 });
+    let summary = "";
+    switch (modo) {
+      case MapMode.CREATE: {
+        summary = "Modo Creación"
+        break;
+      }
+      case MapMode.EDIT: {
+        summary = "Modo Edición"
+        break;
+      }
+      case MapMode.SHOW_ALL: {
+        summary = "Modo Visualizar"
+       // setVisibleInfo(false);
+        break;
+      }
     }
-    if (modo == MAP_MODE_EDITION) {
-      toast.current.show({ severity: 'info', summary: 'Modo Edición', detail: '', life: 1200 });
-    }
+    toast.current.show({ severity: 'info', summary, detail: '', life: 1200 });
+    
   }
 
   const requesMapData = async () => {
@@ -84,6 +98,7 @@ const PlaneSVG = () => {
       }
     })
     setShapes(rshape);
+    setLoad(false);
   }
 
   const addShapes = (shape: any) => {
@@ -153,7 +168,7 @@ const PlaneSVG = () => {
     setStateLoading(true);
     let coordinates_shape = coordinates;;
     let dataSimple = { ...values, coordinates_shape };
-    let data = {...currentShape, ...dataSimple};
+    let data = { ...currentShape, ...dataSimple };
     try {
       const response = await editeShape(id, dataSimple, session?.accessToken);
       editShapes(data);
@@ -179,13 +194,13 @@ const PlaneSVG = () => {
 
   useEffect(() => {
     if (openModal) {
-      if (modeMap == MAP_MODE_CREATE) {
+      if (modeMap == MapMode.CREATE) {
         setVisibleCreate(true);
       }
-      if (modeMap == MAP_MODE_EDITION) {
+      if (modeMap == MapMode.EDIT) {
         // setVisibleInfo(true);
         if (currentShape?.id) {
-          console.log("ABRIR");
+          console.log("ABRIR", currentShape);
           setVisibleOnlyShapeEdit(true);
         }
         else {
@@ -193,6 +208,7 @@ const PlaneSVG = () => {
         }
 
       }
+
     }
     if (!visibleCreate || !visibleOnlyShapeEdit) {
       setOpenModal(false);
@@ -200,7 +216,7 @@ const PlaneSVG = () => {
 
   }, [openModal, visibleCreate, visibleOnlyShapeEdit])
 
- 
+
 
   const openCreate = (coordinates: any) => {
     setCoordinates(coordinates);
@@ -227,7 +243,7 @@ const PlaneSVG = () => {
 
   return (
     <div>
-
+      <CustomLoadMap load={load} />
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
       <ActionsButtonAlarma changeModeMap={changeModeMap} modeMap={modeMap}></ActionsButtonAlarma>

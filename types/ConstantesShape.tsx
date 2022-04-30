@@ -19,5 +19,12 @@ export const LAZO = 3;
 
 export const REGEX_COLOR_HEXADECIMAL = /^([a-fA-F0-9]){6}$/;
 
-export const MAP_MODE_CREATE = true;
-export const MAP_MODE_EDITION = false;
+export const MAP_MODE_CREATE = 1;
+export const MAP_MODE_EDIT = 2;
+export const MAP_MODE_SHOW_ALL = 3;
+
+export enum MapMode{
+    CREATE = 1,
+    EDIT = 2,
+    SHOW_ALL = 3
+}
