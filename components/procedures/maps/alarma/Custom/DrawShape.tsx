@@ -3,7 +3,7 @@ import { bounds } from "./StaticData";
 import L, { DrawOptions, LeafletEvent, Point } from "leaflet";
 import { parseTextArea } from 'api/Utils/ParseTextArea';
 import { emptyAlarma } from "../PlaneSVG";
-import { MapMode } from "types/ConstantesShape";
+import { MapMode, SHAPE_FILL_OPACITY, SHAPE_OPACITY } from "types/ConstantesShape";
 import { useEffect } from "react";
 interface PropsDrawShape {
   shapes: any;
@@ -16,12 +16,7 @@ interface PropsDrawShape {
 export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, currentShape, isDrawing, modeMap }: PropsDrawShape) => {
   const map = useMap();
 
-  const isDrawEditionShape = () => {
-    return isDrawing && modeMap == MapMode.EDIT;
-  }
-
-  const renderMapEdit = () => {
-    console.log("Render Edit");
+  const resetMap = () => {
     let a = 0;
     map.eachLayer((layer) => {
       if (a > 1) {
@@ -30,8 +25,12 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
       a++;
     })
     map.off('click');
+  }
+  const renderMapEdit = () => {
+    console.log("Render Edit");
+    resetMap();
 
-    if (!isDrawEditionShape()) {
+    if (!isDrawing) {
       shapes?.map((shapeInfo: any) => {
         let shape: L.Polygon | L.Circle | null = null;
 
@@ -53,8 +52,8 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
           if (tipo == "polygon" || tipo == "rectangle") {
             shape = L.polygon(coordenadas, {
               color: color,
-              opacity: shapeInfo.id == currentShape?.id && !isDrawing ? 1 : 0,
-              fillOpacity: shapeInfo.id == currentShape?.id && !isDrawing ? 0.3 : 0,
+              opacity: shapeInfo.id == currentShape?.id && !isDrawing ? SHAPE_OPACITY : 0,
+              fillOpacity: shapeInfo.id == currentShape?.id && !isDrawing ? SHAPE_FILL_OPACITY : 0,
               fillColor: color,
               className: "animate-flicker"
             });
@@ -63,8 +62,8 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
             shape = L.circle(coordenadas.latlng, {
               radius: coordenadas.radius,
               color: color,
-              opacity: shapeInfo.id == currentShape?.id && !isDrawing ? 1 : 0,
-              fillOpacity: shapeInfo.id == currentShape?.id && !isDrawing ? 0.3 : 0,
+              opacity: shapeInfo.id == currentShape?.id && !isDrawing ? SHAPE_OPACITY: 0,
+              fillOpacity: shapeInfo.id == currentShape?.id && !isDrawing ? SHAPE_FILL_OPACITY : 0,
               fillColor: color,
               className: "animate-flicker"
             });
@@ -76,8 +75,8 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
 
             shape?.openPopup();
             shape?.setStyle({
-              opacity: 1,
-              fillOpacity: 0.3
+              opacity: SHAPE_OPACITY,
+              fillOpacity: SHAPE_FILL_OPACITY
             });
 
 
@@ -102,8 +101,6 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
         }
       })
     }
-
-
     map.on('click', () => {
       /* Deselecciona el shape Seleccionado*/
       console.log("Mode Map", modeMap);
@@ -114,14 +111,7 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
   }
   const renderMapCreate = () => {
     console.log("Render Create");
-    let a = 0;
-    map.eachLayer((layer) => {
-      if (a > 1) {
-        map.removeLayer(layer)
-      }
-      a++;
-    })
-    map.off('click');
+    resetMap();
     shapes?.map((shapeInfo: any) => {
       let shape: L.Polygon | L.Circle | null = null;
 
@@ -143,8 +133,8 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
         if (tipo == "polygon" || tipo == "rectangle") {
           shape = L.polygon(coordenadas, {
             color: color,
-            opacity: shapeInfo.id == currentShape?.id && !isDrawing ? 1 : 0,
-            fillOpacity: shapeInfo.id == currentShape?.id && !isDrawing ? 0.3 : 0,
+            opacity: shapeInfo.id == currentShape?.id && !isDrawing ? SHAPE_OPACITY : 0,
+            fillOpacity: shapeInfo.id == currentShape?.id && !isDrawing ? SHAPE_FILL_OPACITY : 0,
             fillColor: color,
             className: "animate-flicker",
           });
@@ -153,8 +143,8 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
           shape = L.circle(coordenadas.latlng, {
             radius: coordenadas.radius,
             color: color,
-            opacity: shapeInfo.id == currentShape?.id && !isDrawing ? 1 : 0,
-            fillOpacity: shapeInfo.id == currentShape?.id && !isDrawing ? 0.3 : 0,
+            opacity: shapeInfo.id == currentShape?.id && !isDrawing ? SHAPE_OPACITY : 0,
+            fillOpacity: shapeInfo.id == currentShape?.id && !isDrawing ? SHAPE_FILL_OPACITY : 0,
             fillColor: color,
             className: "animate-flicker"
           });
@@ -166,8 +156,8 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
         shape?.on('mouseover', (e: any) => {
           shape?.openPopup();
           shape?.setStyle({
-            opacity: 1,
-            fillOpacity: 0.3
+            opacity: SHAPE_OPACITY,
+            fillOpacity: SHAPE_FILL_OPACITY
           });
 
         })
@@ -204,19 +194,10 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
 
   const renderMapShowAll = () => {
     console.log("Render Show All");
-    let a = 0;
-    map.eachLayer((layer) => {
-      if (a > 1) {
-        map.removeLayer(layer)
-      }
-      a++;
-    })
-    map.off('click');
-
+    resetMap();
 
     shapes?.map((shapeInfo: any) => {
       let shape: L.Polygon | L.Circle | null = null;
-
       if (shapeInfo) {
         let tipo;
         let coordenadas;
@@ -235,8 +216,8 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
         if (tipo == "polygon" || tipo == "rectangle") {
           shape = L.polygon(coordenadas, {
             color: color,
-            opacity: 1,
-            fillOpacity: 0.3,
+            opacity: SHAPE_OPACITY,
+            fillOpacity: SHAPE_FILL_OPACITY,
             fillColor: color,
             className: "animate-flicker"
           });
@@ -245,8 +226,8 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
           shape = L.circle(coordenadas.latlng, {
             radius: coordenadas.radius,
             color: color,
-            opacity: 1,
-            fillOpacity: 0.3,
+            opacity: SHAPE_OPACITY,
+            fillOpacity: SHAPE_FILL_OPACITY,
             fillColor: color,
             className: "animate-flicker"
           });

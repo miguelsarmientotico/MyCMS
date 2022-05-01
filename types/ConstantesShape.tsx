@@ -28,3 +28,6 @@ export enum MapMode{
     EDIT = 2,
     SHOW_ALL = 3
 }
+
+export const SHAPE_OPACITY = 1;
+export const SHAPE_FILL_OPACITY = 0.3;
