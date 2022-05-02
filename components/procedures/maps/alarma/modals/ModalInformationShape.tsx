@@ -36,10 +36,10 @@ const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape
         }}>
 
         <div className="px-3 py-1 text-lg  text-right font-bold bg-pantone-325 text-white">
-          Item: {currentShape?.item_shape}
+          Item: {currentShape?.types_shape}
+          
 
-
-          <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.tag) }} />
+          <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.types_shape) }} />
 
 
         </div>
