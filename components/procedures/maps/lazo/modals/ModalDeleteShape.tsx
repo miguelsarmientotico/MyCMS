@@ -30,8 +30,7 @@ const ModalDeleteShape = ({ visible, setViewModal, shapeSelected, setShapeSelect
       >
         <div className="confirmation-content">
           <i className="pi pi-exclamation-triangle mr-3" />
-          <span className=''>¿Está seguro que desea eliminar?</span><br />
-          <div className='text-pantone-325 p-2 text-center font-semibold'>{shapeSelected?.tag}</div>
+          <span className=''>¿Está seguro que desea eliminar esta forma del Plano?</span><br />
         </div>
       </Dialog>
     </>

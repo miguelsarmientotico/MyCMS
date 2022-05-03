@@ -109,7 +109,7 @@ const PlaneSVG = () => {
     console.log("Eliminando", currentCoordenada);
     const newArray = coordenas.filter((sItem: any) => sItem !== currentCoordenada);
     if (newArray == coordenas.length) {
-
+      
     };
     setCoordenass(newArray);
   }
@@ -243,7 +243,7 @@ const PlaneSVG = () => {
           opacity={0.9}
           zIndex={10}
         />
-        <DrawShapes shapeSelect={shapeSelect} setDisplayInfoSidebar={setVisibleInfo} coordenadas={coordenas} setCurrentCoordenada={setCurrentCoordenada} infoShape={infoShape} />
+        <DrawShapes shapeSelect={shapeSelect} setDisplayInfoSidebar={setVisibleInfo} coordenadas={coordenas} setCurrentCoordenada={setCurrentCoordenada} infoShape={infoShape} currentCoordenada={currentCoordenada} />
         <CustomizationDetails />
         <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} />
       </MapContainer>

@@ -10,7 +10,7 @@ import ModalEditAction from './actions/ModalEditAction';
 import ModalCreateAction from './actions/ModalCreateAction';
 import ModalDetailAction from './actions/ModalDetailAction';
 import ModalDelete from 'components/elements/modals/ModalDelete';
-import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPicker';
+import CustomColorPicker, { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
 import { HTML_EDITOR_INFORMATION_SHAPE, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 
 
@@ -29,7 +29,7 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
     initialValues: {
       id: "",
       item_shape: "",
-      color_shape: "B80000",
+      color_shape: "55ff00",
       tag: "",
       description: "",
       cause_shape: "",
@@ -38,9 +38,6 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
     validationSchema: Yup.object({
       item_shape: Yup.string().required("Campo Requerido"),
       tag: Yup.string().required("Campo Requerido"),
-      description: Yup.string().required("Campo Requerido"),
-      cause_shape: Yup.string().required("Campo Requerido"),
-      solution_shape: Yup.string().required("Campo Requerido"),
     }),
     onSubmit: (values) => {
       let readyShape = {
@@ -136,7 +133,15 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
       onHide={close}
 
     >
-      <CustomColorPicker name={"color_shape"} label="Seleccione Color de las formas" value={formik.values.color_shape} onChange={formik.handleChange}></CustomColorPicker>
+     <CustomColorPickerInput
+          name={"color_shape"}
+          label="Seleccione Color de las formas"
+          value={formik.values.color_shape}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          touchedError={formik.errors.color_shape && formik.touched.color_shape}
+          errors={formik.errors.color_shape}
+        />
     
       <CustomInput
         label="Item"
