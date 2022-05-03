@@ -1,4 +1,4 @@
-import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPicker';
+import CustomColorPicker, { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import { useFormik } from 'formik';

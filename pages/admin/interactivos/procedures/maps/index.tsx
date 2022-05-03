@@ -20,11 +20,15 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
 
   if (session && procedure_id) {
-    const requestBread = await getBreadCrum(file_id, 2, session.accessToken)
-    const breadcrumb = await requestBread.data;
+    const getBread = getBreadCrum(file_id, 2, session.accessToken);
+    const getMaps = getMapsByProcedure(procedure_id, session.accessToken);
+    
+    const [requestBread, res] = await Promise.all([getBread, getMaps]);
 
-    const res = await getMapsByProcedure(procedure_id, session.accessToken);
-    const data = await res.data;
+    const breadcrumb = requestBread.data;
+
+
+    const data = res.data;
     return {
       props: {
         maps: data.data,

@@ -16,3 +16,14 @@
 .text-shadow-titleMap {
     text-shadow: 1px 1px 2px #004582, 0 0 25px white, 0 0 5px white;
 }
+
+#action-dropdowm-planos .p-dropdown,
+#action-dropdowm-planos .p-dropdown-label,
+#action-dropdowm-planos .p-dropdown-trigger {
+    background-color: #00758c;
+    color: white;
+}
+
+.custom-z-max {
+    z-index: 3000;
+}
