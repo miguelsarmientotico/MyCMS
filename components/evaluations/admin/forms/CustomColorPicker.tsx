@@ -11,7 +11,19 @@ interface PropsColorPicker {
   errors: any,
   touchedError: any
 }
-const CustomColorPicker = ({ label, name, value, onChange, onBlur, errors, touchedError }: PropsColorPicker) => {
+
+const CustomColorPicker = ({ label, name, value, onChange }: any) => {
+
+ 
+  return (
+    <div className="p-field">
+      <label className="my-1 block">{label}</label>
+      <ColorPicker name={name} format="hex" value={value} onChange={onChange} />
+      <small  className="block text-gray-500">Presione el sobre el color para cambiar</small>
+    </div>
+  )
+}
+export const CustomColorPickerInput = ({ label, name, value, onChange, onBlur, errors, touchedError }: PropsColorPicker) => {
 
  
   return (

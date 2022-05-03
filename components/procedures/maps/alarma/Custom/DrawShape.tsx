@@ -1,16 +1,17 @@
 import { useMap, useMapEvents } from "react-leaflet";
 import { bounds } from "./StaticData";
 import L, { DrawOptions, LeafletEvent, Point } from "leaflet";
-import { parseTextArea } from 'api/Utils/ParseTextArea';
+import { parseText, parseTextArea } from 'api/Utils/ParseTextArea';
 import { emptyAlarma } from "../PlaneSVG";
 import { MapMode, SHAPE_FILL_OPACITY, SHAPE_OPACITY } from "types/ConstantesShape";
 import { useEffect } from "react";
+import { ShapeAlarm } from "types/map/MapShape";
 interface PropsDrawShape {
-  shapes: any;
+  shapes: ShapeAlarm[];
   setDisplayInfoSidebar: any;
   setCurrentShape: any;
-  currentShape: any;
-  isDrawing: any;
+  currentShape: ShapeAlarm;
+  isDrawing: boolean;
   modeMap: MapMode;
 }
 export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, currentShape, isDrawing, modeMap }: PropsDrawShape) => {
@@ -31,7 +32,7 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
     resetMap();
 
     if (!isDrawing) {
-      shapes?.map((shapeInfo: any) => {
+      shapes?.map(shapeInfo => {
         let shape: L.Polygon | L.Circle | null = null;
 
         if (shapeInfo) {
@@ -69,7 +70,7 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
             });
           }
 
-          shape?.bindPopup(parseTextArea(shapeInfo?.item_shape));
+          shape?.bindPopup(parseText(shapeInfo?.item_shape)); "No acepta numeros"
 
           shape?.on('mouseover', (e: any) => {
 
@@ -150,7 +151,7 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
           });
         }
 
-        shape?.bindPopup(parseTextArea(shapeInfo?.item_shape));
+        shape?.bindPopup(parseText(shapeInfo?.item_shape));
 
 
         shape?.on('mouseover', (e: any) => {
@@ -233,7 +234,7 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
           });
         }
 
-        shape?.bindPopup(parseTextArea(shapeInfo?.item_shape));
+        shape?.bindPopup(parseText(shapeInfo?.item_shape));
 
         shape?.on('mouseover', (e: any) => {
           shape?.openPopup();

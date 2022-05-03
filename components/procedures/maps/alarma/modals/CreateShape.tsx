@@ -1,4 +1,4 @@
-import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPicker';
+import CustomColorPicker, { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import CustomInputArea from 'components/evaluations/admin/forms/CustomInputArea';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
@@ -8,13 +8,14 @@ import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect } from 'react'
 import { HTML_EDITOR_INFORMATION_SHAPE, REGEX_COLOR_HEXADECIMAL, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import { ShapeAlarmStore } from 'types/map/MapShape';
 import * as Yup from 'yup'
 
 
 interface PropsCreateShape {
   visible: boolean;
   close: any;
-  save: any;
+  save: (shape: ShapeAlarmStore)=> void;
 }
 const CreateShape = ({ visible, close, save}: PropsCreateShape) => {
 
@@ -31,8 +32,8 @@ const CreateShape = ({ visible, close, save}: PropsCreateShape) => {
       solution_shape: "",
     },
     validationSchema: Yup.object({
-      item_shape: Yup.string().required("Ingrese el identificador"),
-      tag: Yup.string().required("Escriba texto"),
+      item_shape: Yup.string().required("Campo Requerido"),
+      tag: Yup.string().required("Campo requerido"),
       color_shape: Yup.string().required("Campo Requerido").matches(
         REGEX_COLOR_HEXADECIMAL,
         "Color Hexadecimal invalido"
@@ -104,7 +105,7 @@ const CreateShape = ({ visible, close, save}: PropsCreateShape) => {
   return (
     <div>
       <Dialog draggable={false} header="Crear" visible={visible} footer={footer} style={{ width: '60vw' }} onHide={close}>
-        <CustomColorPicker
+        <CustomColorPickerInput
           name={"color_shape"}
           label="Seleccione Color de las formas"
           value={formik.values.color_shape}

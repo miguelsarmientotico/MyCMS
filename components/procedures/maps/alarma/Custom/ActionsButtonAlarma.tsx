@@ -38,4 +38,4 @@ const ActionsButtonAlarma = ({ changeModeMap, modeMap }: PropsActionButtonLazo) 
   );
 }
 
-export default ActionsButtonAlarma;
+export default React.memo(ActionsButtonAlarma);

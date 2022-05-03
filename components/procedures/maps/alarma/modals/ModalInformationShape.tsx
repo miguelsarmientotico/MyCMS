@@ -2,6 +2,7 @@ import { parseTextArea } from "api/Utils/ParseTextArea"
 import { ShapeButtonEdit, ShapeButtonDelete } from "components/elements/buttons/CustomButtonsShape"
 import { Sidebar } from "primereact/sidebar"
 import { useEffect, useState } from "react"
+import { ShapeAlarm, ShapeAlarmUpdate } from "types/map/MapShape"
 import ModalDeleteShape from "./ModalDeleteShape"
 import ModalEditShape from "./ModalEditShape"
 
@@ -9,9 +10,9 @@ interface PropsModalInformationShape {
   visible: boolean;
   close: () => void;
   deleteShape: any;
-  edit: any;
-  currentShape: any;
-  visibleEdit: any;
+  edit: (id: number, shape: ShapeAlarmUpdate) => void;
+  currentShape: ShapeAlarm;
+  visibleEdit: boolean;
   setVisibleEdit: any;
 }
 const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
@@ -36,10 +37,10 @@ const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape
         }}>
 
         <div className="px-3 py-1 text-lg  text-right font-bold bg-pantone-325 text-white">
-          Item: {currentShape?.types_shape}
-          
+          Item: {currentShape?.item_shape}
 
-          <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.types_shape) }} />
+
+          <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.tag) }} />
 
 
         </div>

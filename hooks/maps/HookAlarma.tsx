@@ -11,10 +11,10 @@ import { Toast } from 'primereact/toast';
 import { MapMode, MAP_MODE_CREATE, MAP_MODE_EDIT, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import { set } from 'nprogress';
 import reducer, { initialState } from 'store/shapeReducer';
-import { ShapeAlarm } from 'types/map/MapShape';
+import { ShapeAlarm, TypeShapeContent } from 'types/map/MapShape';
 
-export const emptyAlarma: any = {
-  id: "",
+export const emptyAlarma: ShapeAlarm = {
+  id: 0,
   item_shape: "",
   color_shape: "#B80000",
   tag: "",
@@ -22,26 +22,27 @@ export const emptyAlarma: any = {
   description: "",
   cause_shape: "",
   solution_shape: "",
-  type_shape: TYPE_INFORMATION_SHAPE
+  type_shape: TypeShapeContent.INFORMATION,
+  map_id: null,
 }
 
 const useMapAlarma = () => {
-  
-  const [shapes, setShapes] = useState<any[]>([]);
-  const [currentShape, setCurrentShape] = useState<ShapeAlarm | null>(emptyAlarma);
 
-  const initShapes = (shapes:any[]) => {
+  const [shapes, setShapes] = useState<ShapeAlarm[]>([]);
+  const [currentShape, setCurrentShape] = useState<ShapeAlarm>(emptyAlarma);
+
+  const initShapes = (shapes: ShapeAlarm[]) => {
     setShapes(shapes)
   }
-  const addShape = (shape: any) => {
+  const addShape = (shape: ShapeAlarm) => {
     let data = [...shapes];
     data.push(shape);
     setShapes(data);
     setCurrentShape(shape);
   }
 
-  const editShape = (shape: any) => {
-    let newCurrentShape = null;
+  const editShape = (shape: ShapeAlarm) => {
+    let newCurrentShape = shape;
     let data = shapes.map(item => {
       if (item.id == shape.id) {
         newCurrentShape = { ...shape };
@@ -54,10 +55,10 @@ const useMapAlarma = () => {
   }
 
   const deleteShape = () => {
-    const newArray = shapes.filter((shape: any) => shape.id !== currentShape?.id);
+    const newArray = shapes.filter((shape => shape.id !== currentShape.id));
     setShapes(newArray);
   }
-  return {shapes, currentShape, addShape, editShape, deleteShape, setCurrentShape, setShapes}
+  return { shapes, currentShape, addShape, editShape, deleteShape, setCurrentShape, setShapes }
 }
 
 export default useMapAlarma;

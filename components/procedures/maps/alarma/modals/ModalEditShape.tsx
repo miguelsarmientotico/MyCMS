@@ -1,4 +1,4 @@
-import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPicker';
+import CustomColorPicker, { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import CustomInputArea from 'components/evaluations/admin/forms/CustomInputArea';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
@@ -7,16 +7,17 @@ import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect } from 'react';
 import { HTML_EDITOR_INFORMATION_SHAPE, REGEX_COLOR_HEXADECIMAL, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import { ShapeAlarm, ShapeAlarmUpdate, TypeShapeContent } from 'types/map/MapShape';
 import * as Yup from 'yup'
 
 interface PropsModalEditShape {
-  visible: any;
+  visible: boolean;
   close: () => void;
-  edit: any;
-  currentShape: any;
+  edit: (id: number, shape: ShapeAlarmUpdate) => void;
+  currentShape: ShapeAlarm;
 }
 const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditShape) => {
-
+  
   const setFormikValues = () => {
     formik.setValues({
       item_shape: currentShape?.item_shape,
@@ -58,7 +59,7 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
         solution_shape: formik.values.solution_shape,
         instrument_shape: formik.values.instrument_shape,
         name: formik.values.item_shape,
-        type_shape: TYPE_INFORMATION_SHAPE
+        type_shape: TypeShapeContent.INFORMATION
       }
 
       edit(currentShape.id, readyShape);
@@ -119,7 +120,7 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
       onHide={close}
       draggable={false}
     >
-      <CustomColorPicker
+      <CustomColorPickerInput
         name={"color_shape"}
         label="Seleccione Color de las formas"
         value={formik.values.color_shape}

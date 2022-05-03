@@ -1,7 +1,7 @@
 import { MapContainer, ImageOverlay } from 'react-leaflet'
 import L from "leaflet";
 import 'leaflet-draw'
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { Shape } from 'types/ShapeType';
 import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
@@ -20,10 +20,11 @@ import ModalEditOnlyShape from './modals/ModalEditOnlyShape';
 import { set } from 'nprogress';
 import reducer, { initialState } from 'store/shapeReducer';
 import useMapAlarma from 'hooks/maps/HookAlarma';
+import { ShapeAlarm, ShapeAlarmStore, ShapeAlarmUpdate, TypeShapeContent } from 'types/map/MapShape';
 
 
-export const emptyAlarma: any = {
-  id: "",
+export const emptyAlarma: ShapeAlarm = {
+  id: 0,
   item_shape: "",
   color_shape: "#B80000",
   tag: "",
@@ -31,7 +32,8 @@ export const emptyAlarma: any = {
   description: "",
   cause_shape: "",
   solution_shape: "",
-  type_shape: TYPE_INFORMATION_SHAPE
+  map_id: null,
+  type_shape: TypeShapeContent.INFORMATION
 }
 
 const PlaneSVG = () => {
@@ -39,7 +41,7 @@ const PlaneSVG = () => {
   const { data: session, status } = useSession()
   const toast = useRef<any>(null);
   const router = useRouter();
-  const [stateLoading, setStateLoading] = useState<boolean>(false);
+  const [stateLoading, setStateLoading] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
   const [visibleCreate, setVisibleCreate] = useState(false);
@@ -48,44 +50,52 @@ const PlaneSVG = () => {
 
   const [visibleInfo, setVisibleInfo] = useState(false);
 
-  const [mapUrl, setMapUrl] = useState<any>("")
+  const [mapUrl, setMapUrl] = useState<string>("")
 
   const [coordinates, setCoordinates] = useState<any>(null);
 
   const [isDrawing, setDrawing] = useState(false);
   const [load, setLoad] = useState(true);
-  const [modeMap, setModeMap] = useState<MapMode>(MapMode.CREATE);
- 
-  const { shapes, currentShape, setShapes, setCurrentShape, addShape, deleteShape, editShape} = useMapAlarma();
-  
+  const [modeMap, setModeMap] = useState(MapMode.CREATE);
+
+  const { shapes, currentShape, setShapes, setCurrentShape, addShape, deleteShape, editShape } = useMapAlarma();
+
 
   useEffect(() => {
     if (status == "authenticated" && router.query.map) {
       requesMapData();
     }
+    if (!session && status != "loading") {
+      router.push(`/login`);
+    }
   }, [router, status])
 
 
-  const changeModeMap = (modo: MapMode) => {
+  const changeModeMapMemo = useCallback(
+    (modo: MapMode) => {
+      setModeMap(modo);
+      let summary = "";
+      switch (modo) {
+        case MapMode.CREATE: {
+          summary = "Modo Creación"
+          break;
+        }
+        case MapMode.EDIT: {
+          summary = "Modo Edición"
+          break;
+        }
+        case MapMode.SHOW_ALL: {
+          summary = "Modo Visualizar"
+          // setVisibleInfo(false);
+          break;
+        }
+      }
+      toast.current.show({ severity: 'info', summary, detail: '', life: 1200 });
+    },
+    [],
+  );
 
-    setModeMap(modo);
-    let summary = "";
-    switch (modo) {
-      case MapMode.CREATE: {
-        summary = "Modo Creación"
-        break;
-      }
-      case MapMode.EDIT: {
-        summary = "Modo Edición"
-        break;
-      }
-      case MapMode.SHOW_ALL: {
-        summary = "Modo Visualizar"
-        // setVisibleInfo(false);
-        break;
-      }
-    }
-    toast.current.show({ severity: 'info', summary, detail: '', life: 1200 });
+  const changeModeMap = (modo: MapMode) => {
 
   }
 
@@ -101,22 +111,21 @@ const PlaneSVG = () => {
     })
     setShapes(rshape);
     setLoad(false);
-    
+
   }
 
-  const save = async (shape: any) => {
+  const save = async (shape: ShapeAlarmStore) => {
     setStateLoading(true);
-    let map_id = router.query.map;
     let coordinates_shape = coordinates;
-    let data = { ...shape, map_id, coordinates_shape };
+    let data = { ...shape, coordinates_shape };
     try {
       const response = await createShape(data, session?.accessToken);
-      data = { ...data, id: response.data.data.id };
-      addShape(data);
+      let shapeAlarm = { ...data, id: response.data.data.id };
+      addShape(shapeAlarm);
       setVisibleCreate(false)
       setVisibleInfo(true);
       toastShowOk();
-     
+
     } catch (error) {
       toastShowError();
     } finally {
@@ -130,9 +139,9 @@ const PlaneSVG = () => {
     toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
   }
 
-  const edit = async (id: any, shape: any) => {
+  const edit = async (id: number, shape: ShapeAlarmUpdate) => {
     setStateLoading(true);
-    let data = { ...shape };
+    let data = { ...shape, id };
     try {
       const response = await editeShape(id, data, session?.accessToken);
       editShape(data);
@@ -184,7 +193,6 @@ const PlaneSVG = () => {
         else {
           toast.current.show({ severity: 'error', summary: 'Seleccione Forma a Editar', detail: 'Seleccione una forma antes de dibujar', life: 2000 })
         }
-
       }
 
     }
@@ -207,7 +215,7 @@ const PlaneSVG = () => {
       if (currentShape?.id) {
         await deleteShapeById(currentShape?.id, session?.accessToken);
         deleteShape();
-        // setVisibleInfo(false);
+        setVisibleInfo(false);
         toastShowOk();
       }
 
@@ -224,7 +232,7 @@ const PlaneSVG = () => {
       <CustomLoadMap load={load} />
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
-      <ActionsButtonAlarma changeModeMap={changeModeMap} modeMap={modeMap}></ActionsButtonAlarma>
+      <ActionsButtonAlarma changeModeMap={changeModeMapMemo} modeMap={modeMap}></ActionsButtonAlarma>
       <div className="fixed top-10 left-4 z-100" >
         <button className='bg-blue-700' onClick={() => setVisibleOnlyShapeEdit(!visibleOnlyShapeEdit)}>IsDrawing: </button><b>{isDrawing ? "TRUE" : "FALSE"}</b>
       </div>

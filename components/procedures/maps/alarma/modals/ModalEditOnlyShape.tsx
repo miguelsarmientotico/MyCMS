@@ -1,4 +1,4 @@
-import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPicker';
+import CustomColorPicker, { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
 
 import { useFormik } from 'formik';
 import { Button } from 'primereact/button';
@@ -83,7 +83,7 @@ const ModalEditOnlyShape = ({ visible, close, edit, currentShape }: PropsModalEd
       onHide={close}
       draggable={false}
     >
-      <CustomColorPicker
+      <CustomColorPickerInput
         name={"color_shape"}
         label="Seleccione Color de las formas"
         value={formik.values.color_shape}
