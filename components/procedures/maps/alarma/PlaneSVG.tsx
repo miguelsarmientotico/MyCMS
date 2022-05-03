@@ -123,7 +123,7 @@ const PlaneSVG = () => {
       let shapeAlarm = { ...data, id: response.data.data.id };
       addShape(shapeAlarm);
       setVisibleCreate(false)
-      setVisibleInfo(true);
+    //  setVisibleInfo(true);
       toastShowOk();
 
     } catch (error) {
@@ -233,9 +233,7 @@ const PlaneSVG = () => {
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
       <ActionsButtonAlarma changeModeMap={changeModeMapMemo} modeMap={modeMap}></ActionsButtonAlarma>
-      <div className="fixed top-10 left-4 z-100" >
-        <button className='bg-blue-700' onClick={() => setVisibleOnlyShapeEdit(!visibleOnlyShapeEdit)}>IsDrawing: </button><b>{isDrawing ? "TRUE" : "FALSE"}</b>
-      </div>
+      
 
       <MapContainer
         crs={L.CRS.Simple}
