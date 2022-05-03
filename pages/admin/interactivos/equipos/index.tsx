@@ -24,13 +24,16 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
   if (session) {
     try {
-      const request = await getEquiposInteractivos(queryID, session.accessToken);
-      const response = await request.data;
+
+      const getEquipos = getEquiposInteractivos(queryID, session.accessToken);
+      const getBread = getBreadCrum(queryID, 2, session.accessToken);
+
+      const [request, requestBread] = await Promise.all([getEquipos, getBread]);
+      const response = request.data;
       const dataSend = response.data;
 
-      const requestBread = await getBreadCrum(queryID, 2, session.accessToken)
-      const breadcrumb = await requestBread.data;
-      console.log(breadcrumb);
+      const breadcrumb = requestBread.data;
+      
       return {
         props: {
           data: dataSend,
