@@ -1,32 +1,25 @@
 import { ShapeButtonEdit, ShapeButtonDelete } from "components/elements/buttons/CustomButtonsShape"
 import { Sidebar } from "primereact/sidebar"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import ModalDeleteShape from "./ModalDeleteShape"
 import ModalEditShape from "./ModalEditShape"
 import { parseTextArea } from 'api/Utils/ParseTextArea';
 interface PropsModalInformationShape {
-  displayInfoSidebar: any;
-  setDisplayInfoSidebar: any;
-  shapeSelected: any;
-  setShapeSelected: any;
+  visible: boolean;
+  close: () => void;
   deleteShape: any;
-  edit: any;
+  edit: (id: number, shape: any) => void;
   currentShape: any;
-  visibleEdit: any;
+  visibleEdit: boolean;
   setVisibleEdit: any;
 }
-const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, setShapeSelected, deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
+const ModalInformationShape = ({ visible, close,  deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
-
-
-  const close = () => {
-    setDisplayInfoSidebar(false)
-  }
 
   return (
     <div>
       <Sidebar
-        visible={displayInfoSidebar} //se pueda observar el modal
+        visible={visible} //se pueda observar el modal
         onHide={close}
         closeOnEscape={true} //al presionar escape para cerrar modal
         modal={false} //sombrea de modal
@@ -60,8 +53,8 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
             </div>
           </div>
         </div>
-        <ModalEditShape visible={visibleEdit} setViewModal={setVisibleEdit} edit={edit} currentShape={currentShape} />
-        <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setDisplayInfoSidebar} deleteShape={deleteShape} />
+        <ModalEditShape visible={visibleEdit} close={()=>setVisibleEdit(false)} edit={edit} currentShape={currentShape} />
+        <ModalDeleteShape visible={visibleDelete} close={() => setVisibleDelete(false)} currentShape={currentShape} deleteShape={deleteShape} />
       </Sidebar>
     </div>
 

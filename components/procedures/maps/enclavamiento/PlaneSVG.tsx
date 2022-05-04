@@ -15,19 +15,19 @@ import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner'
 import { Toast } from 'primereact/toast';
 import { MapMode, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import ActionsButtonEnclavamiento from './Custom/ActionsButtonEnclavamiento';
-
+export const emptyEnclavamiento: any = {
+  id: "",
+  item_shape: "",
+  color_shape: "#B80000",
+  tag: "",
+  description: "",
+  cause_shape: "",
+  solution_shape: "",
+  type_shape: TYPE_INFORMATION_SHAPE
+}
 const PlaneSVG = () => {
 
-  let empty: any = {
-    id: "",
-    item_shape: "",
-    color_shape: "#B80000",
-    tag: "",
-    description: "",
-    cause_shape: "",
-    solution_shape: "",
-    type_shape: TYPE_INFORMATION_SHAPE
-  }
+
 
   const { data: session, status } = useSession()
   const toast = useRef<any>(null);
@@ -35,7 +35,7 @@ const PlaneSVG = () => {
   const [stateLoading, setStateLoading] = useState<boolean>(false);
   const [loaded, setLoaded] = useState(false);
 
-  const [visibleCreate, setViewModal] = useState(false);
+  const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleEdit, setVisibleEdit] = useState(false)
   const [visibleOnlyShapeEdit, setVisibleOnlyShapeEdit] = useState(false)
   const [visibleInfo, setVisibleInfo] = useState(false);
@@ -49,11 +49,10 @@ const PlaneSVG = () => {
   const [modeMap, setModeMap] = useState(MapMode.CREATE);
 
   const [shapes, setShapes] = useState<any[]>([]);
-  const [currentShape, setCurrentShape] = useState<Shape | null>(empty);
+  const [currentShape, setCurrentShape] = useState<Shape | null>(emptyEnclavamiento);
 
+  const [openModal, setOpenModal] = useState(false);
 
-  const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null)
-  let shapeSelect: L.Polygon | L.Circle | null = null;
 
   useEffect(() => {
     if (status == "authenticated" && router.query.map) {
@@ -78,6 +77,7 @@ const PlaneSVG = () => {
     let data = [...shapes];
     data.push(shape);
     setShapes(data);
+    setCurrentShape(shape);
   }
 
   const editShapes = (shape: any) => {
@@ -92,17 +92,45 @@ const PlaneSVG = () => {
     setShapes(data);
     setCurrentShape(newCurrentShape);
   }
+  const openCreate = (coordinates: any) => {
+    setCoordinates(coordinates);
+    setOpenModal(true);
+    // setVisibleEdit(true);
+  }
 
+  useEffect(() => {
+    if (openModal) {
+      if (modeMap == MapMode.CREATE) {
+        setVisibleCreate(true);
+      }
+      if (modeMap == MapMode.EDIT) {
+        // setVisibleInfo(true);
+        if (currentShape?.id) {
+          console.log("ABRIR", currentShape);
+          setVisibleOnlyShapeEdit(true);
+        }
+        else {
+          toast.current.show({ severity: 'error', summary: 'Seleccione Forma a Editar', detail: 'Seleccione una forma antes de dibujar', life: 2000 })
+        }
+      }
+
+    }
+    if (!visibleCreate || !visibleOnlyShapeEdit) {
+      setOpenModal(false);
+    }
+
+  }, [openModal, visibleCreate, visibleOnlyShapeEdit])
   const save = async (shape: any) => {
     setStateLoading(true);
     let idMapa = router.query.map;
-    let data = { ...shape, map_id: idMapa };
+    let coordinates_shape = coordinates;
+    let data = { ...shape, map_id: idMapa, coordinates_shape };
 
     try {
       const response = await createShape(data, session?.accessToken);
       data = { ...data, id: response.data.data.id };
       addShapes(data);
-      setViewModal(false)
+      setVisibleCreate(false)
       toastShowOk()
 
     } catch (error) {
@@ -120,8 +148,7 @@ const PlaneSVG = () => {
   }
   const edit = async (id: any, shape: any) => {
     setStateLoading(true);
-
-    let data = { ...shape };
+    let data = { ...shape, id };
 
     try {
       const response = await editeShape(id, data, session?.accessToken);
@@ -148,8 +175,8 @@ const PlaneSVG = () => {
       if (currentShape?.id) {
         await deleteShape(currentShape?.id, session?.accessToken);
         deleteShapes();
-      } else {
-        deleteShapes();
+        setVisibleInfo(false);
+        toastShowOk();
       }
 
     } catch (error) {
@@ -186,11 +213,19 @@ const PlaneSVG = () => {
           zIndex={10}
         />
         <CustomizationDetails />
-        <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} />
-        <DrawShapes shapes={shapes} shapeSelect={shapeSelect} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} setCurrentShape={setCurrentShape} />
+        <SetEditSystem loaded={loaded} setLoaded={setLoaded} openCreate={openCreate} setDrawing={setDrawing} />
+        <DrawShapes shapes={shapes} currentShape={currentShape} setCurrentShape={setCurrentShape} setDisplayInfoSidebar={setVisibleInfo} />
       </MapContainer>
-      <CreateShape displayCreateShape={visibleCreate} setDisplayCreateShape={setViewModal} currentShape={currentShape} save={save} />
-      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} deleteShape={shapeDelete} edit={edit} currentShape={currentShape} visibleEdit={visibleEdit} setVisibleEdit={setVisibleEdit} />
+      <CreateShape visible={visibleCreate}
+        close={() => setVisibleCreate(false)}
+        save={save} />
+      <ModalInformationShape visible={visibleInfo}
+        close={() => setVisibleInfo(false)}
+        deleteShape={shapeDelete}
+        edit={edit}
+        currentShape={currentShape}
+        visibleEdit={visibleEdit}
+        setVisibleEdit={setVisibleEdit} />
 
 
     </div >
