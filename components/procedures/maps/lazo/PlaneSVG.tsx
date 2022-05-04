@@ -17,57 +17,63 @@ import ModalEditShape from "./modals/ModalEditShape"
 import { createAction, deleteActionById, editActionById } from 'api/FetchData/procedures/ActionsService';
 import ActionsButtonLazo from './Custom/ActionsButtonLazo';
 import ConfirmSaveShape from './modals/ConfirmSaveShape';
-import { TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import useMapLazo from 'hooks/maps/HookLazo';
+import { ActionShape, ShapeLazo, ShapeLazoStore, TypeShapeContent } from 'types/map/MapShape';
 
 
 const PlaneSVG = () => {
   const { data: session, status } = useSession()
 
-  let empty: any = {
-    id: "",
+  const empty = {
+    id: 0,
     item_shape: "",
     color_shape: "#B80000",
     tag: "",
     description: "",
     cause_shape: "",
     solution_shape: "",
-    type_shape: TYPE_INFORMATION_SHAPE
+    map_id: null,
+    type_shape: TypeShapeContent.INFORMATION
   }
 
   const router = useRouter();
   const [loaded, setLoaded] = useState(false);
   const [mapUrl, setMapUrl] = useState<any>("")
 
-  let shapeSelect: L.Polygon | L.Circle | null = null;
   const [stateLoading, setStateLoading] = useState<boolean>(false);
   const toast = useRef<any>(null);
 
-  const [currentCoordenada, setCurrentCoordenada] = useState<any>([]);
-  const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null);
-  const [currentShape, setCurrentShape] = useState<Shape | null>();
+  const [coordinate, setCoordinate] = useState<any>();
 
   const [visibleEdit, setVisibleEdit] = useState(false)
-  const [viewModal, setViewModal] = useState(false);
+  const [viewCreate, setViewCreate] = useState(false);
   const [visibleSave, setVisitbleSave] = useState(false)
   const [visibleInfo, setVisibleInfo] = useState(false);
 
-  const [infoShape, setInfoShape] = useState<Shape | null | any>(empty);
-  const [actions, setActions] = useState<any[]>([]);
-  const [coordenas, setCoordenass] = useState<any>([]);
+  const [shape, setShape] = useState<ShapeLazo>(empty);
+  const [actions, setActions] = useState<ActionShape[]>([]);
+
+  const { coordinates, setCoordinates, currentCoordinate, setCurrentCoordenada, addCoordenada, deleteCoordenada } = useMapLazo();
+  
+  const [load, setLoad] = useState(true);
 
 
   useEffect(() => {
     if (status == "authenticated" && router.query.map) {
       getMapData();
     }
+    if (!session && status != "loading") {
+      router.push(`/login`);
+    }
   }, [router, status])
 
   const setInformationShapeMap = (rshape: any) => {
     if (rshape.length > 0) {
       let shape = rshape[0];
-      setInfoShape({ ...shape });
-      setCoordenass([...shape.coordinates_shape]);
+      setShape({ ...shape });
+      setCoordinates([...shape.coordinates_shape]);
       setActions([...shape.actions]);
+     
     }
   }
   const getMapData = async () => {
@@ -81,51 +87,42 @@ const PlaneSVG = () => {
       }
     })
     setInformationShapeMap(rshape);
+    setLoad(false);
   }
 
-  const addCoordenada = (coordenada: any) => {
-    let data = [...coordenas];
-    data.push(coordenada);
-    setCoordenass(data);
-  }
-
-  const addActions = (action: any) => {
+  const addActions = (action: ActionShape) => {
     let data = [...actions];
     data.push(action);
     setActions(data);
   }
 
-  const editActions = (action: any) => {
+  const editActions = (action: ActionShape) => {
     let data = actions.map(item => {
       if (item.id == action.id) {
         return { ...action };
       }
       return item;
     });
-
     setActions(data);
   }
-  const deleteCoordenada = () => {
-    console.log("Eliminando", currentCoordenada);
-    const newArray = coordenas.filter((sItem: any) => sItem !== currentCoordenada);
-    if (newArray == coordenas.length) {
-      
-    };
-    setCoordenass(newArray);
+
+  const addCoordinateLocal = () => {
+    setViewCreate(false);
+    addCoordenada(coordinate);
   }
 
   const saveShape = async () => {
     setStateLoading(true);
     let idMapa = router.query.map;
     let id_actions = actions.map((item: any) => item.id);
-    let data = { ...infoShape, coordinates_shape: coordenas, map_id: idMapa, actions: id_actions };
-    console.log(infoShape);
+    let data: ShapeLazoStore = { ...shape, coordinates_shape: coordinates, map_id: idMapa, actions: id_actions };
+
     try {
-      if (infoShape?.id) {
+      if (shape?.id) {
         console.log("EDITAR");
-        await editeShape(infoShape?.id, data, session?.accessToken);
+        await editeShape(shape?.id, data, session?.accessToken);
         setVisitbleSave(false)
-        toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+      toastOk()
 
       } else {
         console.log("CREATE");
@@ -133,24 +130,31 @@ const PlaneSVG = () => {
         const id_shape = response.data.data.id
         console.log(response.data.data.id);
 
-        setInfoShape({ ...infoShape, id: id_shape })
+        setShape({ ...shape, id: id_shape })
         setVisitbleSave(false)
-        toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+        toastOk();
       }
     } catch (error) {
       console.log("Ocurrion un error", error);
-      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+      toastError();
     } finally {
       setStateLoading(false);
     }
   }
 
-  const editShape = (shape: any) => {
-    setInfoShape(shape);
+  const editShape = (shape: ShapeLazo) => {
+    setShape(shape);
     setVisibleEdit(false);
   }
 
-  const saveAction = async (formData: any) => {
+  const toastOk = ()=> {
+    toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+  }
+  const toastError = () => {
+    toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+  }
+
+  const saveAction = async (formData: FormData) => {
     setStateLoading(true);
     try {
       const response = await createAction(formData, session?.accessToken);
@@ -159,14 +163,14 @@ const PlaneSVG = () => {
 
     } catch (error) {
       console.log("Ocurrion un error", error);
-      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+      toastError();
     } finally {
       setStateLoading(false);
     }
   }
 
 
-  const editAction = async (id: any, formData: any) => {
+  const editAction = async (id: number, formData: FormData) => {
     setStateLoading(true);
     try {
       const response = await editActionById(id, formData, session?.accessToken);
@@ -175,17 +179,17 @@ const PlaneSVG = () => {
 
     } catch (error) {
       console.log("Ocurrion un error", error);
-      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+      toastError();
     } finally {
       setStateLoading(false);
     }
   }
 
-  const deleteActions = (id: any) => {
-    let data = actions.filter((item: any) => item.id != id);
+  const deleteActions = (id: number) => {
+    let data = actions.filter(item => item.id != id);
     setActions(data);
   }
-  const deleteAction = async (id: any) => {
+  const deleteAction = async (id: number) => {
     setStateLoading(true);
     try {
       await deleteActionById(id, session?.accessToken);
@@ -193,7 +197,7 @@ const PlaneSVG = () => {
 
     } catch (error) {
       console.log("Ocurrion un error", error);
-      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+      toastError();
     } finally {
       setStateLoading(false);
     }
@@ -214,15 +218,32 @@ const PlaneSVG = () => {
       }
     }];
 
+
+  const openCreateShape = (coordinate: any) => {
+    setCoordinate(coordinate);
+    setViewCreate(true);
+  }
+
+  const selectCoordinateShape = (coordinate: any) => {
+    if (coordinate == null) {
+      setVisibleInfo(false);
+    } else {
+      setVisibleInfo(true)
+    }
+    setCurrentCoordenada(coordinate)
+  }
+
+  const deleteCoordenadaLocal = ()=>{
+    deleteCoordenada();
+    setVisibleInfo(false);
+  }
+
   return (
     <div>
 
       <Toast ref={toast} />
       <CustomSpinner state={stateLoading} />
-
-      <ActionsButtonLazo actions={items}></ActionsButtonLazo>
-
-
+      <ActionsButtonLazo actions={items} load={load}></ActionsButtonLazo>
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
@@ -243,21 +264,34 @@ const PlaneSVG = () => {
           opacity={0.9}
           zIndex={10}
         />
-        <DrawShapes shapeSelect={shapeSelect} setDisplayInfoSidebar={setVisibleInfo} coordenadas={coordenas} setCurrentCoordenada={setCurrentCoordenada} infoShape={infoShape} currentCoordenada={currentCoordenada} />
+        <DrawShapes
+          selectCoordinateShape={selectCoordinateShape}
+          infoShape={shape}
+          coordenadas={coordinates}
+          currentCoordenada={currentCoordinate} />
         <CustomizationDetails />
-        <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} />
+        <SetEditSystem loaded={loaded} updateLoader={setLoaded} openCreate={openCreateShape} />
       </MapContainer>
 
-      <CreateShape displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} addCoordenada={addCoordenada} />
+      <CreateShape
+        visible={viewCreate}
+        close={() => setViewCreate(false)}
+        addCoordinate={addCoordinateLocal} />
+
       <ConfirmSaveShape
-        saveShape={saveShape}
-        infoShape={infoShape}
+        save={saveShape}
+        shape={shape}
         visible={visibleSave}
         close={() => setVisitbleSave(false)}
       />
-      <ModalInformationShape actions={actions} displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} coordenadas={coordenas} deleteCoordenada={deleteCoordenada} infoShape={infoShape} />
+      <ModalInformationShape actions={actions}
+        displayInfoSidebar={visibleInfo}
+        setDisplayInfoSidebar={setVisibleInfo}
+        deleteCoordenada={deleteCoordenadaLocal}
+        shape={shape} />
+
       <ModalEditShape
-        shape={infoShape}
+        shape={shape}
         visible={visibleEdit}
         editShape={editShape}
         close={() => setVisibleEdit(false)}
@@ -266,7 +300,6 @@ const PlaneSVG = () => {
         deleteAction={deleteAction}
         editAction={editAction}
       />
-
 
     </div >
   )

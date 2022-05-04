@@ -2,16 +2,19 @@ import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React from 'react';
 
-const ModalDeleteShape = ({ visible, setViewModal, shapeSelected, setShapeSelected, setDisplayInfoSidebar, deleteCoordenada }: any) => {
-  
+interface PropsModalDeleteShape {
+  visible: boolean;
+  close: () => void;
+  deleteCoordenada: () => void;
+}
+const ModalDeleteShape = ({ visible, close, deleteCoordenada }: PropsModalDeleteShape) => {
+
   const footer = (
     <React.Fragment>
-      <Button label="No" icon="pi pi-times" className="p-button-text" onClick={() => setViewModal(false)} />
+      <Button label="No" icon="pi pi-times" className="p-button-text" onClick={close} />
       <Button label="Si" icon="pi pi-check" className="p-button-text" onClick={async () => {
         deleteCoordenada();
-        setShapeSelected(null);
-        setDisplayInfoSidebar(false)
-        setViewModal(false)
+        close();
       }} />
     </React.Fragment>
   );
@@ -25,7 +28,7 @@ const ModalDeleteShape = ({ visible, setViewModal, shapeSelected, setShapeSelect
         header="Confirmación"
         closable={false}
         footer={footer}
-        onHide={() => setViewModal(false)}
+        onHide={close}
         baseZIndex={10}
       >
         <div className="confirmation-content">

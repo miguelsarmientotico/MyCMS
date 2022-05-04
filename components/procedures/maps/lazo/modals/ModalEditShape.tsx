@@ -10,24 +10,36 @@ import ModalEditAction from './actions/ModalEditAction';
 import ModalCreateAction from './actions/ModalCreateAction';
 import ModalDetailAction from './actions/ModalDetailAction';
 import ModalDelete from 'components/elements/modals/ModalDelete';
-import CustomColorPicker, { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
+import { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
 import { HTML_EDITOR_INFORMATION_SHAPE, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import { ActionShape, ShapeLazo, TypeActionContent } from 'types/map/MapShape';
 
-
-const ModalEditShape = ({ shape, visible, close, editShape, createAction, actions, deleteAction, editAction }: any) => {
+interface PropsModalEditShape {
+  shape: ShapeLazo,
+  visible: boolean;
+  close: () => void;
+  editShape: any;
+  createAction: (value: FormData) => Promise<void>;
+  actions: ActionShape[];
+  deleteAction: (id: number) => Promise<void>;
+  editAction: (id: number, data: FormData) => Promise<void>;
+}
+const ModalEditShape = ({ shape, visible, close, editShape, createAction, actions, deleteAction, editAction }: PropsModalEditShape) => {
 
   const empty = {
+    id: 0,
     title: "",
     description: "",
+    content: "",
+    type_action: TypeActionContent.IMAGEN
   }
-  const [action, setAction] = useState<any>(empty);
+  const [action, setAction] = useState<ActionShape>(empty);
   const [visibleEdit, setVisibleEdit] = useState(false);
   const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleAction, setVisibleAction] = useState(false);
   const [visibleDelete, setVisibleDelete] = useState(false);
   const formik = useFormik({
     initialValues: {
-      id: "",
       item_shape: "",
       color_shape: "55ff00",
       tag: "",
@@ -41,7 +53,7 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
     }),
     onSubmit: (values) => {
       let readyShape = {
-        id: formik.values.id,
+        id: shape.id,
         color_shape: getColorHex(),
         item_shape: formik.values.item_shape,
         tag: formik.values.tag,
@@ -65,14 +77,14 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
   }
   const getColorHex = () => {
     let color = formik.values.color_shape;
-    if(color && color.indexOf("#") == -1){
+    if (color && color.indexOf("#") == -1) {
       return `#${color}`
     }
     return color;
   }
-  const getColorInput = (colorShape:any)=>{
+  const getColorInput = (colorShape: any) => {
     let color = colorShape;
-    if(color && color.indexOf("#") == 0){
+    if (color && color.indexOf("#") == 0) {
       color = color.substring(1);
     }
     return color;
@@ -81,10 +93,9 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
   const resetForm = () => {
     formik.resetForm();
   }
-  
+
   const setFormikValues = () => {
     formik.setValues({
-      id: shape?.id,
       item_shape: shape?.item_shape,
       color_shape: getColorInput(shape?.color_shape),
       tag: shape?.tag,
@@ -103,15 +114,15 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
 
   }, [visible])
 
-  const openEdit = (action: any) => {
+  const openEdit = (action: ActionShape) => {
     setAction(action);
     setVisibleEdit(true);
   }
-  const openDetail = (action: any) => {
+  const openDetail = (action: ActionShape) => {
     setAction(action);
     setVisibleAction(true);
   }
-  const openDelete = (action: any) => {
+  const openDelete = (action: ActionShape) => {
     setAction(action);
     setVisibleDelete(true);
   }
@@ -133,16 +144,16 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
       onHide={close}
 
     >
-     <CustomColorPickerInput
-          name={"color_shape"}
-          label="Seleccione Color de las formas"
-          value={formik.values.color_shape}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
-          touchedError={formik.errors.color_shape && formik.touched.color_shape}
-          errors={formik.errors.color_shape}
-        />
-    
+      <CustomColorPickerInput
+        name={"color_shape"}
+        label="Seleccione Color de las formas"
+        value={formik.values.color_shape}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        touchedError={formik.errors.color_shape && formik.touched.color_shape}
+        errors={formik.errors.color_shape}
+      />
+
       <CustomInput
         label="Item"
         name="item_shape"
@@ -176,15 +187,15 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
       </hr>
 
       <div className=' mb-2'>
-     
+
         <Button label="CREAR ACCIÓN" icon="pi pi-plus" className="p-button-sm p-button-success text-xs " onClick={() => setVisibleCreate(true)} />
 
       </div>
       <hr className='mb-2'>
       </hr>
 
- 
-      {actions?.map((action: any) => {
+
+      {actions?.map(action => {
 
 
         const items = [
@@ -208,7 +219,7 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
       <hr>
       </hr>
 
-      
+
 
       <ModalEditAction
         action={action}
@@ -224,7 +235,7 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
       <ModalCreateAction
         visible={visibleCreate}
         close={() => setVisibleCreate(false)}
-        saveData={async (data: any) => {
+        saveData={async (data: FormData) => {
           await createAction(data)
           setVisibleCreate(false);
         }}
@@ -232,9 +243,7 @@ const ModalEditShape = ({ shape, visible, close, editShape, createAction, action
       <ModalDetailAction
         action={action}
         visible={visibleAction}
-        close={() => setVisibleAction(false)} >
-
-      </ModalDetailAction>
+        close={() => setVisibleAction(false)} />
 
       <ModalDelete
         item={action}
