@@ -13,7 +13,7 @@ import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { Toast } from 'primereact/toast';
-import { TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import { MapMode, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import ActionsButtonEnclavamiento from './Custom/ActionsButtonEnclavamiento';
 
 const PlaneSVG = () => {
@@ -33,30 +33,38 @@ const PlaneSVG = () => {
   const toast = useRef<any>(null);
   const router = useRouter();
   const [stateLoading, setStateLoading] = useState<boolean>(false);
-
-  const [shapes, setShapes] = useState<any[]>([]);
-  const [viewModal, setViewModal] = useState(false);
-  const [visibleInfo, setVisibleInfo] = useState(false);
-  const [visibleEdit, setVisibleEdit] = useState(false)
-
-  const [currentShape, setCurrentShape] = useState<Shape | null>(empty);
   const [loaded, setLoaded] = useState(false);
 
-  const [maps_id, setMaps_id] = useState<any>();
-  const [mapUrl, setMapUrl] = useState<any>("")
+  const [visibleCreate, setViewModal] = useState(false);
+  const [visibleEdit, setVisibleEdit] = useState(false)
+  const [visibleOnlyShapeEdit, setVisibleOnlyShapeEdit] = useState(false)
+  const [visibleInfo, setVisibleInfo] = useState(false);
 
-  
+  const [mapUrl, setMapUrl] = useState<string>("")
+
+  const [coordinates, setCoordinates] = useState<any>(null);
+
+  const [isDrawing, setDrawing] = useState(false);
+  const [load, setLoad] = useState(true);
+  const [modeMap, setModeMap] = useState(MapMode.CREATE);
+
+  const [shapes, setShapes] = useState<any[]>([]);
+  const [currentShape, setCurrentShape] = useState<Shape | null>(empty);
+
+
   const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null)
   let shapeSelect: L.Polygon | L.Circle | null = null;
 
   useEffect(() => {
     if (status == "authenticated" && router.query.map) {
       requesMapData();
-      setMaps_id(router.query.map);
+    }
+    if (!session && status != "loading") {
+      router.push(`/login`);
     }
   }, [router, status])
 
-  
+
   const requesMapData = async () => {
     const request = await getMapWithShapeEnclavamientoChild(router.query.map, session?.accessToken);
     const data = await request.data;
@@ -64,7 +72,6 @@ const PlaneSVG = () => {
     setMapUrl(payload?.image_url)
     const rshape = payload?.shapes_childs;
     setShapes(rshape);
-
   }
 
   const addShapes = (shape: any) => {
@@ -77,7 +84,7 @@ const PlaneSVG = () => {
     let newCurrentShape = null;
     let data = shapes.map(item => {
       if (item.id == shape.id) {
-        newCurrentShape = { ...shape};
+        newCurrentShape = { ...shape };
         return newCurrentShape;
       }
       return item;
@@ -96,29 +103,35 @@ const PlaneSVG = () => {
       data = { ...data, id: response.data.data.id };
       addShapes(data);
       setViewModal(false)
-      toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+      toastShowOk()
 
     } catch (error) {
-      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+      toastShowError();
     } finally {
       setStateLoading(false);
     }
   }
+  const toastShowOk = () => {
+    toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+  }
+  const toastShowError = () => {
+    toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
 
+  }
   const edit = async (id: any, shape: any) => {
     setStateLoading(true);
 
-    let data = { ...shape};
+    let data = { ...shape };
 
     try {
       const response = await editeShape(id, data, session?.accessToken);
       editShapes(data);
       setVisibleEdit(false)
-      toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
+      toastShowOk()
 
     } catch (error) {
       console.log("Ocurrion un error", error);
-      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+      toastShowError();
     } finally {
       setStateLoading(false);
     }
@@ -141,7 +154,7 @@ const PlaneSVG = () => {
 
     } catch (error) {
       console.log("Ocurrion un error", error);
-      toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+      toastShowError();
     } finally {
       setStateLoading(false);
     }
@@ -150,7 +163,7 @@ const PlaneSVG = () => {
     <div>
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
-     <ActionsButtonEnclavamiento></ActionsButtonEnclavamiento>
+      <ActionsButtonEnclavamiento></ActionsButtonEnclavamiento>
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
@@ -176,10 +189,10 @@ const PlaneSVG = () => {
         <SetEditSystem loaded={loaded} updateLoader={setLoaded} updateShape={setCurrentShape} setDisplayCreateShape={setViewModal} />
         <DrawShapes shapes={shapes} shapeSelect={shapeSelect} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setVisibleInfo} setCurrentShape={setCurrentShape} />
       </MapContainer>
-      <CreateShape displayCreateShape={viewModal} setDisplayCreateShape={setViewModal} currentShape={currentShape} map={maps_id} save={save} />
-      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} deleteShape={shapeDelete} edit={edit} currentShape={currentShape} visibleEdit={visibleEdit} setVisibleEdit={setVisibleEdit}/>
+      <CreateShape displayCreateShape={visibleCreate} setDisplayCreateShape={setViewModal} currentShape={currentShape} save={save} />
+      <ModalInformationShape displayInfoSidebar={visibleInfo} setDisplayInfoSidebar={setVisibleInfo} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} deleteShape={shapeDelete} edit={edit} currentShape={currentShape} visibleEdit={visibleEdit} setVisibleEdit={setVisibleEdit} />
 
-     
+
     </div >
   )
 }

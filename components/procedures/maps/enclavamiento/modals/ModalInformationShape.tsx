@@ -3,7 +3,7 @@ import { Sidebar } from "primereact/sidebar"
 import { useEffect, useState } from "react"
 import ModalDeleteShape from "./ModalDeleteShape"
 import ModalEditShape from "./ModalEditShape"
-import {  parseTextArea } from 'api/Utils/ParseTextArea';
+import { parseTextArea } from 'api/Utils/ParseTextArea';
 interface PropsModalInformationShape {
   displayInfoSidebar: any;
   setDisplayInfoSidebar: any;
@@ -15,7 +15,7 @@ interface PropsModalInformationShape {
   visibleEdit: any;
   setVisibleEdit: any;
 }
-const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, setShapeSelected,  deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
+const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, setShapeSelected, deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
 
 
@@ -38,7 +38,14 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
           border: '1px solid #CECECE',
           backgroundColor: "#F0F0F0"
         }}>
-        <div className="p-3 text-xl text-right font-extrabold bg-pantone-325 text-white">  <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.tag) }} /></div>
+        <div className="px-3 py-1 text-lg text-right font-extrabold bg-pantone-325 text-white">
+          Item: {currentShape?.item_shape}
+
+
+          <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.tag) }} />
+
+
+        </div>
         <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
           <span className="text-lg text-pantone-325 font-medium">Descripción</span>
           <div dangerouslySetInnerHTML={{ __html: currentShape?.description }} />

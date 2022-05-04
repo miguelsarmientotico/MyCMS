@@ -1,7 +1,7 @@
 import { useMap, useMapEvents } from "react-leaflet";
 import { bounds } from "./StaticData";
 import L, { DrawOptions, LeafletEvent } from "leaflet";
-import {  parseTextArea } from 'api/Utils/ParseTextArea';
+import {  parseText, parseTextArea } from 'api/Utils/ParseTextArea';
 interface PropsDrawShape {
   shapes: any;
   shapeSelect: any;
@@ -56,7 +56,7 @@ export const DrawShapes = ({ shapes, shapeSelect, setShapeSelected, setDisplayIn
         });
       }
 
-      shape?.bindPopup(parseTextArea(e.tag));
+      shape?.bindPopup(parseText(e?.item_shape));
 
       shape?.on('mouseover', (e: any) => {
         shape?.openPopup();
