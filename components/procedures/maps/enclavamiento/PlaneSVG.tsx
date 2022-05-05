@@ -1,7 +1,7 @@
 import { MapContainer, ImageOverlay } from 'react-leaflet'
 import L from "leaflet";
 import 'leaflet-draw'
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Shape } from 'types/ShapeType';
 import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
@@ -11,10 +11,11 @@ import { createShape, deleteShape, editeShape, getMapWithShape, getMapWithShapeE
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
-import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
+import CustomSpinner, { CustomLoadMap } from 'components/evaluations/admin/utilities/CustomSpinner';
 import { Toast } from 'primereact/toast';
 import { MapMode, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import ActionsButtonEnclavamiento from './Custom/ActionsButtonEnclavamiento';
+import ModalEditOnlyShape from './modals/ModalEditOnlyShape';
 export const emptyEnclavamiento: any = {
   id: "",
   item_shape: "",
@@ -63,6 +64,30 @@ const PlaneSVG = () => {
     }
   }, [router, status])
 
+  const changeModeMapMemo = useCallback(
+    (modo: MapMode) => {
+      setModeMap(modo);
+      let summary = "";
+      switch (modo) {
+        case MapMode.CREATE: {
+          summary = "Modo Creación"
+          break;
+        }
+        case MapMode.EDIT: {
+          summary = "Modo Edición"
+          break;
+        }
+        case MapMode.SHOW_ALL: {
+          summary = "Modo Visualizar"
+          // setVisibleInfo(false);
+          break;
+        }
+      }
+      toast.current.show({ severity: 'info', summary, detail: '', life: 1200 });
+    },
+    [],
+  );
+
 
   const requesMapData = async () => {
     const request = await getMapWithShapeEnclavamientoChild(router.query.map, session?.accessToken);
@@ -71,31 +96,73 @@ const PlaneSVG = () => {
     setMapUrl(payload?.image_url)
     const rshape = payload?.shapes_childs;
     setShapes(rshape);
+    setLoad(false);
   }
 
-  const addShapes = (shape: any) => {
-    let data = [...shapes];
-    data.push(shape);
-    setShapes(data);
-    setCurrentShape(shape);
+  const save = async (shape: any) => {
+    setStateLoading(true);
+    let idMapa = router.query.map;
+    let coordinates_shape = coordinates;
+    let data = { ...shape, map_id: idMapa, coordinates_shape };
+
+    try {
+      const response = await createShape(data, session?.accessToken);
+      data = { ...data, id: response.data.data.id };
+      addShapes(data);
+      setVisibleCreate(false)
+      toastShowOk()
+
+    } catch (error) {
+      toastShowError();
+    } finally {
+      setStateLoading(false);
+    }
   }
 
-  const editShapes = (shape: any) => {
-    let newCurrentShape = null;
-    let data = shapes.map(item => {
-      if (item.id == shape.id) {
-        newCurrentShape = { ...shape };
-        return newCurrentShape;
-      }
-      return item;
-    });
-    setShapes(data);
-    setCurrentShape(newCurrentShape);
+  const toastShowOk = () => {
+    toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
   }
-  const openCreate = (coordinates: any) => {
-    setCoordinates(coordinates);
-    setOpenModal(true);
-    // setVisibleEdit(true);
+  const toastShowError = () => {
+    toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
+
+  }
+
+  const edit = async (id: any, shape: any) => {
+    setStateLoading(true);
+    let data = { ...shape, id };
+
+    try {
+      const response = await editeShape(id, data, session?.accessToken);
+      editShapes(data);
+      setVisibleEdit(false)
+      toastShowOk()
+
+    } catch (error) {
+      console.log("Ocurrion un error", error);
+      toastShowError();
+    } finally {
+      setStateLoading(false);
+    }
+  }
+
+  const editOnlyShape = async (id: any, values: any) => {
+    setStateLoading(true);
+    let coordinates_shape = coordinates;;
+    let dataSimple = { ...values, coordinates_shape };
+    let data = { ...currentShape, ...dataSimple };
+    try {
+      const response = await editeShape(id, dataSimple, session?.accessToken);
+      editShapes(data);
+      setVisibleOnlyShapeEdit(false)
+      setVisibleInfo(true);
+      toastShowOk();
+
+    } catch (error) {
+      console.log("Ocurrion un error", error);
+      toastShowError();
+    } finally {
+      setStateLoading(false);
+    }
   }
 
   useEffect(() => {
@@ -120,55 +187,13 @@ const PlaneSVG = () => {
     }
 
   }, [openModal, visibleCreate, visibleOnlyShapeEdit])
-  const save = async (shape: any) => {
-    setStateLoading(true);
-    let idMapa = router.query.map;
-    let coordinates_shape = coordinates;
-    let data = { ...shape, map_id: idMapa, coordinates_shape };
 
-    try {
-      const response = await createShape(data, session?.accessToken);
-      data = { ...data, id: response.data.data.id };
-      addShapes(data);
-      setVisibleCreate(false)
-      toastShowOk()
 
-    } catch (error) {
-      toastShowError();
-    } finally {
-      setStateLoading(false);
-    }
+  const openCreate = (coordinates: any) => {
+    setCoordinates(coordinates);
+    setOpenModal(true);
+    // setVisibleEdit(true);
   }
-  const toastShowOk = () => {
-    toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
-  }
-  const toastShowError = () => {
-    toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
-
-  }
-  const edit = async (id: any, shape: any) => {
-    setStateLoading(true);
-    let data = { ...shape, id };
-
-    try {
-      const response = await editeShape(id, data, session?.accessToken);
-      editShapes(data);
-      setVisibleEdit(false)
-      toastShowOk()
-
-    } catch (error) {
-      console.log("Ocurrion un error", error);
-      toastShowError();
-    } finally {
-      setStateLoading(false);
-    }
-  }
-
-  const deleteShapes = () => {
-    const newArray = shapes.filter((shape: any) => shape !== currentShape);
-    setShapes(newArray);
-  }
-
   const shapeDelete = async () => {
     setStateLoading(true);
     try {
@@ -186,11 +211,37 @@ const PlaneSVG = () => {
       setStateLoading(false);
     }
   }
+
+  const deleteShapes = () => {
+    const newArray = shapes.filter((shape: any) => shape !== currentShape);
+    setShapes(newArray);
+  }
+  const addShapes = (shape: any) => {
+    let data = [...shapes];
+    data.push(shape);
+    setShapes(data);
+    setCurrentShape(shape);
+  }
+
+  const editShapes = (shape: any) => {
+    let newCurrentShape = null;
+    let data = shapes.map(item => {
+      if (item.id == shape.id) {
+        newCurrentShape = { ...shape };
+        return newCurrentShape;
+      }
+      return item;
+    });
+    setShapes(data);
+    setCurrentShape(newCurrentShape);
+  }
+
   return (
     <div>
       <CustomSpinner state={stateLoading} />
+      <CustomLoadMap load={load}></CustomLoadMap>
       <Toast ref={toast} />
-      <ActionsButtonEnclavamiento></ActionsButtonEnclavamiento>
+      <ActionsButtonEnclavamiento modeMap={modeMap} changeModeMap={changeModeMapMemo}></ActionsButtonEnclavamiento>
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
@@ -214,7 +265,14 @@ const PlaneSVG = () => {
         />
         <CustomizationDetails />
         <SetEditSystem loaded={loaded} setLoaded={setLoaded} openCreate={openCreate} setDrawing={setDrawing} />
-        <DrawShapes shapes={shapes} currentShape={currentShape} setCurrentShape={setCurrentShape} setDisplayInfoSidebar={setVisibleInfo} />
+        <DrawShapes
+          shapes={shapes}
+          currentShape={currentShape}
+          setCurrentShape={setCurrentShape}
+          setDisplayInfoSidebar={setVisibleInfo}
+          isDrawing={isDrawing}
+          modeMap={modeMap}
+        />
       </MapContainer>
       <CreateShape visible={visibleCreate}
         close={() => setVisibleCreate(false)}
@@ -226,6 +284,12 @@ const PlaneSVG = () => {
         currentShape={currentShape}
         visibleEdit={visibleEdit}
         setVisibleEdit={setVisibleEdit} />
+      <ModalEditOnlyShape
+        visible={visibleOnlyShapeEdit}
+        close={() => setVisibleOnlyShapeEdit(false)}
+        edit={editOnlyShape}
+        currentShape={currentShape}
+      ></ModalEditOnlyShape>
 
 
     </div >
