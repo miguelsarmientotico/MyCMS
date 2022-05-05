@@ -32,9 +32,9 @@ const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProp
         <div className='mt-4'>
           <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
             <span className="text-lg text-pantone-325 font-medium">Descripción</span>
-            <div dangerouslySetInnerHTML={{ __html: information?.description + "" }} />
+            <div dangerouslySetInnerHTML={{ __html: information?.description }} />
             <span className="text-lg text-pantone-325 font-medium">Consecuencia</span>
-            <div dangerouslySetInnerHTML={{ __html: information?.solution_shape + "" }} />
+            <div dangerouslySetInnerHTML={{ __html: information?.solution_shape }} />
             
           </div>
          
