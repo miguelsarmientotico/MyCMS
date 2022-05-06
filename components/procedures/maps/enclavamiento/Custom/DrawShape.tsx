@@ -3,7 +3,7 @@ import { bounds } from "./StaticData";
 import L, { DrawOptions, LeafletEvent } from "leaflet";
 import { parseText, parseTextArea } from 'api/Utils/ParseTextArea';
 import { useEffect } from "react";
-import { emptyEnclavamiento } from "../PlaneSVG";
+import { emptyEnclavamiento } from 'hooks/maps/HookEnclavamiento'
 import { MapMode, SHAPE_FILL_OPACITY, SHAPE_OPACITY } from "types/ConstantesShape";
 interface PropsDrawShape {
   shapes: any[];
@@ -281,35 +281,30 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
   }, [shapes, modeMap]);
 
 
-  const drawChildrens = ()=>{
-    if(!isDrawing){
+  const drawChildrens = () => {
+    if (!isDrawing) {
       dibujarHijos(currentShape);
     }
   }
   const dibujarHijos = (shapeParent: any) => {
     shapeParent?.child_shapes?.map((e: any) => {
+      console.log("Childre", e);
       let shape: L.Polygon | L.Circle | null = null;
       if (e) {
-        let tipo;
-        let coordenadas;
-        if (e?.map_id) {
-          tipo = e?.coordinates_shape?.type;
-          coordenadas = JSON.parse(e?.coordinates_shape?.shape);
-        }
-        else {
-          let json = e.coordinates_shape;
-          tipo = json.type;
-          coordenadas = JSON.parse(json.shape);
-        }
+
+        let json = e.coordinates_shape;
+        let tipo = json.type;
+        let coordenadas = JSON.parse(json.shape);
+
         // let color = "#" + e?.color //ColorPicker
         let color = e?.color_shape //React-color no necesita #
 
         if (tipo == "polygon" || tipo == "rectangle") {
           shape = L.polygon(coordenadas, {
             color: color,
-            opacity: 1,
+            opacity: SHAPE_OPACITY,
+            fillOpacity: SHAPE_FILL_OPACITY,
             fillColor: color,
-            fillOpacity: 0.3,
             className: "animate-flicker"
           });
         }
@@ -317,16 +312,12 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
           shape = L.circle(coordenadas.latlng, {
             radius: coordenadas.radius,
             color: color,
-            opacity: 1,
+            opacity: SHAPE_OPACITY,
+            fillOpacity: SHAPE_FILL_OPACITY,
             fillColor: color,
-            fillOpacity: 0.3,
             className: "animate-flicker"
           });
         }
-
-        shape?.bindPopup(e.tag);
-
-
 
         shape?.addTo(map);
       }

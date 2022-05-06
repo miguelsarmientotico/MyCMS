@@ -30,7 +30,9 @@ const ModalInformationShape = ({ visible, close,  deleteShape, edit, currentShap
           borderRadius: '0px 10px 10px 0px',
           border: '1px solid #CECECE',
           backgroundColor: "#F0F0F0"
-        }}>
+        }}
+        className="sidebar-admin"
+        >
         <div className="px-3 py-1 text-lg text-right font-extrabold bg-pantone-325 text-white">
           Item: {currentShape?.item_shape}
 
