@@ -39,7 +39,9 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
           borderRadius: '0px 10px 10px 0px',
           border: '1px solid #CECECE',
           backgroundColor: "#F0F0F0"
-        }}>
+        }}
+        className="sidebar-admin"
+        >
         <div className="p-3 text-xl text-right font-extrabold bg-pantone-325 text-white">{currentShape?.tag}</div>
         <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
 

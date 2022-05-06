@@ -27,3 +27,12 @@
 .custom-z-max {
     z-index: 3000;
 }
+
+.sidebar-admin>.p-sidebar-content {
+    overflow: auto;
+    scrollbar-gutter: stable;
+}
+
+.sidebar-admin>.p-sidebar-content {
+    padding: 0rem 1.2rem 1.25rem 1.25rem !important;
+}

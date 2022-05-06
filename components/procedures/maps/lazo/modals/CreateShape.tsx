@@ -3,44 +3,18 @@ import { ConfirmDialog } from 'primereact/confirmdialog';
 
 
 interface PropsCreateShape {
-  displayCreateShape: any;
-  setDisplayCreateShape: any;
-  currentShape: any;
-  addCoordenada:any;
+  visible: boolean;
+  close: () => void;
+  addCoordinate: () => void;
 }
-const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, addCoordenada }: PropsCreateShape) => {
-
-  const addShape = () => {
-    setDisplayCreateShape(false);
-    addCoordenada(currentShape);
-  }
+const CreateShape = ({ visible, close, addCoordinate }: PropsCreateShape) => {
 
 
-  const FooterModal = (
-    <div className='space-y-3 mb-16'>
-      <div className='flex space-y-5'>
-      </div>
-      <div className='flex m-3 p-3 absolute bottom-0 right-0'>
-        <button className='text-white bg-green-500 rounded-md hover:bg-green-600 p-2 m-2' type='button'
-          onClick={() => { addShape() }} >
-          Agregar
-        </button>
-        <div className='text-white bg-red-500 rounded-md hover:bg-red-600 p-2 m-2 cursor-pointer'
-          onClick={() => {
-            setDisplayCreateShape(false);
-          }}>Cancelar</div>
-      </div>
-    </div>
-  )
 
   return (
     <div>
-      <ConfirmDialog style={{ width: '450px' }} draggable={false} visible={displayCreateShape} onHide={() => setDisplayCreateShape(false)} message="¿Estás seguro de agregar esta forma al Plano?"
-        header="Confirmación" accept={() => {
-          addShape()
-        }} reject={() => {
-          setDisplayCreateShape(false);
-        }}
+      <ConfirmDialog style={{ width: '450px' }} draggable={false} visible={visible} onHide={close} message="¿Estás seguro de agregar esta forma al Plano?"
+        header="Confirmación" accept={addCoordinate} reject={close}
         acceptLabel="Si"
         rejectLabel='No'
       />

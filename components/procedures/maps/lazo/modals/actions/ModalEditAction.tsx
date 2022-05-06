@@ -4,14 +4,18 @@ import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from 'yup'
 import CustomInput from "components/evaluations/admin/forms/CustomInput";
-import { useGetCustomSession } from "hooks/useCustomSession";
 import CustomInputImageEdit from "components/evaluations/admin/forms/CustomInputImageEdit";
 import { formToFormData } from "api/FetchData/Utils";
-import { useRouter } from "next/router";
 import CustomTextHtml from "components/evaluations/admin/forms/CustomTextHtml";
+import { ActionShape } from "types/map/MapShape";
 
-
-const ModalEditAction = ({ action, visible, editData, close }: any) => {
+interface PropsModalEditAction {
+  action: ActionShape;
+  visible: boolean;
+  close: () => void;
+  editData: (id: number, data: FormData) => void;
+}
+const ModalEditAction = ({ action, visible, editData, close }: PropsModalEditAction) => {
   const [imageFile, setImageFile] = useState<File | null>();
   const [imageError, setImageError] = useState<string>("");
   const [imageUrl, setImageUrl] = useState<any>(null);

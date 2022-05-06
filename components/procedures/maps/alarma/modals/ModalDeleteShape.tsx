@@ -38,7 +38,7 @@ const ModalDeleteShape = ({ visible, close, currentShape,  deleteShape }: PropsM
         <div className="confirmation-content">
           <i className="pi pi-exclamation-triangle p-mr-3 mr-2" />
           ¿Estas Seguro de Eliminar este Registro?
-          <div className='ml-5 mt-3'>Registro a eliminar: <b> <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.tag) }} /></b></div>
+          <div className='ml-5 mt-3'>Registro a eliminar: <b> {currentShape?.item_shape}</b></div>
         </div>
       </Dialog>
     </>
