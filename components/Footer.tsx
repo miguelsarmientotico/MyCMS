@@ -50,14 +50,14 @@ export const Footer = () => {
                 </div>
                 <div className='flex justify-center'>
                         <button className="p-3 rounded-lg hover:bg-ant-orange-50 duration-300 w-5/6">
-                            <a href="https://tintaya.manualinteractivo.com/troubleshouting/Troubleshooting-Tintaya.apk">
+                            <a href="https://tintaya.manualinteractivo.com/troubleshouting/TroubleShooting-Tintaya.apk">
                                 <p className="text-sm font-semibold">Descargar Aplicativo Troubleshooting</p>
                             </a>
                         </button>
                     </div>
                     <div className='flex justify-center'>
                         <button className="p-3 rounded-lg hover:bg-ant-orange-50 duration-300 w-5/6">
-                            <a href="#">
+                            <a href="https://tintaya.manualinteractivo.com/troubleshouting/Rutinas-de-Operacion-Tintaya.apk">
                                 <p className="text-sm font-semibold">Descargar Aplicativo RUT-OP</p>
                             </a>
                         </button>
