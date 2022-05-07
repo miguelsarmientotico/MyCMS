@@ -1,5 +1,7 @@
-import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPicker';
+import CustomColorPicker, { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
+import CustomSelectMultiple from 'components/evaluations/admin/forms/CustomSelectMultiple';
+import CustomSelectMultipleColor from 'components/evaluations/admin/forms/CustomSelectMultipleColor';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import { useFormik } from 'formik';
 import { set } from 'nprogress';
@@ -66,7 +68,12 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape, shapesInfo 
       }
     }
   })
-
+  const onChange = (values: any) => {
+    if (values.length > 0) {
+      setError("");
+    }
+    setParentShapes([...values]);
+  }
   const getColorHex = () => {
     let color = formik.values.color_shape;
     if (color && color.indexOf("#") == -1) {
@@ -112,7 +119,25 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape, shapesInfo 
       onHide={() => setViewModal(false)}
       draggable={false}
     >
-      <CustomColorPicker name={"color_shape"} label="Seleccione Color de las formas" value={formik.values.color_shape} onChange={formik.handleChange} />
+      <div>
+        <CustomSelectMultipleColor
+          options={shapesInfo}
+          optionLabel={"item_shape"}
+          optionValue="id"
+          onChange={onChange}
+          values={parentShapes}
+        ></CustomSelectMultipleColor>
+        {error && <small className="p-error p-d-block">{error}</small>}
+      </div>
+      <CustomColorPickerInput
+        name={"color_shape"}
+        label="Seleccione Color de la forma"
+        value={formik.values.color_shape}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        touchedError={formik.errors.color_shape && formik.touched.color_shape}
+        errors={formik.errors.color_shape}
+      />
       <CustomInput
         label="Item"
         name="item_shape"
@@ -122,19 +147,7 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape, shapesInfo 
         touchedError={formik.errors.item_shape && formik.touched.item_shape}
         errors={formik.errors.item_shape}
       />
-      <div className="p-field">
-        <label className="my-1 block">Seleccionar formas padre</label>
-        {error && <small className="p-error p-d-block">{error}</small>}
-        <div className='ml-2'>
-          {shapesInfo?.map((item: any) => {
-            return <div className="my-1">
-              <Checkbox inputId={`cb1${item?.id}`} value={item?.id} onChange={(e) => {
-                onParentChange(e);
-              }} className='mb-0.5 mr-1.5' checked={parentShapes.indexOf(item.id) !== -1}></Checkbox><label htmlFor={`cb1${item.id}`}>{item?.item_shape}</label>
-            </div>
-          })}
-        </div>
-      </div>
+
 
     </Dialog>
   );
