@@ -2,8 +2,8 @@ import { useMap, useMapEvents } from "react-leaflet";
 import { bounds } from "./StaticData";
 import L, { DrawOptions, LeafletEvent } from "leaflet";
 import { MapMode, SHAPE_FILL_OPACITY, SHAPE_OPACITY } from "types/ConstantesShape";
-import { emptyEnclavamientoChildren } from "../PlaneSVG";
 import { useEffect } from "react";
+import { emptyEnclavamientoChildren } from "hooks/maps/HookEnclavamientoChildren";
 
 interface PropsDrawShape {
   shapes: any[];

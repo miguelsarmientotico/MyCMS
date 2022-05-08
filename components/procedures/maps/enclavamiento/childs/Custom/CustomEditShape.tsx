@@ -35,7 +35,8 @@ export const SetEditSystem = ({ loaded, setLoaded, openCreate, setDrawing }: Pro
       polygon: {
         allowIntersection: false, // Restricts shapes to simple polygons
         shapeOptions: {
-          color: itemcolor
+          color: itemcolor,
+          weight:5
         }
       },
       circle: {

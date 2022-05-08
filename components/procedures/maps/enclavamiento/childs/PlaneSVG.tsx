@@ -7,7 +7,7 @@ import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
 import CreateShape from './modals/CreateShape';
 import ModalInformationShape from './modals/ModalInformationShape';
-import { createShape, deleteShape, editeShape, getMapWithShape, getMapWithShapeEnclavamientoChild } from 'api/FetchData/maps_shapes/ShapesFetch';
+import { createShape, deleteShape as deleteShapeById, editeShape, getMapWithShapeEnclavamientoChild } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
@@ -16,17 +16,8 @@ import { Toast } from 'primereact/toast';
 import { MapMode, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import ActionsButtonEnclavamiento from './Custom/ActionsButtonEnclavamientoChildren';
 import ModalEditOnlyShape from '../modals/ModalEditOnlyShape';
-export const emptyEnclavamientoChildren: any = {
-  id: "",
-  item_shape: "",
-  color_shape: "#B80000",
-  tag: "",
-  description: "",
-  cause_shape: "",
-  solution_shape: "",
-  type_shape: TYPE_INFORMATION_SHAPE,
-  shapes_parents: []
-}
+import useMapEnclavamientoChildren, { emptyEnclavamientoChildren } from 'hooks/maps/HookEnclavamientoChildren';
+
 const PlaneSVG = () => {
 
   const { data: session, status } = useSession()
@@ -38,18 +29,19 @@ const PlaneSVG = () => {
 
 
   const [coordinates, setCoordinates] = useState<any>(null);
-  const [shapes, setShapes] = useState<any[]>([]);
+
   const [shapesInfo, setShapesInfo] = useState<any[]>([]);
   const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleInfo, setVisibleInfo] = useState(false);
   const [visibleEdit, setVisibleEdit] = useState(false)
 
-  const [currentShape, setCurrentShape] = useState<Shape | null>(emptyEnclavamientoChildren);
+
   const [loaded, setLoaded] = useState(false);
 
   const [maps_id, setMaps_id] = useState<any>();
   const [mapUrl, setMapUrl] = useState<any>("")
 
+  const { shapes, currentShape, setShapes, setCurrentShape, addShape, deleteShape, editShape } = useMapEnclavamientoChildren();
 
   const [shapeSelected, setShapeSelected] = useState<L.Polygon | L.Circle | null>(null)
 
@@ -137,25 +129,9 @@ const PlaneSVG = () => {
 
   }, [openModal, visibleCreate, visibleOnlyShapeEdit])
 
-  const addShapes = (shape: any) => {
-    let data = [...shapes];
-    data.push(shape);
-    setCurrentShape(shape);
-    setShapes(data);
-  }
+  
 
-  const editShapes = (shape: any) => {
-    let newCurrentShape = null;
-    let data = shapes.map(item => {
-      if (item.id == shape.id) {
-        newCurrentShape = { ...shape };
-        return newCurrentShape;
-      }
-      return item;
-    });
-    setShapes(data);
-    setCurrentShape(newCurrentShape);
-  }
+
 
   const save = async (shape: any) => {
     setStateLoading(true);
@@ -164,7 +140,7 @@ const PlaneSVG = () => {
     try {
       const response = await createShape(data, session?.accessToken);
       data = { ...data, id: response.data.data.id };
-      addShapes(data);
+      addShape(data);
       setVisibleCreate(false)
       toastShowOk()
 
@@ -181,7 +157,7 @@ const PlaneSVG = () => {
 
     try {
       const response = await editeShape(id, data, session?.accessToken);
-      editShapes(data);
+      editShape(data);
       setVisibleEdit(false)
       toastShowOk();
 
@@ -200,7 +176,7 @@ const PlaneSVG = () => {
     let data = { ...currentShape, ...dataSimple };
     try {
       const response = await editeShape(id, dataSimple, session?.accessToken);
-      editShapes(data);
+      editShape(data);
       setVisibleOnlyShapeEdit(false)
       setVisibleInfo(true);
       toastShowOk();
@@ -213,17 +189,14 @@ const PlaneSVG = () => {
     }
   }
 
-  const deleteShapes = () => {
-    const newArray = shapes.filter((shape: any) => shape !== currentShape);
-    setShapes(newArray);
-  }
+ 
 
   const shapeDelete = async () => {
     setStateLoading(true);
     try {
       if (currentShape?.id) {
-        await deleteShape(currentShape?.id, session?.accessToken);
-        deleteShapes();
+        await deleteShapeById(currentShape?.id, session?.accessToken);
+        deleteShape();
         setVisibleInfo(false);
         toastShowOk();
       }

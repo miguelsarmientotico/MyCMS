@@ -57,6 +57,7 @@ const useMapAlarma = () => {
   const deleteShape = () => {
     const newArray = shapes.filter((shape => shape.id !== currentShape.id));
     setShapes(newArray);
+    setCurrentShape(emptyAlarma)
   }
   return { shapes, currentShape, addShape, editShape, deleteShape, setCurrentShape, setShapes }
 }
