@@ -12,15 +12,13 @@ import { TYPE_VOID_SHAPE } from 'types/ConstantesShape';
 import * as Yup from 'yup'
 
 interface PropsCreateShape {
-  displayCreateShape: any;
-  setDisplayCreateShape: any;
-  currentShape: any;
-  map: any;
-  save: any;
-  shapes: any
+  visible: boolean;
+  close: any;
+  save: (shape: any) => void;
+  shapes: any[];
 }
 
-const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, map, save, shapes }: PropsCreateShape) => {
+const CreateShape = ({ visible, close, save, shapes }: PropsCreateShape) => {
   const formik = useFormik({
     initialValues: {
       item_shape: "",
@@ -35,7 +33,6 @@ const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, 
       if (parentShapes.length > 0) {
         let readyShape = {
           id: "",
-          coordinates_shape: currentShape,
           color_shape: getColorHex(),
           item_shape: formik.values.item_shape,
           name: formik.values.item_shape,
@@ -64,11 +61,11 @@ const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, 
   }
 
   useEffect(() => {
-    if (displayCreateShape) {
+    if (visible) {
       resetForm();
     }
 
-  }, [displayCreateShape]);
+  }, [visible]);
 
 
   const getColorHex = () => {
@@ -90,7 +87,7 @@ const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, 
     <React.Fragment>
       <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={() => {
         formik.resetForm();
-        setDisplayCreateShape(false);
+        close();
       }} />
       <Button label="Agregar" icon="pi pi-save" className="p-button-text" onClick={() => { formik.handleSubmit() }} />
     </React.Fragment>
@@ -98,8 +95,8 @@ const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, 
 
   return (
     <div>
-      <Dialog draggable={false} header="Crear" visible={displayCreateShape} footer={footer} style={{ width: '60vw' }} onHide={() => setDisplayCreateShape(false)}>
-        
+      <Dialog draggable={false} header="Crear" visible={visible} footer={footer} style={{ width: '60vw' }} onHide={close}>
+
         <div>
           <CustomSelectMultipleColor
             options={shapes}

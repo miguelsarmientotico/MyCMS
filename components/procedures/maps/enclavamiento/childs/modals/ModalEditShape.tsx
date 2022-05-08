@@ -9,17 +9,18 @@ import { Button } from 'primereact/button';
 import { Checkbox } from 'primereact/checkbox';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect, useState } from 'react';
-import { HTML_EDITOR_INFORMATION_SHAPE, TYPE_INFORMATION_SHAPE, TYPE_VOID_SHAPE } from 'types/ConstantesShape';
+import { TYPE_VOID_SHAPE } from 'types/ConstantesShape';
+import { TypeShapeContent } from 'types/map/MapShape';
 import * as Yup from 'yup'
 
 interface PropsModalEditShape {
-  visible: any;
-  setViewModal: any;
-  edit: any;
+  visible: boolean;
+  close: () => void;
+  edit: (id: number, shape: any) => void;
   currentShape: any;
-  shapesInfo: any;
+  shapesParents: any[]
 }
-const ModalEditShape = ({ visible, setViewModal, edit, currentShape, shapesInfo }: PropsModalEditShape) => {
+const ModalEditShape = ({ visible, close, edit, currentShape, shapesParents }: PropsModalEditShape) => {
   const [parentShapes, setParentShapes] = useState<any>([]);
   const [error, setError] = useState("");
 
@@ -29,16 +30,6 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape, shapesInfo 
       color_shape: getColorInput(currentShape?.color_shape),
     })
     setParentShapes(currentShape.shapes_parents);
-  }
-
-  const onParentChange = (e: any) => {
-    let selected = [...parentShapes];
-    if (e.checked)
-      selected.push(e.value);
-    else
-      selected.splice(selected.indexOf(e.value), 1);
-    console.log("Seleccionadro", selected, e);
-    setParentShapes(selected);
   }
 
   const formik = useFormik({
@@ -58,7 +49,7 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape, shapesInfo 
           item_shape: formik.values.item_shape,
           tag: formik.values.item_shape,
           name: formik.values.item_shape,
-          type_shape: TYPE_VOID_SHAPE,
+          type_shape: TypeShapeContent.VOID,
           shapes_parents: parentShapes,
         }
         setError("");
@@ -106,7 +97,7 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape, shapesInfo 
 
   const footer = (
     <React.Fragment>
-      <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={() => setViewModal(false)} />
+      <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={close} />
       <Button label="Guardar" icon="pi pi-save" className="p-button-text" onClick={() => { formik.handleSubmit() }} />
     </React.Fragment>
   );
@@ -116,12 +107,12 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape, shapesInfo 
       visible={visible}
       footer={footer}
       style={{ width: '60vw' }}
-      onHide={() => setViewModal(false)}
+      onHide={close}
       draggable={false}
     >
       <div>
         <CustomSelectMultipleColor
-          options={shapesInfo}
+          options={shapesParents}
           optionLabel={"item_shape"}
           optionValue="id"
           onChange={onChange}

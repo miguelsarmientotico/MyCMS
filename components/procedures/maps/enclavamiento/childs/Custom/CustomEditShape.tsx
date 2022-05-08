@@ -6,7 +6,7 @@ export const CustomizationDetails = () => {
   const mapEvents = useMapEvents(
     {
       drag: () => {
-    //    mapEvents.panInsideBounds(bounds, { animate: false })
+        //    mapEvents.panInsideBounds(bounds, { animate: false })
       },
     })
   const map = useMap();
@@ -16,7 +16,14 @@ export const CustomizationDetails = () => {
   return null;
 }
 
-export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCreateShape }: any | boolean) => {
+export interface PropsSetEditSystem {
+  loaded: boolean;
+  setLoaded: any;
+  openCreate: (coordinates: any) => void;
+  setDrawing: (boolean: any) => void;
+}
+
+export const SetEditSystem = ({ loaded, setLoaded, openCreate, setDrawing }: PropsSetEditSystem) => {
   if (!loaded) {
     const map = useMap();
     map.addLayer(new L.FeatureGroup())
@@ -59,6 +66,14 @@ export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCre
 
     const drawer = new L.Control.Draw(options);
     map.addControl(drawer)
+    map.on(L.Draw.Event.DRAWSTART, (e: any) => {
+      console.log("Drawing")
+      setDrawing(true);
+    });
+    map.on(L.Draw.Event.DRAWSTOP, (e: any) => {
+      console.log("Drawing OFF")
+      setDrawing(false);
+    });
     map.on(L.Draw.Event.CREATED, (e: any) => {
       let itemcolor = "000"
       let type = e.layerType;//tipo
@@ -78,10 +93,9 @@ export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCre
         shape = JSON.stringify(obj);
       }
 
-      updateShape({ shape: shape, type: type });
-      setDisplayCreateShape(true);
+      openCreate({ shape: shape, type: type });
     })
-    updateLoader(true);
+    setLoaded(true);
   }
 
   return null;
