@@ -28,7 +28,7 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
   const renderMapEdit = () => {
     console.log("Render Edit");
     resetMap();
-    drawChildrens();
+    //drawChildrens();
     if (!isDrawing) {
       shapes?.map(shapeInfo => {
         let shape: L.Polygon | L.Circle | null = null;

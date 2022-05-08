@@ -55,6 +55,8 @@ const useMapEnclavamiento = () => {
   const deleteShape = () => {
     const newArray = shapes.filter((shape => shape.id !== currentShape.id));
     setShapes(newArray);
+    setCurrentShape(emptyEnclavamiento)
+
   }
   return { shapes, currentShape, addShape, editShape, deleteShape, setCurrentShape, setShapes }
 }
