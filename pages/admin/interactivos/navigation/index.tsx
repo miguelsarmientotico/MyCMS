@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import {  FilesStructure, IconStructure, LevelEstructure } from 'types/UsefullTypes';
+import { FilesStructure, IconStructure, LevelEstructure } from 'types/UsefullTypes';
 import { getAllIcons, getBreadCrum, updateTypeFolder } from 'api/FetchData/rest/FilesFetch';
 import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_DOCUMENTO_CARPETA_CONTENEDORA_VIDEOS, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_PLANTA_VIRTUAL, TIPO_SHARE_POINT, TIPO_SISTEMA_EVALUACION, TIPO_TROUBLESHOOTING } from 'types/FolderTypes';
 import { Toast } from 'primereact/toast';
@@ -11,7 +11,7 @@ import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
 import { getLevelById, getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
 import FolderItems from 'components/planosInteractivos/navigation/FolderItems';
-import {  InteractivoBreadcrumb } from 'components/elements/breadcrumb/Breadcrumb';
+import { InteractivoBreadcrumb } from 'components/elements/breadcrumb/Breadcrumb';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 import { LEVEL_ROOT_ID } from 'types/Constantes';
 import InteractivoTitle from 'components/navigation/InteractivoTitle';
@@ -34,30 +34,44 @@ const folderTypes = [
 ]
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
+
+  const getIconsAndMainLevelAndBread = (accessToken: any) => {
+    const requestIcon = getAllIcons(accessToken);
+    const getMainLevel = getMainLevelData(accessToken);
+    const getBread = getBreadCrum(null, 1, accessToken);
+    return Promise.all([requestIcon, getMainLevel, getBread]);
+  }
+
+  const getIconsAndLevelIdAndBread = (accessToken: any, queryID: any) => {
+    const requestIcon = getAllIcons(accessToken);
+    const getLevel = getLevelById(queryID, accessToken);
+    const getBread = getBreadCrum(queryID, 1, accessToken);
+    return Promise.all([requestIcon, getLevel, getBread]);
+  }
+
   const session = await getServerSession(context, authOptions);
   if (session) {
     let dataSend;
     let breadcrumb;
-
-    const requestIcon = await getAllIcons(session.accessToken);
-    const icons = await requestIcon.data?.data;
+    let icons;
 
     if (!queryID) {
-      const res = await getMainLevelData(session.accessToken);
-      dataSend = await res.data;
-      const request = await getBreadCrum(null, 1, session.accessToken)
-      breadcrumb = await request.data;
+      const [requestIcon, res, request] = await getIconsAndMainLevelAndBread(session.accessToken);
+      icons = requestIcon.data?.data;
+      dataSend = res.data;
+      breadcrumb = request.data;
     } else {
       try {
-        const res = await getLevelById(queryID, session.accessToken);
-        dataSend = await res.data;
-        const request = await getBreadCrum(queryID, 1, session.accessToken)
-        breadcrumb = await request.data;
+        const [requestIcon, res, request] = await getIconsAndLevelIdAndBread(session.accessToken, queryID);
+        icons = requestIcon.data?.data;
+        dataSend = res.data;
+        breadcrumb = request.data;
       } catch {
-        const res = await getMainLevelData(session.accessToken);
-        dataSend = await res.data;
-        const request = await getBreadCrum(null, 1, session.accessToken)
-        breadcrumb = await request.data;
+
+        const [requestIcon, res, request] = await getIconsAndMainLevelAndBread(session.accessToken);
+        icons = requestIcon.data?.data;
+        dataSend = res.data;
+        breadcrumb = request.data;
       }
     }
     return {
@@ -114,10 +128,10 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
     let dataSend;
     if (router.query.id) {
       const res = await getLevelById(router.query.id, session?.accessToken);
-      dataSend = await res.data;
+      dataSend = res.data;
     } else {
       const res = await getMainLevelData(session?.accessToken);
-      dataSend = await res.data;
+      dataSend = res.data;
     }
     setLevelData(dataSend.data[0])
   }

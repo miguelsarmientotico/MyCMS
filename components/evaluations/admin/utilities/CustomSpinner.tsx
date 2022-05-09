@@ -13,4 +13,13 @@ const CustomSpinner = ({ state }: any) => {
   )
 }
 
+interface PropsLoadMap {
+  load: boolean;
+}
+export const CustomLoadMap = ({ load }: PropsLoadMap) => {
+  return (
+    <div id="map" className={`preloader ${load ? 'custom-z-max' : 'complete z-0'}`}></div>
+  )
+}
+
 export default CustomSpinner;

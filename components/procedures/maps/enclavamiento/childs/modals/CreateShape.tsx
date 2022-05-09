@@ -1,5 +1,7 @@
-import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPicker';
+import CustomColorPicker, { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
+import CustomSelectMultiple from 'components/evaluations/admin/forms/CustomSelectMultiple';
+import CustomSelectMultipleColor from 'components/evaluations/admin/forms/CustomSelectMultipleColor';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import { useFormik } from 'formik';
 import { Button } from 'primereact/button';
@@ -10,15 +12,13 @@ import { TYPE_VOID_SHAPE } from 'types/ConstantesShape';
 import * as Yup from 'yup'
 
 interface PropsCreateShape {
-  displayCreateShape: any;
-  setDisplayCreateShape: any;
-  currentShape: any;
-  map: any;
-  save: any;
-  shapes: any
+  visible: boolean;
+  close: any;
+  save: (shape: any) => void;
+  shapes: any[];
 }
 
-const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, map, save, shapes }: PropsCreateShape) => {
+const CreateShape = ({ visible, close, save, shapes }: PropsCreateShape) => {
   const formik = useFormik({
     initialValues: {
       item_shape: "",
@@ -33,7 +33,6 @@ const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, 
       if (parentShapes.length > 0) {
         let readyShape = {
           id: "",
-          coordinates_shape: currentShape,
           color_shape: getColorHex(),
           item_shape: formik.values.item_shape,
           name: formik.values.item_shape,
@@ -52,25 +51,21 @@ const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, 
 
   const [parentShapes, setParentShapes] = useState<any>([]);
   const [error, setError] = useState("");
-  const onParentChange = (e: any) => {
-    let selected = [...parentShapes];
-    if (e.checked)
-      selected.push(e.value);
-    else
-      selected.splice(selected.indexOf(e.value), 1);
-    console.log("Seleccionadro", selected, e);
-    setParentShapes(selected);
+
+
+  const onChange = (values: any) => {
+    if (values.length > 0) {
+      setError("");
+    }
+    setParentShapes([...values]);
   }
 
-
   useEffect(() => {
-
-    if (displayCreateShape) {
+    if (visible) {
       resetForm();
-
     }
 
-  }, [displayCreateShape]);
+  }, [visible]);
 
 
   const getColorHex = () => {
@@ -92,19 +87,37 @@ const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, 
     <React.Fragment>
       <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={() => {
         formik.resetForm();
-        setDisplayCreateShape(false);
+        close();
       }} />
       <Button label="Agregar" icon="pi pi-save" className="p-button-text" onClick={() => { formik.handleSubmit() }} />
     </React.Fragment>
   );
 
-
-
   return (
     <div>
-      <Dialog draggable={false} header="Crear" visible={displayCreateShape} footer={footer} style={{ width: '60vw' }} onHide={() => setDisplayCreateShape(false)}>
+      <Dialog draggable={false} header="Crear" visible={visible} footer={footer} style={{ width: '60vw' }} onHide={close}>
 
-        <CustomColorPicker name={"color_shape"} label="Seleccione Color de las formas" value={formik.values.color_shape} onChange={formik.handleChange} />
+        <div>
+          <CustomSelectMultipleColor
+            options={shapes}
+            optionLabel={"item_shape"}
+            optionValue="id"
+            onChange={onChange}
+            values={parentShapes}
+          ></CustomSelectMultipleColor>
+          {error && <small className="p-error p-d-block">{error}</small>}
+        </div>
+
+        <CustomColorPickerInput
+          name={"color_shape"}
+          label="Seleccione Color de la forma"
+          value={formik.values.color_shape}
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          touchedError={formik.errors.color_shape && formik.touched.color_shape}
+          errors={formik.errors.color_shape}
+        />
+
         <CustomInput
           label="Item"
           name="item_shape"
@@ -114,19 +127,7 @@ const CreateShape = ({ displayCreateShape, setDisplayCreateShape, currentShape, 
           touchedError={formik.errors.item_shape && formik.touched.item_shape}
           errors={formik.errors.item_shape}
         />
-        <div className="p-field">
-          <label className="my-1 block">Seleccionar formas padre</label>
-          {error && <small className="p-error p-d-block">{error}</small>}
-          <div className='ml-2'>
-            {shapes?.map((item: any) => {
-              return <div className="my-1">
-                <Checkbox inputId={`cb1${item?.id}`} value={item?.id} onChange={(e) => {
-                  onParentChange(e);
-                }} className='mb-0.5 mr-1.5' checked={parentShapes.indexOf(item.id) !== -1}></Checkbox><label htmlFor={`cb1${item.id}`}>{item?.item_shape}</label>
-              </div>
-            })}
-          </div>
-        </div>
+
       </Dialog>
     </div>
   )
