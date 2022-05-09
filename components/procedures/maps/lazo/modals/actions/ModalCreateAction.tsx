@@ -8,11 +8,12 @@ import { Dialog } from 'primereact/dialog';
 import React, { useEffect, useState } from 'react';
 import * as Yup from 'yup'
 
-interface ImageDrop {
-  imageFile: any;
-  error: string;
+interface PropsModalCreateAction {
+  visible: boolean;
+  close: () => void;
+  saveData: (formData: FormData) => void;
 }
-const ModalCreateAction = ({ visible, close, saveData }: any) => {
+const ModalCreateAction = ({ visible, close, saveData }: PropsModalCreateAction) => {
 
   const [imageFile, setImageFile] = useState<File | null>();
   const [imageError, setImageError] = useState<string>("");
@@ -36,8 +37,9 @@ const ModalCreateAction = ({ visible, close, saveData }: any) => {
     formik.values.description = text;
   }
 
-  const onSubmit = async (formulario: any) => {
+  const onSubmit = (formulario: any) => {
     if (imageFile) {
+      
       let formData = formToFormData(formulario);
       formData.append('content', imageFile);
       saveData(formData);

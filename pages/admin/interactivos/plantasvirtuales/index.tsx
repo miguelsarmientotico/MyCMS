@@ -22,10 +22,13 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const file_id = context.query.file;
 
   if (session && file_id) {
-    const res = await getPlantsByFile(file_id, session.accessToken);
-    const requestBread = await getBreadCrum(file_id, 2, session.accessToken)
-    const breadcrumb = await requestBread.data;
-    const data = await res.data;
+
+    const getPlants = getPlantsByFile(file_id, session.accessToken);
+    const getBread = getBreadCrum(file_id, 2, session.accessToken);
+    const [res, requestBread] = await Promise.all([getPlants, getBread]);
+
+    const breadcrumb = requestBread.data;
+    const data = res.data;
     
     return {
       props: {
