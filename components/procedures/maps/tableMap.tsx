@@ -17,6 +17,7 @@ import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTable
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
 import { ALARMA, ENCLAVAMIENTO, LAZO } from 'types/ConstantesShape';
+import { createAction, deleteActionById, editActionById } from 'api/FetchData/procedures/ActionsService';
 const TableMap = ({ maps }: any) => {
   const router = useRouter();
 
@@ -86,6 +87,7 @@ const TableMap = ({ maps }: any) => {
     }
   }
 
+
   const editData = async (id: any, procedure: any) => {
     setStateLoading(true);
     const responseOk = await editMapById(id, procedure, session?.accessToken).catch(errorResponse);
@@ -132,6 +134,31 @@ const TableMap = ({ maps }: any) => {
     setVisibleDeleteSelected(true);
   }
 
+  const saveMapAction = (formData: FormData) => {
+    setStateLoading(true);
+    return createAction(formData, session?.accessToken).then(response => {
+      const action = response.data.data;
+      return action
+    }).catch(errorResponse).finally(() => {
+      setStateLoading(false);
+    });
+  }
+
+  const editMapAction = (id: number, formData: FormData) => {
+    setStateLoading(true);
+    return editActionById(id, formData, session?.accessToken).then((response: any) => {
+      const action = response.data.data;
+      return action;
+    }).catch(errorResponse).finally(() => {
+      setStateLoading(false);
+    });
+  }
+
+  const deleteMapAction = (id: number) => {
+    setStateLoading(true);
+    return deleteActionById(id, session?.accessToken).catch(errorResponse).finally(() => setStateLoading(false));
+  }
+
 
   const leftToolbarTemplate = () => {
     return (
@@ -172,7 +199,7 @@ const TableMap = ({ maps }: any) => {
     }
 
     const typeMapUser = (map: any) => {
-     
+
       let type = 0;
       let pathName = '/planosInteractivos/enclavamientos';
       if (map.type_id == ALARMA) {
@@ -191,7 +218,7 @@ const TableMap = ({ maps }: any) => {
         pathname: pathName,
         query: {
           type,
-          file:router.query.file
+          file: router.query.file
         }
       }
     }
@@ -203,7 +230,7 @@ const TableMap = ({ maps }: any) => {
           href={typeMap(rowData)}
           label="Mostrar"
         />
-         <CustomButtonShowLink
+        <CustomButtonShowLink
           href={typeMapUser(rowData)}
           label="Detalles"
         />
@@ -265,6 +292,9 @@ const TableMap = ({ maps }: any) => {
                 visible={visibleCreate}
                 saveData={saveData}
                 close={hideCreate}
+                createAction={saveMapAction}
+                deleteAction={deleteMapAction}
+                editAction={editMapAction}
               />
               <ModalEditMap
                 map={currentIten}
