@@ -5,6 +5,7 @@ import ModalCreateImage from "./ModalCreateImage";
 import ModalDetailImage from "./ModalDetailImage";
 import ModalDelete from "components/elements/modals/ModalDelete";
 import ModalEditImage from "./ModalEditImage";
+import { CustomProgressSpineer } from "components/evaluations/admin/utilities/CustomSpinner";
 const emptyImage = {
   id: 0,
   title: "",
@@ -18,11 +19,13 @@ interface PropsMapImages {
   deleteById: (id: number) => Promise<any>;
   images: any[];
   setImages: any;
-  setChangeState: (state:boolean)=>void;
+  setChangeState: (state: boolean) => void;
+  map_id: number,
+  load: boolean
 }
-const MapImages = ({ create, edit, deleteById, images, setImages, setChangeState}: PropsMapImages) => {
 
-  
+const MapImages = ({ create, edit, deleteById, images, setImages, setChangeState, map_id, load }: PropsMapImages) => {
+
   const [currentImage, setCurrentImage] = useState<any>(emptyImage);
   const [visibleEdit, setVisibleEdit] = useState(false);
   const [visibleCreate, setVisibleCreate] = useState(false);
@@ -90,46 +93,8 @@ const MapImages = ({ create, edit, deleteById, images, setImages, setChangeState
     }
   }
 
-  
-
-  return <>
-    <hr className='mt-5 mb-2'>
-    </hr>
-
-    <div className='mb-2'>
-
-      <Button label="IMAGEN ASOCIADA" icon="pi pi-plus" className="p-button-sm p-button-success text-xs " onClick={() => setVisibleCreate(true)} />
-
-    </div>
-    <hr className='mb-2'>
-    </hr>
-
-    <ModalEditImage
-      image={currentImage}
-      visible={visibleEdit}
-      editData={handleEdit}
-      close={() => setVisibleEdit(false)}
-    />
-
-    <ModalCreateImage
-      visible={visibleCreate}
-      close={() => setVisibleCreate(false)}
-      saveData={handleSave}
-    />
-    <ModalDetailImage
-      image={currentImage}
-      visible={visibleAction}
-      close={() => setVisibleAction(false)} />
-
-    <ModalDelete
-      item={currentImage}
-      itemLabel={'title'}
-      deleteData={handleDelete}
-      visible={visibleDelete}
-      close={() => setVisibleDelete(false)}
-    />
-
-    {images?.map((imageItem: any) => {
+  const mapImages = () => {
+    return images?.map((imageItem: any) => {
 
       const items = [
         {
@@ -149,7 +114,45 @@ const MapImages = ({ create, edit, deleteById, images, setImages, setChangeState
       return (<div className='mr-2 mb-2 inline-block'>
         <SplitButton label={imageItem?.title} model={items} className="p-button-sm" onClick={() => openDetail(imageItem)}></SplitButton>
       </div>)
-    })}
+    })
+  }
+
+  return <>
+    <hr className='mt-1 mb-2'>
+    </hr>
+    <div className='mb-2'>
+      <Button label="IMAGEN ASOCIADA" icon="pi pi-plus" className="p-button-sm p-button-success text-xs " onClick={() => setVisibleCreate(true)} />
+    </div>
+    <hr className='mb-2'>
+    </hr>
+
+    <ModalEditImage
+      image={currentImage}
+      visible={visibleEdit}
+      editData={handleEdit}
+      close={() => setVisibleEdit(false)}
+    />
+
+    <ModalCreateImage
+      visible={visibleCreate}
+      close={() => setVisibleCreate(false)}
+      saveData={handleSave}
+      id_map={map_id}
+    />
+    <ModalDetailImage
+      image={currentImage}
+      visible={visibleAction}
+      close={() => setVisibleAction(false)} />
+
+    <ModalDelete
+      item={currentImage}
+      itemLabel={'title'}
+      deleteData={handleDelete}
+      visible={visibleDelete}
+      close={() => setVisibleDelete(false)}
+    />
+    {load ? <CustomProgressSpineer /> : mapImages() }
+    
   </>
 
 }

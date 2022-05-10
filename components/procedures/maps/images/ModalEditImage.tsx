@@ -22,7 +22,6 @@ const ModalEditImage = ({ image, visible, editData, close }: PropsModalEditImage
     initialValues: {
       title: "",
       description: "",
-      type_action: 2
     },
     validationSchema: Yup.object({
       title: Yup.string().required("Campo requerido"),
@@ -37,7 +36,7 @@ const ModalEditImage = ({ image, visible, editData, close }: PropsModalEditImage
 
       let formData = formToFormData(formulario);
       if (imageFile) {
-        formData.append('content', imageFile);
+        formData.append('file', imageFile);
       }
       editData(image.id, formData);
     }
@@ -55,10 +54,10 @@ const ModalEditImage = ({ image, visible, editData, close }: PropsModalEditImage
 
 
   const setFormImageCurrent = () => {
-    if (image.content) {
+    if (image.url) {
       setImageUrl({
-        src: image.content,
-        name: image.title,
+        src: image.url,
+        name: "",
       });
     }
   }
@@ -66,7 +65,6 @@ const ModalEditImage = ({ image, visible, editData, close }: PropsModalEditImage
     let dataMapeada = {
       title: image.title,
       description: image.description,
-      type_action: image.type_action,
     };
     formik.setValues(dataMapeada);
     setFormImageCurrent();
@@ -81,9 +79,6 @@ const ModalEditImage = ({ image, visible, editData, close }: PropsModalEditImage
 
   }, [visible])
 
-  const handleChangeDescription = (text: any) => {
-    formik.values.description = text;
-  }
 
   const renderFooter = () => {
     return (
@@ -116,7 +111,14 @@ const ModalEditImage = ({ image, visible, editData, close }: PropsModalEditImage
         errors={formik.errors.description}
       />
 
-      <CustomInputImageEdit label="Imagen" imageFile={imageFile} setImageFile={setImageFile} error={imageError} setError={setImageError} imageUrl={imageUrl} setImageUrl={setImageUrl} />
+      <CustomInputImageEdit
+        label="Imagen"
+        imageFile={imageFile}
+        setImageFile={setImageFile}
+        error={imageError}
+        setError={setImageError}
+        imageUrl={imageUrl}
+        setImageUrl={setImageUrl} />
 
     </Dialog>
   )

@@ -46,7 +46,7 @@ export interface CustomDataTableColums {
     name: string;
     title: string;
     minWidth?: string;
-    body?:any
+    body?: any
 }
 
 export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, actions, colums, isSelection = true, minWithActionBody = '14rem' }: PropsCustomDataTable) => {
@@ -58,6 +58,7 @@ export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, a
     );
     return <>
         <DataTable
+            selectionMode="checkbox"
             ref={dt}
             value={value}
             selection={selection}
@@ -74,15 +75,15 @@ export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, a
             responsiveLayout={tableResponsiveLayout}
             size={tableSize}
         >
-            
+
             {isSelection && <Column selectionMode="multiple" headerStyle={{ width: '2rem' }}></Column>}
             {colums.map(item => {
-                if(item.body){
+                if (item.body) {
                     return CustomColumnBody(item.name, item.title, item.body, item.minWidth)
                 } else {
                     return CustomColumn(item.name, item.title, item.minWidth)
                 }
-                
+
             })}
             <Column header="ACCIONES" body={(rowData) => actions(rowData)} exportable={false} style={{ fontSize: FONT_SIZE_TABLE, minWidth: minWithActionBody, padding: PADDING_TABLE_CELL }}></Column>
 
@@ -92,20 +93,20 @@ export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, a
 }
 
 const CustomColumn = (field: string, header: string, minWidth = "") => {
-    let sortable = field ? true:false;
+    let sortable = field ? true : false;
     if (minWidth) {
         return <Column field={field} header={header} sortable={sortable} style={{ fontSize: FONT_SIZE_TABLE, padding: PADDING_TABLE_CELL, minWidth: minWidth }}></Column>
     }
     else {
-        return <Column field={field} header={header} sortable={sortable}  style={{ fontSize: FONT_SIZE_TABLE, padding: PADDING_TABLE_CELL }}></Column>
+        return <Column field={field} header={header} sortable={sortable} style={{ fontSize: FONT_SIZE_TABLE, padding: PADDING_TABLE_CELL }}></Column>
     }
 }
 
 const CustomColumnBody = (field: string, header: string, body: any, minWidth = "") => {
-    let sortable = field ? true:false;
+    let sortable = field ? true : false;
     if (minWidth) {
-        return <Column body={body}  field={field} header={header} sortable={sortable} style={{ fontSize: FONT_SIZE_TABLE, padding: PADDING_TABLE_CELL, minWidth: minWidth }}></Column>
-    } 
+        return <Column body={body} field={field} header={header} sortable={sortable} style={{ fontSize: FONT_SIZE_TABLE, padding: PADDING_TABLE_CELL, minWidth: minWidth }}></Column>
+    }
     else {
         return <Column body={body} field={field} header={header} sortable={sortable} style={{ fontSize: FONT_SIZE_TABLE, padding: PADDING_TABLE_CELL }}></Column>
     }

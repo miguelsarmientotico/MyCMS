@@ -12,8 +12,9 @@ interface PropsModalCreateImage {
   visible: boolean;
   close: () => void;
   saveData: (formData: FormData) => void;
+  id_map: number
 }
-const ModalCreateImage = ({ visible, close, saveData }: PropsModalCreateImage) => {
+const ModalCreateImage = ({ visible, close, saveData, id_map }: PropsModalCreateImage) => {
 
   const [imageFile, setImageFile] = useState<File | null>();
   const [imageError, setImageError] = useState<string>("");
@@ -25,22 +26,20 @@ const ModalCreateImage = ({ visible, close, saveData }: PropsModalCreateImage) =
     initialValues: {
       title: "",
       description: "",
-      type_action: 2
+      id_map: id_map
     },
     validationSchema: Yup.object({
       title: Yup.string().required("Campo requerido"),
     }),
     onSubmit: (valores) => onSubmit(valores)
   });
-  const handleChangeDescription = (text: any) => {
-    formik.values.description = text;
-  }
+
 
   const onSubmit = (formulario: any) => {
     if (imageFile) {
 
       let formData = formToFormData(formulario);
-      formData.append('content', imageFile);
+      formData.append('file', imageFile);
       saveData(formData);
     }
     else {
@@ -88,7 +87,7 @@ const ModalCreateImage = ({ visible, close, saveData }: PropsModalCreateImage) =
         errors={formik.errors.description}
       />
 
-      
+
       <CustomInputImage label="Imagen" imageFile={imageFile} setImageFile={setImageFile} error={imageError} setError={setImageError}></CustomInputImage>
 
     </Dialog>

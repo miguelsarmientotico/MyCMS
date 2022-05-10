@@ -93,7 +93,9 @@ const TableMap = ({ maps }: any) => {
     setStateLoading(true);
     const responseOk = await createMap(formData, session?.accessToken).catch(errorResponse)
     if (responseOk) {
+     
       await getDataAll().catch(errorResponse);
+      toastOk();
       setStateLoading(false);
       setVisibleCreate(false);
     }
@@ -105,16 +107,21 @@ const TableMap = ({ maps }: any) => {
     const responseOk = await editMapById(id, procedure, session?.accessToken).catch(errorResponse);
     if (responseOk) {
       await getDataAll().catch(errorResponse);
+      toastOk();
       setStateLoading(false);
       setVisibleEdit(false);
     }
   }
   const deleteData = async () => {
     setStateLoading(true);
-    await deleteMapById(currentIten.id, session?.accessToken).catch(errorResponse);
-    await getDataAll().catch(errorResponse);
-    setStateLoading(false);
-    setVisibleDelete(false);
+    const responseOk = await deleteMapById(currentIten.id, session?.accessToken).catch(errorResponse);
+    if(responseOk){
+      await getDataAll().catch(errorResponse);
+      toastOk();
+      setStateLoading(false);
+      setVisibleDelete(false);
+    }
+    
   }
 
   const deleteSelectedData = async () => {
@@ -149,11 +156,14 @@ const TableMap = ({ maps }: any) => {
   const showDeleteSelected = () => {
     setVisibleDeleteSelected(true);
   }
-
+  const toastOk = ()=> {
+    toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 2000 });
+  }
   const saveMapImage = (formData: FormData) => {
     setStateLoading(true);
     return createImage(formData, session?.accessToken).then(response => {
       const action = response.data.data;
+      toastOk();   
       return action
     }).catch(errorResponse).finally(() => {
       setStateLoading(false);
@@ -164,6 +174,7 @@ const TableMap = ({ maps }: any) => {
     setStateLoading(true);
     return editImageById(id, formData, session?.accessToken).then((response: any) => {
       const action = response.data.data;
+      toastOk();
       return action;
     }).catch(errorResponse).finally(() => {
       setStateLoading(false);
@@ -172,7 +183,10 @@ const TableMap = ({ maps }: any) => {
 
   const deleteMapImage = (id: number) => {
     setStateLoading(true);
-    return deleteImageById(id, session?.accessToken).catch(errorResponse).finally(() => setStateLoading(false));
+    return deleteImageById(id, session?.accessToken).then((data)=>{
+      toastOk();
+      return data;
+    }).catch(errorResponse).finally(() => setStateLoading(false));
   }
 
 
@@ -285,7 +299,7 @@ const TableMap = ({ maps }: any) => {
       name: '',
       title: 'IMAGENES',
       body: (raw: any) => {
-        return <div className='text-center'>{Math.floor(Math.random() * 6) + 0}</div>
+        return <div className='text-center'>{raw?.attachments_count}</div>
       },
     },
     

@@ -5,6 +5,7 @@ import { useGetCustomSession } from "hooks/useCustomSession";
 import { useRouter } from "next/router";
 import MapImages from "./images/MapImages";
 import { getMapById } from "api/FetchData/procedures/MapService";
+import { CustomProgressSpineer } from "components/evaluations/admin/utilities/CustomSpinner";
 
 interface PropsModalImages {
   map: any;
@@ -21,13 +22,14 @@ const ModalImages = ({ map, visible, close, create, edit, deleteById }: PropsMod
 
   const [images, setImages] = useState<any>([]);
   const [change, setChange] = useState(false);
+  const [load, setLoad] = useState(false);
   const router = useRouter();
 
   const setValues = async () => {
-    const mapImages = await getMapById(map.id, session?.accessToken);
-    let newImagen = images.concat([]);
-    setImages(newImagen);
-
+    setLoad(true);
+    const mapImages = await getMapById(map.id, session?.accessToken).finally(() => setLoad(false));
+    const imagesData = mapImages.attachments;
+    setImages(imagesData);
   }
   const resetValues = () => {
     setImages([]);
@@ -39,12 +41,10 @@ const ModalImages = ({ map, visible, close, create, edit, deleteById }: PropsMod
     } else {
       resetValues();
     }
-
   }, [visible])
 
   const closeModal = () => {
     close(change);
-
   }
 
   const renderFooter = () => {
@@ -67,6 +67,8 @@ const ModalImages = ({ map, visible, close, create, edit, deleteById }: PropsMod
         images={images}
         setImages={setImages}
         setChangeState={setChange}
+        map_id={map.id}
+        load={load}
       />
 
     </Dialog>

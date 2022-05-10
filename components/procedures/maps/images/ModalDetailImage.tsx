@@ -21,11 +21,11 @@ const ModalDetailImage = ({ image, visible, close }: PropsModalDetailImage) => {
     <Dialog dismissableMask={true} draggable={false} header={image?.title} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={close}>
       <div className='space-y-3 '>
         <div className='flex items-center justify-center align-center'>
-          <div className='flex items-center justify-center align-center' style={{ minHeight: "24rem" }}><img src={image?.content} /></div>
+          <div className='flex items-center justify-center align-center' style={{ minHeight: "24rem" }}><img src={image?.url} /></div>
         </div>
       </div>
       <hr className="my-2"></hr>
-      <div className="col-span-3 text-gray-500"> <div dangerouslySetInnerHTML={{ __html: image?.description }} /></div>
+      <div className="col-span-3 text-gray-500">{image?.description}</div>
     
     </Dialog>
   )
