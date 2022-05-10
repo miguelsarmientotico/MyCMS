@@ -10,17 +10,14 @@ import { getMapTypes } from "api/FetchData/procedures/MapService";
 import CustomDropdown from "components/evaluations/admin/forms/CustomDropdown";
 import CustomInputImage, { IMAGE_SVG } from "components/evaluations/admin/forms/CustomInputImage";
 import { formToFormData } from "api/FetchData/Utils";
-import MapActions from "./actions/MapActions";
+import MapActions from "./images/MapImages";
 
 interface PropsModalCreateMap {
   visible: boolean;
   close: () => void;
   saveData: any;
-  createAction: any;
-  editAction: any;
-  deleteAction: any
 }
-const ModalCreateMap = ({ visible, close, saveData, createAction, editAction, deleteAction }: PropsModalCreateMap) => {
+const ModalCreateMap = ({ visible, close, saveData}: PropsModalCreateMap) => {
   const router = useRouter();
   const session = useGetCustomSession();
   const [mapTypes, setMapTypes] = useState<any[]>([]);
@@ -140,7 +137,7 @@ const ModalCreateMap = ({ visible, close, saveData, createAction, editAction, de
         touchedError={formik.errors.type_id && formik.touched.type_id}
         errors={formik.errors.type_id}
       />
-      <MapActions create={createAction} edit={editAction} deleteById={deleteAction} actions={actions} setActions={setActions} ></MapActions>
+      
 
 
       <CustomInputImage label="Imagen" imageFile={imageFile} setImageFile={setImageFile} error={imageError} setError={setImageError}></CustomInputImage>

@@ -55,7 +55,7 @@ const RegisterProcedure  = ({ maps, breadcrumb }: InferGetServerSidePropsType<ty
     </div>
   );
 }
-RegisterProcedure.key = 5;
+RegisterProcedure.key = 15;
 RegisterProcedure.layout = MainMenu;
 
 export default RegisterProcedure;

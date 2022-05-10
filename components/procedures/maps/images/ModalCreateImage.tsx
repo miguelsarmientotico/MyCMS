@@ -8,12 +8,12 @@ import { Dialog } from 'primereact/dialog';
 import React, { useEffect, useState } from 'react';
 import * as Yup from 'yup'
 
-interface PropsModalCreateMapAction {
+interface PropsModalCreateImage {
   visible: boolean;
   close: () => void;
   saveData: (formData: FormData) => void;
 }
-const ModalCreateMapAction = ({ visible, close, saveData }: PropsModalCreateMapAction) => {
+const ModalCreateImage = ({ visible, close, saveData }: PropsModalCreateImage) => {
 
   const [imageFile, setImageFile] = useState<File | null>();
   const [imageError, setImageError] = useState<string>("");
@@ -29,7 +29,6 @@ const ModalCreateMapAction = ({ visible, close, saveData }: PropsModalCreateMapA
     },
     validationSchema: Yup.object({
       title: Yup.string().required("Campo requerido"),
-      description: Yup.string().required("Campo requerido")
     }),
     onSubmit: (valores) => onSubmit(valores)
   });
@@ -65,7 +64,7 @@ const ModalCreateMapAction = ({ visible, close, saveData }: PropsModalCreateMapA
   return (
     <Dialog
       draggable={false}
-      header={<div className='font-bold'>Crear Acción</div>}
+      header={<div className='font-bold'>Crear Imagen</div>}
       visible={visible}
       footer={footer}
       style={{ width: '60vw' }}
@@ -80,12 +79,20 @@ const ModalCreateMapAction = ({ visible, close, saveData }: PropsModalCreateMapA
         touchedError={formik.errors.title && formik.touched.title}
         errors={formik.errors.title}
       />
+      <CustomInput
+        label="Descripción"
+        name="description"
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        touchedError={formik.errors.description && formik.touched.description}
+        errors={formik.errors.description}
+      />
 
-      <CustomTextHtml label="Descripción" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description}></CustomTextHtml>
+      
       <CustomInputImage label="Imagen" imageFile={imageFile} setImageFile={setImageFile} error={imageError} setError={setImageError}></CustomInputImage>
 
     </Dialog>
   );
 }
 
-export default ModalCreateMapAction;
+export default ModalCreateImage;
