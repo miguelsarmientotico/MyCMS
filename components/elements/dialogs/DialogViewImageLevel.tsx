@@ -19,7 +19,8 @@ interface PropsFile{
 const DialogViewImageLevel = (propsFile:PropsFile) =>{
   return(
     <>
-      <Dialog 
+      <Dialog
+        draggable={false} 
         header={propsFile.imageParams.name} 
         visible={propsFile.estado} 
         onHide={() => propsFile.cambioEstado(false)} 

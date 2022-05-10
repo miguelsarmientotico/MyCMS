@@ -16,14 +16,14 @@ const ButtonOptionIconIcon = (props: PropsButton) => {
       items: [
         {
           label: 'Abrir',
-          icon: 'pi pi-refresh',
+          icon: 'pi pi-folder-open',
           command: () => {
             props.iconfunction.functionsIcon.OpenIcon.function(props.iconfunction.functionsIcon.OpenIcon.args)
           }
         },
         {
-          label: 'Remover',
-          icon: 'pi pi-refresh',
+          label: 'Eliminar',
+          icon: 'pi pi-trash',
           command: () => {
             props.iconfunction.functionsIcon.DeleteIcon.function(props.iconfunction.functionsIcon.DeleteIcon.args)
           }
