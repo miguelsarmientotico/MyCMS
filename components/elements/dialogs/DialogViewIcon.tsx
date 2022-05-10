@@ -1,4 +1,4 @@
-import React from 'react';
+  import React from 'react';
 import Image from 'next/image';
 import {Level} from 'types/fileManager'
 import {Icon} from 'types/fileManager'
@@ -17,7 +17,8 @@ const DialogViewImage = (propsFile:PropsFile) =>{
   return(
     <>
       <Dialog 
-        header={propsFile.icon?.name} 
+        header={propsFile.icon?.name}
+        draggable={false} 
         visible={propsFile.estado} 
         onHide={() => propsFile.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 

@@ -10,8 +10,14 @@ import { getMapTypes } from "api/FetchData/procedures/MapService";
 import CustomDropdown from "components/evaluations/admin/forms/CustomDropdown";
 import CustomInputImage, { IMAGE_SVG } from "components/evaluations/admin/forms/CustomInputImage";
 import { formToFormData } from "api/FetchData/Utils";
+import MapActions from "./images/MapImages";
 
-const ModalCreateMap = ({ visible, close, saveData }: any) => {
+interface PropsModalCreateMap {
+  visible: boolean;
+  close: () => void;
+  saveData: any;
+}
+const ModalCreateMap = ({ visible, close, saveData}: PropsModalCreateMap) => {
   const router = useRouter();
   const session = useGetCustomSession();
   const [mapTypes, setMapTypes] = useState<any[]>([]);
@@ -20,6 +26,9 @@ const ModalCreateMap = ({ visible, close, saveData }: any) => {
 
   const [imageSVG, setImageSVG] = useState<File | null>();
   const [imageSVGError, setImageSVGError] = useState<string>("");
+
+  const [actions, setActions] = useState<any>([]);
+
   const formik = useFormik({
     initialValues: {
       code: "",
@@ -35,17 +44,18 @@ const ModalCreateMap = ({ visible, close, saveData }: any) => {
     onSubmit: (valores) => onSubmit(valores)
   });
 
- 
+
   const onSubmit = async (formulario: any) => {
     if (imageFile) {
-      const procedure_id = router.query.procedure+"";
+      const procedure_id = router.query.procedure + "";
       let formData = formToFormData(formulario);
       formData.append('procedure_id', procedure_id);
       formData.append('file', imageFile);
-      if(imageSVG) {
+      if (imageSVG) {
         formData.append("file_svg", imageSVG);
       }
-      
+      console.log("IDS: ", actions.map((action: any) => action.id));
+
       saveData(formData);
     }
     else {
@@ -60,6 +70,7 @@ const ModalCreateMap = ({ visible, close, saveData }: any) => {
     setImageFile(null);
     setImageSVGError("");
     setImageSVG(null);
+    setActions([]);
   }
   const getOptionsMapTypes = async () => {
     const res = await getMapTypes(session?.accessToken);
@@ -73,6 +84,8 @@ const ModalCreateMap = ({ visible, close, saveData }: any) => {
       getOptionsMapTypes();
     }
   }, [visible])
+
+
 
 
   const renderFooter = () => {
@@ -124,6 +137,9 @@ const ModalCreateMap = ({ visible, close, saveData }: any) => {
         touchedError={formik.errors.type_id && formik.touched.type_id}
         errors={formik.errors.type_id}
       />
+      
+
+
       <CustomInputImage label="Imagen" imageFile={imageFile} setImageFile={setImageFile} error={imageError} setError={setImageError}></CustomInputImage>
 
       <CustomInputImage label="Imagen SVG" imageFile={imageSVG} setImageFile={setImageSVG} error={imageSVGError} setError={setImageSVGError} formatAccept={IMAGE_SVG}></CustomInputImage>

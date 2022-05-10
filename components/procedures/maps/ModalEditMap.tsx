@@ -12,6 +12,12 @@ import { formToFormData } from "api/FetchData/Utils";
 import { useRouter } from "next/router";
 import { IMAGE_SVG } from "components/evaluations/admin/forms/CustomInputImage";
 
+interface PropsModalEditMap {
+  map: any;
+  visible: boolean;
+  close: () => void;
+  editData: any;
+}
 
 const ModalEditMap = ({ map, visible, editData, close }: any) => {
   const session = useGetCustomSession();
@@ -20,7 +26,7 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
   const [imageError, setImageError] = useState<string>("");
   const [imageSVG, setImageSVG] = useState<File | null>();
   const [imageSVGError, setImageSVGError] = useState<string>("");
-  
+
   const [imageUrl, setImageUrl] = useState<any>(null);
   const [imageSVGUrl, setImageSVGUrl] = useState<any>(null);
 
@@ -51,7 +57,7 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
       if (imageFile) {
         formData.append('file', imageFile);
       }
-      if(imageSVG) {
+      if (imageSVG) {
         formData.append("file_svg", imageSVG);
       }
       editData(map.id, formData);
@@ -79,7 +85,7 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
   }
 
 
-  const setFormImageCurrent = ()=>{
+  const setFormImageCurrent = () => {
     if (map.image_url) {
       setImageUrl({
         src: map.image_url,
@@ -87,7 +93,7 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
       });
     }
   }
-  const setFormImageSVGCurrent = ()=>{
+  const setFormImageSVGCurrent = () => {
     if (map.imagesvg_url) {
       setImageSVGUrl({
         src: map.imagesvg_url,
@@ -107,7 +113,7 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
     formik.setValues(dataMapeada);
     setFormImageCurrent();
     setFormImageSVGCurrent();
-  
+
   }
   useEffect(() => {
     if (visible) {
@@ -171,7 +177,7 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
         errors={formik.errors.type_id}
       />
       <CustomInputImageEdit label="Imagen" imageFile={imageFile} setImageFile={setImageFile} error={imageError} setError={setImageError} imageUrl={imageUrl} setImageUrl={setImageUrl} />
-      <CustomInputImageEdit label="Imagen SVG" imageFile={imageSVG} setImageFile={setImageSVG} error={imageSVGError} setError={setImageSVGError} imageUrl={imageSVGUrl} setImageUrl={setImageSVGUrl} formatAccept={IMAGE_SVG}/>
+      <CustomInputImageEdit label="Imagen SVG" imageFile={imageSVG} setImageFile={setImageSVG} error={imageSVGError} setError={setImageSVGError} imageUrl={imageSVGUrl} setImageUrl={setImageSVGUrl} formatAccept={IMAGE_SVG} />
     </Dialog>
   )
 }

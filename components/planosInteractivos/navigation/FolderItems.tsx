@@ -21,7 +21,7 @@ const FolderItems = ({ file, items }: any) => {
             </div>
             <div className='text-center w-48 p-2 dark:text-white'>{file.name}</div>
             <Menu model={items} popup ref={menu} id={`pop${file.id}`} />
-            <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full' aria-controls={`pop${file.id}`} aria-haspopup
+            <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full dark:bg-gray-400' aria-controls={`pop${file.id}`} aria-haspopup
               onClick={(event) => { if (menu != null) menu.current.toggle(event) }}>
               <i className='pi pi-ellipsis-v text-gray-900' />
             </div>
@@ -38,7 +38,7 @@ const FolderItems = ({ file, items }: any) => {
             </div>
             <div className='text-center w-48 p-2 dark:text-white'>{file.name}</div>
             <Menu model={items} popup ref={menu} id={`pop${file.id}`} />
-            <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full' aria-controls={`pop${file.id}`} aria-haspopup
+            <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full dark:bg-gray-400' aria-controls={`pop${file.id}`} aria-haspopup
               onClick={(event) => { if (menu != null) menu.current.toggle(event) }}>
               <i className='pi pi-ellipsis-v text-gray-900' />
             </div>
@@ -55,7 +55,7 @@ const FolderItems = ({ file, items }: any) => {
             </div>
             <div className='text-center w-48 p-2 dark:text-white'>{file.name}</div>
             <Menu model={items} popup ref={menu} id={`pop${file.id}`} />
-            <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full' aria-controls={`pop${file.id}`} aria-haspopup
+            <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full dark:bg-gray-400' aria-controls={`pop${file.id}`} aria-haspopup
               onClick={(event) => { if (menu != null) menu.current.toggle(event) }}>
               <i className='pi pi-ellipsis-v text-gray-900' />
             </div>
@@ -73,7 +73,7 @@ const FolderItems = ({ file, items }: any) => {
           </div>
           <div className='text-center w-48 p-2 dark:text-white'>{file.name}</div>
           <Menu model={items} popup ref={menu} id={`pop${file.id}`} />
-          <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full' aria-controls={`pop${file.id}`} aria-haspopup
+          <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full dark:bg-gray-400' aria-controls={`pop${file.id}`} aria-haspopup
             onClick={(event) => { if (menu != null) menu.current.toggle(event) }}>
             <i className='pi pi-ellipsis-v text-gray-900' />
           </div>
@@ -90,7 +90,7 @@ const FolderItems = ({ file, items }: any) => {
           </div>
           <div className='text-center w-48 p-2 dark:text-white'>{file.name}</div>
           <Menu model={items} popup ref={menu} id={`pop${file.id}`} />
-          <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full' aria-controls={`pop${file.id}`} aria-haspopup
+          <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full dark:bg-gray-400' aria-controls={`pop${file.id}`} aria-haspopup
             onClick={(event) => { if (menu != null) menu.current.toggle(event) }}>
             <i className='pi pi-ellipsis-v text-gray-900' />
           </div>
@@ -107,7 +107,7 @@ const FolderItems = ({ file, items }: any) => {
           </div>
           <div className='text-center w-48 p-2 dark:text-white'>{file.name}</div>
           <Menu model={items} popup ref={menu} id={`pop${file.id}`} />
-          <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full' aria-controls={`pop${file.id}`} aria-haspopup
+          <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full dark:bg-gray-400' aria-controls={`pop${file.id}`} aria-haspopup
             onClick={(event) => { if (menu != null) menu.current.toggle(event) }}>
             <i className='pi pi-ellipsis-v text-gray-900' />
           </div>
@@ -124,7 +124,7 @@ const FolderItems = ({ file, items }: any) => {
           </div>
           <div className='text-center w-48 p-2 dark:text-white'>{file.name}</div>
           <Menu model={items} popup ref={menu} id={`pop${file.id}`} />
-          <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full' aria-controls={`pop${file.id}`} aria-haspopup
+          <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full dark:bg-gray-400' aria-controls={`pop${file.id}`} aria-haspopup
             onClick={(event) => { if (menu != null) menu.current.toggle(event) }}>
             <i className='pi pi-ellipsis-v text-gray-900' />
           </div>

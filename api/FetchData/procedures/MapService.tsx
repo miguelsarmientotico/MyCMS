@@ -10,6 +10,27 @@ export const getMaps = (token: any) => {
   });
 }
 
+export const getMapById = async (id: any, token: any) => {
+  return axiosInstance.get(`/maps/getEspecific/${id}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      accept: 'application/json',
+    }
+  }).then((response) => {
+
+    let images = response.data.data.attachments;
+    mapDataTitleDescription(images);
+    return response.data.data;
+  })
+}
+const mapDataTitleDescription = (images: any[]) => {
+  images.forEach(item => {
+    item.title = item.name;
+    item.description = item.format;
+  });
+}
+
 export const getMapTypes = (token: any) => {
   return axiosInstance.get("/map-types/getAll", {
     headers: {

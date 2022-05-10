@@ -1,25 +1,25 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import IconAdmin from '../../elements/headers/iconAdmin';
 import HeaderAdmin from '../../elements/headers/headerAdmin';
 import Image from 'next/image';
-import {Avatar} from 'primereact/avatar';
+import { Avatar } from 'primereact/avatar';
 import HeaderMenu from 'components/elements/headers/headerMenu';
-import { 
+import {
   ChevronRightIcon,
   CloudIcon,
 } from '@heroicons/react/solid';
-import { 
+import {
   FolderIcon,
 } from '@heroicons/react/solid';
-import {MenuIcon} from '@heroicons/react/outline';
+import { MenuIcon } from '@heroicons/react/outline';
 import Link from 'next/link';
 import SidebarMenu from 'components/elements/sidebar/sidebarMenu';
 import { useRouter } from 'next/router';
 import useCustomSession from 'hooks/useCustomSession';
 
 
-interface LayoutProps{
-  children: React.ReactNode|any
+interface LayoutProps {
+  children: React.ReactNode | any
 }
 const LogoMain = () => {
   return (
@@ -68,12 +68,12 @@ const ElementsMenu = [
   {
     name: "Gestion de Imagenes por Nivel",
     href: "/admin/imagelevel/ImageSection",
-    icon: <CloudIcon className="h-6 "/>
+    icon: <CloudIcon className="h-6 " />
   },
   {
     name: "Gestion de Iconos",
     href: "/admin/icons/IconSection",
-    icon: <CloudIcon className="h-6 "/>
+    icon: <CloudIcon className="h-6 " />
   },
   /*
   {
@@ -125,7 +125,7 @@ const ElementsMenu = [
   {
     name: "Registrar Usuarios",
     href: "/admin/users/usersManager",
-    icon: <CloudIcon className="h-6 "/>
+    icon: <CloudIcon className="h-6 " />
   },
   {
     name: "COMPONENTES INTERACTIVOS",
@@ -135,15 +135,15 @@ const ElementsMenu = [
   {
     name: "Interactivos",
     href: "/admin/interactivos/navigation",
-    icon: <CloudIcon className="h-6 "/>
+    icon: <CloudIcon className="h-6 " />
   },
-  
+
 ]
 
-const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
+const MainMenu: React.FunctionComponent<LayoutProps> = ({ children }) => {
   const { session, router } = useCustomSession("/login");
-  
-  const [option, setOption] = useState<number>(children.type.key?children.type.key:1)
+
+  const [option, setOption] = useState<number>(children.type.key ? children.type.key : 1)
 
   const [visible, setVisible] = useState<boolean>(false);
   return (
@@ -155,7 +155,7 @@ const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
       </div>
          */
       }
-      <div className="flex flex-row min-w-full min-h-screen ">
+      <div className="flex flex-row max-h-screen min-w-full min-h-screen">
         {/**Primera Columna
           * Aplicacion
           */}
@@ -165,42 +165,44 @@ const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {
           {/**Logo de la Aplicacion*/}
           {/**Secciones de la Aplicacion*/}
 
-          <SidebarMenu 
-            option={option} 
-            setOption={setOption} 
-            elementsMenu={ElementsMenu} 
+          <SidebarMenu
+            option={option}
+            setOption={setOption}
+            elementsMenu={ElementsMenu}
           />
+          
         </div>
         <div className="absolute lg:hidden left-6 top-6">
-          <button className="flex items-center justify-center rounded-full hover:bg-gray-50 hover:bg-opacity-30 dark:hover:bg-button-option w-9 h-9 focus:outline-none " onClick={()=>setVisible(true)}>
+          <button className="flex items-center justify-center rounded-full hover:bg-gray-50 hover:bg-opacity-30 dark:hover:bg-button-option w-9 h-9 focus:outline-none " onClick={() => setVisible(true)}>
             <MenuIcon className="w-6 h-6 text-white dark:text-black" />
           </button>
         </div>
         <div className="lg:hidden">
-          <HeaderMenu 
+          <HeaderMenu
             props={{
-              visible:visible, 
-              setVisible:setVisible
+              visible: visible,
+              setVisible: setVisible
             }}
           >
-            <SidebarMenu 
-              option={option} 
-              setOption={setOption} 
-              elementsMenu={ElementsMenu} 
+            <SidebarMenu
+              option={option}
+              setOption={setOption}
+              elementsMenu={ElementsMenu}
               onHide={setVisible}
             />
+            
           </HeaderMenu>
         </div>
-      <div className="flex flex-col flex-grow min-h-full bg-white dark:bg-dark-option-general">
-        {/**Herramienta General de la Opcion y Cabezera General*/}
-        <div className="flex flex-row items-center flex-none w-full h-20 lg:h-24 bg-menu-light dark:bg-menu-dark lg:dark:bg-dark-option-general lg:bg-white">
-          {/**Herramienta General*/}
-          <IconAdmin/>
-          {/**Cabezera General*/}
-          <HeaderAdmin />
-        </div>
+        <div className="flex flex-col flex-grow min-h-full overflow-y-auto bg-white dark:bg-dark-option-general">
+          {/**Herramienta General de la Opcion y Cabezera General*/}
+          <div className="flex flex-row items-center flex-none w-full h-20 lg:h-24 bg-menu-light dark:bg-menu-dark lg:dark:bg-dark-option-general lg:bg-white">
+            {/**Herramienta General*/}
+            <IconAdmin />
+            {/**Cabezera General*/}
+            <HeaderAdmin />
+          </div>
           {children}
-      </div>
+        </div>
       </div>
     </div>
   );

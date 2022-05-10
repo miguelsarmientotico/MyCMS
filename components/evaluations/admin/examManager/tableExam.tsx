@@ -217,6 +217,7 @@ const TableExam = ({ exams }: any) => {
                   colums={columns}
                   isSelection={false}
                   minWithActionBody="14rem"
+                  
                 >
                 </CustomDataTable>
               }
