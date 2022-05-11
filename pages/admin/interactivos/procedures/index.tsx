@@ -20,10 +20,10 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const file_id = context.query.file;
 
   if (session && file_id) {
-    const getProcedures =  getProceduresByFile(file_id, session.accessToken);
+    const getProcedures = getProceduresByFile(file_id, session.accessToken);
     const getBread = getBreadCrum(file_id, 2, session.accessToken);
     const [res, requestBread] = await Promise.all([getProcedures, getBread]);
-    
+
     const breadcrumb = requestBread.data;
     const data = res.data;
     return {
@@ -42,17 +42,19 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     }
   }
 }
-const RegisterProcedure  = ({ procedures, breadcrumb}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const RegisterProcedure = ({ procedures, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
   const [breadcrumbFile, setBreadcrumbFile] = useState<any>(breadcrumb);
   const { session, router } = useCustomSession('login')
   return (
-    <div>
+    <>
       <div>
-      <HeaderTitleBread title={'Procedimientos Interactivos'} breadcrumbFile={breadcrumbFile} />
-      </div>  
-      <TableProcedure procedures={procedures} />
-    </div>
+        <HeaderTitleBread title={'Procedimientos Interactivos'} breadcrumbFile={breadcrumbFile} />
+      </div>
+      <div className='overflow-y-auto h-full'>
+        <TableProcedure procedures={procedures} />
+      </div>
+    </>
   );
 }
 RegisterProcedure.key = 5;

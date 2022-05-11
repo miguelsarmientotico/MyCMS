@@ -14,7 +14,7 @@ import { createMap, deleteMapById, editMapById, getMapsByProcedure } from 'api/F
 import ModalCreateMap from './ModalCreateMap';
 import ModalEditMap from './ModalEditMap';
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableHeader, CustomTableToolbar } from 'components/elements/tables/CustomTable';
-import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
+import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink, CustomButtonShowLinkBlank } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
 import { ALARMA, ENCLAVAMIENTO, LAZO } from 'types/ConstantesShape';
 
@@ -256,18 +256,19 @@ const TableMap = ({ maps }: any) => {
 
     return (
       <CustomTableActions>
-        <button className="text-indigo-600 hover:text-indigo-900" onClick={() => showImages(rowData)} >Imagenes</button>
-        <CustomButtonShowLink
-          href={typeMap(rowData)}
-          label="Mostrar"
-        />
-        <CustomButtonShowLink
-          href={typeMapUser(rowData)}
-          label="Detalles"
-        />
-        <CustomButtonEdit onClick={() => showEdit(rowData)} />
-        <CustomButtonDelete onClick={() => showDelete(rowData)} />
+        <button className="text-indigo-600 hover:text-indigo-900" onClick={() => showImages(rowData)} >Contenido</button>
         
+        <CustomButtonShowLinkBlank
+          href={typeMap(rowData)}
+          label="Formas"
+        />
+        <CustomButtonShowLinkBlank
+          href={typeMapUser(rowData)}
+          label="Usuario"
+        />
+         <CustomButtonEdit onClick={() => showEdit(rowData)} onlyIcon={true}/>
+        <CustomButtonDelete onClick={() => showDelete(rowData)} onlyIcon={true}/>
+     
       </CustomTableActions>
     );
   }
@@ -297,7 +298,7 @@ const TableMap = ({ maps }: any) => {
     },
     {
       name: '',
-      title: 'IMAGENES',
+      title: 'Contenido',
       body: (raw: any) => {
         return <div className='text-center'>{raw?.attachments_count}</div>
       },
@@ -308,10 +309,10 @@ const TableMap = ({ maps }: any) => {
   return (
     <>
       <CustomSpinner state={stateLoading} />
-      <div className="w-full h-screen">
-        <div className='px-5'>
+      <div className="">
+        <div className='px-5 pb-4'>
 
-          <div className="table-responsive-prime p-5 overflow-y-auto border-2 shadow-2xl rounded-xl">
+          <div className="p-5 overflow-y-auto border-2 shadow-2xl rounded-xl">
             <div className="datatable-crud-demo">
               <Toast ref={toast} />
               <div className="card">

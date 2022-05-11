@@ -1,7 +1,6 @@
-
-
 export interface MapImage {
-    name: string;
-    format: string | null;
-    url: string | null;
+    id: number;
+    title: string;
+    description: string;
+    url: string;
 }

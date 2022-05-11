@@ -1,11 +1,11 @@
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
-import { ActionShape } from "types/map/MapShape";
+import { MapImage } from "types/map/Map";
 
 interface PropsModalDetailImage {
   visible: boolean;
   close: ()=>void;
-  image: any;
+  image: MapImage;
 }
 const ModalDetailImage = ({ image, visible, close }: PropsModalDetailImage) => {
 

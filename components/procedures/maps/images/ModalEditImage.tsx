@@ -6,10 +6,11 @@ import * as Yup from 'yup'
 import CustomInput from "components/evaluations/admin/forms/CustomInput";
 import CustomInputImageEdit from "components/evaluations/admin/forms/CustomInputImageEdit";
 import { formToFormData } from "api/FetchData/Utils";
+import { MapImage } from "types/map/Map";
 
 
 interface PropsModalEditImage {
-  image: any;
+  image: MapImage;
   visible: boolean;
   close: () => void;
   editData: (id: number, data: FormData) => void;

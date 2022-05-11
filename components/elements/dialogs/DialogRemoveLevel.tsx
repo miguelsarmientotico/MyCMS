@@ -82,7 +82,8 @@ const DialogRemoveLevel = (addFolderParams: AddFolder) => {
         dialogState={dialogState}
       />
       <Dialog 
-        header="Eliminar Nivel" 
+        header="Eliminar Nivel"
+        draggable={false} 
         visible={addFolderParams.estado} 
         onHide={() => addFolderParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
@@ -93,7 +94,7 @@ const DialogRemoveLevel = (addFolderParams: AddFolder) => {
         <div className="flex flex-col w-full space-y-8">
           <div className="flex flex-row justify-center space-x-4">
             <p>
-              Esta seguro que desea eliminar el Nivel <span className="font-semibold">"{addFolderParams.levelParams.name}"</span>?
+              ¿Esta seguro que desea eliminar el Nivel <span className="font-semibold">"{addFolderParams.levelParams.name}"</span>?
             </p>
           </div>
         </div>

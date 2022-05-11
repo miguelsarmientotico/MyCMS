@@ -195,7 +195,7 @@ const MainMenu: React.FunctionComponent<LayoutProps> = ({ children }) => {
         </div>
         <div className="flex flex-col flex-grow min-h-full overflow-y-auto bg-white dark:bg-dark-option-general">
           {/**Herramienta General de la Opcion y Cabezera General*/}
-          <div className="flex flex-row items-center flex-none w-full h-20 lg:h-24 bg-menu-light dark:bg-menu-dark lg:dark:bg-dark-option-general lg:bg-white">
+          <div className="flex flex-row items-center flex-none w-full h-16 lg:h-20 bg-menu-light dark:bg-menu-dark lg:dark:bg-dark-option-general lg:bg-white">
             {/**Herramienta General*/}
             <IconAdmin />
             {/**Cabezera General*/}
