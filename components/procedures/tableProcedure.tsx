@@ -16,7 +16,7 @@ import { useRouter } from 'next/router';
 import ModalDelete from 'components/elements/modals/ModalDelete';
 import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected';
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
-import {  CustomDataTable, CustomDataTableColums, CustomTableActions,  CustomTableToolbar } from 'components/elements/tables/CustomTable';
+import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
 
 
@@ -174,10 +174,9 @@ const TableProcedure = ({ procedures }: any) => {
   return (
     <>
       <CustomSpinner state={stateLoading} />
-      <div className="w-full h-screen">
-        <div className='px-5'>
-
-          <div className="table-responsive-prime p-5 overflow-y-auto border-2 shadow-2xl rounded-xl">
+      <div className="">
+        <div className='px-5 pb-4'>
+          <div className="p-5 overflow-y-auto border-2 shadow-2xl rounded-xl">
             <div className="datatable-crud-demo">
               <Toast ref={toast} />
               <div className="card">
@@ -191,7 +190,7 @@ const TableProcedure = ({ procedures }: any) => {
                     actions={actionBody}
                     colums={columns}
                   >
-                   
+
                   </CustomDataTable>
                 }
               </div>

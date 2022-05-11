@@ -251,7 +251,7 @@ function DashboardInitial ({data}:any) {
         * Opcion
         */}
       {/**Herramientas de la opcion*/}
-      <div className="flex flex-col w-full h-full px-8 py-8 overflow-y-auto bg-gray-50">
+      <div className="flex flex-col w-full h-full px-4 py-4 overflow-y-auto bg-gray-50">
         <TabView scrollable>
           {data2.map((element:any, index:number)=>{
             return(<TabPanel key={index} header={element.data.name} >

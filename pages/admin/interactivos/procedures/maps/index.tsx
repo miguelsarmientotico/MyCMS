@@ -22,7 +22,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   if (session && procedure_id) {
     const getBread = getBreadCrum(file_id, 2, session.accessToken);
     const getMaps = getMapsByProcedure(procedure_id, session.accessToken);
-    
+
     const [requestBread, res] = await Promise.all([getBread, getMaps]);
 
     const breadcrumb = requestBread.data;
@@ -45,14 +45,18 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     }
   }
 }
-const RegisterProcedure  = ({ maps, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const RegisterProcedure = ({ maps, breadcrumb }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const [breadcrumbFile, setBreadcrumbFile] = useState<any>(breadcrumb);
   const { session, router } = useCustomSession('login')
   return (
-    <div>
-      <HeaderTitleBread title={'Planos Interactivos'} breadcrumbFile={breadcrumbFile} /> 
-      <TableMap maps={maps} />
-    </div>
+    <>
+      <div>
+        <HeaderTitleBread title={'Planos Interactivos'} breadcrumbFile={breadcrumbFile} />
+      </div>
+      <div className='overflow-y-auto h-full'> 
+        <TableMap maps={maps} />
+      </div>
+    </>
   );
 }
 RegisterProcedure.key = 15;

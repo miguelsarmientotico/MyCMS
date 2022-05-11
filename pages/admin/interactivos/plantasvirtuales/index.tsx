@@ -51,12 +51,14 @@ const PlantasVirtuales  = ({ procedures, breadcrumb}: InferGetServerSidePropsTyp
   const [breadcrumbFile, setBreadcrumbFile] = useState<any>(breadcrumb);
   const { session, router } = useCustomSession('login')
   return (
-    <div>
+    <>
       <div>
       <HeaderTitleBread title={'Plantas Virtuales'} breadcrumbFile={breadcrumbFile} />
-      </div>  
+      </div> 
+      <div className='overflow-y-auto h-full'> 
       <TablePlant plants={procedures} />
-    </div>
+      </div>
+    </>
   );
 }
 PlantasVirtuales.key = 5;

@@ -46,13 +46,15 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
  
   return (
-    <div>
+    <>
       <div className='mx-8 mb-5'>
         <HeaderTitle title={"Usuarios"} />
         <HeaderHr />
       </div>
+      <div className='overflow-y-auto'>
       <TableUser users={dataUsers} />
-    </div>
+      </div>
+    </>
   )
 }
 

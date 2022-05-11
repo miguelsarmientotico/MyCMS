@@ -33,7 +33,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       const dataSend = response.data;
 
       const breadcrumb = requestBread.data;
-      
+
       return {
         props: {
           data: dataSend,
@@ -74,14 +74,14 @@ const Equipos = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getSer
 
 
   return (
-    <div>
-      <HeaderTitleBread title={'Equipos'} breadcrumbFile={breadcrumbFile} />
-      <div >
+    <>
+      <div>
+        <HeaderTitleBread title={'Equipos'} breadcrumbFile={breadcrumbFile} />
+      </div>
+      <div className='overflow-y-auto h-full'>
         <TableEquipment equipments={equipmentsList}></TableEquipment>
       </div>
-
-
-    </div >
+    </>
   )
 }
 

@@ -308,10 +308,10 @@ const TableMap = ({ maps }: any) => {
   return (
     <>
       <CustomSpinner state={stateLoading} />
-      <div className="w-full h-screen">
-        <div className='px-5'>
+      <div className="">
+        <div className='px-5 pb-4'>
 
-          <div className="table-responsive-prime p-5 overflow-y-auto border-2 shadow-2xl rounded-xl">
+          <div className="p-5 overflow-y-auto border-2 shadow-2xl rounded-xl">
             <div className="datatable-crud-demo">
               <Toast ref={toast} />
               <div className="card">
