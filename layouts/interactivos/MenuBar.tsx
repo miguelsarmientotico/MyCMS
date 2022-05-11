@@ -20,6 +20,7 @@ const MenuBar = ({ children }: { children: React.ReactNode }) => {
   const { data: session, status } = useSession();
   const router = useRouter();
   const [items, setItems] = useState<any[]>([]);
+  const [parentObj, setParentObj] = useState<any>();
   let type = 0;
   let fID = 0;
 
@@ -39,8 +40,7 @@ const MenuBar = ({ children }: { children: React.ReactNode }) => {
     const reqBread = await getBreadCrum(router.query.file, 2, session?.accessToken);
     const breadcrum = await reqBread.data;
     generateMenu(navigation, breadcrum.data);
-
-
+    setParentObj(breadcrum.data[breadcrum.data.length - 1])
   }
 
   const setActiveClass = (menu: any[], breadcrum: any) => {
@@ -119,7 +119,7 @@ const MenuBar = ({ children }: { children: React.ReactNode }) => {
       <div className='relative gradient-for-customNav' style={{ height: '80px', zIndex: 1100 }}>
         <div className='flex justify-start items-center h-full'>
           <img src='/banner/left-arrow.png' className='h-8 w-auto mx-2 cursor-pointer' onClick={() => { router.back() }} />
-          <div className='relative w-52 h-14 mx-5'>
+          <div className='relative w-56 h-14 mx-5 cursor-pointer' onClick={() => { router.push({ pathname: "/general", query: { id: parentObj.id } }) }}>
             <Image src={'/img/logo2.png'} layout='fill' />
           </div>
           <Menubar model={items} className={'menubarpids-pdf '} />
