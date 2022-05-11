@@ -176,38 +176,40 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
   }
 
   return (
-    <div className="bg-white dark:bg-dark-option-general">
-      <Toast ref={toastOk} position="top-right" />
-      <CustomSpinner state={stateLoading} />
-      <ModalCreateFile
-        visible={visibleCreate}
-        saveData={saveDataFile}
-        close={() => setVisibleCreate(false)}
-      />
-      <ModalEditFile
-        currentFile={currentFile}
-        visible={visibleEdit}
-        close={() => setVisibleEdit(false)}
-        icons={icons}
-        editData={editDataFile}
-        folderTypes={folderTypes}
-      />
-      <ModalDelete
-        item={currentFile}
-        itemLabel={'name'}
-        deleteData={deleteDataFile}
-        visible={visibleDelete}
-        close={() => setVisibleDelete(false)}
-      />
-
-      <div className='p-5 mx-5'>
-        <InteractivoTitle title="Interactivo" onClick={() => setVisibleCreate(true)} />
-        <div className='my-2 mb-5'>
-          {levelData.id != LEVEL_ROOT_ID && <CustomButtonBack />}
-          <InteractivoBreadcrumb breadcrumb={breadcrumLvel} />
+    <>
+      <div className="bg-white dark:bg-dark-option-general">
+        <Toast ref={toastOk} position="top-right" />
+        <CustomSpinner state={stateLoading} />
+        <ModalCreateFile
+          visible={visibleCreate}
+          saveData={saveDataFile}
+          close={() => setVisibleCreate(false)}
+        />
+        <ModalEditFile
+          currentFile={currentFile}
+          visible={visibleEdit}
+          close={() => setVisibleEdit(false)}
+          icons={icons}
+          editData={editDataFile}
+          folderTypes={folderTypes}
+        />
+        <ModalDelete
+          item={currentFile}
+          itemLabel={'name'}
+          deleteData={deleteDataFile}
+          visible={visibleDelete}
+          close={() => setVisibleDelete(false)}
+        />
+        <div className='px-4 mx-4'>
+          <InteractivoTitle title="Interactivo" onClick={() => setVisibleCreate(true)} />
+          <div className='my-2 mb-3'>
+            {levelData.id != LEVEL_ROOT_ID && <CustomButtonBack />}
+            <InteractivoBreadcrumb breadcrumb={breadcrumLvel} />
+          </div>
         </div>
-
-        <div className='flex flex-wrap p-1'>
+      </div>
+      <div className='overflow-y-auto '>
+        <div className='flex flex-wrap px-3 mx-3'>
           {
             levelData?.levels.map((level: LevelEstructure) => {
               return (
@@ -258,7 +260,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
         </div>
 
       </div>
-    </div>
+    </>
   )
 }
 

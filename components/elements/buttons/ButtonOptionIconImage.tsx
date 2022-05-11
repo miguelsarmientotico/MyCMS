@@ -23,14 +23,14 @@ const ButtonOptionIconImage = (props: PropsButton) => {
         items: [
           {
             label: 'Abrir',
-            icon: 'pi pi-refresh',
+            icon: 'pi pi-folder-open',
             command: () => {
               props.imageLevel.functionsImage.OpenImage.function(props.imageLevel.functionsImage.OpenImage.args)
             }
           },
           {
-            label: 'Remover',
-            icon: 'pi pi-refresh',
+            label: 'Eliminar',
+            icon: 'pi pi-trash',
             command: () => {
               props.imageLevel.functionsImage.DeleteImage.function(props.imageLevel.functionsImage.DeleteImage.args)
             }
