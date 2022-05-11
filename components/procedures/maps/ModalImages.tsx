@@ -6,6 +6,7 @@ import { useRouter } from "next/router";
 import MapImages from "./images/MapImages";
 import { getMapById } from "api/FetchData/procedures/MapService";
 import { CustomProgressSpineer } from "components/evaluations/admin/utilities/CustomSpinner";
+import { MapImage } from "types/map/Map";
 
 interface PropsModalImages {
   map: any;
@@ -20,7 +21,7 @@ interface PropsModalImages {
 const ModalImages = ({ map, visible, close, create, edit, deleteById }: PropsModalImages) => {
   const session = useGetCustomSession();
 
-  const [images, setImages] = useState<any>([]);
+  const [images, setImages] = useState<MapImage[]>([]);
   const [change, setChange] = useState(false);
   const [load, setLoad] = useState(false);
   const router = useRouter();

@@ -6,18 +6,19 @@ import ModalDetailImage from "./ModalDetailImage";
 import ModalDelete from "components/elements/modals/ModalDelete";
 import ModalEditImage from "./ModalEditImage";
 import { CustomProgressSpineer } from "components/evaluations/admin/utilities/CustomSpinner";
+import { MapImage } from "types/map/Map";
 const emptyImage = {
   id: 0,
   title: "",
   description: "",
-  content: "",
+  url: "",
 }
 
 interface PropsMapImages {
   create: (data: FormData) => Promise<any>;
   edit: (id: number, data: FormData) => Promise<any>;
   deleteById: (id: number) => Promise<any>;
-  images: any[];
+  images: MapImage[];
   setImages: any;
   setChangeState: (state: boolean) => void;
   map_id: number,
@@ -26,32 +27,32 @@ interface PropsMapImages {
 
 const MapImages = ({ create, edit, deleteById, images, setImages, setChangeState, map_id, load }: PropsMapImages) => {
 
-  const [currentImage, setCurrentImage] = useState<any>(emptyImage);
+  const [currentImage, setCurrentImage] = useState<MapImage>(emptyImage);
   const [visibleEdit, setVisibleEdit] = useState(false);
   const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleAction, setVisibleAction] = useState(false);
   const [visibleDelete, setVisibleDelete] = useState(false);
 
-  const openEdit = (item: any) => {
+  const openEdit = (item: MapImage) => {
     setCurrentImage(item);
     setVisibleEdit(true);
   }
-  const openDetail = (item: any) => {
+  const openDetail = (item: MapImage) => {
     setCurrentImage(item);
     setVisibleAction(true);
   }
-  const openDelete = (item: any) => {
+  const openDelete = (item: MapImage) => {
     setCurrentImage(item);
     setVisibleDelete(true);
   }
-  const addActions = (item: any) => {
+  const addActions = (item: MapImage) => {
     let data = [...images];
     data.push(item);
     setImages(data);
   }
 
-  const editActions = (image: any) => {
-    let data = images.map((item: any) => {
+  const editActions = (image: MapImage) => {
+    let data = images.map(item => {
       if (item.id == image.id) {
         return { ...image };
       }
@@ -61,25 +62,24 @@ const MapImages = ({ create, edit, deleteById, images, setImages, setChangeState
   }
 
   const deleteActions = (id: number) => {
-    let data = images.filter((item: any) => item.id != id);
+    let data = images.filter(item => item.id != id);
     setImages(data);
   }
 
   const handleSave = async (formData: FormData) => {
-    const action = await create(formData);
-    if (action) {
+    const mapImage = await create(formData);
+    if (mapImage) {
       setChangeState(true);
-      addActions(action);
+      addActions(mapImage);
       setVisibleCreate(false);
     }
   }
 
   const handleEdit = async (id: number, formData: FormData) => {
-    const action = await edit(id, formData);
-    console.log("ACTION", action);
-    if (action) {
+    const mapImage = await edit(id, formData);
+    if (mapImage) {
       setChangeState(true);
-      editActions(action);
+      editActions(mapImage);
       setVisibleEdit(false)
     }
   }
@@ -94,7 +94,7 @@ const MapImages = ({ create, edit, deleteById, images, setImages, setChangeState
   }
 
   const mapImages = () => {
-    return images?.map((imageItem: any) => {
+    return images?.map(imageItem => {
 
       const items = [
         {
@@ -151,8 +151,8 @@ const MapImages = ({ create, edit, deleteById, images, setImages, setChangeState
       visible={visibleDelete}
       close={() => setVisibleDelete(false)}
     />
-    {load ? <CustomProgressSpineer /> : mapImages() }
-    
+    {load ? <CustomProgressSpineer /> : mapImages()}
+
   </>
 
 }
