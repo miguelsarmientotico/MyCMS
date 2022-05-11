@@ -1,18 +1,18 @@
 import React from 'react';
 import Image from 'next/image';
 import useSWR from 'swr';
-import {Level} from 'types/fileManager'
-import {File} from 'types/fileManager'
-import {Dialog} from 'primereact/dialog';
-import {GetToken} from 'api/RelengAPI/RelengAPI';
-import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
-import {EnlaceHistory} from 'types/fileManager';
+import { Level } from 'types/fileManager'
+import { File } from 'types/fileManager'
+import { Dialog } from 'primereact/dialog';
+import { GetToken } from 'api/RelengAPI/RelengAPI';
+import { DialogLoading } from 'components/elements/dialogs/DialogLoading';
+import { EnlaceHistory } from 'types/fileManager';
 
-async function postFolder(newLevel:NewLevel, addFolderParams:AddFolder){ 
-  let levelId: string|null = null;
-  let parentId: string|null = null;
-  let folderTemp: any = addFolderParams.history[addFolderParams.history.length-1];
-  folderTemp.type==="level"?levelId=folderTemp.id:parentId=folderTemp.id;
+async function postFolder(newLevel: NewLevel, addFolderParams: AddFolder) {
+  let levelId: string | null = null;
+  let parentId: string | null = null;
+  let folderTemp: any = addFolderParams.history[addFolderParams.history.length - 1];
+  folderTemp.type === "level" ? levelId = folderTemp.id : parentId = folderTemp.id;
   console.log("level", levelId);
   console.log("folder", parentId);
   const token = await GetToken();
@@ -30,23 +30,23 @@ async function postFolder(newLevel:NewLevel, addFolderParams:AddFolder){
       tag: addFolderParams.levelParams.name
     })
   };
-  try{
+  try {
     const levelsData = await fetch(`${process.env.RELENG_API_HOST}updateLevel/${addFolderParams.levelParams.id}`, settings);
-    const respuesta= await levelsData.json();
+    const respuesta = await levelsData.json();
     console.log(levelsData);
     console.log(respuesta);
     return {
-      props:{
+      props: {
         data: respuesta.data,
       },
     };
   }
-  catch(error){
+  catch (error) {
     console.log("error");
   }
 }
 
-interface AddFolder{
+interface AddFolder {
   levelParams: any;
   fileParams: any;
   estado: boolean;
@@ -55,41 +55,41 @@ interface AddFolder{
   updateHistory: any;
   actualizar: any
 }
-interface Icon{
+interface Icon {
   id: number
   name: string,
   url: string,
-  tag: null|string,
+  tag: null | string,
 }
-interface ResponseIcon{
+interface ResponseIcon {
   status: string;
   message: string;
   data: Icon[]
 }
 
-const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any, SetError: any) => {
+const renderFooter = (newValues: any, addFolderParams: any, setDialogState: any, SetError: any) => {
   return (
     <div className="flex flex-row justify-end space-x-4">
-      <button 
-        onClick={async() => {
-          if(!newValues.name) {
+      <button
+        onClick={async () => {
+          if (!newValues.name) {
             SetError('errorNameLevel');
-            return ;
+            return;
           }
           setDialogState(true);
           await postFolder(newValues, addFolderParams);
           await addFolderParams.actualizar();
           setDialogState(false);
           addFolderParams.cambioEstado(false);
-        }} 
+        }}
         className="px-4 py-1 text-white rounded-lg bg-pantone-325"
       >
         Actualizar
       </button>
-      <button 
-        onClick={()=>{
+      <button
+        onClick={() => {
           addFolderParams.cambioEstado(false)
-        }} 
+        }}
         className="px-4 py-1 text-white rounded-lg bg-pantone-1725"
       >
         Cerrar
@@ -98,27 +98,27 @@ const renderFooter = (newValues:any, addFolderParams: any, setDialogState: any, 
   );
 }
 
-export async function fetcher(url:string):Promise<ResponseIcon>{
+export async function fetcher(url: string): Promise<ResponseIcon> {
   const token = await GetToken();
   const settings = {
     method: "GET",
     headers: {
-      Authorization: "Bearer "+token,
+      Authorization: "Bearer " + token,
     },
   };
-  try{
+  try {
     const levelsData = await fetch(url, settings);
-    const respuesta= await levelsData.json();
-    let icons:Icon[] = respuesta.data
-    const response:ResponseIcon = {
+    const respuesta = await levelsData.json();
+    let icons: Icon[] = respuesta.data
+    const response: ResponseIcon = {
       status: respuesta.status,
       message: respuesta.message,
       data: icons,
     }
-    console.log("response",response);
+    console.log("response", response);
     return response;
   }
-  catch(error){
+  catch (error) {
     return {
       status: "error",
       message: "error",
@@ -127,16 +127,16 @@ export async function fetcher(url:string):Promise<ResponseIcon>{
   }
 }
 
-interface NewLevel{
+interface NewLevel {
   name: string;
   parent_id: string;
   tag: string;
 }
-  let empty:NewLevel = {
-    name: "",
-    parent_id: "",
-    tag: "",
-  };
+let empty: NewLevel = {
+  name: "",
+  parent_id: "",
+  tag: "",
+};
 const DialogAddFolder = (addFolderParams: AddFolder) => {
 
   const initialError: any = {
@@ -152,14 +152,14 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
     ...empty,
     name: addFolderParams.levelParams.name
   });
-  const handleChange = (event:any, name:string) => {
-    try{
+  const handleChange = (event: any, name: string) => {
+    try {
       setNewValues({
         ...newValues,
         [name]: event.target.value
       })
     }
-    catch (e){
+    catch (e) {
       console.log("no se encontro el tipoo de dato");
     }
   }
@@ -170,12 +170,12 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
     setNewFolder(inputLevel);
   }
 
-  const [dialogState, setDialogState] =React.useState<boolean>(false); 
+  const [dialogState, setDialogState] = React.useState<boolean>(false);
 
   const SetError = (name: string) => {
     setError({
       ...error,
-      [name]:{
+      [name]: {
         message: error[name].message,
         state: true
       }
@@ -186,13 +186,14 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
       <DialogLoading
         dialogState={dialogState}
       />
-      
-      <Dialog 
-        header="Actualizar Nivel" 
-        visible={addFolderParams.estado} 
-        onHide={() => addFolderParams.cambioEstado(false)} 
-        breakpoints={{'960px': '75vw'}} 
-        style={{width: '40vw'}} 
+
+      <Dialog
+        draggable={false}
+        header="Actualizar Nivel"
+        visible={addFolderParams.estado}
+        onHide={() => addFolderParams.cambioEstado(false)}
+        breakpoints={{ '960px': '75vw' }}
+        style={{ width: '40vw' }}
         footer={renderFooter(newValues, addFolderParams, setDialogState, SetError)}
         baseZIndex={10}
       >
@@ -202,15 +203,15 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
               <p>
                 Nombre de Level:
               </p>
-              <input 
-                type="text" 
-                placeholder="" 
+              <input
+                type="text"
+                placeholder=""
                 value={newValues.name}
-                onChange={(event)=>handleChange(event,'name')}
-                className="px-2 border-2 rounded-lg" 
+                onChange={(event) => handleChange(event, 'name')}
+                className="px-2 border-2 rounded-lg"
               />
             </div>
-            {error['errorNameLevel'].state &&<span className="text-xs text-right text-red-500">* {error['errorNameLevel'].message}</span>}
+            {error['errorNameLevel'].state && <span className="text-xs text-right text-red-500">* {error['errorNameLevel'].message}</span>}
           </div>
         </div>
       </Dialog>

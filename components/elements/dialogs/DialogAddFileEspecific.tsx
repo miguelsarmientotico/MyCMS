@@ -7,16 +7,16 @@ import { InputText } from 'primereact/inputtext';
 import { InputNumber } from 'primereact/inputnumber';
 import { Tooltip } from 'primereact/tooltip';
 import { Tag } from 'primereact/tag';
-import {Level} from 'types/fileManager'
-import {File} from 'types/fileManager'
-import {Dialog} from 'primereact/dialog';
-import {GetToken} from 'api/RelengAPI/RelengAPI';
-import {EnlaceHistory} from 'types/fileManager';
+import { Level } from 'types/fileManager'
+import { File } from 'types/fileManager'
+import { Dialog } from 'primereact/dialog';
+import { GetToken } from 'api/RelengAPI/RelengAPI';
+import { EnlaceHistory } from 'types/fileManager';
 import axios from 'axios';
-import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
+import { DialogLoading } from 'components/elements/dialogs/DialogLoading';
 import Resumable from 'resumablejs';
 
-interface AddFile{
+interface AddFile {
   levelParams: Level;
   fileParams: File;
   estado: boolean;
@@ -32,36 +32,36 @@ interface AddFileEspecific {
   primaryCode: string;
   secondaryCode: string;
   orden: number;
-  file: any|null;
+  file: any | null;
 }
 
-const audio:string = "audio/basic,audio/aiff,audio/mpeg,application/ogg,audio/midi,audio/wave";
-const video:string = "video/mp4,video/avi,video/webm";
-const document:string = "application/pdf";
-const compress:string = "application/x-gzip,application/zip,application/x-rar-compressed";
-const image:string = "image/png,image/x-icon,image/bmp,image/gif,image/webp,image/jpeg";
+const audio: string = "audio/basic,audio/aiff,audio/mpeg,application/ogg,audio/midi,audio/wave";
+const video: string = "video/mp4,video/avi,video/webm";
+const document: string = "application/pdf";
+const compress: string = "application/x-gzip,application/zip,application/x-rar-compressed";
+const image: string = "image/png,image/x-icon,image/bmp,image/gif,image/webp,image/jpeg";
 
-const IdTypeDocument = (typefile:string):number => {
-  if(document.includes(typefile))
+const IdTypeDocument = (typefile: string): number => {
+  if (document.includes(typefile))
     return 2;
-  if(video.includes(typefile))
+  if (video.includes(typefile))
     return 3;
-  if(audio.includes(typefile))
+  if (audio.includes(typefile))
     return 0;
-  if(compress.includes(typefile))
+  if (compress.includes(typefile))
     return 0;
-  if(image.includes(typefile))
+  if (image.includes(typefile))
     return 5;
   return 0;
 }
 
-async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecific, setLoading: any){ 
+async function postFile(fileParams: AddFile, fileParamsEspecific: AddFileEspecific, setLoading: any) {
   const formData = new FormData();
-  console.log("file",fileParams)
-  console.log("file especific",fileParamsEspecific)
+  console.log("file", fileParams)
+  console.log("file especific", fileParamsEspecific)
   const file = fileParamsEspecific.file.current.files[0];
   //const documentType:number = 1;
-  const documentType:number = IdTypeDocument(file.type);
+  const documentType: number = IdTypeDocument(file.type);
   //console.log("tipo de documento: "+files[0].type);
   //console.log("documentType", documentType);
   //formData.append("tag", fileParamsEspecific.name);
@@ -72,7 +72,7 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   console.log(fileParamsEspecific.file.current.files[0])
   formData.append("file", fileParamsEspecific.file.current.files[0]);
   //console.log("file", files[0]);
-  formData.append("parent_id", fileParams.history[fileParams.history.length-1].id);
+  formData.append("parent_id", fileParams.history[fileParams.history.length - 1].id);
   //console.log("parent_id", fileParams.history[fileParams.history.length-1].id);
   formData.append("documentType", `${documentType}`);
   //console.log("documentType", `${documentType}`);
@@ -82,19 +82,19 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   //console.log('uso de la aplicacion resumable')
   let resumable = new Resumable({
     target: `${process.env.RELENG_API_HOST}createFilesStorage`,
-    query:{
-      _token:'{{ csrf_token() }}',
-      parent_id: fileParams.history[fileParams.history.length-1].id,
+    query: {
+      _token: '{{ csrf_token() }}',
+      parent_id: fileParams.history[fileParams.history.length - 1].id,
       documentType: documentType,
       level_id: '',
       code_primary: fileParamsEspecific.primaryCode,
       code_secondary: fileParamsEspecific.secondaryCode,
       description: fileParamsEspecific.description,
       slug: ` ${fileParamsEspecific.orden.toString()} `,
-    } ,// CSRF token
+    },// CSRF token
     fileType: ['pdf'],
     headers: {
-      'Accept' : 'application/json',
+      'Accept': 'application/json',
       'Authorization': `Bearer ${token}`
     },
     testChunks: false,
@@ -104,12 +104,12 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   //resumable.assignBrowse(file,true);
   resumable.addFile(file);
 
-  resumable.on('fileAdded', function (file:any) { // trigger when file picked
+  resumable.on('fileAdded', function (file: any) { // trigger when file picked
     //showProgress();
     resumable.upload() // to actually start uploading.
   });
 
-  resumable.on('fileProgress', function (file:any) { // trigger when file progress update
+  resumable.on('fileProgress', function (file: any) { // trigger when file progress update
     console.log(Math.floor(file.progress() * 100));
     setLoading(Math.floor(file.progress() * 100));
   });
@@ -120,7 +120,7 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   });
 
   const PromiseSuccess = new Promise(resolve => {
-    resumable.on('fileSuccess', async function (file:any, response:any) { // trigger when file upload complete
+    resumable.on('fileSuccess', async function (file: any, response: any) { // trigger when file upload complete
       response = JSON.parse(response);
       //console.log(response);
       resolve(response);
@@ -135,74 +135,74 @@ async function postFile(fileParams:AddFile, fileParamsEspecific: AddFileEspecifi
   return response;
 }
 
-async function selectFile({files}:any, element:any){
+async function selectFile({ files }: any, element: any) {
   let sizeFiles = element.current.files;
-  sizeFiles.length>1?sizeFiles.shift():null;
-  console.log("size conpleted",sizeFiles)
+  sizeFiles.length > 1 ? sizeFiles.shift() : null;
+  console.log("size conpleted", sizeFiles)
   console.log(element.current.files);
 
 
 }
 
 
-const uploadInvoice = async (invoiceFile:any) => {
-    let formData = new FormData();
-    console.log('invoiceFile', invoiceFile);
+const uploadInvoice = async (invoiceFile: any) => {
+  let formData = new FormData();
+  console.log('invoiceFile', invoiceFile);
 };
 
-async function enviardatos({files}:any){ 
+async function enviardatos({ files }: any) {
   const filesLocal = files;
-  console.log("files",filesLocal);
+  console.log("files", filesLocal);
   //const fileReader = new FileReader();
   //fileReader.onload = (e) => {
-    //uploadInvoice(e.target.result);
+  //uploadInvoice(e.target.result);
   //};
   //fileReader.readAsDataURL(file);
   //console.log("event", event);
 }
 
-const renderFooter = (addFile: any, addFileEspecific:any, setDialogState:any, SetError: any, setLoading: any) => {
+const renderFooter = (addFile: any, addFileEspecific: any, setDialogState: any, SetError: any, setLoading: any) => {
   return (
-      <div className="flex flex-row justify-end space-x-4">
-        <button 
-          onClick={async() => {
-            //if(!addFileEspecific.name){
-              //SetError('errorNameFile');
-              //return ;
-            //}
-            //else 
-            if(!addFileEspecific.description){
-              SetError('errorDescriptionFile');
-              return ;
-            }
-            else if(!addFileEspecific.file.current.state.files.length){
-              SetError('errorFileFile');
-              return ;
-            }
-            setDialogState(true);
-            await postFile(addFile, addFileEspecific, setLoading)
-            await addFile.actualizar();
-            setDialogState(false);
-            addFile.cambioEstado(false);
-          }} 
-          className="px-5 py-2 text-white rounded-lg bg-pantone-325"
-        >
-          Crear 
-        </button>
-        <button 
-          onClick={()=>{
-            addFile.cambioEstado(false);
-          }} 
-          className="px-4 py-2 text-white rounded-lg bg-pantone-1725"
-        >
-          Cerrar
-        </button>
-      </div>
+    <div className="flex flex-row justify-end space-x-4">
+      <button
+        onClick={async () => {
+          //if(!addFileEspecific.name){
+          //SetError('errorNameFile');
+          //return ;
+          //}
+          //else 
+          if (!addFileEspecific.description) {
+            SetError('errorDescriptionFile');
+            return;
+          }
+          else if (!addFileEspecific.file.current.state.files.length) {
+            SetError('errorFileFile');
+            return;
+          }
+          setDialogState(true);
+          await postFile(addFile, addFileEspecific, setLoading)
+          await addFile.actualizar();
+          setDialogState(false);
+          addFile.cambioEstado(false);
+        }}
+        className="px-5 py-2 text-white rounded-lg bg-pantone-325"
+      >
+        Crear
+      </button>
+      <button
+        onClick={() => {
+          addFile.cambioEstado(false);
+        }}
+        className="px-4 py-2 text-white rounded-lg bg-pantone-1725"
+      >
+        Cerrar
+      </button>
+    </div>
   );
 }
 
-const cancelOptions = {label: ' ', icon: ' ', className: 'invisible '};
-const uploadOptions = {label: ' ', icon: ' ', className: 'invisible '};
+const cancelOptions = { label: ' ', icon: ' ', className: 'invisible ' };
+const uploadOptions = { label: ' ', icon: ' ', className: 'invisible ' };
 
 
 const DialogAddFile = (addFileParams: AddFile) => {
@@ -236,15 +236,15 @@ const DialogAddFile = (addFileParams: AddFile) => {
   const toast = useRef(null);
   const fileUploadRef = useRef(null);
 
-  const handleChange = (event:any, name:string) => {
-    try{
+  const handleChange = (event: any, name: string) => {
+    try {
       let inputValue = event.target.value;
-      if(name==='orden' && inputValue ===  ""){
+      if (name === 'orden' && inputValue === "") {
         console.log('orden');
-        inputValue=0;
+        inputValue = 0;
       }
-      if(name==='orden'){
-        inputValue=Math.round(inputValue);
+      if (name === 'orden') {
+        inputValue = Math.round(inputValue);
       }
       setInfoFile({
         ...infoFile,
@@ -252,11 +252,11 @@ const DialogAddFile = (addFileParams: AddFile) => {
       })
       //category[`${name}`] = event.target.value;
     }
-    catch (e){
+    catch (e) {
       console.log("no se encontro el tipoo de dato", e);
     }
   }
-  const refUploadFile = useRef<any|null>(null);
+  const refUploadFile = useRef<any | null>(null);
 
   const [infoFile, setInfoFile] = useState<AddFileEspecific>({
     name: '',
@@ -273,25 +273,25 @@ const DialogAddFile = (addFileParams: AddFile) => {
     setNewFolder(inputLevel);
   }
 
-    const [value1, setValue1] = useState(0);
+  const [value1, setValue1] = useState(0);
 
-    const refUpdate = React.useRef<HTMLDivElement>(null);
+  const refUpdate = React.useRef<HTMLDivElement>(null);
 
   const [dialogState, setDialogState] = React.useState<boolean>(false);
   const SetError = (name: string) => {
-    console.log('error',name);
+    console.log('error', name);
     setErrors({
       ...errors,
-      [name]:{
+      [name]: {
         message: errors[name].message,
         state: true
       }
     });
   }
 
-  const [loading, setLoading] = React.useState<number|null>(null);
+  const [loading, setLoading] = React.useState<number | null>(null);
 
-  useEffect(()=>{
+  useEffect(() => {
     console.log("refresh");
     console.log("addFileParams", addFileParams);
     setErrors(initialError);
@@ -303,7 +303,7 @@ const DialogAddFile = (addFileParams: AddFile) => {
       orden: 0,
       file: refUploadFile,
     });
-  },[addFileParams.estado]);
+  }, [addFileParams.estado]);
 
   return (
     <>
@@ -311,73 +311,74 @@ const DialogAddFile = (addFileParams: AddFile) => {
         dialogState={dialogState}
         loading={loading}
       />
-      <Dialog 
-        header="Nuevo Archivo" 
-        visible={addFileParams.estado} 
-        onHide={() => addFileParams.cambioEstado(false)} 
-        breakpoints={{'960px': '75vw'}} 
-        style={{width: '40vw'}} 
-        footer={()=>renderFooter(addFileParams,infoFile, setDialogState, SetError, setLoading)}
+      <Dialog
+        draggable={false}
+        header="Nuevo Documento"
+        visible={addFileParams.estado}
+        onHide={() => addFileParams.cambioEstado(false)}
+        breakpoints={{ '960px': '75vw' }}
+        style={{ width: '40vw' }}
+        footer={() => renderFooter(addFileParams, infoFile, setDialogState, SetError, setLoading)}
         baseZIndex={10}
       >
         <div className="flex flex-col w-full space-y-8" ref={refUpdate}>
           <Toast ref={toast}></Toast>
           <div className="flex flex-col w-full space-y-1">
             <span className="p-float-label">
-              <InputText 
-                id="name" 
+              <InputText
+                id="name"
                 value={infoFile.description}
-                onChange={(e) => handleChange(e,'description')} 
+                onChange={(e) => handleChange(e, 'description')}
               />
               <label htmlFor="name">Nombre</label>
-              {errors['errorDescriptionFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorNameFile'].message}</span>}
+              {errors['errorDescriptionFile'].state && <span className="text-xs text-right text-red-500">* {errors['errorNameFile'].message}</span>}
             </span>
           </div>
           <div className="flex flex-col w-full space-y-1">
             <span className="p-float-label">
-              <InputText 
-                id="primaryCode" 
+              <InputText
+                id="primaryCode"
                 value={infoFile.primaryCode}
-                onChange={(e) => handleChange(e, 'primaryCode')} 
+                onChange={(e) => handleChange(e, 'primaryCode')}
               />
               <label htmlFor="primaryCode">Codigo Betchel</label>
-              {errors['errorPrimaryCodeFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorPrimaryCodeFile'].message}</span>}
+              {errors['errorPrimaryCodeFile'].state && <span className="text-xs text-right text-red-500">* {errors['errorPrimaryCodeFile'].message}</span>}
             </span>
           </div>
           <div className="flex flex-col w-full space-y-1">
             <span className="p-float-label">
-              <InputText 
-                id="secondaryCode" 
+              <InputText
+                id="secondaryCode"
                 value={infoFile.secondaryCode}
-                onChange={(e) => handleChange(e, 'secondaryCode')} 
+                onChange={(e) => handleChange(e, 'secondaryCode')}
               />
               <label htmlFor="SecondaryCode">Codigo INCO</label>
-              {errors['errorSecondaryCodeFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorSecondaryCodeFile'].message}</span>}
+              {errors['errorSecondaryCodeFile'].state && <span className="text-xs text-right text-red-500">* {errors['errorSecondaryCodeFile'].message}</span>}
             </span>
           </div>
           <div className="flex flex-row justify-between space-x-4">
             <p>
               Orden:
             </p>
-            <input 
-              type="number" 
+            <input
+              type="number"
               min="0"
-              placeholder="9" 
+              placeholder="9"
               value={infoFile.orden}
-              onChange={(event)=>handleChange(event,"orden")}
-              className="px-2 border-2 rounded-lg" 
+              onChange={(event) => handleChange(event, "orden")}
+              className="px-2 border-2 rounded-lg"
             />
           </div>
           <div className="flex flex-col w-full space-y-1">
             <div className="card">
-              <FileUpload 
-                name="files[]" 
-                url="https://primefaces.org/primereact/showcase/upload.php" 
+              <FileUpload
+                name="files[]"
+                url="https://primefaces.org/primereact/showcase/upload.php"
                 mode="advanced"
-                multiple 
+                multiple
                 accept=".pdf"
                 //onUpload={onUpload} 
-                chooseOptions={{style:{backgroundColor:"#4d4d4d", borderColor:"#4d4d4d"}}}
+                chooseOptions={{ style: { backgroundColor: "#4d4d4d", borderColor: "#4d4d4d" } }}
                 cancelOptions={cancelOptions}
                 uploadOptions={uploadOptions}
                 chooseLabel="Anadir"
@@ -388,18 +389,15 @@ const DialogAddFile = (addFileParams: AddFile) => {
                 emptyTemplate={
                   <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
                 }
-                progressBarTemplate={
-                  <ProgressBar mode="indeterminate" style={{ height: '6px' }}></ProgressBar>
-                }
                 itemTemplate={null}
                 headerTemplate={null}
-                onSelect={(e)=>selectFile(e, refUploadFile)}
+                onSelect={(e) => selectFile(e, refUploadFile)}
                 //uploadHandler={(e)=>uploadFile(e, addFileParams)}
                 ref={refUploadFile}
               />
             </div>
 
-            {errors['errorFileFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorFileFile'].message}</span>}
+            {errors['errorFileFile'].state && <span className="text-xs text-right text-red-500">* {errors['errorFileFile'].message}</span>}
           </div>
         </div>
       </Dialog>
