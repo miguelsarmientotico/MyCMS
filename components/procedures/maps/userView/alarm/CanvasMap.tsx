@@ -13,6 +13,8 @@ import { getMapWithShapeEnclavamientoChild } from 'api/FetchData/maps_shapes/Sha
 import InfoShapePanel from './components/InfoShape';
 import { DrawAlarmShapes } from './components/DrawAlarmShapes';
 import { ALARMA } from 'types/ConstantesShape';
+import DataImagenes from '../imagenes/DataImagenesButton';
+import DataImagenesButton from '../imagenes/DataImagenesButton';
 
 const CanvasMap = () => {
   const { data: session, status } = useSession()
@@ -120,14 +122,16 @@ const CanvasMap = () => {
           zIndex={10}
         />
 
-        <DrawAlarmShapes
+          <DrawAlarmShapes
           shapes={currenMapShapes}
           shapeSelect={shapeSelect}
           setStatusView={setShowShapeInfo}
           setCurrentShape={setCurrentShape}
         />
+       <DataImagenesButton map={currentMap}></DataImagenesButton>
 
       </MapContainer>
+      
     </div >
   )
 }

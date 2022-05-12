@@ -10,3 +10,8 @@ export const parseTextArea = (textAreaValue) => {
 export const parseText = (textAreaValue) => {
     return textAreaValue != null ? (textAreaValue + "") : "";
 }
+
+const truncateText = (text, maxLetter = 30, add = "...") => {
+    if (text == null) return text;
+    return text.length > maxLetter ? (text.substring(0, maxLetter) + add) : text;
+};

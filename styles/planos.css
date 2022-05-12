@@ -36,3 +36,9 @@
 .sidebar-admin>.p-sidebar-content {
     padding: 0rem 1.2rem 1.25rem 1.25rem !important;
 }
+
+.custom-img-fill {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
