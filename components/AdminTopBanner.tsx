@@ -58,7 +58,7 @@ export default function AdminTopBanner() {
     <Disclosure as="nav" className="bg-black">
       {({ open }) => (
         <>
-         <UserPasswordModal visible={statePerfil} close={() => { setStatePerfil(false) }} ></UserPasswordModal>
+          <UserPasswordModal visible={statePerfil} close={() => { setStatePerfil(false) }} ></UserPasswordModal>
           <div className="px-2 mx-auto max-w-8xl sm:px-6 lg:px-8">
             <div className="relative flex items-center justify-between h-10">
               <div className="absolute inset-y-0 left-0 flex items-center sm:hidden">
@@ -106,7 +106,7 @@ export default function AdminTopBanner() {
                 {/* Profile dropdown */}
                 <Menu as="div" className="relative ml-3">
                   <div>
-                    <Menu.Button className="flex text-sm bg-gray-800 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                    <Menu.Button className="flex bg-gray-800 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
                       <span className="sr-only">Usuario</span>
                       {
                         session && session.image ?
@@ -134,12 +134,12 @@ export default function AdminTopBanner() {
                     leaveFrom="transform opacity-100 scale-100"
                     leaveTo="transform opacity-0 scale-95"
                   >
-                    <Menu.Items className="absolute right-0 min-w-48 py-1 mt-2 bg-white shadow-lg origin-top-right rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none z-20">
+                    <Menu.Items className="absolute right-0 min-w-48 py-1 mt-2 bg-white shadow-lg origin-top-right rounded-md ring-1 ring-black ring-opacity-5 focus:outline-none z-20 text-base">
                       <Menu.Item>
                         {({ active }) => (
                           <a
                             href="#"
-                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
+                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-gray-700')}
                           >
                             {name}
                           </a>
@@ -149,7 +149,7 @@ export default function AdminTopBanner() {
                         {({ active }) => (
                           <a
                             href="#"
-                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
+                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-gray-700')}
                           >
                             {email}
                           </a>
@@ -159,7 +159,7 @@ export default function AdminTopBanner() {
                         {({ active }) => (
                           <a href="#"
                             onClick={() => { setStatePerfil(true) }}
-                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
+                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-gray-700')}
                           >
                             Cambiar Contraseña
                           </a>
@@ -169,7 +169,7 @@ export default function AdminTopBanner() {
                         {({ active }) => (
                           <a href="#"
                             onClick={() => handleSignOut(session)}
-                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-sm text-gray-700')}
+                            className={classNames(active ? 'bg-gray-100' : '', 'block px-4 py-2 text-gray-700')}
                           >
                             Cerrar Sesión
                           </a>
@@ -185,19 +185,19 @@ export default function AdminTopBanner() {
           <Disclosure.Panel className="sm:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {navigation.map((item) => (
-                  <Link  key={item.name} href={{
-                    pathname: item.href,
-                  }}>
-                <a
-                  href={item.href}
-                  className={classNames(
-                    item.current ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
-                    'block px-3 py-2 rounded-md text-base font-medium'
-                  )}
-                  aria-current={item.current ? 'page' : undefined}
-                >
-                  {item.name} sadsadsa
-                </a>
+                <Link key={item.name} href={{
+                  pathname: item.href,
+                }}>
+                  <a
+                    href={item.href}
+                    className={classNames(
+                      item.current ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
+                      'block px-3 py-2 rounded-md text-base font-medium'
+                    )}
+                    aria-current={item.current ? 'page' : undefined}
+                  >
+                    {item.name} sadsadsa
+                  </a>
                 </Link>
               ))}
             </div>

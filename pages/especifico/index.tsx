@@ -17,6 +17,7 @@ import { Navigation, Pagination, Autoplay } from 'swiper';
 import useCustomSession from 'hooks/useCustomSession';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
+import { ChevronLeftIcon } from '@heroicons/react/solid';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -163,6 +164,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
         <section className="container w-full h-full md:mt-60 xl:mt-52 2xl:mt-72 mt-64 px-0 py-8 mx-auto bg-white bg-opacity-80">
           <div className="flex flex-col justify-between max-h-full min-h-full">
             <div className="flex items-center justify-between py-4 -mt-44">
+
               <div className="flex flex-row items-center justify-around flex-1 w-full h-full overflow-x-auto ">
 
               </div>
