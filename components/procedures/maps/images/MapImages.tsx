@@ -7,6 +7,7 @@ import ModalDelete from "components/elements/modals/ModalDelete";
 import ModalEditImage from "./ModalEditImage";
 import { CustomProgressSpineer } from "components/evaluations/admin/utilities/CustomSpinner";
 import { MapImage } from "types/map/Map";
+import { textTruncate } from "api/Utils/Text";
 const emptyImage = {
   id: 0,
   title: "",
@@ -93,6 +94,11 @@ const MapImages = ({ create, edit, deleteById, images, setImages, setChangeState
     }
   }
 
+
+
+  const titleToString = (title: string) => {
+    return textTruncate(title, 30);
+  }
   const mapImages = () => {
     return images?.map(imageItem => {
 
@@ -111,8 +117,9 @@ const MapImages = ({ create, edit, deleteById, images, setImages, setChangeState
             openDelete(imageItem);
           }
         }];
+
       return (<div className='mr-2 mb-2 inline-block'>
-        <SplitButton label={imageItem?.title} model={items} className="p-button-sm" onClick={() => openDetail(imageItem)}></SplitButton>
+        <SplitButton label={titleToString(imageItem?.title)} model={items} className="p-button-sm" onClick={() => openDetail(imageItem)}></SplitButton>
       </div>)
     })
   }
