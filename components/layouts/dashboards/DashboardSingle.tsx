@@ -383,6 +383,37 @@ export const DashboardSingle:React.FC<DashboardType> = ({dashboardData}) => {
                   </div>
                 </div>
               </div>
+              <div className="w-full h-auto px-4 py-2 xl:w-1/2 lg:w-1/2">
+                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
+                  <p className="w-4/5 text-xl font-semibold text-gray-600 align-middle min-h-8">
+                    Documentos
+                  </p>
+                  <div className="p-6">
+                    <Chart type="bar" data={multiAxisData} options={multiAxisOptions} />
+                  </div>
+                </div>
+              </div>
+              <div className="w-full h-auto px-4 py-2 xl:w-1/2 lg:w-1/2">
+                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
+                  <p className="w-4/5 text-xl font-semibold text-gray-600 align-middle min-h-8">
+                    Equipos
+                  </p>
+                  <div className="p-6">
+                    <Chart type="pie" data={multiAxisData} options={multiAxisOptions} />
+                  </div>
+                </div>
+              </div>
+              <div className="w-full h-auto px-4 py-2 xl:w-1/2 lg:w-1/2">
+                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
+                  <p className="w-4/5 text-xl font-semibold text-gray-600 align-middle min-h-8">
+                    Planos
+
+                  </p>
+                  <div className="p-6">
+                    <Chart type="radar" data={multiAxisData} options={multiAxisOptions} />
+                  </div>
+                </div>
+              </div>
             </div>
           </>
   );
