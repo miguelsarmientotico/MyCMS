@@ -7,10 +7,10 @@ import { UrlObject } from 'url';
 interface PropsButtonShape {
     onClick: any;
 }
-export const ShapeButtonEdit = ({ onClick}: PropsButtonShape) => {
+export const ShapeButtonEdit = ({ onClick }: PropsButtonShape) => {
     return (
-            <Button label="EDITAR" icon="pi pi-pencil" className="p-button-sm p-button-primary text-xs " onClick={onClick} />
-        )
+        <Button label="EDITAR" icon="pi pi-pencil" className="p-button-sm p-button-primary text-xs " onClick={onClick} />
+    )
 }
 
 export const ShapeButtonDelete = ({ onClick }: PropsButtonShape) => {

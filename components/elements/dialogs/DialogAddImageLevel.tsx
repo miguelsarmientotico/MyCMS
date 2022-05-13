@@ -171,7 +171,8 @@ const DialogAddImageLevel = (addFileParams: AddFile) => {
         dialogState={dialogState}
       />
       <Dialog 
-        header="Agregar Folder" 
+        header="Agregar Imagen"
+        draggable={false} 
         visible={addFileParams.estado} 
         onHide={() => addFileParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
@@ -180,8 +181,6 @@ const DialogAddImageLevel = (addFileParams: AddFile) => {
       >
         <div className="flex flex-col w-full space-y-8" ref={refUpdate}>
           <Toast ref={toast}></Toast>
-
-
           <div className="card">
             <FileUpload 
               name="files[]" 
@@ -189,7 +188,7 @@ const DialogAddImageLevel = (addFileParams: AddFile) => {
               mode="advanced"
               multiple 
               //onUpload={onUpload} 
-              chooseLabel="Anadir"
+              chooseLabel="Anádir"
               uploadLabel="Subir"
               cancelLabel="Cancelar"
               previewWidth={100}
@@ -197,9 +196,7 @@ const DialogAddImageLevel = (addFileParams: AddFile) => {
               emptyTemplate={
                 <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
               }
-              progressBarTemplate={
-                <ProgressBar mode="indeterminate" style={{ height: '6px' }}></ProgressBar>
-              }
+
               itemTemplate={null}
               headerTemplate={null}
               uploadHandler={async(e)=>{

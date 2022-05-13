@@ -55,7 +55,7 @@ const renderFooter = (addFolderParams: any, setDialogState:any) => {
       >
         Eliminar
       </button>
-      <button onClick={()=>{}} className="px-4 py-1 text-white bg-red-500 rounded-2xl">
+      <button onClick={()=>{addFolderParams.cambioEstado(false)}} className="px-4 py-1 text-white bg-red-500 rounded-2xl">
         Cerrar
       </button>
     </div>
@@ -70,7 +70,8 @@ const DialogRemoveImageLevel = (addFolderParams: AddFolder) => {
         dialogState={dialogState}
       />
       <Dialog 
-        header="Eliminar Icono" 
+        header="Eliminar Icono"
+        draggable={false} 
         visible={addFolderParams.estado} 
         onHide={() => addFolderParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 

@@ -322,7 +322,7 @@ const ImageMenu = () => {
   const isRefreshing = isValidating && (typeof data !== 'undefined');
 
   /**Funcion de Historial de Navegación*/
-  const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:'', type:"level"}]);
+  const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Inicio", id:'', type:"level"}]);
   /**Funcion de Abrir Dialog*/ 
   const [isLevel, setIsLevel] = useState<boolean>(true);
   const [isFolder, setIsFolder] = useState<boolean>(false);

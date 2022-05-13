@@ -12,11 +12,13 @@ import { useGetCustomSession } from 'hooks/useCustomSession';
 import { Dialog } from 'primereact/dialog';
 import ReadQR from 'components/elements/cameras/ReadQR';
 //NIVEL GENERAL
-
-export const TopBanner = () => {
+interface PropTopBanner {
+  dataLevelsMain?: any;
+}
+export const TopBanner = ({ dataLevelsMain = null }: PropTopBanner) => {
   const session = useGetCustomSession();
   const Router = useRouter();
-  const [levels, setLevels] = useState<any>();
+  const [levels, setLevels] = useState<any>(dataLevelsMain);
   const [activeQR, setActiveQR] = useState<boolean>(false);
 
   const reqData = async (token: any) => {
@@ -51,11 +53,11 @@ export const TopBanner = () => {
       <div className={`flex items-center justify-between h-20 shadow-2xl bg-white ${isView ? "bg-opacity-70" : ""}`}>
         <div className='flex justify-end w-auto'>
           <div className='flex items-center lg:ml-8 lg:mx-3 mx-1 ml-3'>
-            <img className='w-6 h-4 cursor-pointer sm:h-8' src='/banner/left-arrow.png' />
+            <img src="/banner/left-arrow.png" className="h-8 w-auto mx-2 cursor-pointer" onClick={() => { Router.back() }} />
           </div>
         </div>
-        <div className="relative h-10  w-36   lg:my-2 lg:h-12 lg:w-44">
-          <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
+        <div className="relative h-28 w-72">
+          <Image src="/img/logo_pelambres.png" alt="Logo" layout="fill" objectFit="contain" />
         </div>
         <div className={`hidden items-center h-full w-full py-2 mr-10 font-semibold tracking-tighter lg:flex cursor-pointer ${isView ? "text-black" : "text-blue-900"} ${Router.pathname == "/main" ? "justify-end" : "justify-start"}`}>
           {
@@ -69,7 +71,7 @@ export const TopBanner = () => {
                   }}
                 >
                   <a className="flex items-center justify-start h-full px-6 hover:bg-colorbottom1 hover:bg-opacity-10">
-                    <p className="text-sm font-normal">{level.name}</p>
+                    <p className="text-lg font-normal">{level.name}</p>
                   </a>
                 </Link>
               )

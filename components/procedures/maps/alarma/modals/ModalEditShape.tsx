@@ -1,4 +1,4 @@
-import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPicker';
+import CustomColorPicker, { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import CustomInputArea from 'components/evaluations/admin/forms/CustomInputArea';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
@@ -6,17 +6,18 @@ import { useFormik } from 'formik';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect } from 'react';
-import { HTML_EDITOR_INFORMATION_SHAPE, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import { HTML_EDITOR_INFORMATION_SHAPE, REGEX_COLOR_HEXADECIMAL, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import { ShapeAlarm, ShapeAlarmUpdate, TypeShapeContent } from 'types/map/MapShape';
 import * as Yup from 'yup'
 
 interface PropsModalEditShape {
-  visible: any;
-  setViewModal: any;
-  edit: any;
-  currentShape: any;
+  visible: boolean;
+  close: () => void;
+  edit: (id: number, shape: ShapeAlarmUpdate) => void;
+  currentShape: ShapeAlarm;
 }
-const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModalEditShape) => {
-
+const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditShape) => {
+  
   const setFormikValues = () => {
     formik.setValues({
       item_shape: currentShape?.item_shape,
@@ -32,7 +33,7 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModa
   const formik = useFormik({
     initialValues: {
       item_shape: "",
-      color_shape: "B80000",
+      color_shape: "FFE100",
       tag: "",
       instrument_shape: "",
       description: "",
@@ -42,6 +43,10 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModa
     validationSchema: Yup.object({
       item_shape: Yup.string().required("Ingrese el identificador"),
       tag: Yup.string().required("Escriba texto"),
+      color_shape: Yup.string().required("Campo Requerido").matches(
+        REGEX_COLOR_HEXADECIMAL,
+        "Color Hexadecimal invalido"
+      )
     }),
     onSubmit: (values) => {
       let readyShape = {
@@ -54,7 +59,7 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModa
         solution_shape: formik.values.solution_shape,
         instrument_shape: formik.values.instrument_shape,
         name: formik.values.item_shape,
-        type_shape: TYPE_INFORMATION_SHAPE
+        type_shape: TypeShapeContent.INFORMATION
       }
 
       edit(currentShape.id, readyShape);
@@ -102,20 +107,28 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModa
 
   const footer = (
     <React.Fragment>
-      <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={() => setViewModal(false)} />
+      <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={close} />
       <Button label="Guardar" icon="pi pi-save" className="p-button-text" onClick={() => { formik.handleSubmit() }} />
     </React.Fragment>
   );
   return (
     <Dialog
-      header={<div className='font-bold'>Editar</div>}
+      header={<div className='font-bold'>Editar: {currentShape?.item_shape}</div>}
       visible={visible}
       footer={footer}
       style={{ width: '60vw' }}
-      onHide={() => setViewModal(false)}
+      onHide={close}
       draggable={false}
     >
-      <CustomColorPicker name={"color_shape"} label="Seleccione Color de las formas" value={formik.values.color_shape} onChange={formik.handleChange} />
+      <CustomColorPickerInput
+        name={"color_shape"}
+        label="Seleccione Color de las formas"
+        value={formik.values.color_shape}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        touchedError={formik.errors.color_shape && formik.touched.color_shape}
+        errors={formik.errors.color_shape}
+      />
       <CustomInput
         label="Item"
         name="item_shape"

@@ -128,6 +128,7 @@ const DialogAddLevel = (addLevelParams: AddLevel) => {
       />
       <Dialog 
         header="Nuevo Nivel" 
+        draggable={false}
         visible={addLevelParams.estado} 
         onHide={() => addLevelParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 

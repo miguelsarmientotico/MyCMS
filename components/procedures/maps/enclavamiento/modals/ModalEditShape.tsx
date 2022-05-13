@@ -1,4 +1,4 @@
-import CustomColorPicker from 'components/evaluations/admin/forms/CustomColorPicker';
+import { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import CustomInputArea from 'components/evaluations/admin/forms/CustomInputArea';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
@@ -6,16 +6,17 @@ import { useFormik } from 'formik';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect } from 'react';
-import { HTML_EDITOR_INFORMATION_SHAPE, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import { HTML_EDITOR_INFORMATION_SHAPE } from 'types/ConstantesShape';
+import { TypeShapeContent } from 'types/map/MapShape';
 import * as Yup from 'yup'
 
 interface PropsModalEditShape {
-  visible: any;
-  setViewModal: any;
-  edit: any;
-  currentShape:any;
+  visible: boolean;
+  close: () => void;
+  edit: (id: number, shape: any) => void;
+  currentShape: any;
 }
-const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModalEditShape) => {
+const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditShape) => {
 
   const setFormikValues = () => {
     formik.setValues({
@@ -48,7 +49,7 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModa
         description: formik.values.description,
         solution_shape: formik.values.solution_shape,
         name: formik.values.item_shape,
-        type_shape: TYPE_INFORMATION_SHAPE
+        type_shape: TypeShapeContent.INFORMATION
       }
 
       edit(currentShape.id, readyShape);
@@ -90,7 +91,7 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModa
 
   const footer = (
     <React.Fragment>
-      <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={() => setViewModal(false)} />
+      <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={close} />
       <Button label="Guardar" icon="pi pi-save" className="p-button-text" onClick={() => { formik.handleSubmit() }} />
     </React.Fragment>
   );
@@ -100,10 +101,18 @@ const ModalEditShape = ({ visible, setViewModal, edit, currentShape }: PropsModa
       visible={visible}
       footer={footer}
       style={{ width: '60vw' }}
-      onHide={() => setViewModal(false)}
+      onHide={close}
       draggable={false}
     >
-      <CustomColorPicker name={"color_shape"} label="Seleccione Color de las formas" value={formik.values.color_shape} onChange={formik.handleChange} />
+      <CustomColorPickerInput
+        name={"color_shape"}
+        label="Seleccione Color de las formas"
+        value={formik.values.color_shape}
+        onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        touchedError={formik.errors.color_shape && formik.touched.color_shape}
+        errors={formik.errors.color_shape}
+      />
       <CustomInput
         label="Item"
         name="item_shape"

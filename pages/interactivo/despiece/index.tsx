@@ -11,15 +11,22 @@ import { useState } from 'react';
 import useCustomSession from 'hooks/useCustomSession';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
+import { getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const equipoID = context.query.equipo_id;
   const session = await getServerSession(context, authOptions);
   if (session) {
-    const responseData = await getEquipoInteractivoById(equipoID, session.accessToken);
+    
+    const getEquipoBy = getEquipoInteractivoById(equipoID, session.accessToken);
+    const getMainLevel =  getMainLevelData(session.accessToken);
+    
+    const [responseData, resMain] = await Promise.all([getEquipoBy, getMainLevel]);
+    
     const equipo = await responseData.data.data;
+    const dataLevelsMain = resMain.data.data[0];
     return {
-      props: { session, equipo }
+      props: { session, equipo, dataLevelsMain}
     }
   } else {
     return {
@@ -31,7 +38,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const Despiece: React.FunctionComponent = ({ equipo }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const Despiece: React.FunctionComponent = ({ equipo, dataLevelsMain}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const { session, router } = useCustomSession("/login");
   const [equipment, setEquipment] = useState<Equipments>(equipo);
   return (
@@ -45,7 +52,7 @@ const Despiece: React.FunctionComponent = ({ equipo }: InferGetServerSidePropsTy
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
 
-          <TopBanner />
+          <TopBanner dataLevelsMain={dataLevelsMain} />
           <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col flex-grow min-h-full space-y-3">
               <div>

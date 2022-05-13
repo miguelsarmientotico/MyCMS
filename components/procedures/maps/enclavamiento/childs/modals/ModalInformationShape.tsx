@@ -8,16 +8,14 @@ import ModalEditShape from "./ModalEditShape"
 interface PropsModalInformationShape {
   displayInfoSidebar: any;
   setDisplayInfoSidebar: any;
-  shapeSelected: any;
-  setShapeSelected: any;
   deleteShape: any;
   edit: any;
   currentShape: any;
   visibleEdit: any;
   setVisibleEdit: any;
-  shapesInfo:any;
+  shapesInfo: any;
 }
-const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, setShapeSelected,  deleteShape, edit, currentShape, visibleEdit, setVisibleEdit, shapesInfo }: PropsModalInformationShape) => {
+const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, deleteShape, edit, currentShape, visibleEdit, setVisibleEdit, shapesInfo }: PropsModalInformationShape) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
 
 
@@ -39,18 +37,25 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
           borderRadius: '0px 10px 10px 0px',
           border: '1px solid #CECECE',
           backgroundColor: "#F0F0F0"
-        }}>
+        }}
+        className="sidebar-admin"
+      >
         <div className="p-3 text-xl text-right font-extrabold bg-pantone-325 text-white">{currentShape?.tag}</div>
         <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
 
           <span className="text-lg text-pantone-325 font-medium">Formas Asociadas</span>
-            <ul>
-          {shapesInfo?.map((info:any)=> {
-            let index = currentShape?.shapes_parents?.findIndex((id: any) => id == info.id);
-            if(index >= 0){
-              return <li>{info.item_shape}</li>
-            } return null;
-          })}
+          <ul>
+            {
+              currentShape?.shapes_parents?.map((value: any) => {
+                let index = shapesInfo.findIndex((info: any) => info.id == value);
+                if (index != -1) {
+                  let shapeInfo = shapesInfo[index];
+                  return <li>{shapeInfo.item_shape}</li>
+                }
+                return null
+              })
+            }
+
           </ul>
         </div>
         <div>
@@ -61,8 +66,8 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
             </div>
           </div>
         </div>
-        <ModalEditShape visible={visibleEdit} setViewModal={setVisibleEdit} edit={edit} currentShape={currentShape} shapesInfo={shapesInfo}/>
-        <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setDisplayInfoSidebar} deleteShape={deleteShape} />
+        <ModalEditShape visible={visibleEdit} close={()=>setVisibleEdit(false)} edit={edit} currentShape={currentShape} shapesParents={shapesInfo} />
+        <ModalDeleteShape visible={visibleDelete} close={()=>setVisibleDelete(false)} currentShape={currentShape} deleteShape={deleteShape} />
       </Sidebar>
     </div>
 

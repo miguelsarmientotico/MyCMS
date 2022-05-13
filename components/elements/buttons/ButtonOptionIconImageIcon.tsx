@@ -24,7 +24,7 @@ const ButtonOptionIcon = (props: PropsButton) => {
       items: [
         {
           label: 'Abrir',
-          icon: 'pi pi-refresh',
+          icon: 'pi pi-folder-open',
           command: () => {
             props.level?.functionsLevel?.OpenLevel.function(props.level)
           }
@@ -91,7 +91,7 @@ const ButtonOptionIcon = (props: PropsButton) => {
           },
           {
             label: 'Remover',
-            icon: 'pi pi-refresh',
+            icon: 'pi pi-trash',
             command: () => {
               props.file?.functionsFile?.DeleteFile.function(props.file?.functionsFile?.DeleteFile.args)
             }

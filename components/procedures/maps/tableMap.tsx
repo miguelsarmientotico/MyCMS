@@ -14,12 +14,14 @@ import { createMap, deleteMapById, editMapById, getMapsByProcedure } from 'api/F
 import ModalCreateMap from './ModalCreateMap';
 import ModalEditMap from './ModalEditMap';
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableHeader, CustomTableToolbar } from 'components/elements/tables/CustomTable';
-import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
+import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink, CustomButtonShowLinkBlank } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
 import { ALARMA, ENCLAVAMIENTO, LAZO } from 'types/ConstantesShape';
+
+import ModalImages from './ModalImages';
+import { createImage, deleteImageById, editImageById } from 'api/FetchData/procedures/MapImageService';
 const TableMap = ({ maps }: any) => {
   const router = useRouter();
-
 
   let emptyProduct = {
     id: null,
@@ -34,6 +36,7 @@ const TableMap = ({ maps }: any) => {
   const [stateLoading, setStateLoading] = useState<boolean>(false);
   const session = useGetCustomSession();
   const [visibleCreate, setVisibleCreate] = useState(false);
+  const [visibleImages, setVisibleImages] = useState(false);
   const [visibleEdit, setVisibleEdit] = useState(false);
   const [visibleDelete, setVisibleDelete] = useState(false);
   const [visibleDeleteSelected, setVisibleDeleteSelected] = useState(false);
@@ -68,6 +71,16 @@ const TableMap = ({ maps }: any) => {
   const hideDelete = () => {
     setVisibleDelete(false);
   }
+  const hideImages = async (state: boolean) => {
+    if (state) {
+      setStateLoading(true);
+      await getDataAll().catch(errorResponse);
+      setStateLoading(false);
+    }
+    setVisibleImages(false);
+
+
+  }
   const hideDeleteSelected = () => {
     setVisibleDeleteSelected(false);
   }
@@ -80,27 +93,35 @@ const TableMap = ({ maps }: any) => {
     setStateLoading(true);
     const responseOk = await createMap(formData, session?.accessToken).catch(errorResponse)
     if (responseOk) {
+     
       await getDataAll().catch(errorResponse);
+      toastOk();
       setStateLoading(false);
       setVisibleCreate(false);
     }
   }
+
 
   const editData = async (id: any, procedure: any) => {
     setStateLoading(true);
     const responseOk = await editMapById(id, procedure, session?.accessToken).catch(errorResponse);
     if (responseOk) {
       await getDataAll().catch(errorResponse);
+      toastOk();
       setStateLoading(false);
       setVisibleEdit(false);
     }
   }
   const deleteData = async () => {
     setStateLoading(true);
-    await deleteMapById(currentIten.id, session?.accessToken).catch(errorResponse);
-    await getDataAll().catch(errorResponse);
-    setStateLoading(false);
-    setVisibleDelete(false);
+    const responseOk = await deleteMapById(currentIten.id, session?.accessToken).catch(errorResponse);
+    if(responseOk){
+      await getDataAll().catch(errorResponse);
+      toastOk();
+      setStateLoading(false);
+      setVisibleDelete(false);
+    }
+    
   }
 
   const deleteSelectedData = async () => {
@@ -120,6 +141,10 @@ const TableMap = ({ maps }: any) => {
     setVisibleCreate(true);
   }
 
+  const showImages = (map: any) => {
+    setCurrentItem(map);
+    setVisibleImages(true);
+  }
   const showEdit = (procedure: Procedure) => {
     setCurrentItem({ ...procedure });
     setVisibleEdit(true);
@@ -130,6 +155,38 @@ const TableMap = ({ maps }: any) => {
   }
   const showDeleteSelected = () => {
     setVisibleDeleteSelected(true);
+  }
+  const toastOk = ()=> {
+    toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 2000 });
+  }
+  const saveMapImage = (formData: FormData) => {
+    setStateLoading(true);
+    return createImage(formData, session?.accessToken).then(response => {
+      const action = response.data.data;
+      toastOk();   
+      return action
+    }).catch(errorResponse).finally(() => {
+      setStateLoading(false);
+    });
+  }
+
+  const editMapImage = (id: number, formData: FormData) => {
+    setStateLoading(true);
+    return editImageById(id, formData, session?.accessToken).then((response: any) => {
+      const action = response.data.data;
+      toastOk();
+      return action;
+    }).catch(errorResponse).finally(() => {
+      setStateLoading(false);
+    });
+  }
+
+  const deleteMapImage = (id: number) => {
+    setStateLoading(true);
+    return deleteImageById(id, session?.accessToken).then((data)=>{
+      toastOk();
+      return data;
+    }).catch(errorResponse).finally(() => setStateLoading(false));
   }
 
 
@@ -172,7 +229,7 @@ const TableMap = ({ maps }: any) => {
     }
 
     const typeMapUser = (map: any) => {
-     
+
       let type = 0;
       let pathName = '/planosInteractivos/enclavamientos';
       if (map.type_id == ALARMA) {
@@ -191,7 +248,7 @@ const TableMap = ({ maps }: any) => {
         pathname: pathName,
         query: {
           type,
-          file:router.query.file
+          file: router.query.file
         }
       }
     }
@@ -199,16 +256,19 @@ const TableMap = ({ maps }: any) => {
 
     return (
       <CustomTableActions>
-        <CustomButtonShowLink
+        <button className="text-indigo-600 hover:text-indigo-900" onClick={() => showImages(rowData)} >Contenido</button>
+        
+        <CustomButtonShowLinkBlank
           href={typeMap(rowData)}
-          label="Mostrar"
+          label="Formas"
         />
-         <CustomButtonShowLink
+        <CustomButtonShowLinkBlank
           href={typeMapUser(rowData)}
-          label="Detalles"
+          label="Usuario"
         />
-        <CustomButtonEdit onClick={() => showEdit(rowData)} />
-        <CustomButtonDelete onClick={() => showDelete(rowData)} />
+         <CustomButtonEdit onClick={() => showEdit(rowData)} onlyIcon={true}/>
+        <CustomButtonDelete onClick={() => showDelete(rowData)} onlyIcon={true}/>
+     
       </CustomTableActions>
     );
   }
@@ -231,18 +291,28 @@ const TableMap = ({ maps }: any) => {
       name: 'title',
       title: 'TÍTULO'
     },
+
     {
       name: 'type.title',
       title: 'TIPO'
-    }
+    },
+    {
+      name: '',
+      title: 'Contenido',
+      body: (raw: any) => {
+        return <div className='text-center'>{raw?.attachments_count}</div>
+      },
+    },
+    
+
   ];
   return (
     <>
       <CustomSpinner state={stateLoading} />
-      <div className="w-full h-screen">
-        <div className='px-5'>
+      <div className="">
+        <div className='px-5 pb-4'>
 
-          <div className="table-responsive-prime p-5 overflow-y-auto border-2 shadow-2xl rounded-xl">
+          <div className="p-5 overflow-y-auto border-2 shadow-2xl rounded-xl">
             <div className="datatable-crud-demo">
               <Toast ref={toast} />
               <div className="card">
@@ -255,7 +325,7 @@ const TableMap = ({ maps }: any) => {
                     onSelectionChange={(e: any) => setSelectedItems(e.value)}
                     actions={actionBody}
                     colums={columns}
-                    minWithActionBody="18rem"
+                    minWithActionBody="20rem"
                   >
                   </CustomDataTable>
                 }
@@ -265,12 +335,16 @@ const TableMap = ({ maps }: any) => {
                 visible={visibleCreate}
                 saveData={saveData}
                 close={hideCreate}
+
               />
               <ModalEditMap
                 map={currentIten}
                 visible={visibleEdit}
                 editData={editData}
                 close={hideEdit}
+                createAction={saveMapImage}
+                deleteAction={deleteMapImage}
+                editAction={editMapImage}
               />
 
               <ModalDelete
@@ -279,6 +353,15 @@ const TableMap = ({ maps }: any) => {
                 deleteData={deleteData}
                 visible={visibleDelete}
                 close={hideDelete}
+              />
+
+              <ModalImages
+                visible={visibleImages}
+                map={currentIten}
+                close={hideImages}
+                create={saveMapImage}
+                deleteById={deleteMapImage}
+                edit={editMapImage}
               />
 
               <ModalDeleteSelected

@@ -12,6 +12,7 @@ import InfoPanel from './components/InfoPanel';
 import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { DrawLazoShapes } from './components/DrawLazoShapes';
 import InfoShapePanel from './components/InfoShapePanel';
+import DataImagenesButton from '../imagenes/DataImagenesButton';
 
 const CanvasMap = () => {
   const { data: session, status } = useSession()
@@ -135,7 +136,9 @@ const CanvasMap = () => {
           statusView={showShapeInfo}
           setStatusView={setShowShapeInfo}
         />
+        <DataImagenesButton map={currentMap}></DataImagenesButton>
       </MapContainer>
+
     </div >
   )
 }

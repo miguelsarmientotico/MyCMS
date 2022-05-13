@@ -7,23 +7,22 @@ export const CustomizationDetails = () => {
   const mapEvents = useMapEvents(
     {
       drag: () => {
-        mapEvents.panInsideBounds(bounds, { animate: false })
+        // mapEvents.panInsideBounds(bounds, { animate: false })
       },
     })
   const map = useMap();
-  map.setMaxBounds(bounds);
+  //map.setMaxBounds(bounds);
   //map.fitBounds(bounds)
   //map.setView(L.latLng(800, 1200), -1)
   return null;
 }
 
 interface PropsSetEditSystem {
-  loaded: any;
+  loaded: boolean;
   updateLoader: any;
-  updateShape: any;
-  setDisplayCreateShape: any
+  openCreate: (coordinate: any) => void
 }
-export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCreateShape}: PropsSetEditSystem) => {
+export const SetEditSystem = ({ loaded, updateLoader, openCreate}: PropsSetEditSystem) => {
   if (!loaded) {
     const map = useMap();
     map.addLayer(new L.FeatureGroup())
@@ -85,10 +84,9 @@ export const SetEditSystem = ({ loaded, updateLoader, updateShape, setDisplayCre
         shape = JSON.stringify(obj);
       }
 
+      let coodinate = { shape: shape, type: type };
+      openCreate(coodinate); 
 
-      //addCoordenada({shape, type});
-      updateShape({ shape: shape, type: type });
-      setDisplayCreateShape(true);
     })
     updateLoader(true);
   }
