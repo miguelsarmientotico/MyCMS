@@ -19,21 +19,26 @@ import BreadManual from 'components/elements/common/BreadManual';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
+import { getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const session = await getServerSession(context, authOptions);
   if (session) {
-    const res = await getFilesById(queryID, session.accessToken);
-    const data = await res.data;
-    const dataFile = data.data[0];
+    
+    const getFilesBy =  getFilesById(queryID, session.accessToken);
+    const getBread = getBreadCrumByFileID(queryID, session.accessToken);
+    const getEquipos = getEquiposInteractivos(queryID, session.accessToken);
+    const getMainLevel =  getMainLevelData(session.accessToken);
 
-    const response = await getBreadCrumByFileID(queryID, session.accessToken);
-    const bread = await response.data;
-
-    const responseData = await getEquiposInteractivos(queryID, session.accessToken);
+    const [res, response, responseData, resMain] = await Promise.all([getFilesBy, getBread, getEquipos, getMainLevel]);
+   
+    const dataFile = res.data.data[0];
+    const bread = response.data;
     const equipos = responseData.data;
+    const dataLevelsMain = resMain.data.data[0];
+
     return {
-      props: { session, dataFile, origin: { from: 2, id: queryID }, breadcrum: bread.data, equiposData: equipos.data }
+      props: { session, dataFile, origin: { from: 2, id: queryID }, breadcrum: bread.data, equiposData: equipos.data, dataLevelsMain }
     }
   } else {
     return {
@@ -45,7 +50,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equiposData }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equiposData, dataLevelsMain }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
   const { session, router } = useCustomSession("/login");
   const [equipos, setEquipos] = useState<any>(equiposData);
@@ -109,7 +114,7 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
 
-          <TopBanner />
+          <TopBanner dataLevelsMain={dataLevelsMain}/>
           <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col flex-grow min-h-full space-y-3">
               <div className="flex ">

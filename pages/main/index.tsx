@@ -92,7 +92,7 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
         {/* body */}
         <div className="absolute flex flex-col order-1 min-w-full lg:min-h-screen">
           {/* Header Menu */}
-          <TopBanner />
+          <TopBanner dataLevelsMain={data}/>
           <div className="flex flex-col-reverse flex-1 order-1 w-auto min-w-full lg:flex-row">
 
             {/* Primera Columna  */}

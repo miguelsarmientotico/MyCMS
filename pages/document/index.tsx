@@ -16,19 +16,24 @@ import BreadManual from 'components/elements/common/BreadManual';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
+import { getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const session = await getServerSession(context, authOptions);
   if (session) {
-    const res = await getFilesByIdRecursisve(queryID, session.accessToken);
-    const data = await res.data;
-    const dataFile = data.data[0];
 
-    const response = await getBreadCrumByFileID(queryID, session.accessToken);
-    const bread = await response.data;
+    const getFilesById = getFilesByIdRecursisve(queryID, session.accessToken); 
+    const getBread = getBreadCrumByFileID(queryID, session.accessToken);
+    const getMainLevel =  getMainLevelData(session.accessToken);
+
+    const [res, response, resMain] = await Promise.all([getFilesById, getBread, getMainLevel]);
+
+    const dataFile = res.data.data[0];
+    const bread = response.data;
+    const dataLevelsMain = resMain.data.data[0];
     return {
-      props: { session, dataFile, origin: { from: 2, id: queryID }, breadcrum: bread.data }
+      props: { session, dataFile, origin: { from: 2, id: queryID }, breadcrum: bread.data, dataLevelsMain  }
     }
   } else {
     return {
@@ -40,7 +45,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum, dataLevelsMain }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const { session, router } = useCustomSession('login');
   //Check Docs
   const checkDocs = (files: any) => {
@@ -102,7 +107,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum }: 
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
 
-          <TopBanner />
+          <TopBanner dataLevelsMain={dataLevelsMain} />
           <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col flex-grow min-h-full space-y-3">
               <div className="flex ">

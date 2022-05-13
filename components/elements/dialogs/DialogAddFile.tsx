@@ -311,7 +311,8 @@ const DialogAddFile = (addFileParams: AddFile) => {
         loading={loading}
       />
       <Dialog 
-        header="Nuevo Archivo" 
+        header="Nuevo Archivo"
+        draggable={false} 
         visible={addFileParams.estado} 
         onHide={() => addFileParams.cambioEstado(false)} 
         breakpoints={{'960px': '75vw'}} 
@@ -345,16 +346,13 @@ const DialogAddFile = (addFileParams: AddFile) => {
                 chooseOptions={{style:{backgroundColor:"#4d4d4d", borderColor:"#4d4d4d"}}}
                 cancelOptions={cancelOptions}
                 uploadOptions={uploadOptions}
-                chooseLabel="Anadir"
+                chooseLabel="Añadir"
                 uploadLabel="Subir"
                 cancelLabel="Cancelar"
                 previewWidth={100}
                 customUpload={true}
                 emptyTemplate={
                   <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
-                }
-                progressBarTemplate={
-                  <ProgressBar mode="indeterminate" style={{ height: '6px' }}></ProgressBar>
                 }
                 itemTemplate={null}
                 headerTemplate={null}
@@ -389,7 +387,8 @@ const DialogAddFile = (addFileParams: AddFile) => {
               <InputText 
                 id="name" 
                 value={infoFile.description}
-                onChange={(e) => handleChange(e,'description')} 
+                onChange={(e) => handleChange(e,'description')}
+                className="w-full p-inputtext-sm" 
               />
               <label htmlFor="name">Nombre</label>
               {errors['errorDescriptionFile'].state &&<span className="text-xs text-right text-red-500">* {errors['errorNameFile'].message}</span>}

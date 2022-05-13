@@ -298,7 +298,8 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
         dialogState={dialogState}
       />
       <Dialog 
-        header="Actualizar Folder" 
+        header="Actualizar Folder"
+        draggable={false} 
         visible={addFolderParams.estado} 
         onHide={() => {
           addFolderParams.cambioEstado(false)

@@ -1,9 +1,13 @@
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
+import { ActionShape } from "types/map/MapShape";
 
-const ModalDetailAction = ({ action, visible, close }: any) => {
-
-
+interface PropsModalDetailAction {
+  visible: boolean;
+  close: ()=>void;
+  action: ActionShape;
+}
+const ModalDetailAction = ({ action, visible, close }: PropsModalDetailAction) => {
 
   const renderFooter = () => {
     return (
@@ -22,8 +26,7 @@ const ModalDetailAction = ({ action, visible, close }: any) => {
       </div>
       <hr className="my-2"></hr>
       <div className="col-span-3 text-gray-500"> <div dangerouslySetInnerHTML={{ __html: action?.description }} /></div>
-      
-
+    
     </Dialog>
   )
 }

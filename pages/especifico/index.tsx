@@ -8,7 +8,7 @@ import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
 import Carousel from 'react-multi-carousel'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { getLevelById } from '../../api/FetchData/rest/LevelsFetch'
+import { getLevelById, getMainLevelData } from '../../api/FetchData/rest/LevelsFetch'
 import { LevelEstructure } from 'types/UsefullTypes';
 import SidebarNav from 'components/navigation/SidebarNav';
 import Bullets from 'components/files/Bullets';
@@ -17,16 +17,23 @@ import { Navigation, Pagination, Autoplay } from 'swiper';
 import useCustomSession from 'hooks/useCustomSession';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
+import { ChevronLeftIcon } from '@heroicons/react/solid';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const session = await getServerSession(context, authOptions);
   if (session && queryID) {
-    const res = await getLevelById(queryID, session.accessToken);
-    const data = await res.data;
+    const getLevelBy = getLevelById(queryID, session.accessToken); 
+    const getMainLevel =  getMainLevelData(session.accessToken);
+    
+    const [resById, resMain] = await Promise.all([getLevelBy, getMainLevel]);
+    
+    const data = resById.data;
+    const dataLevelsMain = resMain.data.data[0];
     return {
       props: {
         levelData: data.data[0],
+        dataLevelsMain,
         session,
         origin: { from: 0, id: queryID }
       }
@@ -62,7 +69,7 @@ const responsive = {
 }
 
 
-const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const Especifico: React.FunctionComponent = ({ levelData, origin, dataLevelsMain}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const { session, router } = useCustomSession('login');
   const [data, setData] = useState<LevelEstructure>(levelData)
   const [origen, setOrigen] = useState(origin);
@@ -85,15 +92,15 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
       <main>
         <div className="static w-full h-screen">
           <div className="relative w-full h-4/5">
-            <div className='absolute top-0 w-full z-50'><TopBanner /></div>
-            <div className='absolute w-full z-50 md:top-32 2xl:top-96 top-32 flex'>
+            <div className='absolute top-0 w-full z-50'><TopBanner dataLevelsMain={dataLevelsMain}/></div>
+            <div className='absolute w-full z-10 md:top-32 2xl:top-96 top-32 flex'>
               <p className="px-2 py-4 text-5xl font-semibold m-auto text-center text-white bg-black rounded-lg bg-opacity-40">
                 {data?.name}<br></br>
                 {data?.description}
               </p>
             </div>
             <div className='absolute w-full md:top-64 2xl:top-540 top-56 flex'>
-              <Carousel responsive={responsive} className="z-50 w-8/12 m-auto h-full px-8 py-2 bg-white border-2 shadow-2xl lg:p-4 border-gray-50 rounded-xl bg-opacity-90">
+              <Carousel responsive={responsive} className="z-10 w-8/12 m-auto h-full px-8 py-2 bg-white border-2 shadow-2xl lg:p-4 border-gray-50 rounded-xl bg-opacity-90">
                 {
                   data?.levels.map((elem: any) => {
                     return (
@@ -163,6 +170,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin }: InferGetServ
         <section className="container w-full h-full md:mt-60 xl:mt-52 2xl:mt-72 mt-64 px-0 py-8 mx-auto bg-white bg-opacity-80">
           <div className="flex flex-col justify-between max-h-full min-h-full">
             <div className="flex items-center justify-between py-4 -mt-44">
+
               <div className="flex flex-row items-center justify-around flex-1 w-full h-full overflow-x-auto ">
 
               </div>

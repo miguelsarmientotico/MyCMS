@@ -34,27 +34,22 @@
         opacity: 1.0;
         stroke-width: 2px;
     }
-
     20% {
         opacity: 0.9;
         stroke-width: 4px;
     }
-
     40% {
         opacity: 0.8;
         stroke-width: 6px;
     }
-
     60% {
         opacity: 0.6;
         stroke-width: 7px;
     }
-
     80% {
         opacity: 0.4;
         stroke-width: 8px;
     }
-
     100% {
         opacity: 0.2;
         stroke-width: 9px;
@@ -66,27 +61,22 @@
         opacity: 1.0;
         stroke-width: 2px;
     }
-
     20% {
         opacity: 0.9;
         stroke-width: 4px;
     }
-
     40% {
         opacity: 0.8;
         stroke-width: 6px;
     }
-
     60% {
         opacity: 0.6;
         stroke-width: 7px;
     }
-
     80% {
         opacity: 0.4;
         stroke-width: 8px;
     }
-
     100% {
         opacity: 0.2;
         stroke-width: 9px;
@@ -98,27 +88,22 @@
         opacity: 1.0;
         stroke-width: 2px;
     }
-
     20% {
         opacity: 0.9;
         stroke-width: 4px;
     }
-
     40% {
         opacity: 0.8;
         stroke-width: 6px;
     }
-
     60% {
         opacity: 0.6;
         stroke-width: 7px;
     }
-
     80% {
         opacity: 0.4;
         stroke-width: 8px;
     }
-
     100% {
         opacity: 0.2;
         stroke-width: 9px;
@@ -130,27 +115,22 @@
         opacity: 1.0;
         stroke-width: 2px;
     }
-
     20% {
         opacity: 0.9;
         stroke-width: 4px;
     }
-
     40% {
         opacity: 0.8;
         stroke-width: 6px;
     }
-
     60% {
         opacity: 0.6;
         stroke-width: 7px;
     }
-
     80% {
         opacity: 0.4;
         stroke-width: 8px;
     }
-
     100% {
         opacity: 0.2;
         stroke-width: 9px;
@@ -168,23 +148,18 @@
     0% {
         opacity: 1.0;
     }
-
     20% {
         opacity: 1.0;
     }
-
     40% {
         opacity: 1.0;
     }
-
     60% {
         opacity: 0.0;
     }
-
     80% {
         opacity: 0.0;
     }
-
     100% {
         opacity: 0.0;
     }
@@ -194,23 +169,18 @@
     0% {
         opacity: 1.0;
     }
-
     20% {
         opacity: 1.0;
     }
-
     40% {
         opacity: 1.0;
     }
-
     60% {
         opacity: 0.0;
     }
-
     80% {
         opacity: 0.0;
     }
-
     100% {
         opacity: 0.0;
     }
@@ -220,23 +190,18 @@
     0% {
         opacity: 1.0;
     }
-
     20% {
         opacity: 1.0;
     }
-
     40% {
         opacity: 1.0;
     }
-
     60% {
         opacity: 0.0;
     }
-
     80% {
         opacity: 0.0;
     }
-
     100% {
         opacity: 0.0;
     }
@@ -246,23 +211,18 @@
     0% {
         opacity: 1.0;
     }
-
     20% {
         opacity: 1.0;
     }
-
     40% {
         opacity: 1.0;
     }
-
     60% {
         opacity: 0.0;
     }
-
     80% {
         opacity: 0.0;
     }
-
     100% {
         opacity: 0.0;
     }
@@ -274,8 +234,6 @@
     -o-animation: flickerAnimation2 0.8s infinite;
     animation: flickerAnimation2 0.8s infinite;
 }
-
-
 
 .place-detail {
     width: 300px;
@@ -316,7 +274,6 @@
     display: block;
 }
 
-
 .leaflet-marker-icon {
     position: absolute;
     top: -50px;
@@ -353,8 +310,6 @@
 .atras:hover {
     background: #ff5722;
 }
-
-
 
 .preloader {
     position: fixed;
@@ -407,4 +362,12 @@
     color: #00778D !important;
 }
 
-.menubarpids-pdf .p-menuitem {}
+.custom-active-item .p-menuitem-link {
+    background-color: #00778D !important;
+    color: white !important;
+}
+
+.gradient-for-customNav {
+    background: rgb(0, 119, 139);
+    background: linear-gradient(90deg, rgba(0, 119, 139, 1) 0%, rgba(100, 204, 201, 1) 45%, rgba(209, 213, 219, 1) 100%);
+}

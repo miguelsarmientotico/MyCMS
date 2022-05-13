@@ -5,5 +5,13 @@ import Utf8 from 'crypto-js/enc-utf8';
 import Hex from 'crypto-js/enc-hex';
 
 export const parseTextArea = (textAreaValue) => {
-    return textAreaValue ? (textAreaValue + "").replaceAll("\n", "<br>") : "";
+    return textAreaValue != null ? (textAreaValue + "").replaceAll("\n", "<br>") : "";
 }
+export const parseText = (textAreaValue) => {
+    return textAreaValue != null ? (textAreaValue + "") : "";
+}
+
+const truncateText = (text, maxLetter = 30, add = "...") => {
+    if (text == null) return text;
+    return text.length > maxLetter ? (text.substring(0, maxLetter) + add) : text;
+};

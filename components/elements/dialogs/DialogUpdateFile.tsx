@@ -137,7 +137,7 @@ const renderFooter = (newValues:any, newFile: any, addFolderParams: any, setDial
       >
         Actualizar Documento
       </button>
-      <button onClick={()=>{}} className="px-4 py-1 text-white bg-red-500 rounded-2xl">
+      <button onClick={()=>{addFolderParams.cambioEstado(false)}} className="px-4 py-1 text-white bg-red-500 rounded-2xl">
         Cerrar
       </button>
     </div>
@@ -285,7 +285,8 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
         dialogState={dialogState}
       />
       
-      <Dialog 
+      <Dialog
+        draggable={false} 
         header="Actualizar" 
         visible={addFolderParams.estado} 
         onHide={() => addFolderParams.cambioEstado(false)} 
@@ -375,9 +376,6 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
               customUpload={true}
               emptyTemplate={
                 <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
-              }
-              progressBarTemplate={
-                <ProgressBar mode="indeterminate" style={{ height: '6px' }}></ProgressBar>
               }
               itemTemplate={null}
               headerTemplate={null}

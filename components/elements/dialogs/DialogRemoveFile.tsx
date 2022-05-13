@@ -63,7 +63,7 @@ const renderFooter = (addFolderParams: any, setDialogState:any) => {
       >
         Eliminar
       </button>
-      <button onClick={()=>{}} className="px-4 py-1 text-white rounded-lg bg-pantone-1725">
+      <button onClick={()=>{addFolderParams.cambioEstado(false)}} className="px-4 py-1 text-white rounded-lg bg-pantone-1725">
         Cerrar
       </button>
     </div>
@@ -78,6 +78,7 @@ const DialogRemoveFile = (addFolderParams: AddFolder) => {
         dialogState={dialogState}
       />
       <Dialog 
+        draggable={false}
         header="Eliminar Folder" 
         visible={addFolderParams.estado} 
         onHide={() => addFolderParams.cambioEstado(false)} 
@@ -89,7 +90,7 @@ const DialogRemoveFile = (addFolderParams: AddFolder) => {
         <div className="flex flex-col w-full space-y-8">
           <div className="flex flex-row justify-center space-x-4">
             <p>
-              Esta seguro que desea eliminar el Folder <span className="font-semibold">"{addFolderParams.fileParams.name}"</span>?
+              ¿Esta seguro que desea eliminar el Folder <span className="font-semibold">"{addFolderParams.fileParams.name}"</span>?
             </p>
           </div>
         </div>

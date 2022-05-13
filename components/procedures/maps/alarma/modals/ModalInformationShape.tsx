@@ -2,32 +2,28 @@ import { parseTextArea } from "api/Utils/ParseTextArea"
 import { ShapeButtonEdit, ShapeButtonDelete } from "components/elements/buttons/CustomButtonsShape"
 import { Sidebar } from "primereact/sidebar"
 import { useEffect, useState } from "react"
+import { ShapeAlarm, ShapeAlarmUpdate } from "types/map/MapShape"
 import ModalDeleteShape from "./ModalDeleteShape"
 import ModalEditShape from "./ModalEditShape"
 
 interface PropsModalInformationShape {
-  displayInfoSidebar: any;
-  setDisplayInfoSidebar: any;
-  shapeSelected: any;
-  setShapeSelected: any;
+  visible: boolean;
+  close: () => void;
   deleteShape: any;
-  edit: any;
-  currentShape: any;
-  visibleEdit: any;
+  edit: (id: number, shape: ShapeAlarmUpdate) => void;
+  currentShape: ShapeAlarm;
+  visibleEdit: boolean;
   setVisibleEdit: any;
 }
-const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shapeSelected, setShapeSelected,  deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
+const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape, visibleEdit, setVisibleEdit }: PropsModalInformationShape) => {
   const [visibleDelete, setVisibleDelete] = useState(false)
 
 
-  const close = () => {
-    setDisplayInfoSidebar(false)
-  }
-
   return (
     <div>
+      <ModalEditShape visible={visibleEdit} close={() => setVisibleEdit(false)} edit={edit} currentShape={currentShape} />
       <Sidebar
-        visible={displayInfoSidebar} //se pueda observar el modal
+        visible={visible} //se pueda observar el modal
         onHide={close}
         closeOnEscape={true} //al presionar escape para cerrar modal
         modal={false} //sombrea de modal
@@ -38,8 +34,18 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
           borderRadius: '0px 10px 10px 0px',
           border: '1px solid #CECECE',
           backgroundColor: "#F0F0F0"
-        }}>
-        <div className="p-3 text-xl text-right font-extrabold bg-pantone-325 text-white"> <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.tag) }} /></div>
+        }}
+        className="sidebar-admin">
+
+        <div className="px-3 py-1 text-lg  text-right font-bold bg-pantone-325 text-white">
+          Item: {currentShape?.item_shape}
+
+
+          <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.tag) }} />
+
+
+        </div>
+
         <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
 
           <span className="text-lg text-pantone-325 font-medium">Instrumentos</span>
@@ -59,8 +65,8 @@ const ModalInformationShape = ({ displayInfoSidebar, setDisplayInfoSidebar, shap
             </div>
           </div>
         </div>
-        <ModalEditShape visible={visibleEdit} setViewModal={setVisibleEdit} edit={edit} currentShape={currentShape} />
-        <ModalDeleteShape visible={visibleDelete} setViewModal={setVisibleDelete} shapeSelected={shapeSelected} setShapeSelected={setShapeSelected} setDisplayInfoSidebar={setDisplayInfoSidebar} deleteShape={deleteShape} />
+
+        <ModalDeleteShape visible={visibleDelete} close={() => setVisibleDelete(false)} currentShape={currentShape} deleteShape={deleteShape} />
       </Sidebar>
     </div>
 

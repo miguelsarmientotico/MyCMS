@@ -13,6 +13,7 @@ import { getMapWithShapeEnclavamientoChild } from 'api/FetchData/maps_shapes/Sha
 import InfoShapePanel from './components/InfoShapePanel';
 import { DrawLazoShapes } from './components/DrawLazoShapes';
 import { ENCLAVAMIENTO } from 'types/ConstantesShape';
+import DataImagenesButton from '../imagenes/DataImagenesButton';
 
 const CanvasMap = () => {
   const { data: session, status } = useSession()
@@ -134,8 +135,9 @@ const CanvasMap = () => {
           setStatusView={setShowShapeInfo}
           setCurrentShape={setCurrentShape}
         />
-
+         <DataImagenesButton map={currentMap}></DataImagenesButton>
       </MapContainer>
+     
     </div >
   )
 }
