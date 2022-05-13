@@ -16,23 +16,29 @@ import BreadManual from 'components/elements/common/BreadManual';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
+import { getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const equipoID = context.query.equipo_id;
   const session = await getServerSession(context, authOptions);
   if (session) {
-    const res = await getFilesById(queryID, session.accessToken);
-    const data = await res.data;
-    const dataFile = data.data[0];
 
-    const response = await getBreadCrumByFileID(queryID, session.accessToken);
-    const bread = await response.data;
+    const getFilesBy =  getFilesById(queryID, session.accessToken);
+    const getBread = getBreadCrumByFileID(queryID, session.accessToken);
+    const getEquiposBy = getEquipoInteractivoById(equipoID, session.accessToken);
+    const getMainLevel =  getMainLevelData(session.accessToken);
 
-    const responseData = await getEquipoInteractivoById(equipoID, session.accessToken);
+    const [res, response, responseData, resMain] = await Promise.all([getFilesBy, getBread, getEquiposBy, getMainLevel]);
+   
+    const dataFile = res.data.data[0];
+    const bread = response.data;
     const equipo = responseData.data;
+    const dataLevelsMain = resMain.data.data[0];
+
+
     return {
-      props: { session, dataFile, origin: { from: 2, id: queryID }, breadcrum: bread.data, equipo: equipo.data }
+      props: { session, dataFile, origin: { from: 2, id: queryID }, breadcrum: bread.data, equipo: equipo.data, dataLevelsMain }
     }
   } else {
     return {
@@ -44,7 +50,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo, dataLevelsMain}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
   const { session, router } = useCustomSession("/login");
 
@@ -73,7 +79,7 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
 
-          <TopBanner />
+          <TopBanner dataLevelsMain={dataLevelsMain} />
           <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col flex-grow min-h-full space-y-3">
               <div className="flex ">
@@ -103,7 +109,7 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo 
                               <button className="">
                                 <div className="flex flex-col w-60 h-64 my-4 rounded-lg shadow-2xl  lg:w-80 lg:h-96  text-cyan-600 hover:text-yellow-500 transform hover:scale-105 duration-100 ">
                                   <div className='h-4/5'>
-                                    <img className="relative flex items-center justify-center flex-1 w-full h-full " src={equipo.video_imagen ? equipo.video_imagen : IMAGEN_DAFULT_VIDEO}></img>
+                                    <img className="relative flex items-center justify-center flex-1 w-full h-full" style={{objectFit:"contain"}} src={equipo.video_imagen ? equipo.video_imagen : IMAGEN_DAFULT_VIDEO}></img>
                                   </div>
                                   <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
 

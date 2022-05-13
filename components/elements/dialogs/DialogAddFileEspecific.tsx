@@ -329,6 +329,7 @@ const DialogAddFile = (addFileParams: AddFile) => {
                 id="name"
                 value={infoFile.description}
                 onChange={(e) => handleChange(e, 'description')}
+                className="w-full p-inputtext-sm"
               />
               <label htmlFor="name">Nombre</label>
               {errors['errorDescriptionFile'].state && <span className="text-xs text-right text-red-500">* {errors['errorNameFile'].message}</span>}
@@ -340,6 +341,7 @@ const DialogAddFile = (addFileParams: AddFile) => {
                 id="primaryCode"
                 value={infoFile.primaryCode}
                 onChange={(e) => handleChange(e, 'primaryCode')}
+                className="w-full p-inputtext-sm"
               />
               <label htmlFor="primaryCode">Codigo Betchel</label>
               {errors['errorPrimaryCodeFile'].state && <span className="text-xs text-right text-red-500">* {errors['errorPrimaryCodeFile'].message}</span>}
@@ -351,6 +353,7 @@ const DialogAddFile = (addFileParams: AddFile) => {
                 id="secondaryCode"
                 value={infoFile.secondaryCode}
                 onChange={(e) => handleChange(e, 'secondaryCode')}
+                className="w-full p-inputtext-sm"
               />
               <label htmlFor="SecondaryCode">Codigo INCO</label>
               {errors['errorSecondaryCodeFile'].state && <span className="text-xs text-right text-red-500">* {errors['errorSecondaryCodeFile'].message}</span>}
@@ -381,7 +384,7 @@ const DialogAddFile = (addFileParams: AddFile) => {
                 chooseOptions={{ style: { backgroundColor: "#4d4d4d", borderColor: "#4d4d4d" } }}
                 cancelOptions={cancelOptions}
                 uploadOptions={uploadOptions}
-                chooseLabel="Anadir"
+                chooseLabel="Añadir"
                 uploadLabel="Subir"
                 cancelLabel="Cancelar"
                 previewWidth={100}
