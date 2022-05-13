@@ -68,7 +68,7 @@ const Bullets = ({ files }: any) => {
 
   return (
     <div className="flex-1 w-full h-full lg:h-0">
-      <div className="flex flex-wrap justify-center h-full px-4 pt-2 overflow-y-auto border border-gray-200 rounded-lg shadow-xl lg:pt-12">
+      <div className="flex flex-wrap justify-center h-full px-4 py-4 overflow-y-auto border border-gray-200 rounded-lg shadow-xl">
         {
           files.map((file: FilesStructure) => {
             if (file.documentType == 1 || file.documentType == 0 || file.documentType >= 7) {

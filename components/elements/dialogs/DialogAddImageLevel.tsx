@@ -188,7 +188,7 @@ const DialogAddImageLevel = (addFileParams: AddFile) => {
               mode="advanced"
               multiple 
               //onUpload={onUpload} 
-              chooseLabel="Anadir"
+              chooseLabel="Anádir"
               uploadLabel="Subir"
               cancelLabel="Cancelar"
               previewWidth={100}
