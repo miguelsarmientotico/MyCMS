@@ -6,7 +6,7 @@ import MainLayout from '../../layouts/mainLayout';
 import TopBanner from 'components/TopBanner';
 import Footer from 'components/Footer';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { getLevelById } from 'api/FetchData/rest/LevelsFetch';
+import { getLevelById, getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
 import { LevelEstructure } from 'types/UsefullTypes';
 import SidebarNav from 'components/navigation/SidebarNav';
 import Bullets from 'components/files/Bullets';
@@ -20,11 +20,17 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const session = await getServerSession(context, authOptions);
   if (session && queryID) {
-    const res = await getLevelById(queryID, session.accessToken);
-    const data = await res.data;
+    const getLevelBy = getLevelById(queryID, session.accessToken); 
+    const getMainLevel =  getMainLevelData(session.accessToken);
+    
+    const [resById, resMain] = await Promise.all([getLevelBy, getMainLevel]);
+    
+    const data = resById.data;
+    const dataLevelsMain = resMain.data.data[0];
     return {
       props: {
         levelData: data.data[0],
+        dataLevelsMain,
         session,
         origin: { from: 1, id: queryID }
       }
@@ -39,7 +45,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const General: React.FunctionComponent = ({ levelData, origin, dataLevelsMain }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const { router, session } = useCustomSession('login');
   const [data, setData] = useState<LevelEstructure>(levelData)
   const [reload, setReload] = useState(false);
@@ -61,11 +67,11 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <SidebarNav session={session} origin={origin} reload={reload} />
-      <main className='h-screen'>
-        <div className="static w-full h-4/5">
+      <main>
+        <div className="static w-full" style={{height:"80vh"}}>
           <div className="relative w-full h-full">
-            <div className='absolute top-0 w-full z-50'><TopBanner /></div>
-            <div className='absolute w-full z-50 md:top-32 2xl:top-96 top-32 flex'>
+            <div className='absolute top-0 w-full z-50'><TopBanner dataLevelsMain={dataLevelsMain}/></div>
+            <div className='absolute w-full z-10 md:top-32 2xl:top-96 top-32 flex'>
               <p className="px-2 py-4 text-5xl font-semibold m-auto text-center text-white bg-black rounded-lg bg-opacity-40">
                 {data?.name}<br></br>
                 {data?.description}
@@ -103,7 +109,7 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
             </div>
           </div>
         </div>
-        <section className="container w-full h-full px-0 py-8 mx-auto bg-white bg-opacity-80">
+        <section className="container w-full h-full  px-0 py-4 mx-auto bg-white bg-opacity-80" style={{marginTop:""}}>
           <div className="flex flex-col justify-between max-h-full min-h-full">
             <div className="w-full h-auto p-3 rounded-lg bg-e-200 bg-opacity-40 space-y-2">
               <p className="px-3 font-sans text-3xl font-bold text-center text-yellow-500 uppercase"> Información General</p>
@@ -113,6 +119,7 @@ const General: React.FunctionComponent = ({ levelData, origin }: InferGetServerS
         </section>
         <Footer ></Footer>
       </main >
+     
     </div>
   )
 }
