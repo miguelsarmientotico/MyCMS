@@ -15,6 +15,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'swiper/css';
 import "../styles/planos.css"
+import '../styles/AreaStyles.css'
 
 import 'react-multi-carousel/lib/styles.css'
 import 'primereact/resources/themes/tailwind-light/theme.css';

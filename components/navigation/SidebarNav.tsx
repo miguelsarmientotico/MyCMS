@@ -91,9 +91,10 @@ const SidebarNav = ({ session, origin }: any) => {
 
   return (
     <div>
-      <div className="fixed flex items-center  h-full left-5 z-100" onClick={() => { setVisible(true) }}>
+      <div className="fixed flex items-center  h-full left-5 z-100">
         <i className="pi pi-th-large text-white bg-var2-pantone-inco p-2 rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer"
           style={{ 'fontSize': '1.5em' }}
+          onClick={() => { setVisible(true) }}
         />
       </div>
       <div className="side-acordion-bar">

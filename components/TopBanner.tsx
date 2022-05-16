@@ -51,12 +51,7 @@ export const TopBanner = ({ dataLevelsMain = null }: PropTopBanner) => {
 
       <AdminTopBanner />
       <div className={`flex items-center justify-between h-20 shadow-2xl bg-white ${isView ? "bg-opacity-70" : ""}`}>
-        <div className='flex justify-end w-auto'>
-          <div className='flex items-center lg:ml-8 lg:mx-3 mx-1 ml-3'>
-            <img src="/banner/left-arrow.png" className="h-8 w-auto mx-2 cursor-pointer" onClick={() => { Router.back() }} />
-          </div>
-        </div>
-        <div className="relative h-28 w-72">
+        <div className="relative h-28 w-72 mx-4">
           <Image src="/img/logo_pelambres.png" alt="Logo" layout="fill" objectFit="contain" />
         </div>
         <div className={`hidden items-center h-full w-full py-2 mr-10 font-semibold tracking-tighter lg:flex cursor-pointer ${isView ? "text-black" : "text-blue-900"} ${Router.pathname == "/main" ? "justify-end" : "justify-start"}`}>
