@@ -259,7 +259,22 @@ export const DashboardSingle:React.FC<DashboardType> = ({dashboardData}) => {
 
   const [visible, setVisible] = React.useState(false);
   const [nestedVisible, setNestedVisible] = React.useState(false);
-  console.log("dashboardData", dashboardData.name);
+  const getTipo = (rowData:any) => {
+    console.log("tipo", rowData.documentType)
+    switch(rowData.documentType){
+      case 0:
+        return 'Icono';
+      case 2:
+        return 'Documento';
+      case 3:
+        return 'Video';
+      case 5:
+        return 'Imagen';
+      default: 
+        return 'Error';
+    }
+  };
+  console.log("dashboardData", dashboardData);
   return (
           <>
             <div className="flex flex-row flex-wrap w-full">
@@ -352,8 +367,8 @@ export const DashboardSingle:React.FC<DashboardType> = ({dashboardData}) => {
                   <div className="p-6">
                     <DataTable value={products} header="Documentos Subidos" responsiveLayout="scroll" scrollable scrollHeight="flex" emptyMessage="No Existen Documentos Recientes">
                       <Column field="id" header="ID" />
-                      <Column field="nombre" header="Nombre" />
-                      <Column field="tipo" header="Tipo" />
+                      <Column field="name" header="Nombre" />
+                      <Column  header="Tipo" body={getTipo} />
                     </DataTable>
                   </div>
                 </div>
