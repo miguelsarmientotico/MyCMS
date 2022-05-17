@@ -2,13 +2,15 @@ import { InputText } from "primereact/inputtext";
 import Select from 'react-select';
 
 interface PropsCustomSelectMultiple {
+  label?:string;
   options: any[];
   optionLabel: string;
   optionValue: string;
   values?: any[];
   onChange: any;
+  maxMenuHeight?:number
 }
-const CustomSelectMultiple = ({ options, optionLabel, optionValue, onChange, values = [] }: PropsCustomSelectMultiple) => {
+const CustomSelectMultiple = ({ label="Seleccionar formas padre", options, optionLabel, optionValue, onChange, values = [], maxMenuHeight = 180 }: PropsCustomSelectMultiple) => {
 
 
 
@@ -45,7 +47,7 @@ const CustomSelectMultiple = ({ options, optionLabel, optionValue, onChange, val
   const [dataOptions, dataValues] = optionsSelect();
   return (
     <div className="p-field">
-      <label htmlFor="a" className="my-1 block">Seleccionar formas padre</label>
+      <label htmlFor="a" className="my-1 block">{label}</label>
       <Select
         isMulti
         name="colors"
@@ -56,7 +58,7 @@ const CustomSelectMultiple = ({ options, optionLabel, optionValue, onChange, val
           onChangeSelected(values);
         }}
         value={dataValues}
-        maxMenuHeight={180}
+        maxMenuHeight={maxMenuHeight}
         closeMenuOnSelect={false}
 
       />

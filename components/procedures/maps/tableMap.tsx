@@ -14,12 +14,18 @@ import { createMap, deleteMapById, editMapById, getMapsByProcedure } from 'api/F
 import ModalCreateMap from './ModalCreateMap';
 import ModalEditMap from './ModalEditMap';
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableHeader, CustomTableToolbar } from 'components/elements/tables/CustomTable';
-import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink, CustomButtonShowLinkBlank } from 'components/elements/buttons/CustomButtonActionsBody';
+import { CustomButtonDelete, CustomButtonEdit, CustomButtonShow, CustomButtonShowLink, CustomButtonShowLinkBlank, CustomButtonCreate as CustomButtonActionCreate } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
-import { ALARMA, ENCLAVAMIENTO, LAZO } from 'types/ConstantesShape';
+
 
 import ModalImages from './ModalImages';
 import { createImage, deleteImageById, editImageById } from 'api/FetchData/procedures/MapImageService';
+import { EnumTypeMap } from 'types/map/Map';
+import { repeatWhen } from 'rxjs';
+import ModalCreateCategory from './categories/ModalCreateCategory';
+import { createCategory, editCategoryById } from 'api/FetchData/procedures/CategoriesService';
+import { CategoryShapeUpdate, CategoryStore } from 'types/map/MapCategory';
+import ModalEditCategory from './categories/ModaEditCategory';
 const TableMap = ({ maps }: any) => {
   const router = useRouter();
 
@@ -37,6 +43,8 @@ const TableMap = ({ maps }: any) => {
   const session = useGetCustomSession();
   const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleImages, setVisibleImages] = useState(false);
+  const [visibleCreateCategory, setVisibleCreateCategory] = useState(false);
+  const [visibleEditCategory, setVisibleEditCategory] = useState(false);
   const [visibleEdit, setVisibleEdit] = useState(false);
   const [visibleDelete, setVisibleDelete] = useState(false);
   const [visibleDeleteSelected, setVisibleDeleteSelected] = useState(false);
@@ -71,6 +79,12 @@ const TableMap = ({ maps }: any) => {
   const hideDelete = () => {
     setVisibleDelete(false);
   }
+  const hideCategories = () => {
+    setVisibleCreateCategory(false);
+  }
+  const hideEditCategories = () => {
+    setVisibleEditCategory(false);
+  }
   const hideImages = async (state: boolean) => {
     if (state) {
       setStateLoading(true);
@@ -93,7 +107,6 @@ const TableMap = ({ maps }: any) => {
     setStateLoading(true);
     const responseOk = await createMap(formData, session?.accessToken).catch(errorResponse)
     if (responseOk) {
-     
       await getDataAll().catch(errorResponse);
       toastOk();
       setStateLoading(false);
@@ -115,13 +128,13 @@ const TableMap = ({ maps }: any) => {
   const deleteData = async () => {
     setStateLoading(true);
     const responseOk = await deleteMapById(currentIten.id, session?.accessToken).catch(errorResponse);
-    if(responseOk){
+    if (responseOk) {
       await getDataAll().catch(errorResponse);
       toastOk();
       setStateLoading(false);
       setVisibleDelete(false);
     }
-    
+
   }
 
   const deleteSelectedData = async () => {
@@ -145,6 +158,18 @@ const TableMap = ({ maps }: any) => {
     setCurrentItem(map);
     setVisibleImages(true);
   }
+
+
+  const showCategories = (map: any) => {
+    setCurrentItem(map);
+    setVisibleCreateCategory(true);
+  }
+
+  const showEditCategories = (map: any) => {
+    setCurrentItem(map);
+    setVisibleEditCategory(true);
+  }
+
   const showEdit = (procedure: Procedure) => {
     setCurrentItem({ ...procedure });
     setVisibleEdit(true);
@@ -156,14 +181,14 @@ const TableMap = ({ maps }: any) => {
   const showDeleteSelected = () => {
     setVisibleDeleteSelected(true);
   }
-  const toastOk = ()=> {
+  const toastOk = () => {
     toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 2000 });
   }
   const saveMapImage = (formData: FormData) => {
     setStateLoading(true);
     return createImage(formData, session?.accessToken).then(response => {
       const action = response.data.data;
-      toastOk();   
+      toastOk();
       return action
     }).catch(errorResponse).finally(() => {
       setStateLoading(false);
@@ -183,10 +208,30 @@ const TableMap = ({ maps }: any) => {
 
   const deleteMapImage = (id: number) => {
     setStateLoading(true);
-    return deleteImageById(id, session?.accessToken).then((data)=>{
+    return deleteImageById(id, session?.accessToken).then((data) => {
       toastOk();
       return data;
     }).catch(errorResponse).finally(() => setStateLoading(false));
+  }
+
+  const saveCategory = async (data: CategoryStore) => {
+    setStateLoading(true);
+    const responseOk = await createCategory(data, session?.accessToken).catch(errorResponse)
+    if (responseOk) {
+      toastOk();
+      setStateLoading(false);
+      setVisibleCreateCategory(false);
+    }
+  }
+
+  const editCategory = (id: number, data: CategoryShapeUpdate) => {
+    setStateLoading(true);
+    return editCategoryById(id, data, session?.accessToken).then((response: any) => {
+      toastOk();
+      return response;
+    }).catch(errorResponse).finally(() => {
+      setStateLoading(false);
+    });
   }
 
 
@@ -207,17 +252,15 @@ const TableMap = ({ maps }: any) => {
 
 
     const typeMap = (map: any) => {
-      let ALARMA = 1;
-      let LAZO = 3;
-      let ENCLAVAMIENTO = 2;
+
       let pathName = '/admin/interactivos/procedures/maps/alarm';
-      if (map.type_id == ALARMA) {
+      if (map.type_id == EnumTypeMap.ALARMA) {
         pathName = '/admin/interactivos/procedures/maps/alarma'
       }
-      if (map.type_id == LAZO) {
+      if (map.type_id == EnumTypeMap.LAZO) {
         pathName = '/admin/interactivos/procedures/maps/lazo'
       }
-      if (map.type_id == ENCLAVAMIENTO) {
+      if (map.type_id == EnumTypeMap.ENCLAVAMIENTO) {
         pathName = '/admin/interactivos/procedures/maps/enclavamiento'
       }
       return {
@@ -232,17 +275,17 @@ const TableMap = ({ maps }: any) => {
 
       let type = 0;
       let pathName = '/planosInteractivos/enclavamientos';
-      if (map.type_id == ALARMA) {
+      if (map.type_id == EnumTypeMap.ALARMA) {
         pathName = '/planosInteractivos/alarmas'
-        type = ALARMA;
+        type = EnumTypeMap.ALARMA;
       }
-      if (map.type_id == LAZO) {
+      if (map.type_id == EnumTypeMap.LAZO) {
         pathName = '/planosInteractivos/lazosControl'
-        type = LAZO;
+        type = EnumTypeMap.LAZO;
       }
-      if (map.type_id == ENCLAVAMIENTO) {
+      if (map.type_id == EnumTypeMap.ENCLAVAMIENTO) {
         pathName = '/planosInteractivos/enclavamientos'
-        type = ENCLAVAMIENTO;
+        type = EnumTypeMap.ENCLAVAMIENTO;
       }
       return {
         pathname: pathName,
@@ -256,8 +299,7 @@ const TableMap = ({ maps }: any) => {
 
     return (
       <CustomTableActions>
-        <button className="text-indigo-600 hover:text-indigo-900" onClick={() => showImages(rowData)} >Contenido</button>
-        
+        <CustomButtonShow onClick={() => showImages(rowData)} label="Contenido" />
         <CustomButtonShowLinkBlank
           href={typeMap(rowData)}
           label="Formas"
@@ -266,9 +308,9 @@ const TableMap = ({ maps }: any) => {
           href={typeMapUser(rowData)}
           label="Usuario"
         />
-         <CustomButtonEdit onClick={() => showEdit(rowData)} onlyIcon={true}/>
-        <CustomButtonDelete onClick={() => showDelete(rowData)} onlyIcon={true}/>
-     
+        <CustomButtonEdit onClick={() => showEdit(rowData)} onlyIcon={true} />
+        <CustomButtonDelete onClick={() => showDelete(rowData)} onlyIcon={true} />
+
       </CustomTableActions>
     );
   }
@@ -298,12 +340,27 @@ const TableMap = ({ maps }: any) => {
     },
     {
       name: '',
+      title: 'Categorias',
+      body: (raw: any) => {
+        if (raw.type_id != EnumTypeMap.ENCLAVAMIENTO)
+          return "";
+        return <>
+          <div className='text-center space-x-3'>
+            <CustomButtonActionCreate onClick={() => { showCategories(raw) }} onlyIcon={true} />
+            <CustomButtonEdit onClick={() => { showEditCategories(raw) }} onlyIcon={true} />
+          </div>
+        </>
+      },
+
+    },
+    {
+      name: '',
       title: 'Contenido',
       body: (raw: any) => {
         return <div className='text-center'>{raw?.attachments_count}</div>
       },
     },
-    
+
 
   ];
   return (
@@ -362,6 +419,19 @@ const TableMap = ({ maps }: any) => {
                 create={saveMapImage}
                 deleteById={deleteMapImage}
                 edit={editMapImage}
+              />
+              <ModalCreateCategory
+                visible={visibleCreateCategory}
+                map={currentIten}
+                close={hideCategories}
+                create={saveCategory}
+              />
+
+              <ModalEditCategory
+                visible={visibleEditCategory}
+                map={currentIten}
+                close={hideEditCategories}
+                edit={editCategory}
               />
 
               <ModalDeleteSelected
