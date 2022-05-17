@@ -1,7 +1,4 @@
 import { deleteCategory, getCategoriesByMap, getShapesFromMap } from 'api/FetchData/procedures/CategoriesService';
-import { HeaderModal } from 'components/elements/modals/ComponentsModal';
-
-import { ConfirmDialog } from 'primereact/confirmdialog'; // To use <ConfirmDialog> tag
 import { confirmDialog } from 'primereact/confirmdialog';
 import CustomSelect from 'components/evaluations/admin/forms/CustomSelect';
 import CustomSelectMultiple from 'components/evaluations/admin/forms/CustomSelectMultiple';
@@ -9,10 +6,7 @@ import { useGetCustomSession } from 'hooks/useCustomSession';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect, useState } from 'react'
-import { TYPE_VOID_SHAPE } from 'types/ConstantesShape';
-import { CategoryShapeUpdate, CategoryStore } from 'types/map/MapCategory';
-import * as Yup from 'yup'
-import { deleteActionById } from 'api/FetchData/procedures/ActionsService';
+import { CategoryShapeUpdate } from 'types/map/MapCategory';
 import ModalDeleteCategory from './ModalDeleteCategory';
 
 interface PropsModalEditCategory {
@@ -24,13 +18,22 @@ interface PropsModalEditCategory {
 
 const ModalEditCategory = ({ visible, close, edit, map }: PropsModalEditCategory) => {
 
-  const saveData = () => {
+  const session = useGetCustomSession();
+  const [categories, setCategories] = useState<any[]>([]);
+  const [shapes, setShapes] = useState<any>([]);
+  const [currentCategoryId, setCurrentCategoryId] = useState<any>();
+  const [currentShapesIds, setCurrentShapesIds] = useState<any[]>([]);
+  const [errorCategory, setErrorCategory] = useState("");
+  const [visibleDelete, setVisibleDelete] = useState(false);
+
+
+  const saveLocalData = () => {
     const data = categories.map(item => {
-      if (item.id == currentCategory) {
-        item.shapes = currentShapesSelected;
+      if (item.id == currentCategoryId) {
+        item.shapes = currentShapesIds;
       } else {
         item.shapes = item.shapes.filter((shape: any) => {
-          return currentShapesSelected.indexOf(shape) == -1
+          return currentShapesIds.indexOf(shape) == -1
         })
       }
       return item;
@@ -38,43 +41,35 @@ const ModalEditCategory = ({ visible, close, edit, map }: PropsModalEditCategory
     setCategories(data)
 
   }
-  const handleSubmit = async () => {
-    if (currentCategory) {
-      let readyShape = {
-        category_id: currentCategory,
-        shapes_ids: currentShapesSelected,
-      }
-      setErrorCategory("");
-      //  edit(1, readyShape);
-      console.log("Editar ", readyShape);
 
-      if (currentShapesSelected.length > 0) {
-        const responseOk = await edit(currentCategory, readyShape);
+  const isFormValid = () => {
+    let valid = true;
+    if (currentCategoryId) {
+      setErrorCategory("")
+    } else {
+      valid = false;
+      setErrorCategory("Campo requerido");
+    }
+    return valid;
+  }
+
+  const handleSubmit = async () => {
+    if (isFormValid()) {
+      let readyShape = {
+        category_id: currentCategoryId,
+        shapes_ids: currentShapesIds,
+      }
+      if (currentShapesIds.length > 0) {
+        const responseOk = await edit(currentCategoryId, readyShape);
         if (responseOk) {
-          saveData();
+          saveLocalData();
         }
       }
       else {
         confirmCategoryDelete();
       }
-
-
-    } else if (!currentCategory) {
-      setErrorCategory("Campo requerido");
     }
   }
-  const session = useGetCustomSession();
-  const [categories, setCategories] = useState<any[]>([]);
-  const [shapes, setShapes] = useState<any>([]);
-
-
-  const [currentCategory, setCurrentCategory] = useState<any>();
-  const [currentShapesSelected, setCurrentShapesSelected] = useState<any[]>([]);
-
-
-  const [errorCategory, setErrorCategory] = useState("");
-  const [visibleDelete, setVisibleDelete] = useState(false);
-
 
   const setValues = async () => {
     const getCategories = getCategoriesByMap(map?.id, session?.accessToken);
@@ -90,7 +85,6 @@ const ModalEditCategory = ({ visible, close, edit, map }: PropsModalEditCategory
     setShapes(shapes);
   }
 
-
   useEffect(() => {
     if (visible) {
       resetForm();
@@ -99,42 +93,39 @@ const ModalEditCategory = ({ visible, close, edit, map }: PropsModalEditCategory
 
   }, [visible]);
 
-  useEffect(() => {
-    console.log("Categorias:", categories);
-
-  }, [categories]);
-
-
   const resetForm = () => {
     setShapes([]);
     setCategories([]);
-    setCurrentCategory("");
-    setCurrentShapesSelected([]);
+    setCurrentCategoryId("");
+    setCurrentShapesIds([]);
     setErrorCategory("");
-  }
-  const removeCategory = () => {
-    deleteCategory(currentCategory, session?.accessToken);
-    let data = categories.filter((category: any) => category.id != currentCategory);
-    setCategories(data);
-    setCurrentCategory(null);
+    setVisibleDelete(false);
   }
 
-  const removeCategories = (categories:any) => {
-    Promise.all(categories.map(async (category: any) => {
+  const removeCategory = () => {
+    deleteCategory(currentCategoryId, session?.accessToken); // Elimina en la BD
+    let data = categories.filter((category: any) => category.id != currentCategoryId); // Elimina en la data Local
+    setCategories(data);
+    setCurrentCategoryId(null);
+  }
+
+  const removeCategories = (categories: any) => {
+    Promise.all(categories.map((category: any) => {
       return deleteCategory(category.id, session?.accessToken);
     })).then(data => {
       console.log(data);
     });
+    setVisibleDelete(false);
     close();
   }
 
   const confirmCategoryDelete = () => {
     confirmDialog({
-      message: 'Esta categoria  se eliminara. ¿Estas seguro que deseas continuar?',
+      message: 'Esta categoría  se eliminara. ¿Estas seguro que deseas continuar?',
       header: 'Confirmación',
       icon: 'pi pi-exclamation-triangle',
-      acceptLabel:"Si",
-      rejectLabel:"No",
+      acceptLabel: "Si",
+      rejectLabel: "No",
       accept: () => {
         removeCategory();
       },
@@ -142,13 +133,14 @@ const ModalEditCategory = ({ visible, close, edit, map }: PropsModalEditCategory
     });
   }
 
-  const closeModal = ()=>{
-    let data = categories.filter((category: any) => category.shapes.length == 0);
-    if(data.length > 0) {
+  const closeModal = () => {
+    let categoriesWithoutItems = categories.filter((category: any) => category.shapes.length == 0);
+    if (categoriesWithoutItems.length > 0) {
       setVisibleDelete(true);
     }
-    else { close()}
+    else { close() }
   }
+
   const footer = (
     <React.Fragment>
       <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={() => {
@@ -163,18 +155,17 @@ const ModalEditCategory = ({ visible, close, edit, map }: PropsModalEditCategory
     if (selectObject) {
       setErrorCategory("");
     }
-    setCurrentCategory(selectObject.value);
-    setCurrentShapesSelected(selectObject.shapes);
+    setCurrentCategoryId(selectObject.value);
+    setCurrentShapesIds(selectObject.shapes);
   }
 
   const handleChangeShape = (values: any) => {
-    setCurrentShapesSelected(values);
+    setCurrentShapesIds(values);
   }
-
 
   return (
     <div>
-      <Dialog draggable={false} header={"Editar Categorias"} visible={visible} footer={footer}
+      <Dialog draggable={false} header={"Editar Categorías"} visible={visible} footer={footer}
         breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw', minHeight: "32rem" }} onHide={closeModal}>
 
         <div className='text-sm text-pantone-325 font-semibold uppercase'><span className=''>Plano:</span> {map?.title}</div>
@@ -185,20 +176,20 @@ const ModalEditCategory = ({ visible, close, edit, map }: PropsModalEditCategory
             optionLabel={"name"}
             optionValue="id"
             onChange={handleChangeCategory}
-            value={currentCategory}
+            value={currentCategoryId}
             maxMenuHeight={150}
           />
           {errorCategory && <small className="p-error p-d-block">{errorCategory}</small>}
         </div>
 
         <div>
-          {currentCategory && <CustomSelectMultiple
-            label='Seleccionar Shapes'
+          {currentCategoryId && <CustomSelectMultiple
+            label='Seleccionar Items'
             options={shapes}
             optionLabel={"item_shape"}
             optionValue="id"
             onChange={handleChangeShape}
-            values={currentShapesSelected}
+            values={currentShapesIds}
             maxMenuHeight={150}
 
           />}
@@ -210,12 +201,6 @@ const ModalEditCategory = ({ visible, close, edit, map }: PropsModalEditCategory
           items={categories.filter((category: any) => category.shapes.length == 0)}
           deleteSelectedData={removeCategories}
         />
-
-
-
-
-
-
 
       </Dialog>
     </div>

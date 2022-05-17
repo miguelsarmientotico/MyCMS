@@ -340,7 +340,7 @@ const TableMap = ({ maps }: any) => {
     },
     {
       name: '',
-      title: 'Categorias',
+      title: 'Categorías',
       body: (raw: any) => {
         if (raw.type_id != EnumTypeMap.ENCLAVAMIENTO)
           return "";

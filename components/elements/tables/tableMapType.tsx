@@ -246,7 +246,7 @@ const TableMapType = () => {
    */
   const header = (
     <div className="table-header">
-      <h5 className="p-mx-0 p-my-1">Categorias</h5>
+      <h5 className="p-mx-0 p-my-1">Categorías</h5>
       <span className="p-input-icon-left">
         <i className="pi pi-search" />
         <InputText type="search" onInput={(e) => setGlobalFilter(e.currentTarget.value)} placeholder="Buscar..." />
@@ -359,7 +359,7 @@ const TableMapType = () => {
               <Dialog 
                 visible={mapTypeDialog} 
                 style={{ width: '450px' }} 
-                header="Nueva Categoria" 
+                header="Nueva Categoría" 
                 modal 
                 className="p-fluid" 
                 footer={mapTypeDialogFooter} 

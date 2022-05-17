@@ -208,7 +208,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
                 placeholder=""
                 value={newValues.name}
                 onChange={(event) => handleChange(event, 'name')}
-                className="px-2 border-2 rounded-lg"
+                className="px-2 border-2 rounded-lg flex-1"
               />
             </div>
             {error['errorNameLevel'].state && <span className="text-xs text-right text-red-500">* {error['errorNameLevel'].message}</span>}

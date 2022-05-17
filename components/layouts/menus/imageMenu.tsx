@@ -473,7 +473,7 @@ const ImageMenu = () => {
             <div className="flex flex-col w-full space-y-5">
               <div className="flex flex-row justify-between w-full ">
                 <p className="text-xl font-extrabold font-nunito dark:text-white">
-                  Imagenes
+                  Imágenes
                 </p>
                 <div className="flex flex-row items-center flex-none invisible h-8 px-2 lg:visible space-x-6">
                   {

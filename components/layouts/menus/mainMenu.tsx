@@ -61,17 +61,17 @@ const ElementsMenu = [
     icon: null
   },
   {
-    name: "Gestion de Documentos",
+    name: "Gestión de Documentos",
     href: "/admin/files/FileSection",
     icon: <CloudIcon className="h-6 " />
   },
   {
-    name: "Gestion de Imagenes por Nivel",
+    name: "Gestión de Imágenes por Nivel",
     href: "/admin/imagelevel/ImageSection",
     icon: <CloudIcon className="h-6 " />
   },
   {
-    name: "Gestion de Iconos",
+    name: "Gestión de Iconos",
     href: "/admin/icons/IconSection",
     icon: <CloudIcon className="h-6 " />
   },

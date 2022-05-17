@@ -15,7 +15,7 @@ const ModalDeleteCategory = ({ items, itemLabel, visible, close, deleteSelectedD
   const footer = (
     <React.Fragment>
       <Button label="No" icon="pi pi-times" className="p-button-text" onClick={close} />
-      <Button label="Si" icon="pi pi-check" className="p-button-text" onClick={() => deleteSelectedData(items)} />
+      <Button label="Si" icon="pi pi-check" className="p-button-primary" onClick={() => deleteSelectedData(items)} />
     </React.Fragment>
   );
 
@@ -34,7 +34,7 @@ const ModalDeleteCategory = ({ items, itemLabel, visible, close, deleteSelectedD
       >
         <div className="confirmation-content">
           <i className="pi pi-exclamation-triangle p-mr-3 mr-2" />
-          <span className=''> Estas categorias no tienen Formas asociados, se eliminaran. ¿Estas seguro que deseas continuar? </span>
+          <span className=''>Hay categorías sin Items asociados, se eliminaran. ¿Estas seguro que deseas continuar? </span>
           <div className='ml-5 mt-3'>
             <p><b>Registros a eliminar {items.length}:</b></p>
             {items.map((item: any) => {
