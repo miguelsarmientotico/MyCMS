@@ -146,7 +146,7 @@ const DialogAddLevel = (addLevelParams: AddLevel) => {
                 type="text" 
                 placeholder="" 
                 onChange={(event)=>inputHandler(event)}
-                className="px-2 border-2 rounded-lg" 
+                className="px-2 border-2 rounded-lg flex-1" 
               />
             </div>
             {error['errorNameLevel'].state &&<span className="text-xs text-right text-red-500">* {error['errorNameLevel'].message}</span>}
