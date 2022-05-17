@@ -349,11 +349,11 @@ export const DashboardSingle:React.FC<DashboardType> = ({dashboardData}) => {
                   <p className="w-4/5 text-xl font-semibold text-gray-600 align-middle min-h-8">
                     Documentos Recientes
                   </p>
-                  <div className="p-6">
-                    <DataTable value={products} header="Documentos Subidos" responsiveLayout="scroll" scrollable scrollHeight="flex" emptyMessage="No Existen Documentos Recientes">
-                      <Column field="id" header="ID" />
-                      <Column field="nombre" header="Nombre" />
-                      <Column field="tipo" header="Tipo" />
+                  <div className="p-3">
+                    <DataTable value={products} header="Documentos Subidos" responsiveLayout="scroll" scrollable scrollHeight="600px" emptyMessage="No Existen Documentos Recientes">
+                      <Column field="id" header="ID" style={{maxWidth:"5rem", fontSize:"14px"}} />
+                      <Column field="description" header="Descripción" style={{fontSize:"14px"}} />
+                      <Column field="tag" header="Tag" style={{ fontSize:"14px"}}/>
                     </DataTable>
                   </div>
                 </div>

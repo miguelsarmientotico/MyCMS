@@ -9,6 +9,7 @@ export enum TypeActionContent {
 }
 
 
+
 export interface ShapeAlarmStore {
     item_shape: string;
     name: string;

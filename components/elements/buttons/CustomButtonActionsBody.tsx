@@ -8,6 +8,7 @@ import { Url, UrlObject } from 'url';
 
 interface PropsCustomButton {
     onClick: any;
+    label?:string;
 }
 interface PropsCustomLinkButton {
     href: UrlObject;
@@ -16,11 +17,11 @@ interface PropsCustomLinkButton {
 }
 
 
-export const CustomButtonShow = ({ onClick }: PropsCustomButton) => {
+export const CustomButtonShow = ({ onClick, label="Mostrar" }: PropsCustomButton) => {
     return (
         <span className="custom-button">
             <button className="text-indigo-600 hover:text-indigo-900" onClick={onClick}>
-                Mostrar
+                {label}
             </button>
 
         </span>)
@@ -80,6 +81,15 @@ export const CustomButtonEdit = ({ onClick, onlyIcon = false }: PropsCustomButto
         <span className="custom-button">
             <button className="text-indigo-600 hover:text-indigo-900" onClick={onClick}>
                 {onlyIcon ? <i className='pi pi-pencil text-yellow-500 hover:text-yellow-600'></i> : "Editar"}
+            </button>
+
+        </span>)
+}
+export const CustomButtonCreate = ({ onClick, onlyIcon = false }: PropsCustomButtonDelete) => {
+    return (
+        <span className="custom-button">
+            <button className="text-indigo-600 hover:text-indigo-900" onClick={onClick}>
+                {onlyIcon ? <i className='pi pi-plus-circle text-green-500 hover:text-green-600'></i> : "Crear"}
             </button>
 
         </span>)
