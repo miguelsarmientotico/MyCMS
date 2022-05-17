@@ -2,7 +2,6 @@ import React, { ReactNode } from 'react';
 import Head from 'next/head'
 
 import '../styles/globals.css'
-import '../styles/customLeafLet.css'
 import '../styles/index.css'
 import '../styles/customRadio.css'
 import '../styles/text.css'
@@ -43,6 +42,7 @@ import '@syncfusion/ej2-richtexteditor/styles/material.css';
 import '../styles/DataTableUser.css'
 import 'leaflet-draw/dist/leaflet.draw.css'
 import 'leaflet/dist/leaflet.css'
+import '../styles/customLeafLet.css'
 
 interface AppLayoutProps {
   Component: PageWithLayoutType,

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet'
+import { ImageOverlay, MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from 'react-leaflet'
 import L from "leaflet";
 import { PlantaVirtualStructure } from 'types/PlantaVirtualType';
 import useCustomSession from 'hooks/useCustomSession';
@@ -10,6 +10,13 @@ const MapVirtual = () => {
   const { session, router } = useCustomSession('login');
 
   const [plantas, setPlantas] = useState<PlantaVirtualStructure[]>();
+
+  const southWest = L.latLng(0, 0)
+  const northEast = L.latLng(33, 51);
+  const bounds = L.latLngBounds(southWest, northEast);
+  const southWest2 = L.latLng(32.99023555965106, 0.0439453125)
+  const northEast2 = L.latLng(0.13183582116662096, 50.71289062500001);
+  const bounds2 = L.latLngBounds(southWest2, northEast2);
 
 
   const urlPlanta = (planta: PlantaVirtualStructure) => {
@@ -42,7 +49,9 @@ const MapVirtual = () => {
     })
     let customOptions: any =
     {
-      'className': 'place-detail',
+      'className': 'place-detail',/* 
+      'maxWidth': '300',
+      'bottom': '27px' */
     };
 
     if (router && session && plantas) {
@@ -51,6 +60,7 @@ const MapVirtual = () => {
         let coordinates = JSON.parse(planta?.coordinates_plant + "");
         if (coordinates) {
           let marker = L.marker([coordinates.latitud, coordinates.longitud], { icon: area == planta.file_id ? myIconActive : myIcon })
+          /* let marker = L.marker([23, 27], { icon: area == planta.file_id ? myIconActive : myIcon }) */
           marker.bindPopup(`<img class="place-icon" src="${planta.image}"> <a href="${urlPlanta(planta)}" class="place-title">${planta.name}</a>`, customOptions);
           marker.addTo(map);
           if (planta.file_id == area) marker.openPopup();
@@ -75,23 +85,41 @@ const MapVirtual = () => {
       setPlantas(payload.data);
     }
   };
-
+  const CustomizationDetails = () => {
+    const mapEvents = useMapEvents(
+      {
+        drag: () => {
+          mapEvents.panInsideBounds(bounds, { animate: false })
+        }
+      })
+    const map = useMap();
+    map.setMaxBounds(bounds2);
+    map.fitBounds(bounds)
+    map.setView(L.latLng(20, 25), 4)
+    return null;
+  }
+  //PlantaVirtual
   return (
-    <MapContainer
-      center={position}
-      zoom={16}
-      zoomDelta={0.25}
-      zoomSnap={0.25}
-      zoomControl={false}
-      wheelPxPerZoomLevel={240}
-      style={{ height: '100vh', width: '100wh' }}>
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      <SetIconsPoints />
-
-    </MapContainer>
+    <div className='mapas-planta-virtual'>
+      <MapContainer
+        crs={L.CRS.Simple}
+        minZoom={4}
+        maxZoom={6}
+        zoomDelta={0.25}
+        zoomSnap={0.25}
+        zoomControl={false}
+        wheelPxPerZoomLevel={240}
+        style={{ height: '100vh', width: '100wh' }}>
+        <ImageOverlay
+          url={"/maps/PlantaVirtual.jpg"}
+          bounds={bounds}
+          opacity={0.9}
+          zIndex={10}
+        />
+        <CustomizationDetails />
+        <SetIconsPoints />
+      </MapContainer>
+    </div>
   )
 }
 
