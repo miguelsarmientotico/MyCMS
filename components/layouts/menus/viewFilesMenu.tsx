@@ -514,7 +514,7 @@ console.log('refresh');
 
                   </div> 
                   <div className="w-auto text-center align-middle "> 
-                    Imagenes
+                    Imágenes
                   </div> 
                 </div>
                 <div className="flex flex-row items-center justify-start w-full space-x-4">

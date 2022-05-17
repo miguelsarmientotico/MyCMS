@@ -4,3 +4,9 @@ export interface MapImage {
     description: string;
     url: string;
 }
+
+export enum EnumTypeMap {
+    ALARMA = 1,
+    ENCLAVAMIENTO = 2,
+    LAZO = 3,
+}

@@ -363,7 +363,7 @@ const TableMap = () => {
               <Dialog 
                 visible={viewDialog} 
                 style={{ width: '450px' }} 
-                header="Categoria" 
+                header="Categoría" 
                 modal 
                 className="p-fluid" 
                 footer={viewDialogFooter} 

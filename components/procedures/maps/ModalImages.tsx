@@ -7,6 +7,7 @@ import MapImages from "./images/MapImages";
 import { getMapById } from "api/FetchData/procedures/MapService";
 import { CustomProgressSpineer } from "components/evaluations/admin/utilities/CustomSpinner";
 import { MapImage } from "types/map/Map";
+import { HeaderModal } from "components/elements/modals/ComponentsModal";
 
 interface PropsModalImages {
   map: any;
@@ -56,7 +57,7 @@ const ModalImages = ({ map, visible, close, create, edit, deleteById }: PropsMod
     );
   }
   const header = () => {
-    return <div className="text-xl text-center">{map.title}</div>
+    return <HeaderModal title={map.title}/>
   }
 
   return (

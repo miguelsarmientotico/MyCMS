@@ -204,7 +204,7 @@ const DialogAddIcon = (addIcon: AddIcons) => {
               mode="advanced"
               multiple
               //onUpload={onUpload} 
-              chooseLabel="Anadir"
+              chooseLabel="Añadir"
               uploadLabel="Subir"
               cancelLabel="Cancelar"
               previewWidth={100}
