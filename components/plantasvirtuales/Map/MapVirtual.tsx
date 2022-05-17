@@ -39,13 +39,12 @@ const MapVirtual = () => {
       a++;
     })
     const myIcon = L.icon({
-      iconUrl: "/maps/location2-main.png",
+      iconUrl: "/maps/FreeIcon.png",
+      className:"border-4 border-greenINCO rounded-full h-8 w-8"
     });
-    const myIconActive = new L.Icon({
-      iconUrl: "/maps/location2.png",
-      background: " radial-gradient(rgb(249, 61, 2), rgba(0, 0, 251, 0.01))",
-      borderRadius: "50%",
-      className: "shadow-2xl rounded-full"
+    const myIconActive = L.icon({
+      iconUrl: "/maps/FreeIcon.png",
+      className: "border-6 border-yellow-inco rounded-full animate-pulse h-8 w-8"
     })
     let customOptions: any =
     {
