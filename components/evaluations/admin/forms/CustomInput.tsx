@@ -1,6 +1,6 @@
 import { InputText } from "primereact/inputtext";
 
-const CustomInput = ({ label, name, value, onChange, onBlur, errors, touchedError, help }: any) => {
+const CustomInput = ({ label, name, value, onChange, onBlur, errors, touchedError, help, className=""}: any) => {
 
   const closeModal = () => {
     close();
@@ -8,7 +8,7 @@ const CustomInput = ({ label, name, value, onChange, onBlur, errors, touchedErro
 
   return (
     <div className="p-field">
-      <label htmlFor={name} className="my-1 block">{label}</label>
+      <label htmlFor={name} className={`my-1 block ${className}`}>{label}</label>
       <InputText
         name={name}
         value={value}

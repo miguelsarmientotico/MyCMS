@@ -40,7 +40,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
 
   const [description_1, setDescription_1] = useState<any>(equipment.description_1 == null ? '' : equipment.description_1);
   const [description_2, setDescription_2] = useState<any>(equipment.description_2 == null ? '' : equipment.description_2);
-  
+
 
   const [image_main, setImageMain] = useState<File | null>();
   const [imageMainError, setImageMainError] = useState<string>("");
@@ -70,7 +70,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
       fullData.append("name_english", formik.values.name_english);
     if (description_1 != '')
       fullData.append("description_1", description_1);
-    if (description_2 != '')
+    if (description_2 != null)
       fullData.append("description_2", description_2);
     if (formik.values.file_id && formik.values.file_id != '')
       fullData.append("file_id", formik.values.file_id);
@@ -99,7 +99,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
 
   return (
     <div className='mt-0 '>
-         <div className='text-lg text-black dark:text-white font-semibold mb-2'>Actualizar Datos del Interactivo</div>
+      <div className='text-lg text-black dark:text-white font-semibold mb-2'>Actualizar Datos del Interactivo</div>
       <Toast ref={toast} position="top-right" />
 
       <CustomInput
@@ -110,6 +110,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
         onBlur={formik.handleBlur}
         touchedError={formik.errors.code && formik.touched.code}
         errors={formik.errors.code}
+        className="dark:text-white "
       />
       <CustomInput
         label="Nombre"
@@ -119,6 +120,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
         onBlur={formik.handleBlur}
         touchedError={formik.errors.name && formik.touched.name}
         errors={formik.errors.name}
+        className="dark:text-white "
       />
       <CustomInput
         label="Nombre en Ingles"
@@ -128,6 +130,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
         onBlur={formik.handleBlur}
         touchedError={formik.errors.name_english && formik.touched.name_english}
         errors={formik.errors.name_english}
+        className="dark:text-white "
       />
 
       <CustomInput
@@ -138,6 +141,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
         onBlur={formik.handleBlur}
         touchedError={formik.errors.url_iteractivo && formik.touched.url_iteractivo}
         errors={formik.errors.url_iteractivo}
+        className="dark:text-white"
       />
       <CustomInput
         label="Folder Padre"
@@ -147,6 +151,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
         onBlur={formik.handleBlur}
         touchedError={formik.errors.file_id && formik.touched.file_id}
         errors={formik.errors.file_id}
+        className="dark:text-white"
       />
 
       <div className='mt-2'>
@@ -154,6 +159,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
           label="Descripcion Primaria del Equipo"
           value={description_1}
           onChange={(text: any) => setDescription_1(text)}
+          className="dark:text-white"
         />
       </div>
       <div className='mt-1'>
@@ -161,6 +167,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
           label="Descripcion Secundaria del Equipo"
           value={description_2}
           onChange={(text: any) => setDescription_2(text)}
+          className="dark:text-white"
         />
       </div>
       <CustomInputImageEdit
@@ -170,7 +177,9 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
         error={imageMainError}
         setError={setImageMainError}
         imageUrl={imageUrlMain}
-        setImageUrl={setImageUrlMain} />
+        setImageUrl={setImageUrlMain}
+        className="dark:text-white"
+      />
 
       <CustomInputImageEdit
         label="Imagen Pre-visualización"
@@ -179,7 +188,9 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
         error={imageCoverError}
         setError={setImageCoverError}
         imageUrl={imageUrlCover}
-        setImageUrl={setImageUrlCover} />
+        setImageUrl={setImageUrlCover}
+        className="dark:text-white"
+      />
 
       <CustomInputImageEdit
         label="Imagen Gif Animada"
@@ -190,6 +201,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
         imageUrl={imageUrlGift}
         setImageUrl={setImageUrlGift}
         formatAccept={IMAGE_GIFT}
+        className="dark:text-white"
       />
       <CustomInputImageEdit
         label="Imagen de Video"
@@ -199,13 +211,14 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
         setError={setImageVideoError}
         imageUrl={imageUrlVideoImage}
         setImageUrl={setImageUrlVideoImage}
+        className="dark:text-white"
       />
 
       <div className='flex space-x-4 mt-5 justify-end'>
-        
+
         <Button label="GUARDAR" icon="pi pi-check" className="p-button-outlined p-button-success p-button-sm" onClick={() => formik.handleSubmit()} />
-        <Button label="VOLVER" icon="pi pi-times" className="p-button-outlined p-button-danger p-button-sm" onClick={() => { router.back();} }/>
-        
+        <Button label="VOLVER" icon="pi pi-times" className="p-button-outlined p-button-danger p-button-sm" onClick={() => { router.back(); }} />
+
       </div>
 
     </div>

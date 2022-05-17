@@ -77,7 +77,7 @@ interface PropsCustomInputImageEdit extends PropsCustomInputImage {
   setImageUrl: any;
 }
 
-const CustomInputImageEdit = ({ label, imageFile, setImageFile, error, setError, imageUrl, setImageUrl, formatAccept=IMAGE_JPG_PNG_JPEG }: PropsCustomInputImageEdit) => {
+const CustomInputImageEdit = ({ label, imageFile, setImageFile, error, setError, imageUrl, setImageUrl, formatAccept=IMAGE_JPG_PNG_JPEG, className="" }: PropsCustomInputImageEdit) => {
 
   const sizeMaxFile = SIZE_MAX_IMAGE;
 
@@ -103,7 +103,7 @@ const CustomInputImageEdit = ({ label, imageFile, setImageFile, error, setError,
   }
 
   return <div className="p-field">
-    <label className="my-1 block">{label}</label>
+    <label className={`my-1 block ${className}`}>{label}</label>
     <DropZoneEdit file={imageFile} setFile={setImageFile} format={formatAccept} onChange={onChange} imageUrl={imageUrl} setImageUrl={setImageUrl} error={error} />
    
   </div>

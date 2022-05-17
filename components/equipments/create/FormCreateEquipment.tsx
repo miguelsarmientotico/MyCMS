@@ -81,6 +81,7 @@ const FormCreateEquipment = ({ createData, reset }: any) => {
         onBlur={formik.handleBlur}
         touchedError={formik.errors.code && formik.touched.code}
         errors={formik.errors.code}
+        className="dark:text-white"
       />
       <CustomInput
         label="Nombre"
@@ -90,6 +91,7 @@ const FormCreateEquipment = ({ createData, reset }: any) => {
         onBlur={formik.handleBlur}
         touchedError={formik.errors.name && formik.touched.name}
         errors={formik.errors.name}
+        className="dark:text-white"
       />
       <CustomInput
         label="Nombre en Ingles"
@@ -99,6 +101,7 @@ const FormCreateEquipment = ({ createData, reset }: any) => {
         onBlur={formik.handleBlur}
         touchedError={formik.errors.name_english && formik.touched.name_english}
         errors={formik.errors.name_english}
+        className="dark:text-white"
       />
       <CustomInput
         label="Dirección del Interactivo"
@@ -108,12 +111,14 @@ const FormCreateEquipment = ({ createData, reset }: any) => {
         onBlur={formik.handleBlur}
         touchedError={formik.errors.url_iteractivo && formik.touched.url_iteractivo}
         errors={formik.errors.url_iteractivo}
+        className="dark:text-white"
       />
       <div className='mt-2'>
         <CustomTextHtml
           label="Descripcion Primaria del Equipo"
           value={description_1}
           onChange={(text: any) => setDescription_1(text)}
+          className="dark:text-white"
         />
       </div>
       <div className='mt-1'>
@@ -121,6 +126,7 @@ const FormCreateEquipment = ({ createData, reset }: any) => {
           label="Descripcion Secundaria del Equipo"
           value={description_2}
           onChange={(text: any) => setDescription_2(text)}
+          className="dark:text-white"
         />
       </div>
 
@@ -131,6 +137,7 @@ const FormCreateEquipment = ({ createData, reset }: any) => {
         setImageFile={setImageMain}
         error={imageMainError}
         setError={setImageMainError}
+        className="dark:text-white"
       />
       <CustomInputImage
         label="Imagen Pre-visualización"
@@ -138,6 +145,7 @@ const FormCreateEquipment = ({ createData, reset }: any) => {
         setImageFile={setImageCover}
         error={imageCoverError}
         setError={setImageCoverError}
+        className="dark:text-white"
       />
       <CustomInputImage
         label="Imagen Gif Animada"
@@ -146,6 +154,7 @@ const FormCreateEquipment = ({ createData, reset }: any) => {
         error={imageGiftError}
         setError={setImageGiftError}
         formatAccept={IMAGE_GIFT}
+        className="dark:text-white"
       />
       <CustomInputImage
         label="Imagen de Video"
@@ -153,6 +162,7 @@ const FormCreateEquipment = ({ createData, reset }: any) => {
         setImageFile={setImageVideo}
         error={imageVideoError}
         setError={setImageVideoError}
+        className="dark:text-white"
       />
 
 
