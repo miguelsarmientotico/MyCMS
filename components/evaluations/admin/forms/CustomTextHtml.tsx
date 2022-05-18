@@ -8,7 +8,7 @@ import { RichTextEditorComponent, HtmlEditor, Inject, Toolbar, QuickToolbar, Ima
 
 
 
-const CustomTextHtml = ({ label, value, onChange, errors, items = ['Bold', 'Italic', 'Underline',
+const CustomTextHtml = ({ label, value, onChange, errors, className, items = ['Bold', 'Italic', 'Underline',
   'FontName', 'FontSize', 'FontColor', 'BackgroundColor', 'Image',
   'LowerCase', 'UpperCase', '|',
   'Formats', 'Alignments', 'NumberFormatList', 'BulletFormatList',
@@ -39,7 +39,7 @@ const CustomTextHtml = ({ label, value, onChange, errors, items = ['Bold', 'Ital
     onChange(value);
   }
   return (<div>
-    <div className="mb-1">{label}</div>
+    <div className={`mb-1 ${className}`}>{label}</div>
     <RichTextEditorComponent
       ref={(richtexteditor) => { setRichText(richtexteditor) }}
 

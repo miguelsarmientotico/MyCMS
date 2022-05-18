@@ -20,6 +20,7 @@ import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner'
 import { createFile, deleteFileById } from 'api/FetchData/files/FileService';
 import ModalDelete from 'components/elements/modals/ModalDelete';
 import ModalEditFile from 'components/navigation/files/ModalEditFile';
+import LevelItem from 'components/planosInteractivos/navigation/LevelItem';
 
 const folderTypes = [
   { name: "Carpeta Contendedora de Documentos", id: TIPO_DOCUMENTO_CARPETA_CONTENEDORA },
@@ -86,8 +87,8 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
   else {
     return {
-      redirect: {
-        destination: '/login',
+       redirect: {
+        destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
     }
@@ -212,20 +213,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
         <div className='flex flex-wrap px-3 mx-3'>
           {
             levelData?.levels.map((level: LevelEstructure) => {
-              return (
-                <div className='relative w-48 h-48 border border-gray-300 bg-gray-100 rounded-lg mx-2 my-2 active:border-blue-500 dark:border-white dark:bg-gray-400 cursor-pointer ring-gray-300 hover:ring-2'
-                  onDoubleClick={() => {
-                    router.push({
-                      pathname: '/admin/interactivos/navigation',
-                      query: { id: level.id }
-                    })
-                  }}>
-                  <div className='relative w-24 h-24 mx-auto'>
-                    <Image src={"/folder/fDarkBlue.svg"} layout='fill' />
-                  </div>
-                  <div className='text-center w-48 p-2 dark:text-white'>{level.name}</div>
-                </div>
-              )
+              return <LevelItem key={level.id} level={level}  />
             })
           }
           {
@@ -252,7 +240,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
                 }
               ]
               return (
-                <FolderItems file={file} items={items} tipos={folderTypes} />
+                <FolderItems key={file.id} file={file} items={items} tipos={folderTypes} />
               )
             })
           }
