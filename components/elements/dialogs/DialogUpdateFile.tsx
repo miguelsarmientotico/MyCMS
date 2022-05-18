@@ -4,9 +4,10 @@ import useSWR from 'swr';
 import {Level} from 'types/fileManager'
 import {File} from 'types/fileManager'
 import {Dialog} from 'primereact/dialog';
+import {Dropdown} from 'primereact/dropdown';
 import {FileUpload} from 'primereact/fileupload';
 import {Checkbox} from 'primereact/checkbox';
-import {GetToken} from 'api/RelengAPI/RelengAPI';
+import {GetToken, genericFetcher} from 'api/RelengAPI/RelengAPI';
 import {DialogLoading} from 'components/elements/dialogs/DialogLoading';
 import {EnlaceHistory} from 'types/fileManager';
 import { ProgressBar } from 'primereact/progressbar';
@@ -61,7 +62,10 @@ async function postFolder(newLevel:AddFileEspecific, addFolderParams:AddFolder){
 
 async function postFile(newFile:any, addFolderParams:AddFolder){ 
   const formData = new FormData();
+  console.log("nnnnnnnnn",newFile);
+  console.log(addFolderParams);
   formData.append("file",newFile.current.files[0]);
+  formData.append("revision",newFile.revision.id);
   formData.append("file_id", addFolderParams.fileParams.id);
   const token = await GetToken();
   const settings = {
@@ -74,6 +78,8 @@ async function postFile(newFile:any, addFolderParams:AddFolder){
     body: JSON.stringify(formData)
   };
   console.log("settings", settings);
+  console.log("nuevofiless", newFile);
+  console.log("nuevofiless", addFolderParams);
   try{
     const levelsData = await axios.post(`${process.env.RELENG_API_HOST}historical/store`, formData, {
       headers: {'Authorization': `Bearer ${token}`}
@@ -111,6 +117,11 @@ interface ResponseIcon{
   message: string;
   data: Icon[]
 }
+const revisiones = [
+  { id: 1, code: 'A' },
+  { id: 2, code: 'B' },
+  { id: 3, code: 'C' }
+];
 
 const renderFooter = (newValues:any, newFile: any, addFolderParams: any, setDialogState: any, SetError: any) => {
   return (
@@ -126,8 +137,9 @@ const renderFooter = (newValues:any, newFile: any, addFolderParams: any, setDial
             SetError('errorFileFile');
             return ;
           }
+          console.log("new values",newValues);
           setDialogState(true);
-          newFile.current && await postFile(newFile, addFolderParams);
+          newFile.current && await postFile({...newFile, revision: newValues.revision}, addFolderParams);
           await postFolder(newValues, addFolderParams);
           await addFolderParams.actualizar();
           setDialogState(false);
@@ -186,6 +198,7 @@ interface AddFileEspecific {
   secondaryCode: string;
   orden: number;
   file: any|null;
+  revision?: number;
 }
   let empty:NewFile = {
     description: "",
@@ -205,6 +218,7 @@ async function selectFile({files}:any, element:any){
 
 }
 const DialogAddFolder = (addFolderParams: AddFolder) => {
+  console.log("adddddddd", addFolderParams);
   const initialError: any = {
     errorNameFile: {
       message: "Ingrese el nombre del Folder",
@@ -227,6 +241,26 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
       state: false
     },
   };
+  
+  const [numberHistorical, setNumberHistorical] = React.useState<any>(0);
+
+  const singleElement = async ()=>{
+    const element = await genericFetcher(`${process.env.RELENG_API_HOST}fileEspecific/${addFolderParams.fileParams.id}`)
+
+    console.log("elments", element.data[0]);
+    let maximo:any = 1;
+    element.data[0].historicals.map((element:any)=>{
+      if(element.revision>maximo){
+        maximo = element.revision
+      }
+    });
+    setNumberHistorical(maximo);
+  };
+
+  useEffect(()=>{
+     singleElement(); 
+  },[addFolderParams.fileParams.name]);
+
   const [errors, setErrors] = React.useState<any>(initialError);
 
   const refUploadFile = React.useRef<any|null>(null);
@@ -237,6 +271,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
     primaryCode: '',
     secondaryCode: '',
     orden: 0,
+    revision: 1,
     file: refUploadFile
   });
   const handleChange = (event:any, name:string) => {
@@ -278,6 +313,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
       file: refUploadFile
     });
   },[addFolderParams.estado]);
+
 
   return (
     <>
@@ -360,6 +396,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
           </div>
           {
           checked && <div className="card">
+            <Dropdown value={newValues.revision!} options={revisiones.slice(numberHistorical-1,numberHistorical===3?numberHistorical:numberHistorical+1)} onChange={(event)=>handleChange(event,"revision")} optionLabel="code" placeholder="Revision" />
             <FileUpload 
               name="files[]" 
               url="https://primefaces.org/primereact/showcase/upload.php" 

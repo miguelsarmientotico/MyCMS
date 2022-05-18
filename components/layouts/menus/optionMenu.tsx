@@ -270,6 +270,7 @@ const OptionMenu = () => {
   /**
    * issues: concatenacion de data */
   const issues:Response|null = data ? data : null; 
+  console.log("issuesssss", issues);
   /**
    * isEmpty: 
    * si data existe y [0] existe y si su tamaño es 0 return true

@@ -187,7 +187,7 @@ export async function fetcher(url:string, idFile:string, type:"level"|"file", to
       files: files,
       levels: levels,
     }
-    console.log(response);
+    console.log("responseuuuu",response);
     return response;
   }
   catch(error){
