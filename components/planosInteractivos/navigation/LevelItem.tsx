@@ -27,7 +27,7 @@ const LevelItem = ({ level }: PropsLevelItem) => {
       }],
     }
   ]
-  return (<div className='relative w-48 h-48 border border-gray-300 bg-gray-100 rounded-lg mx-2 my-2 dark:border-white dark:bg-gray-400 cursor-pointer ring-gray-300 hover:ring-2'>
+  return (<button className='relative w-48 h-48  border-gray-100 bg-gray-100 rounded-lg mx-2 my-2 dark:border-white dark:bg-gray-400 cursor-pointer ring-gray-200 hover:ring-2 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none dark:bg-opacity-5'>
     <div className='relative w-48 h-48' onDoubleClick={() => {
       router.push({
         pathname: '/admin/interactivos/navigation',
@@ -35,7 +35,7 @@ const LevelItem = ({ level }: PropsLevelItem) => {
       })
     }}>
       <div className='relative w-24 h-24 mx-auto'>
-        <Image src={"/folder/fDarkBlue.svg"} layout='fill' />
+        <Image src={"/folder/fDarkBlue.svg"} layout='fill' draggable={false} />
       </div>
       <div className='text-center w-48 p-2 dark:text-white'>{level.name}</div>
     </div>
@@ -44,7 +44,7 @@ const LevelItem = ({ level }: PropsLevelItem) => {
       onClick={(event) => { if (menu != null) menu.current.toggle(event) }}>
       <i className='pi pi-ellipsis-v text-gray-900' />
     </div>
-  </div>
+  </button>
   )
 }
 

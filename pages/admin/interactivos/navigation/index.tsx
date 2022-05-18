@@ -213,7 +213,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
         <div className='flex flex-wrap px-3 mx-3'>
           {
             levelData?.levels.map((level: LevelEstructure) => {
-              return <LevelItem level={level}  />
+              return <LevelItem key={level.id} level={level}  />
             })
           }
           {
@@ -240,7 +240,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
                 }
               ]
               return (
-                <FolderItems file={file} items={items} tipos={folderTypes} />
+                <FolderItems key={file.id} file={file} items={items} tipos={folderTypes} />
               )
             })
           }

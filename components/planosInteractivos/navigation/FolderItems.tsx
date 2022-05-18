@@ -37,22 +37,35 @@ const CustomFolder = ({ file, items, url = null, imgSrc }: PropsCustomFolder) =>
     return items;
   }
 
-  return (
-    <div className={`relative w-48 h-48 border border-gray-300 bg-gray-100 rounded-lg mx-2 my-2 dark:border-white dark:bg-gray-800 ${url ? "cursor-pointer ring-gray-300 hover:ring-2" : ""}`}
-    >
-      <div className='relative w-48 h-48' onDoubleClick={redirect}>
-        <div className='relative w-24 h-24 mx-auto'>
-          <Image src={imgSrc} layout='fill' />
-        </div>
-        <div className='text-center w-48 p-2 dark:text-white'>{file.name}</div>
+  const Container = ({ children }: any) => {
+    if (url) {
+      return <button className="relative w-48 h-48  border-gray-100 bg-gray-100 rounded-lg mx-2 my-2 dark:border-white dark:bg-gray-400 cursor-pointer ring-gray-200 hover:ring-2 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none dark:bg-opacity-5">
+        {children}
+      </button>
+    } else {
+      return <div className='relative w-48 h-48  border-gray-100 bg-gray-100 rounded-lg mx-2 my-2 dark:border-white dark:bg-gray-400 ring-gray-200  ring-2 dark:bg-opacity-5'>
+        {children}
       </div>
+    }
+  }
 
-      <Menu model={itemsMenu()} popup ref={menu} id={`pop${file.id}`} />
-      <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full dark:bg-gray-400' aria-controls={`pop${file.id}`} aria-haspopup
-        onClick={(event) => { if (menu != null) menu.current.toggle(event) }}>
-        <i className='pi pi-ellipsis-v text-gray-900' />
+  return (
+    <Container>
+      <div>
+        <div className='relative w-48 h-48' onDoubleClick={redirect}>
+          <div className='relative w-24 h-24 mx-auto'>
+            <Image src={imgSrc} layout='fill' draggable={false}/>
+          </div>
+          <div className='text-center w-48 p-2 dark:text-white'>{file.name}</div>
+        </div>
+
+        <Menu model={itemsMenu()} popup ref={menu} id={`pop${file.id}`} />
+        <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full dark:bg-gray-400' aria-controls={`pop${file.id}`} aria-haspopup
+          onClick={(event) => { if (menu != null) menu.current.toggle(event) }}>
+          <i className='pi pi-ellipsis-v text-gray-900' />
+        </div>
       </div>
-    </div>
+    </Container>
   )
 
 }
