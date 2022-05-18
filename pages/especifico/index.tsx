@@ -40,7 +40,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   } else {
     return {
       redirect: {
-        destination: '/login',
+        destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
     }

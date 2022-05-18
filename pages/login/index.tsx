@@ -23,7 +23,7 @@ const Login: React.FunctionComponent = () => {
 
   useEffect(() => {
     if (session) {
-      router.push('/main');
+      router.push(`${router?.query?.origin ? decodeURIComponent(router.query.origin + "") : '/main'}`);
     }
   }, [session, status]);
 
@@ -57,25 +57,35 @@ const Login: React.FunctionComponent = () => {
       console.log("on error");
     }
     if (res.ok && res.url) {
-      router.push('/main');
+      redirectLoginSuccess();
     }
     console.log(res);
 
   };
 
+  const redirectLoginSuccess = () => {
+    let origin = router.query.origin;
+    if (origin) {
+      let urlOrigin = decodeURIComponent(router.query.origin + "");
+      router.push(urlOrigin);
+    } else {
+      router.push("/main");
+    }
+  }
+
   /**
    * * Función para procesar la Autenticación mediante OAuth Azure Active Directory
    */
-  const handleLoginAzure = async (e:any) => {
+  const handleLoginAzure = async (e: any) => {
     e.preventDefault();
     const res: any = await signIn('azure-ad-b2c', {
       callbackUrl: `${window.location.origin}/main`,
     })
   }
 
-  const handleKeypress = (e:React.KeyboardEvent<HTMLInputElement>) =>{
+  const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     console.log(e.key);
-    if(e.key === "Enter") {
+    if (e.key === "Enter") {
       console.log("hola");
       handleLogin(e);
     }
@@ -140,7 +150,7 @@ const Login: React.FunctionComponent = () => {
                     placeholder="Ingresa tu contraseña"
                     value={password}
                     onChange={onChangePassword}
-                    onKeyDown={(e)=>handleKeypress(e)}
+                    onKeyDown={(e) => handleKeypress(e)}
                   >
                   </input>
                 </div>
