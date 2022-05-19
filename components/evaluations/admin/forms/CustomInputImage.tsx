@@ -68,9 +68,10 @@ export interface PropsCustomInputImage {
   error: string;
   setError: any
   formatAccept?: string;
+  className?: string;
 }
 
-const CustomInputImage = ({ label, imageFile, setImageFile, error, setError, formatAccept = IMAGE_JPG_PNG_JPEG}: PropsCustomInputImage) => {
+const CustomInputImage = ({ label, imageFile, setImageFile, error, setError, formatAccept = IMAGE_JPG_PNG_JPEG, className=""}: PropsCustomInputImage) => {
   
   const sizeMaxFile = SIZE_MAX_IMAGE;
 
@@ -96,7 +97,7 @@ const CustomInputImage = ({ label, imageFile, setImageFile, error, setError, for
   }
 
   return <div className="p-field">
-    <label className="my-1 block">{label}</label>
+    <label className={`my-1 block ${className}`}>{label}</label>
     <DropZone file={imageFile} setFile={setImageFile} format={formatAccept} onChange={onChange} error={error} />
   </div>
 }
