@@ -143,7 +143,8 @@ export interface File{
   file_url: null;
   status: boolean;
   files: [];
-  functionsFile: FunctionsFile
+  functionsFile: FunctionsFile;
+  historicals?: [];
 };
 
 export interface SelectLevelTemp{
