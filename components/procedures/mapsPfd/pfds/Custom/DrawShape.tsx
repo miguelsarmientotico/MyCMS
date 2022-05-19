@@ -2,15 +2,16 @@ import { useMap, useMapEvents } from "react-leaflet";
 import { bounds } from "./StaticData";
 import L, { DrawOptions, LeafletEvent, Point } from "leaflet";
 import { parseText, parseTextArea } from 'api/Utils/ParseTextArea';
-import { emptyAlarma } from "../PlaneSVG";
 import { MapMode, SHAPE_FILL_OPACITY, SHAPE_OPACITY } from "types/ConstantesShape";
 import { useEffect } from "react";
-import { ShapeAlarm } from "types/map/MapShape";
+import { ShapePfd } from "types/map/Pfd";
+import { emptyShapePfd } from "hooks/maps/HookPfd";
+
 interface PropsDrawShape {
-  shapes: ShapeAlarm[];
+  shapes: ShapePfd[];
   setDisplayInfoSidebar: any;
   setCurrentShape: any;
-  currentShape: ShapeAlarm;
+  currentShape: ShapePfd;
   isDrawing: boolean;
   modeMap: MapMode;
 }
@@ -187,7 +188,7 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
       /* Deselecciona el shape Seleccionado*/
       console.log("Mode Map", modeMap);
       setDisplayInfoSidebar(false);
-      setCurrentShape(emptyAlarma)
+      setCurrentShape(emptyShapePfd)
 
     });
 
@@ -255,7 +256,7 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
       /* Deselecciona el shape Seleccionado*/
       console.log("Mode Map", modeMap);
       setDisplayInfoSidebar(false);
-      setCurrentShape(emptyAlarma)
+      setCurrentShape(emptyShapePfd)
     });
 
   }

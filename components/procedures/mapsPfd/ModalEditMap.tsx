@@ -11,6 +11,7 @@ import CustomInputImageEdit from "components/evaluations/admin/forms/CustomInput
 import { formToFormData } from "api/FetchData/Utils";
 import { useRouter } from "next/router";
 import { IMAGE_SVG } from "components/evaluations/admin/forms/CustomInputImage";
+import { EnumTypeMap } from "types/map/Map";
 
 interface PropsModalEditMap {
   map: any;
@@ -19,9 +20,8 @@ interface PropsModalEditMap {
   editData: any;
 }
 
-const ModalEditMap = ({ map, visible, editData, close }: any) => {
-  const session = useGetCustomSession();
-  const [mapTypes, setMapTypes] = useState<any[]>([]);
+const ModalEditMap = ({ map, visible, editData, close }: PropsModalEditMap) => {
+
   const [imageFile, setImageFile] = useState<File | null>();
   const [imageError, setImageError] = useState<string>("");
   const [imageSVG, setImageSVG] = useState<File | null>();
@@ -37,7 +37,7 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
       title: "",
       description: "",
       type_data: 1,
-      type_id: "",
+      type_id: EnumTypeMap.PFD,
       procedure_id: ""
     },
     validationSchema: Yup.object({
@@ -48,23 +48,16 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
   });
 
   const onSubmit = async (formulario: any) => {
-    console.log("FORMULARIO", formulario);
-    // Existe una imagen
-    if (imageFile || imageUrl) {
-      const procedure_id = router.query.procedure + "";
-      let formData = formToFormData(formulario);
-      formData.append('procedure_id', procedure_id);
-      if (imageFile) {
-        formData.append('file', imageFile);
-      }
-      if (imageSVG) {
-        formData.append("file_svg", imageSVG);
-      }
-      editData(map.id, formData);
+  
+    let formData = formToFormData(formulario);
+
+    if (imageFile) {
+      formData.append('file', imageFile);
     }
-    else {
-      setImageError("Campo Imagen Requerido");
+    if (imageSVG) {
+      formData.append("file_svg", imageSVG);
     }
+    editData(map.id, formData);
   }
 
   const resetForm = () => {
@@ -77,13 +70,6 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
     setImageSVG(null);
     setImageSVGUrl(null);
   }
-
-  const getOptionsMapTypes = async () => {
-    const res = await getMapTypes(session?.accessToken);
-    const payloadLevelData = await res.data;
-    setMapTypes(payloadLevelData.data);
-  }
-
 
   const setFormImageCurrent = () => {
     if (map.image_url) {
@@ -118,7 +104,6 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
   useEffect(() => {
     if (visible) {
       setFormikValues();
-      getOptionsMapTypes();
     } else {
       resetForm();
     }
@@ -136,7 +121,7 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
   }
 
   return (
-    <Dialog header="Editar Plano" draggable={false} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={close}>
+    <Dialog header="Editar Plano PFD's" draggable={false} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={close}>
       <CustomInput
         label="Código"
         name="code"
@@ -164,18 +149,7 @@ const ModalEditMap = ({ map, visible, editData, close }: any) => {
         touchedError={formik.errors.description && formik.touched.description}
         errors={formik.errors.description}
       />
-      <CustomDropdown
-        label="Tipo"
-        name="type_id"
-        placeholder="Selecciona el Tipo"
-        options={mapTypes}
-        value={formik.values.type_id}
-        optionLabel="title"
-        optionValue="id"
-        onChange={formik.handleChange}
-        touchedError={formik.errors.type_id && formik.touched.type_id}
-        errors={formik.errors.type_id}
-      />
+     
       <CustomInputImageEdit label="Imagen" imageFile={imageFile} setImageFile={setImageFile} error={imageError} setError={setImageError} imageUrl={imageUrl} setImageUrl={setImageUrl} />
       <CustomInputImageEdit label="Imagen SVG" imageFile={imageSVG} setImageFile={setImageSVG} error={imageSVGError} setError={setImageSVGError} imageUrl={imageSVGUrl} setImageUrl={setImageSVGUrl} formatAccept={IMAGE_SVG} />
     </Dialog>

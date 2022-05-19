@@ -2,7 +2,6 @@ import { MapContainer, ImageOverlay } from 'react-leaflet'
 import L from "leaflet";
 import 'leaflet-draw'
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
-import { Shape } from 'types/ShapeType';
 import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
 import CreateShape from './modals/CreateShape';
@@ -13,28 +12,12 @@ import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
 import CustomSpinner, { CustomLoadMap } from 'components/evaluations/admin/utilities/CustomSpinner';
 import { Toast } from 'primereact/toast';
-import { MapMode, MAP_MODE_CREATE, MAP_MODE_EDIT, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
-import ActionsButtonEnclavamiento from './Custom/ActionsButtonAlarma';
-import ActionsButtonAlarma from './Custom/ActionsButtonAlarma';
+import { MapMode} from 'types/ConstantesShape';
+import ActionsButtonAlarma from './Custom/ActionsButton';
 import ModalEditOnlyShape from './modals/ModalEditOnlyShape';
-import { set } from 'nprogress';
-import reducer, { initialState } from 'store/shapeReducer';
-import useMapAlarma from 'hooks/maps/HookAlarma';
-import { ShapeAlarm, ShapeAlarmStore, ShapeAlarmUpdate, TypeShapeContent } from 'types/map/MapShape';
+import useMapPfd from 'hooks/maps/HookPfd';
+import { ShapePfdStore } from 'types/map/Pfd';
 
-
-export const emptyAlarma: ShapeAlarm = {
-  id: 0,
-  item_shape: "",
-  color_shape: "#B80000",
-  tag: "",
-  instrument_shape: "",
-  description: "",
-  cause_shape: "",
-  solution_shape: "",
-  map_id: null,
-  type_shape: TypeShapeContent.INFORMATION
-}
 
 const PlaneSVG = () => {
 
@@ -58,7 +41,7 @@ const PlaneSVG = () => {
   const [load, setLoad] = useState(true);
   const [modeMap, setModeMap] = useState(MapMode.CREATE);
 
-  const { shapes, currentShape, setShapes, setCurrentShape, addShape, deleteShape, editShape } = useMapAlarma();
+  const { shapes, currentShape, setShapes, setCurrentShape, addShape, deleteShape, editShape } = useMapPfd();
 
 
   useEffect(() => {
@@ -95,10 +78,6 @@ const PlaneSVG = () => {
     [],
   );
 
-  const changeModeMap = (modo: MapMode) => {
-
-  }
-
   const requesMapData = async () => {
     const request = await getMapWithShape(router.query.map, session?.accessToken);
     const data = await request.data;
@@ -111,10 +90,9 @@ const PlaneSVG = () => {
     })
     setShapes(rshape);
     setLoad(false);
-
   }
 
-  const save = async (shape: ShapeAlarmStore) => {
+  const save = async (shape: ShapePfdStore) => {
     setStateLoading(true);
     let coordinates_shape = coordinates;
     let data = { ...shape, coordinates_shape };
@@ -123,7 +101,6 @@ const PlaneSVG = () => {
       let shapeAlarm = { ...data, id: response.data.data.id };
       addShape(shapeAlarm);
       setVisibleCreate(false)
-    //  setVisibleInfo(true);
       toastShowOk();
 
     } catch (error) {
@@ -139,7 +116,7 @@ const PlaneSVG = () => {
     toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
   }
 
-  const edit = async (id: number, shape: ShapeAlarmUpdate) => {
+  const edit = async (id: number, shape: any) => {
     setStateLoading(true);
     let data = { ...shape, id };
     try {
@@ -238,7 +215,7 @@ const PlaneSVG = () => {
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
-        maxZoom={1}
+        maxZoom={4}
         zoom={-1}
 
         zoomDelta={0.25}

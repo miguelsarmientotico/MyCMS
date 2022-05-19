@@ -14,7 +14,7 @@ const items = [
   { label: 'EDITAR', value: MapMode.EDIT },
   { label: 'TODOS', value: MapMode.SHOW_ALL },
 ]
-const ActionsButtonAlarma = ({ changeModeMap, modeMap }: PropsActionButtonLazo) => {
+const ActionsButton = ({ changeModeMap, modeMap }: PropsActionButtonLazo) => {
 
 
   const onChange = (e: any) => {
@@ -39,4 +39,4 @@ const ActionsButtonAlarma = ({ changeModeMap, modeMap }: PropsActionButtonLazo) 
   );
 }
 
-export default React.memo(ActionsButtonAlarma);
+export default React.memo(ActionsButton);

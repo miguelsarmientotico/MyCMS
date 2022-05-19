@@ -310,8 +310,8 @@ const TableMap = ({ maps }: any) => {
           href={typeMapUser(rowData)}
           label="Usuario"
         />
-        <CustomButtonEdit onClick={() => showEdit(rowData)} onlyIcon={true} />
-        <CustomButtonDelete onClick={() => showDelete(rowData)} onlyIcon={true} />
+        <CustomButtonEdit onClick={() => showEdit(rowData)}  />
+        <CustomButtonDelete onClick={() => showDelete(rowData)}  />
 
       </CustomTableActions>
     );
@@ -377,9 +377,6 @@ const TableMap = ({ maps }: any) => {
                 visible={visibleEdit}
                 editData={editData}
                 close={hideEdit}
-                createAction={saveMapImage}
-                deleteAction={deleteMapImage}
-                editAction={editMapImage}
               />
 
               <ModalDelete
@@ -389,8 +386,6 @@ const TableMap = ({ maps }: any) => {
                 visible={visibleDelete}
                 close={hideDelete}
               />
-
-           
 
               <ModalDeleteSelected
                 items={selectedItems}

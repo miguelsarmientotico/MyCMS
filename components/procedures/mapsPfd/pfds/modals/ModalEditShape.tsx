@@ -8,13 +8,14 @@ import { Dialog } from 'primereact/dialog';
 import React, { useEffect } from 'react';
 import { HTML_EDITOR_INFORMATION_SHAPE, REGEX_COLOR_HEXADECIMAL, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import { ShapeAlarm, ShapeAlarmUpdate, TypeShapeContent } from 'types/map/MapShape';
+import { ShapePfd, ShapePfdUpdate } from 'types/map/Pfd';
 import * as Yup from 'yup'
 
 interface PropsModalEditShape {
   visible: boolean;
   close: () => void;
-  edit: (id: number, shape: ShapeAlarmUpdate) => void;
-  currentShape: ShapeAlarm;
+  edit: (id: number, shape: ShapePfdUpdate) => void;
+  currentShape: ShapePfd;
 }
 const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditShape) => {
   
@@ -22,11 +23,8 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
     formik.setValues({
       item_shape: currentShape?.item_shape,
       color_shape: getColorInput(currentShape?.color_shape),
-      tag: currentShape?.tag,
-      instrument_shape: currentShape?.instrument_shape,
+      name: currentShape?.name,
       description: currentShape?.description,
-      cause_shape: currentShape?.cause_shape,
-      solution_shape: currentShape?.solution_shape,
     })
   }
 
@@ -34,15 +32,12 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
     initialValues: {
       item_shape: "",
       color_shape: "FFE100",
-      tag: "",
-      instrument_shape: "",
+      name: "",
       description: "",
-      cause_shape: "",
-      solution_shape: "",
     },
     validationSchema: Yup.object({
       item_shape: Yup.string().required("Ingrese el identificador"),
-      tag: Yup.string().required("Escriba texto"),
+      name: Yup.string().required("Campo Requerido"),
       color_shape: Yup.string().required("Campo Requerido").matches(
         REGEX_COLOR_HEXADECIMAL,
         "Color Hexadecimal invalido"
@@ -53,12 +48,9 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
         ...currentShape,
         color_shape: getColorHex(),
         item_shape: formik.values.item_shape,
-        tag: formik.values.tag,
+        tag: formik.values.item_shape,
         description: formik.values.description,
-        cause_shape: formik.values.cause_shape,
-        solution_shape: formik.values.solution_shape,
-        instrument_shape: formik.values.instrument_shape,
-        name: formik.values.item_shape,
+        name: formik.values.name,
         type_shape: TypeShapeContent.INFORMATION
       }
 
@@ -83,15 +75,7 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
   const handleChangeDescription = (text: any) => {
     formik.values.description = text;
   }
-  const handleChangeCausas = (text: any) => {
-    formik.values.cause_shape = text;
-  }
-  const handleChangeSolution = (text: any) => {
-    formik.values.solution_shape = text;
-  }
-  const handleChangeInstruments = (text: any) => {
-    formik.values.instrument_shape = text;
-  }
+
   const resetForm = () => {
     formik.resetForm();
   }
@@ -139,27 +123,19 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
         errors={formik.errors.item_shape}
       />
       <CustomInputArea
-        label="Tag"
-        name="tag"
-        value={formik.values.tag}
+        label="Name"
+        name="name"
+        value={formik.values.name}
         onChange={formik.handleChange}
         onBlur={formik.handleBlur}
-        touchedError={formik.errors.tag && formik.touched.tag}
-        errors={formik.errors.tag}
+        touchedError={formik.errors.name && formik.touched.name}
+        errors={formik.errors.name}
       />
 
       <div className='w-full'>
-        <CustomTextHtml label="Instrumentos" onChange={handleChangeInstruments} errors={formik.errors.instrument_shape} value={formik.values.instrument_shape} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
-      </div>
-      <div className='w-full'>
         <CustomTextHtml label="Descripción" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
       </div>
-      <div className='w-full'>
-        <CustomTextHtml label="Causas" onChange={handleChangeCausas} errors={formik.errors.cause_shape} value={formik.values.cause_shape} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
-      </div>
-      <div className='w-full'>
-        <CustomTextHtml label="Solución" onChange={handleChangeSolution} errors={formik.errors.solution_shape} value={formik.values.solution_shape} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
-      </div>
+     
 
     </Dialog>
   );

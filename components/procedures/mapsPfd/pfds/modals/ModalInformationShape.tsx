@@ -3,6 +3,7 @@ import { ShapeButtonEdit, ShapeButtonDelete } from "components/elements/buttons/
 import { Sidebar } from "primereact/sidebar"
 import { useEffect, useState } from "react"
 import { ShapeAlarm, ShapeAlarmUpdate } from "types/map/MapShape"
+import { ShapePfd, ShapePfdUpdate } from "types/map/Pfd"
 import ModalDeleteShape from "./ModalDeleteShape"
 import ModalEditShape from "./ModalEditShape"
 
@@ -10,8 +11,8 @@ interface PropsModalInformationShape {
   visible: boolean;
   close: () => void;
   deleteShape: any;
-  edit: (id: number, shape: ShapeAlarmUpdate) => void;
-  currentShape: ShapeAlarm;
+  edit: (id: number, shape: ShapePfdUpdate) => void;
+  currentShape: ShapePfd;
   visibleEdit: boolean;
   setVisibleEdit: any;
 }
@@ -39,23 +40,14 @@ const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape
 
         <div className="px-3 py-1 text-lg  text-right font-bold bg-pantone-325 text-white">
           Item: {currentShape?.item_shape}
-
-
-          <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.tag) }} />
-
-
+          <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.name) }} />
         </div>
 
         <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
 
-          <span className="text-lg text-pantone-325 font-medium">Instrumentos</span>
-          <div dangerouslySetInnerHTML={{ __html: currentShape?.instrument_shape }} />
           <span className="text-lg text-pantone-325 font-medium">Descripción</span>
           <div dangerouslySetInnerHTML={{ __html: currentShape?.description }} />
-          <span className="text-lg text-pantone-325 font-medium">Causas</span>
-          <div dangerouslySetInnerHTML={{ __html: currentShape?.cause_shape }} />
-          <span className="text-lg text-pantone-325 font-medium">Solución</span>
-          <div dangerouslySetInnerHTML={{ __html: currentShape?.solution_shape }} />
+         
         </div>
         <div>
           <div className="text-right absolute bottom-3 right-10">

@@ -4,12 +4,13 @@ import { useSession } from 'next-auth/react';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React from 'react';
+import { ShapePfd } from 'types/map/Pfd';
 
 
 interface PropsModalDeleteShape {
-  visible: any;
+  visible: boolean;
   close: any;
-  currentShape: any;
+  currentShape: ShapePfd;
   deleteShape: any;
 }
 const ModalDeleteShape = ({ visible, close, currentShape,  deleteShape }: PropsModalDeleteShape) => {

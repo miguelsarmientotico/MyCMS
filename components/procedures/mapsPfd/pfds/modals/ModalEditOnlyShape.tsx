@@ -5,13 +5,14 @@ import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React, { useEffect } from 'react';
 import { REGEX_COLOR_HEXADECIMAL } from 'types/ConstantesShape';
+import { ShapePfd } from 'types/map/Pfd';
 import * as Yup from 'yup'
 
 interface PropsModalEditShape {
   visible: any;
   close: () => void;
   edit: any;
-  currentShape: any;
+  currentShape: ShapePfd;
 }
 const ModalEditOnlyShape = ({ visible, close, edit, currentShape }: PropsModalEditShape) => {
 
