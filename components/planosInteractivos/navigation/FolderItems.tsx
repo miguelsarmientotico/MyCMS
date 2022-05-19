@@ -4,6 +4,7 @@ import { Menu } from 'primereact/menu';
 import { useRouter } from 'next/router';
 import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_DOCUMENTO_VIDEO, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_PLANTA_VIRTUAL } from 'types/FolderTypes';
 import { UrlObject } from 'url';
+import { EnumInteractivoType } from 'types/interactivo/InteractivoProcedure';
 
 interface PropsCustomFolder {
   file: any;
@@ -94,7 +95,7 @@ const FolderItems = ({ file, items }: any) => {
           url={url_interactivo} />)
 
     case TIPO_PIDS:
-      const url_pids = { pathname: '/admin/interactivos/procedures', query: { file: file.id } };
+      const url_pids = { pathname: '/admin/interactivos/procedures', query: { file: file.id, type:EnumInteractivoType.PIDS } };
       return (
         <CustomFolder
           file={file}
@@ -103,7 +104,7 @@ const FolderItems = ({ file, items }: any) => {
           url={url_pids} />)
 
     case TIPO_PFD:
-      const url_pfd = { pathname: '/admin/interactivos/procedures', query: { file: file.id } }
+      const url_pfd = { pathname: '/admin/interactivos/procedures', query: { file: file.id, type:EnumInteractivoType.PFD } }
       return (
         <CustomFolder
           file={file}
