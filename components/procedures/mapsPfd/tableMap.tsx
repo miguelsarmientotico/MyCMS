@@ -24,6 +24,9 @@ import { EnumTypeMap } from 'types/map/Map';
 import { repeatWhen } from 'rxjs';
 import { createCategory, editCategoryById } from 'api/FetchData/procedures/CategoriesService';
 import { CategoryShapeUpdate, CategoryStore } from 'types/map/MapCategory';
+import { UrlObject } from 'url';
+import Link from 'next/link';
+import { Button } from 'primereact/button';
 
 const TableMap = ({ maps }: any) => {
   const router = useRouter();
@@ -235,10 +238,22 @@ const TableMap = ({ maps }: any) => {
 
 
   const leftToolbarTemplate = () => {
+    let pathName: UrlObject = {
+      pathname: '/admin/interactivos/procedures/mapsPfd/diagramaMain',
+      query: { map: 232 }
+    }
     return (
       <CustomTableToolbar>
+        
         <CustomButtonCreate onClick={showCreate} />
         <CustomButtonDeleteToolbar onClick={showDeleteSelected} disabled={!selectedItems || !selectedItems.length} />
+        <Link
+          href={pathName}
+        >
+          <a className="text-indigo-600 "  target="_blank" >
+            <Button icon="pi pi-external-link" label={"Diagrama Principal"} className="p-button-outlined  p-button-sm" />
+          </a>
+        </Link>
       </CustomTableToolbar>
     )
   }
@@ -289,7 +304,7 @@ const TableMap = ({ maps }: any) => {
         pathName = '/planosInteractivos/enclavamientos'
         type = EnumTypeMap.ENCLAVAMIENTO;
       }
-      
+
       return {
         pathname: pathName,
         query: {
@@ -310,8 +325,8 @@ const TableMap = ({ maps }: any) => {
           href={typeMapUser(rowData)}
           label="Usuario"
         />
-        <CustomButtonEdit onClick={() => showEdit(rowData)}  />
-        <CustomButtonDelete onClick={() => showDelete(rowData)}  />
+        <CustomButtonEdit onClick={() => showEdit(rowData)} />
+        <CustomButtonDelete onClick={() => showDelete(rowData)} />
 
       </CustomTableActions>
     );
@@ -339,7 +354,7 @@ const TableMap = ({ maps }: any) => {
       name: 'type.title',
       title: 'TIPO'
     },
-    
+
 
   ];
   return (
