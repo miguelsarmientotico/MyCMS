@@ -41,7 +41,7 @@ const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape
         className="sidebar-admin">
 
         <div className="px-3 py-1 text-lg  text-right font-bold bg-pantone-325 text-white">
-          Titulo: {currentShape?.title}
+     
           <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.title) }} />
         </div>
 

@@ -12,7 +12,7 @@ import { Dialog } from 'primereact/dialog';
 import React, { useEffect, useState } from 'react'
 import { HTML_EDITOR_INFORMATION_SHAPE, REGEX_COLOR_HEXADECIMAL, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import { ShapeAlarmStore, TypeShapeContent } from 'types/map/MapShape';
-import { DiagramaMainPfdStore, MapPfd, ShapePfdStore } from 'types/map/Pfd';
+import { DiagramaMainPfdStore, EnumDiagramLocation, MapPfd, ShapePfdStore } from 'types/map/Pfd';
 import * as Yup from 'yup'
 
 
@@ -47,6 +47,7 @@ const CreateShape = ({ visible, close, save }: PropsCreateShape) => {
       let readyShape = {
         color_shape: getColorHex(),
         map_id: currentPfdId,
+        location: EnumDiagramLocation.LOCATION_1
       }
       console.log("Creando", readyShape);
       save(readyShape);

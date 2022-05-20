@@ -6,7 +6,7 @@ import { Dialog } from 'primereact/dialog';
 import React, { useEffect } from 'react';
 import { HTML_EDITOR_INFORMATION_SHAPE, REGEX_COLOR_HEXADECIMAL, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 
-import { DiagramaMainPfdUpdate, MapPfd, ShapePfd, ShapePfdUpdate } from 'types/map/Pfd';
+import { DiagramaMainPfdUpdate, EnumDiagramLocation, MapPfd, ShapePfd, ShapePfdUpdate } from 'types/map/Pfd';
 import * as Yup from 'yup'
 
 interface PropsModalEditShape {
@@ -16,7 +16,7 @@ interface PropsModalEditShape {
   currentShape: MapPfd;
 }
 const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditShape) => {
-  
+
   const setFormikValues = () => {
     formik.setValues({
       color_shape: getColorInput(currentShape?.color_shape),
@@ -36,7 +36,8 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
     onSubmit: (values) => {
       let readyShape = {
         color_shape: getColorHex(),
-        map_id: currentShape.id
+        map_id: currentShape.id,
+        location: EnumDiagramLocation.LOCATION_1
       }
       console.log("Editar", readyShape);
       edit(currentShape.id, readyShape);
@@ -57,7 +58,7 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
     }
     return color;
   }
- 
+
 
   const resetForm = () => {
     formik.resetForm();
@@ -98,8 +99,8 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
         touchedError={formik.errors.color_shape && formik.touched.color_shape}
         errors={formik.errors.color_shape}
       />
-     
-     
+
+
 
     </Dialog>
   );

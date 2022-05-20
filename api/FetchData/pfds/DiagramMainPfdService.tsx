@@ -7,12 +7,16 @@ export const getMapsPfd = (token: any) => {
       'Content-Type': 'application/json',
       accept: 'application/json',
     }
-  }).then((response:any) => response.data.data);
+  }).then((response:any) => {
+    let maps = response.data.data
+    parseJson(maps); 
+    return maps;
+  });
 }
 
 export const editMapUbication = async (id: any, body: any, token: any) => {
   return getMapsPfd(token);
-  /*return apiRest.put(`/shapes/update/${id}`, body, {
+  /*return apiRest.put(`/maps/update/${id}`, body, {
     headers: {
       'Authorization': `Bearer ${token}`,
       'Content-Type': 'application/json',

@@ -32,15 +32,22 @@ export interface ShapePfd {
     coordinates_shape: any;
 }
 
+export enum EnumDiagramLocation{
+    LOCATION_1 = "1"
+}
 export interface DiagramaMainPfdStore {
     map_id: number;
     color_shape: string;
+    location: EnumDiagramLocation;
     coordinates_shape?: any;
 }
+
+
 
 export interface DiagramaMainPfdUpdate {
     map_id: number;
     color_shape: string;
+    location: EnumDiagramLocation;
 }
 
 export interface MapPfd {

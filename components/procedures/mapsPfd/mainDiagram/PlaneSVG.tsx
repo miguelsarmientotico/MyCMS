@@ -13,7 +13,7 @@ import CustomSpinner, { CustomLoadMap } from 'components/evaluations/admin/utili
 import { Toast } from 'primereact/toast';
 import { MapMode } from 'types/ConstantesShape';
 import ActionsButtonAlarma from './Custom/ActionsButton';
-import { DiagramaMainPfdStore, DiagramaMainPfdUpdate  } from 'types/map/Pfd';
+import { DiagramaMainPfdStore, DiagramaMainPfdUpdate, EnumDiagramLocation  } from 'types/map/Pfd';
 import useDiagramPfd from 'hooks/maps/HookDiagramPfd';
 import { editMapUbication, getMapsPfd } from 'api/FetchData/pfds/DiagramMainPfdService';
 
@@ -149,6 +149,7 @@ const PlaneSVG = () => {
             coordinates_shape: "",
             color_shape:"",
             map_id: currentMap.id,
+            location: EnumDiagramLocation.LOCATION_1
         }
         await editMapUbication(currentMap?.id, body, session?.accessToken);
         editMap(body);
