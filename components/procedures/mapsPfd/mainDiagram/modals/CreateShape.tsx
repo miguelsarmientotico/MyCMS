@@ -1,61 +1,77 @@
+import { getMapsPfd } from 'api/FetchData/pfds/DiagramMainPfdService';
 import CustomColorPicker, { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import CustomInputArea from 'components/evaluations/admin/forms/CustomInputArea';
+import CustomSelect from 'components/evaluations/admin/forms/CustomSelect';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import { useFormik } from 'formik';
+import { useGetCustomSession } from 'hooks/useCustomSession';
 import { useRouter } from 'next/router';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { HTML_EDITOR_INFORMATION_SHAPE, REGEX_COLOR_HEXADECIMAL, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import { ShapeAlarmStore, TypeShapeContent } from 'types/map/MapShape';
-import { ShapePfdStore } from 'types/map/Pfd';
+import { DiagramaMainPfdStore, MapPfd, ShapePfdStore } from 'types/map/Pfd';
 import * as Yup from 'yup'
 
 
 interface PropsCreateShape {
   visible: boolean;
   close: any;
-  save: (shape: ShapePfdStore) => void;
+  save: (shape: DiagramaMainPfdStore) => void;
 }
 const CreateShape = ({ visible, close, save }: PropsCreateShape) => {
 
   const router = useRouter();
+  const session = useGetCustomSession();
+  const [mapsPfd, setMapsPfd] = useState<MapPfd[]>([]);
+  const [currentPfdId, setCurrentPfdId] = useState<any>("");
+  const [error, setError] = useState<string>("");
 
   const formik = useFormik({
     initialValues: {
-      item_shape: "",
       color_shape: "FFE100",
-      name: "",
-      description: "",
     },
     validationSchema: Yup.object({
-      item_shape: Yup.string().required("Campo Requerido"),
-      name: Yup.string().required("Campo requerido"),
       color_shape: Yup.string().required("Campo Requerido").matches(
         REGEX_COLOR_HEXADECIMAL,
         "Color Hexadecimal invalido"
       )
     }),
-    onSubmit: (values) => {
-      console.log(values)
-      let map_id = parseInt(router.query.map + "");
-      let readyShape = {
-        color_shape: getColorHex(),
-        item_shape: formik.values.item_shape,
-        tag: formik.values.item_shape,
-        name: formik.values.name,
-        description: formik.values.description,
-        map_id: map_id,
-        type_shape: TypeShapeContent.INFORMATION
-      }
-      save(readyShape);
-    }
+    onSubmit: (values) => handleSubmit(values)
   })
 
+  const handleSubmit = (values: any) => {
+    if (isValidForm()) {
+      let readyShape = {
+        color_shape: getColorHex(),
+        map_id: currentPfdId,
+      }
+      console.log("Creando", readyShape);
+      save(readyShape);
+    }
+  }
+
+  const isValidForm = () => {
+    let valid = true;
+    if (currentPfdId) {
+      setError("");
+    } else {
+      setError("Campo Requerido");
+      valid = false;
+    }
+    return valid;
+  }
+
+  const getMaps = async () => {
+    const maps = await getMapsPfd(session?.accessToken);
+    setMapsPfd(maps);
+  }
   useEffect(() => {
     if (visible) {
       resetForm();
+      getMaps();
     }
 
   }, [visible]);
@@ -69,12 +85,13 @@ const CreateShape = ({ visible, close, save }: PropsCreateShape) => {
     }
     return color;
   }
-  const handleChangeDescription = (text: any) => {
-    formik.values.description = text;
-  }
- 
+
+
   const resetForm = () => {
     formik.resetForm();
+    setCurrentPfdId(null);
+    setError("");
+
   }
   const footer = (
     <React.Fragment>
@@ -86,45 +103,41 @@ const CreateShape = ({ visible, close, save }: PropsCreateShape) => {
     </React.Fragment>
   );
 
-
-
+  const handleSelectMap = (objectSelect: any) => {
+    setCurrentPfdId(objectSelect.value);
+  }
 
   return (
     <div>
       <Dialog draggable={false} header="Crear" visible={visible} footer={footer} style={{ width: '60vw' }} onHide={close}>
+        <div>
+          <CustomSelect
+            label="Seleccione el plano"
+            onChange={handleSelectMap}
+            options={mapsPfd}
+            optionLabel="title"
+            optionValue='id'
+            value={currentPfdId}
+          />
+          {error && <small className="p-error p-d-block">{error}</small>}
+        </div>
         <CustomColorPickerInput
           name={"color_shape"}
-          label="Seleccione Color de las formas"
+          label="Seleccione Color"
           value={formik.values.color_shape}
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           touchedError={formik.errors.color_shape && formik.touched.color_shape}
           errors={formik.errors.color_shape}
         />
-        <CustomInput
-          label="Item"
-          name="item_shape"
-          value={formik.values.item_shape}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
-          touchedError={formik.errors.item_shape && formik.touched.item_shape}
-          errors={formik.errors.item_shape}
-        />
-        <CustomInputArea
-          label="Nombre"
-          name="name"
-          value={formik.values.name}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
-          touchedError={formik.errors.name && formik.touched.name}
-          errors={formik.errors.name}
-        />
 
-      
-        <div className='w-full'>
-          <CustomTextHtml label="Descripción" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
+        <div className='h-24'>
+
         </div>
-      
+
+
+
+
       </Dialog>
     </div>
   )

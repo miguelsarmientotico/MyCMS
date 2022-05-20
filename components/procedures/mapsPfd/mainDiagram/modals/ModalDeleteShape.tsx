@@ -4,13 +4,13 @@ import { useSession } from 'next-auth/react';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React from 'react';
-import { ShapePfd } from 'types/map/Pfd';
+import { MapPfd, ShapePfd } from 'types/map/Pfd';
 
 
 interface PropsModalDeleteShape {
   visible: boolean;
   close: any;
-  currentShape: ShapePfd;
+  currentShape: MapPfd;
   deleteShape: any;
 }
 const ModalDeleteShape = ({ visible, close, currentShape,  deleteShape }: PropsModalDeleteShape) => {
@@ -39,7 +39,7 @@ const ModalDeleteShape = ({ visible, close, currentShape,  deleteShape }: PropsM
         <div className="confirmation-content">
           <i className="pi pi-exclamation-triangle p-mr-3 mr-2" />
           ¿Estas Seguro de Eliminar este Registro?
-          <div className='ml-5 mt-3'>Registro a eliminar: <b> {currentShape?.item_shape}</b></div>
+          <div className='ml-5 mt-3'>Registro a eliminar: <b> {currentShape?.title}</b></div>
         </div>
       </Dialog>
     </>

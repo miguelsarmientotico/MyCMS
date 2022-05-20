@@ -32,3 +32,21 @@ export interface ShapePfd {
     coordinates_shape: any;
 }
 
+export interface DiagramaMainPfdStore {
+    map_id: number;
+    color_shape: string;
+    coordinates_shape?: any;
+}
+
+export interface DiagramaMainPfdUpdate {
+    map_id: number;
+    color_shape: string;
+}
+
+export interface MapPfd {
+    id: number;
+    title: string;
+    code: string;
+    color_shape: string;
+    coordinates_shape?: any;
+}

@@ -11,7 +11,6 @@ interface PropsActionButtonLazo {
 
 const items = [
   { label: 'CREAR', value: MapMode.CREATE },
-  { label: 'EDITAR', value: MapMode.EDIT },
   { label: 'TODOS', value: MapMode.SHOW_ALL },
 ]
 const ActionsButton = ({ changeModeMap, modeMap }: PropsActionButtonLazo) => {

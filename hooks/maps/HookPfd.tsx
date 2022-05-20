@@ -15,6 +15,7 @@ export const emptyShapePfd: ShapePfd = {
   description: "",
   type_shape: TypeShapeContent.INFORMATION,
   map_id: 0,
+  coordinates_shape:null,
 }
 
 const useMapPfd = () => {

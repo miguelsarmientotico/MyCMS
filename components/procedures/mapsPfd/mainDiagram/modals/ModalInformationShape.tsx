@@ -3,7 +3,7 @@ import { ShapeButtonEdit, ShapeButtonDelete } from "components/elements/buttons/
 import { Sidebar } from "primereact/sidebar"
 import { useEffect, useState } from "react"
 import { ShapeAlarm, ShapeAlarmUpdate } from "types/map/MapShape"
-import { ShapePfd, ShapePfdUpdate } from "types/map/Pfd"
+import { DiagramaMainPfdUpdate, MapPfd, ShapePfd, ShapePfdUpdate } from "types/map/Pfd"
 import ModalDeleteShape from "./ModalDeleteShape"
 import ModalEditShape from "./ModalEditShape"
 
@@ -11,8 +11,8 @@ interface PropsModalInformationShape {
   visible: boolean;
   close: () => void;
   deleteShape: any;
-  edit: (id: number, shape: ShapePfdUpdate) => void;
-  currentShape: ShapePfd;
+  edit: (id: number, shape: DiagramaMainPfdUpdate) => void;
+  currentShape: MapPfd;
   visibleEdit: boolean;
   setVisibleEdit: any;
 }
@@ -31,6 +31,8 @@ const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape
         showCloseIcon={false} // icono de X para cerrar modal
         style={{
           width: '35vw',
+          minWidth:"200px",
+          maxWidth:"400px",
           height: '85vh',
           borderRadius: '0px 10px 10px 0px',
           border: '1px solid #CECECE',
@@ -39,18 +41,18 @@ const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape
         className="sidebar-admin">
 
         <div className="px-3 py-1 text-lg  text-right font-bold bg-pantone-325 text-white">
-          Item: {currentShape?.item_shape}
-          <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.name) }} />
+          Titulo: {currentShape?.title}
+          <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.title) }} />
         </div>
 
         <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
 
           <span className="text-lg text-pantone-325 font-medium">Descripción</span>
-          <div dangerouslySetInnerHTML={{ __html: currentShape?.description }} />
+          <div dangerouslySetInnerHTML={{ __html: currentShape?.title }} />
          
         </div>
         <div>
-          <div className="text-right absolute bottom-3 right-10">
+          <div className="text-right ">
             <div className="flex-row space-x-2 ">
               <ShapeButtonEdit onClick={() => { setVisibleEdit(true) }} />
               <ShapeButtonDelete onClick={() => { setVisibleDelete(true) }} />
