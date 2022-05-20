@@ -396,7 +396,7 @@ const DialogAddFolder = (addFolderParams: AddFolder) => {
           </div>
           {
           checked && <div className="card">
-            <Dropdown value={newValues.revision!} options={revisiones.slice(numberHistorical-1,numberHistorical===3?numberHistorical:numberHistorical+1)} onChange={(event)=>handleChange(event,"revision")} optionLabel="code" placeholder="Revision" />
+            <Dropdown value={newValues.revision!} options={revisiones.slice(numberHistorical-1,revisiones.length)} onChange={(event)=>handleChange(event,"revision")} optionLabel="code" placeholder="Revision" />
             <FileUpload 
               name="files[]" 
               url="https://primefaces.org/primereact/showcase/upload.php" 
