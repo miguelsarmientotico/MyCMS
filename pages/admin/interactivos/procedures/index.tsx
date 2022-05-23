@@ -13,6 +13,7 @@ import { getProceduresByFile } from 'api/FetchData/procedures/ProceduresService'
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 import { HeaderTitleBread } from 'components/elements/breadcrumb/Breadcrumb';
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
+import { EnumInteractivoType } from 'types/interactivo/InteractivoProcedure';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
@@ -35,7 +36,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
   else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -46,13 +47,26 @@ const RegisterProcedure = ({ procedures, breadcrumb }: InferGetServerSidePropsTy
 
   const [breadcrumbFile, setBreadcrumbFile] = useState<any>(breadcrumb);
   const { session, router } = useCustomSession('login')
+
+  const getTypeInteractivo = () => {
+    let type = router.query.type;
+    if (type == EnumInteractivoType.PFD) {
+      return EnumInteractivoType.PFD;
+    }
+    else {
+      return EnumInteractivoType.PIDS
+    }
+  }
+
+  let typeInteractivo = getTypeInteractivo();
+  
   return (
     <>
       <div>
         <HeaderTitleBread title={'Procedimientos Interactivos'} breadcrumbFile={breadcrumbFile} />
       </div>
       <div className='overflow-y-auto h-full'>
-        <TableProcedure procedures={procedures} />
+        <TableProcedure procedures={procedures}  typeInteractivo={typeInteractivo}/>
       </div>
     </>
   );
