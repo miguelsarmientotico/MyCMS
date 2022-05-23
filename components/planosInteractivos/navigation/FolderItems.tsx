@@ -54,10 +54,10 @@ const CustomFolder = ({ file, items, url = null, imgSrc }: PropsCustomFolder) =>
     <Container>
       <div>
         <div className='relative w-48 h-48' onDoubleClick={redirect}>
-          <div className='relative w-24 h-24 mx-auto'>
+          <div className='relative w-24 h-24 mx-auto mt-3'>
             <Image src={imgSrc} layout='fill' draggable={false}/>
           </div>
-          <div className='text-center w-48 p-2 dark:text-white'>{file.name}</div>
+          <div className='text-center w-48 px-2 py-1 dark:text-white text-sm'>{file.name}</div>
         </div>
 
         <Menu model={itemsMenu()} popup ref={menu} id={`pop${file.id}`} />
