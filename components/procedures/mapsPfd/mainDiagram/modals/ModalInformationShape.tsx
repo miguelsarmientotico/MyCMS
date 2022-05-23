@@ -1,4 +1,5 @@
 import { parseTextArea } from "api/Utils/ParseTextArea"
+import { CustomButtonShowLink, CustomButtonShowLinkBlank } from "components/elements/buttons/CustomButtonActionsBody"
 import { ShapeButtonEdit, ShapeButtonDelete } from "components/elements/buttons/CustomButtonsShape"
 import { Sidebar } from "primereact/sidebar"
 import { useEffect, useState } from "react"
@@ -31,8 +32,8 @@ const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape
         showCloseIcon={false} // icono de X para cerrar modal
         style={{
           width: '35vw',
-          minWidth:"200px",
-          maxWidth:"400px",
+          minWidth: "200px",
+          maxWidth: "400px",
           height: '85vh',
           borderRadius: '0px 10px 10px 0px',
           border: '1px solid #CECECE',
@@ -41,15 +42,17 @@ const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape
         className="sidebar-admin">
 
         <div className="px-3 py-1 text-lg  text-right font-bold bg-pantone-325 text-white">
-     
+
           <div dangerouslySetInnerHTML={{ __html: parseTextArea(currentShape?.title) }} />
         </div>
 
         <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
 
-          <span className="text-lg text-pantone-325 font-medium">Descripción</span>
-          <div dangerouslySetInnerHTML={{ __html: currentShape?.title }} />
-         
+          <div className="text-lg text-pantone-325 font-medium">Plano</div>
+          <CustomButtonShowLinkBlank href={{ pathname: "" }}
+            label="Ver diagrama"
+            />
+
         </div>
         <div>
           <div className="text-right ">

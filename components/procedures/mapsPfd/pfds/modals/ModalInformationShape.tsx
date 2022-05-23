@@ -50,7 +50,7 @@ const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape
          
         </div>
         <div>
-          <div className="text-right absolute bottom-3 right-10">
+          <div className="text-right ">
             <div className="flex-row space-x-2 ">
               <ShapeButtonEdit onClick={() => { setVisibleEdit(true) }} />
               <ShapeButtonDelete onClick={() => { setVisibleDelete(true) }} />

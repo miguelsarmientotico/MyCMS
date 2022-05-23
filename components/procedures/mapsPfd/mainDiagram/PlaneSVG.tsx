@@ -15,7 +15,7 @@ import { MapMode } from 'types/ConstantesShape';
 import ActionsButtonAlarma from './Custom/ActionsButton';
 import { DiagramaMainPfdStore, DiagramaMainPfdUpdate, EnumDiagramLocation  } from 'types/map/Pfd';
 import useDiagramPfd from 'hooks/maps/HookDiagramPfd';
-import { editMapUbication, getMapsPfd } from 'api/FetchData/pfds/DiagramMainPfdService';
+import { editMapUbication, getMapsPfd, resetMapUbication } from 'api/FetchData/pfds/DiagramMainPfdService';
 
 const PlaneSVG = () => {
 
@@ -81,8 +81,9 @@ const PlaneSVG = () => {
     setStateLoading(true);
     let coordinates_shape = coordinates;
     let data = { ...shape, coordinates_shape };
+
     try {
-      const response = await editMapUbication(currentMap.id, data, session?.accessToken);
+      const response = await editMapUbication(shape.map_id, data, session?.accessToken);
 
       editMap(data);
       setVisibleCreate(false)
@@ -151,7 +152,7 @@ const PlaneSVG = () => {
             map_id: currentMap.id,
             location: EnumDiagramLocation.LOCATION_1
         }
-        await editMapUbication(currentMap?.id, body, session?.accessToken);
+        await resetMapUbication(currentMap?.id, session?.accessToken);
         editMap(body);
         setVisibleInfo(false);
         toastShowOk();

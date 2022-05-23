@@ -80,7 +80,7 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
     </React.Fragment>
   );
 
-  const header = <HeaderModal className='text-xs' title='DIAGRAMA PFD ETAPA DE COLECTOR PRIMARIO'></HeaderModal>
+  const header = <HeaderModal className='text-xs' title={currentShape?.title}></HeaderModal>
   return (
     <Dialog
       header={header}
