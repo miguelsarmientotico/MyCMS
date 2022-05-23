@@ -288,42 +288,12 @@ const TableMap = ({ maps }: any) => {
       }
     }
 
-    const typeMapUser = (map: any) => {
-
-      let type = 0;
-      let pathName = '/planosInteractivos/enclavamientos';
-      if (map.type_id == EnumTypeMap.ALARMA) {
-        pathName = '/planosInteractivos/alarmas'
-        type = EnumTypeMap.ALARMA;
-      }
-      if (map.type_id == EnumTypeMap.LAZO) {
-        pathName = '/planosInteractivos/lazosControl'
-        type = EnumTypeMap.LAZO;
-      }
-      if (map.type_id == EnumTypeMap.ENCLAVAMIENTO) {
-        pathName = '/planosInteractivos/enclavamientos'
-        type = EnumTypeMap.ENCLAVAMIENTO;
-      }
-
-      return {
-        pathname: pathName,
-        query: {
-          type,
-          file: router.query.file
-        }
-      }
-    }
-
 
     return (
       <CustomTableActions>
         <CustomButtonShowLinkBlank
           href={typeMap(rowData)}
           label="Formas"
-        />
-        <CustomButtonShowLinkBlank
-          href={typeMapUser(rowData)}
-          label="Usuario"
         />
         <CustomButtonEdit onClick={() => showEdit(rowData)} />
         <CustomButtonDelete onClick={() => showDelete(rowData)} />
