@@ -1,3 +1,4 @@
+import { HeaderModal } from "components/elements/modals/ComponentsModal";
 import Image from "next/image";
 import { Accordion, AccordionTab } from "primereact/accordion";
 import { Badge } from "primereact/badge";
@@ -23,12 +24,12 @@ const ModalMultimedia = ({ multimedia, visible, close }: any) => {
       <div className='flex items-center justify-center align-center'>
         {
           multimedia.tipo == 0 ?
-            
-              <ReactPlayer url={multimedia.link} controls={true} width="100%" height="100%" className=""></ReactPlayer>
-          
+
+            <ReactPlayer url={multimedia.link} controls={true} width="100%" height="100%" className=""></ReactPlayer>
+
             :
-            <div className='flex items-center justify-center align-center' style={{minHeight:"24rem"}}><img src={multimedia.link}  /></div>
-           
+            <div className='flex items-center justify-center align-center' style={{ minHeight: "24rem" }}><img src={multimedia.link} /></div>
+
         }
       </div>
       <div className='flex m-3 p-3 absolute bottom-0 right-0'>
@@ -66,11 +67,51 @@ const ModalDetailEquipment = ({ equipment, visible, close }: any) => {
     );
   }
 
+  const title = () => {
+    if (equipment?.code) {
+      return `${equipment?.name} (${equipment.code})`
+    }
+    return equipment?.name;
+  }
+  const header = <HeaderModal title={title()} />
+
+  const openImageMain = () => {
+    if (checkValidDate(equipment?.main)) {
+      console.log(equipment)
+      setDisplayMultimedia(true);
+      setMultimedia({ link: equipment?.main + '', tipo: 1 })
+    }
+  }
+  const openImageCover = () => {
+    if (checkValidDate(equipment?.cover)) {
+      setDisplayMultimedia(true);
+      setMultimedia({ link: equipment?.cover + '', tipo: 1 })
+    }
+  }
+  const openImageVideo = () => {
+    if (checkValidDate(equipment?.video_imagen)) {
+      setDisplayMultimedia(true);
+      setMultimedia({ link: equipment?.video_imagen + '', tipo: 1 })
+    }
+  }
+
+  const openImageGift = () => {
+    if (checkValidDate(equipment?.gift)) {
+      setDisplayMultimedia(true);
+      setMultimedia({ link: equipment?.gift + '', tipo: 1 })
+    }
+  }
+  const openVideo = () =>{
+    if (checkValidDate(equipment?.video)) {
+      setDisplayMultimedia(true);
+      setMultimedia({ link: equipment?.video + '', tipo: 0 })
+    }
+  }
+
   return (
     <div>
-      <Dialog dismissableMask={true} draggable={false} header="Equipo Interactivo" visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={close}>
-        <div className='space-y-3 p-5'>
-          <div><span className='font-bold'>Equipo Seleccionado: </span><span className='font-medium'> {equipment?.name}</span></div>
+      <Dialog dismissableMask={true} draggable={false} header={header} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={close}>
+        <div className='space-y-3 p-2'>
           <div><span className='font-bold'>Nombre Ingles </span><span className='font-medium'> {equipment?.name_english}</span></div>
           <div><span className='font-bold'>Codigo </span><span className='font-medium'> {equipment?.code}</span></div>
           <div>
@@ -78,73 +119,27 @@ const ModalDetailEquipment = ({ equipment, visible, close }: any) => {
             <span className='font-medium'> {checkValidDate(equipment?.url_iteractivo) ? equipment?.url_iteractivo : "No tiene una URL agregada"}</span>
             {checkValidDate(equipment?.url_iteractivo) && <a href={equipment?.url_iteractivo} target="_blank"><i className='pi pi-external-link hover:shadow-md' /></a>}
           </div>
+          <div className="mb-5">
+            <div className="font-bold">Descripción 1</div>
+            <div dangerouslySetInnerHTML={{ __html: equipment?.description_1 }} />
+          </div>
           <div>
-            <Accordion multiple>
-              {
-                equipment?.description_1 &&
-                <AccordionTab header={<div className='text-black'>Descripción 1</div>}>
-                  <div dangerouslySetInnerHTML={{ __html: equipment?.description_1 }} />
-                </AccordionTab>
-              }
-              {
-                equipment?.description_2 &&
-                <AccordionTab header={<div className='text-black'>Descripción 2</div>}>
-                  <div dangerouslySetInnerHTML={{ __html: equipment?.description_2 + "" }} />
-                </AccordionTab>
-              }
-            </Accordion>
+            <div className="font-bold">Descripción 2</div>
+            <div dangerouslySetInnerHTML={{ __html: equipment?.description_2 }} />
           </div>
-
-          <div className={`flex items-center ${classInactive(checkValidDate(equipment?.main))}`}>
-            <div className='bg-green-500 text-white p-1 rounded'
-              onClick={() => {
-                if (checkValidDate(equipment?.main)) {
-                  console.log(equipment)
-                  setDisplayMultimedia(true);
-                  setMultimedia({ link: equipment?.main + '', tipo: 1 })
-                }
-              }}>Imagen Principal<i className='pi pi-eye text-white rounded-sm p-2' />
-            </div>
-          </div>
-          <div className={`flex items-center ${classInactive(checkValidDate(equipment?.cover))}`}>
-            <div className='bg-green-500 text-white p-1 rounded'
-              onClick={() => {
-                if (checkValidDate(equipment?.cover)) {
-                  setDisplayMultimedia(true);
-                  setMultimedia({ link: equipment?.cover + '', tipo: 1 })
-                }
-              }}>Imagen Cover<i className='pi pi-eye text-white rounded-sm p-2' />
-            </div>
-          </div>
-          <div className={`flex items-center ${classInactive(checkValidDate(equipment?.gift))}`}>
-            <div className='bg-green-500 text-white p-1 rounded'
-              onClick={() => {
-                if (checkValidDate(equipment?.gift)) {
-                  setDisplayMultimedia(true);
-                  setMultimedia({ link: equipment?.gift + '', tipo: 1 })
-                }
-              }}>Imagen Gif<i className='pi pi-eye text-white rounded-sm p-2' /></div>
-          </div>
-          <div className={`flex items-center ${classInactive(checkValidDate(equipment?.video_imagen))}`}>
-            <div className='bg-green-500 text-white p-1 rounded'
-              onClick={() => {
-                if (checkValidDate(equipment?.video_imagen)) {
-                  setDisplayMultimedia(true);
-                  setMultimedia({ link: equipment?.video_imagen + '', tipo: 1 })
-                }
-              }}
-            >Video Imagen<i className='pi pi-eye text-white rounded-sm p-2' /></div>
-          </div>
-          <div className={`flex items-center ${classInactive(checkValidDate(equipment?.video))}`}>
-            <div className='bg-green-500 text-white p-1 rounded'
-              onClick={() => {
-                if (checkValidDate(equipment?.video)) {
-                  setDisplayMultimedia(true);
-                  setMultimedia({ link: equipment?.video + '', tipo: 0 })
-                }
-              }}>Video<i className='pi pi-eye text-white rounded-sm p-2' /></div>
+    <hr></hr>
+          <div className="space-y-2 space-x-2">
+            <Button disabled={!checkValidDate(equipment.main)} label="IMAGEN PRINCIPAL" icon="pi pi-eye" className="p-button-sm text-xs " onClick={openImageMain} />
+            <Button disabled={!checkValidDate(equipment.cover)} label="IMAGEN COVER" icon="pi pi-eye" className="p-button-sm text-xs " onClick={openImageCover} />
+            <Button disabled={!checkValidDate(equipment.gift)} label="IMAGEN GIFT" icon="pi pi-eye" className="p-button-sm text-xs " onClick={openImageGift} />
+            <Button disabled={!checkValidDate(equipment.video_imagen)} label="VIDEO IMAGEN" icon="pi pi-eye" className="p-button-sm text-xs " onClick={openImageVideo} />
+            <Button disabled={!checkValidDate(equipment.video)} label="VIDEO" icon="pi pi-eye" className="p-button-sm text-xs " onClick={openVideo} />
           </div>
           
+
+
+     
+
 
         </div>
       </Dialog>
