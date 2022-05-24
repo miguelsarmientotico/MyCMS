@@ -216,9 +216,13 @@ const TableMap = ({ maps }: any) => {
     }).catch(errorResponse).finally(() => setStateLoading(false));
   }
 
+  
+
   const saveCategory = async (data: CategoryStore) => {
     setStateLoading(true);
-    const responseOk = await createCategory(data, session?.accessToken).catch(errorResponse)
+    const responseOk = await createCategory(data, session?.accessToken).catch(errorResponse);
+
+
     if (responseOk) {
       toastOk();
       setStateLoading(false);

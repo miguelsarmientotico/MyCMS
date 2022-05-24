@@ -12,6 +12,7 @@ import useCustomSession from 'hooks/useCustomSession';
 import { Toast } from 'primereact/toast';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { updateEquipmetById } from 'api/FetchData/procedures/EquipmentService';
+import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -81,7 +82,11 @@ const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSide
     <div>
       <Toast ref={toast} />
       <CustomSpinner state={stateLoading} />
-      <div className='w-11/12 mx-auto mt-10 rounded-lg p-5'>
+      
+      <div className='w-11/12 mx-auto  rounded-lg p-5'>
+      <div className='mb-3'>
+          <CustomButtonBack />
+        </div>
         <div className='text-xl font-semibold dark:text-white'>{`Equipo: ${equipment.name}`}</div>
         <div className='mt-5'>
           <Select
