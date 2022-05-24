@@ -15,7 +15,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
 import TableEquipment from 'components/equipments/tableEquipment';
-import { HeaderTitleBread, InteractivoBreadcrumb } from 'components/elements/breadcrumb/Breadcrumb';
+import { HeaderTitleBread, HeaderTitleBreadInteractivo, InteractivoBreadcrumb } from 'components/elements/breadcrumb/Breadcrumb';
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 import TableEquipmentPart from 'components/equipments/parts/tableEquipmentPart';
@@ -76,7 +76,7 @@ const Equipos = ({ data, breadcrumb }: InferGetServerSidePropsType<typeof getSer
   return (
     <>
       <div>
-        <HeaderTitleBread title={title} breadcrumbFile={breadcrumbFile} />
+        <HeaderTitleBreadInteractivo title={title} breadcrumb={breadcrumbFile} />
       </div>
       <div className='overflow-y-auto h-full'>
         <TableEquipmentPart equipments={equipmentParts} />

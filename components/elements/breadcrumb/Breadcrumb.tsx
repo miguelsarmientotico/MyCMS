@@ -116,3 +116,97 @@ export const HeaderTitleBread = ({ title, breadcrumbFile }: PropsHeaderTitleBrea
     </div>
   </div>
 }
+
+
+interface PropsHeaderTitleBreadInteractivo {
+  title: string;
+  breadcrumb: BreadCrumbTotal[];
+}
+interface BreadCrumbTotal {
+  id: number;
+  name: string;
+  type_data: EnumTypeData;
+  documentType: EnumFileType;
+}
+enum EnumTypeData {
+  LEVEL = 1,
+  FILE = 2,
+}
+enum EnumFileType {
+  EQUIPMENT = 10,
+}
+
+export const HeaderTitleBreadInteractivo = ({ title, breadcrumb }: PropsHeaderTitleBreadInteractivo) => {
+  return <div className='mx-6'>
+    <HeaderTitle title={title} />
+    <HeaderHr />
+    <div className='my-2 mb-5'>
+      <CustomButtonBack />
+      {breadcrumb && <InteractivoBreadcrumbType2 breadcrumb={breadcrumb} />}
+    </div>
+  </div>
+}
+
+
+
+interface PropsInteractivoBreadcrumbType2 {
+  breadcrumb: BreadCrumbTotal[];
+}
+const InteractivoBreadcrumbType2 = ({ breadcrumb }: PropsInteractivoBreadcrumbType2) => {
+  const router = useRouter();
+
+  const redirectFile = (stepFile: BreadCrumbTotal) => {
+    switch (stepFile.documentType) {
+      case EnumFileType.EQUIPMENT:
+        router.push({
+          pathname: '/admin/interactivos/equipos',
+          query: { id: stepFile.id }
+        })
+        break;
+    }
+
+  }
+
+  const redirect = (step: BreadCrumbTotal) => {
+
+    switch (step.type_data) {
+      case EnumTypeData.LEVEL:
+        router.push({
+          pathname: '/admin/interactivos/navigation',
+          query: { id: step.id }
+        })
+        break;
+      case EnumTypeData.FILE:
+        redirectFile(step);
+        break;
+
+    }
+
+  }
+  return <div className="flex flex-row items-center space-x-1">
+    {
+      breadcrumb.map((enlace, index) => {
+        return (
+          <div key={index} className="flex flex-row items-center space-x-1 mt-2 ml-2">
+            {
+              index !== 0 ?
+                <span
+                  className="text-xs dark:text-white"
+                >
+                  <ChevronRightIcon className="w-4 h-4" />
+                </span>
+                :
+                null
+            }
+            <span
+              className="text-xs cursor-pointer dark:text-white"
+              onClick={() => redirect(enlace)}
+            >
+              {enlace.name}
+            </span>
+          </div>
+        );
+      })
+    }
+  </div>
+}
