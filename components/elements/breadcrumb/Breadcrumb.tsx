@@ -91,7 +91,7 @@ export const InteractivoBreadcrumb1 = ({ breadcrumb }: PropsBread) => {
   </div>
 }
 
-interface PropsHeaderTitleBread extends PropsHeaderTitle{
+interface PropsHeaderTitleBread extends PropsHeaderTitle {
   breadcrumbFile?: BreadCrumb[];
 }
 interface PropsHeaderTitle {
@@ -99,16 +99,16 @@ interface PropsHeaderTitle {
   children?: any;
 }
 
-export const HeaderTitle = ({title, children}: PropsHeaderTitle)=>{
+export const HeaderTitle = ({ title, children }: PropsHeaderTitle) => {
   return <div className='text-xl font-extrabold font-nunito dark:text-white'>{title}{children}</div>
 }
-export const HeaderHr = ()=> {
+export const HeaderHr = () => {
   return <div className='w-full h-1 dark:bg-white bg-gray-900'></div>
 }
 
 export const HeaderTitleBread = ({ title, breadcrumbFile }: PropsHeaderTitleBread) => {
   return <div className='mx-6'>
-    <HeaderTitle title={title}/>
+    <HeaderTitle title={title} />
     <HeaderHr />
     <div className='my-2 mb-5'>
       <CustomButtonBack />
@@ -126,13 +126,14 @@ interface BreadCrumbTotal {
   id: number;
   name: string;
   type_data: EnumTypeData;
-  documentType: EnumFileType;
+  documentType: EnumDocumentFileType;
 }
 enum EnumTypeData {
   LEVEL = 1,
   FILE = 2,
+  EQUIPMENT = 3,
 }
-enum EnumFileType {
+enum EnumDocumentFileType {
   EQUIPMENT = 10,
 }
 
@@ -157,7 +158,7 @@ const InteractivoBreadcrumbType2 = ({ breadcrumb }: PropsInteractivoBreadcrumbTy
 
   const redirectFile = (stepFile: BreadCrumbTotal) => {
     switch (stepFile.documentType) {
-      case EnumFileType.EQUIPMENT:
+      case EnumDocumentFileType.EQUIPMENT:
         router.push({
           pathname: '/admin/interactivos/equipos',
           query: { id: stepFile.id }
@@ -179,11 +180,17 @@ const InteractivoBreadcrumbType2 = ({ breadcrumb }: PropsInteractivoBreadcrumbTy
       case EnumTypeData.FILE:
         redirectFile(step);
         break;
+      case EnumTypeData.EQUIPMENT:
+        router.push({
+          pathname: '/admin/interactivos/equipos/partes',
+          query: { equipo: step.id }
+        })
+        break;
 
     }
 
   }
-  return <div className="flex flex-row items-center space-x-1">
+  return <div className="flex flex-row flex-wrap items-center space-x-1">
     {
       breadcrumb.map((enlace, index) => {
         return (

@@ -145,7 +145,7 @@ const TableEquipment = ({ equipments }: any) => {
          <CustomButtonShowLink
           href={{
             pathname: 'equipos/partes',
-            query: { equipo: rowData.id, file: router.query.id  }
+            query: { equipo: rowData.id  }
           }}
           label="Partes"
         />
@@ -164,7 +164,11 @@ const TableEquipment = ({ equipments }: any) => {
 
 
   const columns: CustomDataTableColums[] = [
-
+    {
+      name: 'id',
+      title: 'ID',
+      minWidth:"3rem"
+    },
     {
       name: 'name',
       title: 'NOMBRE',

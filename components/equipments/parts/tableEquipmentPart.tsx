@@ -190,7 +190,11 @@ const TableEquipmentPart = ({ equipments }: PropsTableEquipmentPart) => {
 
 
   const columns: CustomDataTableColums[] = [
-
+    {
+      name: 'id',
+      title: 'ID',
+      minWidth:"3rem"
+    },
     {
       name: 'name',
       title: 'NOMBRE',

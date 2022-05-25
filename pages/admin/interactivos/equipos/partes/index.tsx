@@ -19,24 +19,23 @@ import { HeaderTitleBread, HeaderTitleBreadInteractivo, InteractivoBreadcrumb } 
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 import TableEquipmentPart from 'components/equipments/parts/tableEquipmentPart';
+import { getBreadcrumbEquipment } from 'api/FetchData/breadcrumb/BreadcrumbService';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
-  const fileId = context.query.file;
   const equipmetId = context.query.equipo;
   const session = await getServerSession(context, authOptions);
   if (session) {
     try {
 
       const getEquipos = getEquipoInteractivoPartesById(equipmetId, session.accessToken);
-      const getBread = getBreadCrum(fileId, 2, session.accessToken);
+      const getBread = getBreadcrumbEquipment(equipmetId, session.accessToken);
 
-      const [equipos, requestBread] = await Promise.all([getEquipos, getBread]);
-      const breadcrumb = requestBread.data;
+      const [equipos, breadcrumb] = await Promise.all([getEquipos, getBread]);
 
       return {
         props: {
           data: equipos,
-          breadcrumb: breadcrumb.data,
+          breadcrumb: breadcrumb,
           session,
           origin: 1
         }
