@@ -142,6 +142,13 @@ const TableEquipment = ({ equipments }: any) => {
     //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
     return (
       <CustomTableActions>
+         <CustomButtonShowLink
+          href={{
+            pathname: 'equipos/partes',
+            query: { equipo: rowData.id  }
+          }}
+          label="Partes"
+        />
         <CustomButtonShow onClick={() => showDetail(rowData)}></CustomButtonShow>
         <CustomButtonShowLink
           href={{
@@ -157,7 +164,11 @@ const TableEquipment = ({ equipments }: any) => {
 
 
   const columns: CustomDataTableColums[] = [
-
+    {
+      name: 'id',
+      title: 'ID',
+      minWidth:"3rem"
+    },
     {
       name: 'name',
       title: 'NOMBRE',
@@ -210,6 +221,7 @@ const TableEquipment = ({ equipments }: any) => {
                     onSelectionChange={(e: any) => setSelectedItems(e.value)}
                     actions={actionBody}
                     colums={columns}
+                    minWithActionBody="15rem"
                   >
 
                   </CustomDataTable>

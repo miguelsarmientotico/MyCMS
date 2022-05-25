@@ -11,6 +11,7 @@ import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import CustomInputImageEdit from 'components/evaluations/admin/forms/CustomInputImageEdit';
 import { IMAGE_GIFT } from 'components/evaluations/admin/forms/CustomInputImage';
 import { Button } from 'primereact/button';
+import { HTML_EDITOR_EQUIPMENT } from 'types/ConstantesShape';
 
 const EditDataEquipment = ({ equipment, editData }: any) => {
   const setFormImageCurrent = (keyName: string, alt = "") => {
@@ -160,6 +161,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
           value={description_1}
           onChange={(text: any) => setDescription_1(text)}
           className="dark:text-white"
+          items={HTML_EDITOR_EQUIPMENT}
         />
       </div>
       <div className='mt-1'>
@@ -168,6 +170,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
           value={description_2}
           onChange={(text: any) => setDescription_2(text)}
           className="dark:text-white"
+          items={HTML_EDITOR_EQUIPMENT}
         />
       </div>
       <CustomInputImageEdit

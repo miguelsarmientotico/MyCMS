@@ -9,6 +9,7 @@ import CustomInputArea from "components/evaluations/admin/forms/CustomInputArea"
 import CustomTextHtml from "components/evaluations/admin/forms/CustomTextHtml";
 import CustomInputImage, { IMAGE_GIFT } from "components/evaluations/admin/forms/CustomInputImage";
 import { formToFormData } from "api/FetchData/Utils";
+import { HTML_EDITOR_EQUIPMENT } from "types/ConstantesShape";
 
 
 const FormCreateEquipment = ({ createData, reset }: any) => {
@@ -119,6 +120,7 @@ const FormCreateEquipment = ({ createData, reset }: any) => {
           value={description_1}
           onChange={(text: any) => setDescription_1(text)}
           className="dark:text-white"
+          items={HTML_EDITOR_EQUIPMENT}
         />
       </div>
       <div className='mt-1'>
@@ -127,6 +129,7 @@ const FormCreateEquipment = ({ createData, reset }: any) => {
           value={description_2}
           onChange={(text: any) => setDescription_2(text)}
           className="dark:text-white"
+          items={HTML_EDITOR_EQUIPMENT}
         />
       </div>
 

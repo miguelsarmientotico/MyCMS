@@ -81,3 +81,12 @@
     min-height: calc(100vh - 112px);
     /*112px es el tamaños del footer*/
 }
+
+#spinner2 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999999999;
+    width: 100vw;
+    height: 100vh;
+}
