@@ -34,10 +34,10 @@ const LevelItem = ({ level }: PropsLevelItem) => {
         query: { id: level.id }
       })
     }}>
-      <div className='relative w-24 h-24 mx-auto'>
+      <div className='relative w-24 h-24 mx-auto mt-3'>
         <Image src={"/folder/fDarkBlue.svg"} layout='fill' draggable={false} />
       </div>
-      <div className='text-center w-48 p-2 dark:text-white'>{level.name}</div>
+      <div className='text-center w-48 px-2 py-1 dark:text-white text-sm'>{level.name}</div>
     </div>
     <Menu model={items} popup ref={menu} id={`pop${level.id}`} />
     <div className='absolute bottom-0 right-0 hover:bg-gray-400 rounded-full dark:bg-gray-400' aria-controls={`pop${level.id}`} aria-haspopup

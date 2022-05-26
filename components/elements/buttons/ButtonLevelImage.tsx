@@ -18,6 +18,9 @@ export const ButtonLevelImage:React.FC<Level> = (level: Level) => {
         <div className="relative w-full h-full ">
           <Image src="/folder/fDarkGray.svg" alt="Folder logo" layout="fill" objectFit="contain" />
         </div>
+        <p className="text-xs font-medium text-center text-gray-600 truncate dark:text-white px-2 py-1">
+          {level.name} 
+        </p>
       </div>
       <button 
         className="absolute w-8 h-8 bg-white rounded-full bg-opacity-50 top-1/4 right-1 lg:hidden"
@@ -26,9 +29,7 @@ export const ButtonLevelImage:React.FC<Level> = (level: Level) => {
         <ArrowCircleRightIcon className="w-8 h-8 text-black" />
       </button>
       <div className="relative flex items-center justify-center w-11/12 rounded-xl h-1/5">
-        <p className="text-xs font-medium text-center text-gray-600 truncate dark:text-white">
-          {level.name} 
-        </p>
+      
         <ButtonOptionIconImageIcon 
           RefButton={buttonRef} 
           level={level}

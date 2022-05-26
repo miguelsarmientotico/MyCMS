@@ -18,9 +18,13 @@ import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected'
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
+import { EnumInteractivoType } from 'types/interactivo/InteractivoProcedure';
 
-
-const TableProcedure = ({ procedures }: any) => {
+interface PropsTableProcedure {
+  procedures: any[];
+  typeInteractivo: EnumInteractivoType;
+}
+const TableProcedure = ({ procedures, typeInteractivo }: PropsTableProcedure) => {
   const router = useRouter();
   let emptyProduct: Procedure = {
     id: null,
@@ -142,19 +146,42 @@ const TableProcedure = ({ procedures }: any) => {
    */
   const actionBody = (rowData: any) => {
     //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
-    return (
-      <CustomTableActions>
-        <CustomButtonShowLink
-          href={{
-            pathname: 'procedures/maps',
-            query: { procedure: rowData.id, file: rowData.file_id }
-          }}
-          label="Planos"
-        />
-        <CustomButtonEdit onClick={() => showEdit(rowData)} />
-        <CustomButtonDelete onClick={() => showDelete(rowData)} />
-      </CustomTableActions>
-    );
+
+    switch (typeInteractivo) {
+      case EnumInteractivoType.PFD:
+        return (
+          <CustomTableActions>
+            <CustomButtonShowLink
+              href={{
+                pathname: 'procedures/mapsPfd',
+                query: { procedure: rowData.id, file: rowData.file_id }
+              }}
+              label="Planos"
+            />
+            <CustomButtonEdit onClick={() => showEdit(rowData)} />
+            <CustomButtonDelete onClick={() => showDelete(rowData)} />
+          </CustomTableActions>
+        )
+
+      case EnumInteractivoType.PIDS:
+        return (
+          <CustomTableActions>
+            <CustomButtonShowLink
+              href={{
+                pathname: 'procedures/maps',
+                query: { procedure: rowData.id, file: rowData.file_id }
+              }}
+              label="Planos"
+            />
+            <CustomButtonEdit onClick={() => showEdit(rowData)} />
+            <CustomButtonDelete onClick={() => showDelete(rowData)} />
+          </CustomTableActions>
+        )
+
+      default:
+        return null;
+    }
+   
   }
 
   const columns: CustomDataTableColums[] = [

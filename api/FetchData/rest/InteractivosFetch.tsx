@@ -7,6 +7,16 @@ export const getEquipoInteractivoById = async (id: any, token: any) => {
         }
     })
 }
+export const getEquipoInteractivoPartesById = async (id: any, token: any) => {
+    return apiRest.get(`/equipments/getEspecific/${id}?all=1`, {
+        headers: {
+            'Authorization': `Bearer ${token}`
+        }
+    }).then((response:any)=>{
+        return response.data.data;
+    })
+}
+
 
 export const getEquiposInteractivos = async (file_id: any, token: any) => {
     let url = '/equipments/getAll';

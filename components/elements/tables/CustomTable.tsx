@@ -56,39 +56,72 @@ export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, a
     const header = (
         <CustomTableHeader title={titulo} setGlobalFilter={(e: any) => setGlobalFilter(e.currentTarget.value)} />
     );
-    return <>
-        <DataTable
-            selectionMode="checkbox"
-            ref={dt}
-            value={value}
-            selection={selection}
-            onSelectionChange={onSelectionChange}
-            dataKey="id"
-            paginator
-            rows={tableRows}
-            rowsPerPageOptions={tableRowsPerPageOptions}
-            paginatorTemplate={tablePaginatorTemplate}
-            currentPageReportTemplate={tableCurrentPageReportTemplate}
-            emptyMessage={tableEmptyMessage}
-            globalFilter={globalFilter}
-            header={header}
-            responsiveLayout={tableResponsiveLayout}
-            size={tableSize}
-        >
 
-            {isSelection && <Column selectionMode="multiple" headerStyle={{ width: '2rem' }}></Column>}
-            {colums.map(item => {
-                if (item.body) {
-                    return CustomColumnBody(item.name, item.title, item.body, item.minWidth)
-                } else {
-                    return CustomColumn(item.name, item.title, item.minWidth)
-                }
+    if (isSelection) {
+        return <>
+            <DataTable
+                selectionMode="checkbox"
+                ref={dt}
+                value={value}
+                selection={selection}
+                onSelectionChange={onSelectionChange}
+                dataKey="id"
+                paginator
+                rows={tableRows}
+                rowsPerPageOptions={tableRowsPerPageOptions}
+                paginatorTemplate={tablePaginatorTemplate}
+                currentPageReportTemplate={tableCurrentPageReportTemplate}
+                emptyMessage={tableEmptyMessage}
+                globalFilter={globalFilter}
+                header={header}
+                responsiveLayout={tableResponsiveLayout}
+                size={tableSize}
+            >
+                {isSelection && <Column selectionMode="multiple" headerStyle={{ width: '2rem' }}></Column>}
+                {colums.map(item => {
+                    if (item.body) {
+                        return CustomColumnBody(item.name, item.title, item.body, item.minWidth)
+                    } else {
+                        return CustomColumn(item.name, item.title, item.minWidth)
+                    }
 
-            })}
-            <Column header="ACCIONES" body={(rowData) => actions(rowData)} exportable={false} style={{ fontSize: FONT_SIZE_TABLE, minWidth: minWithActionBody, padding: PADDING_TABLE_CELL }}></Column>
+                })}
+                <Column header="ACCIONES" body={(rowData) => actions(rowData)} exportable={false} style={{ fontSize: FONT_SIZE_TABLE, minWidth: minWithActionBody, padding: PADDING_TABLE_CELL }}></Column>
 
-        </DataTable>
-    </>
+            </DataTable>
+        </>
+    }
+    else {
+        return <>
+            <DataTable
+                ref={dt}
+                value={value}
+                dataKey="id"
+                paginator
+                rows={tableRows}
+                rowsPerPageOptions={tableRowsPerPageOptions}
+                paginatorTemplate={tablePaginatorTemplate}
+                currentPageReportTemplate={tableCurrentPageReportTemplate}
+                emptyMessage={tableEmptyMessage}
+                globalFilter={globalFilter}
+                header={header}
+                responsiveLayout={tableResponsiveLayout}
+                size={tableSize}
+            >
+                {colums.map(item => {
+                    if (item.body) {
+                        return CustomColumnBody(item.name, item.title, item.body, item.minWidth)
+                    } else {
+                        return CustomColumn(item.name, item.title, item.minWidth)
+                    }
+
+                })}
+                <Column header="ACCIONES" body={(rowData) => actions(rowData)} exportable={false} style={{ fontSize: FONT_SIZE_TABLE, minWidth: minWithActionBody, padding: PADDING_TABLE_CELL }}></Column>
+
+            </DataTable>
+        </>
+    }
+
 
 }
 
