@@ -22,14 +22,14 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
   if (session) {
 
-    const getFiles =  getFilesById(queryID, session.accessToken);
+    const getFiles = getFilesById(queryID, session.accessToken);
     const getBread = getBreadCrumByFileID(queryID, session.accessToken);
-    const getMainLevel =  getMainLevelData(session.accessToken);
-    
+    const getMainLevel = getMainLevelData(session.accessToken);
+
     const [res, response, resMain] = await Promise.all([getFiles, getBread, getMainLevel]);
 
     const dataFile = res.data.data[0];
-    const bread =  response.data;
+    const bread = response.data;
     const dataLevelsMain = resMain.data.data[0];
 
 
@@ -38,7 +38,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     }
   } else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -71,7 +71,7 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum, data
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
 
-          <TopBanner dataLevelsMain={dataLevelsMain}/>
+          <TopBanner dataLevelsMain={dataLevelsMain} />
           <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col flex-grow min-h-full space-y-3">
               <div className="flex ">
@@ -86,23 +86,27 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum, data
                 <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
                   <BreadManual bread={bread}></BreadManual>
                   <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
-                </div><div className='border-2 border-gray-400 shadow-md p-5 rounded-lg flex flex-col  space-y-5'>
+                </div><div className='border-2 border-gray-400 shadow-md p-5 rounded-lg flex flex-col md:space-y-1 '>
 
                   {
                     fileFolder.files.map((sfile: FilesStructure) => {
                       if (sfile.documentType == 3)
                         return (
                           <>
-                            <div className='flex p-3 hover:scale-102 transition transform duration-200 cursor-pointer hover:bg-gray-100'
+                            <div className='flex flex-row items-center md:p-5   hover:scale-102 transition transform duration-200 cursor-pointer hover:bg-gray-100' 
                               onClick={() => { router.push({ pathname: '/video/playerMultimedia', query: { id: sfile.id } }) }}>
-                              <div className='relative w-1/3 h-64'>
-                                {sfile.cover_url ?
-                                  <Image src={sfile.cover_url} layout='fill' /> :
-                                  <Image src="/img/generalvideoinco.jpg" layout='fill' />
-                                }
-                                <div className='absolute bottom-2 right-2 text-white'>{"Multimedia"}</div>
+                              <div className='relative w-1/3 h-24 md:h-48'>
+                            
+                                <div>
+                                  {sfile.cover_url ?
+                                    <Image src={sfile.cover_url} layout='fill' /> :
+                                    <Image src="/img/generalvideoinco.jpg" layout='fill' objectFit="contain" />
+                                  }  
+                                 
+                                </div>
+
                               </div>
-                              <div className='text-4xl text-yellow-500 font-semibold ml-6 w-2/3'>{sfile.tag}</div>
+                              <div className='text-sm md:text-xl text-yellow-500 font-semibold ml-6 w-2/3'>{sfile.tag}</div>
                             </div>
                             <div className='space-x-5 border-b-2 border-gray-200 w-full h-2'></div>
                           </>

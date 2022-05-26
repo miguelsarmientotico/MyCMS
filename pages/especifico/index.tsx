@@ -51,15 +51,19 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 const responsive = {
   superLargeDesktop: {
     // the naming can be any, depends on you.
-    breakpoint: { max: 4000, min: 3000 },
+    breakpoint: { max: 4000, min: 2000 },
     items: 5,
   },
-  desktop: {
-    breakpoint: { max: 3000, min: 1024 },
+  desktop2: {
+    breakpoint: { max: 2000, min: 1024 },
     items: 4,
   },
+  desktop: {
+    breakpoint: { max: 1024, min: 768 },
+    items: 3,
+  },
   tablet: {
-    breakpoint: { max: 1024, min: 464 },
+    breakpoint: { max: 768, min: 464 },
     items: 2,
   },
   mobile: {
@@ -112,7 +116,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin, dataLevelsMain
                 {data?.description}
               </p>
               <div className='w-full flex mt-5'>
-                <Carousel responsive={responsive} className="z-10 w-8/12 m-auto h-full px-8 py-2 bg-white border-2 shadow-2xl lg:p-4 border-gray-50 rounded-xl bg-opacity-90">
+                <Carousel responsive={responsive} className="w-8/12 md:w-10/12 2xl:w-8/12 z-10 m-auto h-full px-8 py-2 bg-white border-2 shadow-2xl lg:p-4 border-gray-50 rounded-xl bg-opacity-90">
                   {
                     data?.levels.map((elem: any) => {
                       return (

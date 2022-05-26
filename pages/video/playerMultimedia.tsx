@@ -35,7 +35,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
   } else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -76,16 +76,22 @@ const playerMultimedia: React.FunctionComponent = ({ dataFile }: InferGetServerS
                   </div>
                 </button>
               </div>
-              <div className="flex flex-col w-full h-auto p-3 rounded-lg bg-opacity-40 lg:flex-grow lg:flex-row">
-                <div className="flex flex-col w-5/12 min-h-full mt-28 space-y-3">
-                  <p className="px-3 text-xl font-bold text-greenINCO">Multimedia</p>
-                  <p className="px-3 text-3xl font-semibold text-yellow-inco">{file.tag}</p>
-                  <p className="px-3 text-sm font-normal text-black hidden"> {file.tag} </p>
+              <div className='grid md:grid-cols-12 md:gap-4 p-3'>
+                <div className='md:col-span-5'>
+                  <div className='flex flex-col justify-center h-full'>
+                    <p className="px-3 text-xl font-bold text-greenINCO ">Multimedia</p>
+                    <p className="px-3 text-sm md:text-2xl font-semibold text-yellow-inco">{file.tag}</p>
+                  </div>
                 </div>
-                <div className="flex items-center justify-center w-full  border-2 shadow-xl rounded-xl">
-                  <ReactPlayer url={file.file_url} /*light={file.cover_url ? file.cover_url : '/banner/videoINCO.png'}*/ controls={true} width="100%" height="100%"></ReactPlayer>
+                <div className='md:col-span-7'>
+
+                  <div className="flex items-center justify-center w-full  border-2 shadow-xl rounded-xl ">
+                    <ReactPlayer url={file.file_url} /*light={file.cover_url ? file.cover_url : '/banner/videoINCO.png'}*/ controls={true} width="100%" height="100%"></ReactPlayer>
+                  </div>
                 </div>
               </div>
+
+            
             </div>
           </section>
           {/* Seccion Final */}
