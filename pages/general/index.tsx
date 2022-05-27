@@ -99,7 +99,7 @@ const General: React.FunctionComponent = ({ levelData, origin, dataLevelsMain }:
             loop={true}
             pagination={{ clickable: true }}
             navigation
-            className='absolute h-11/12 w-full z-0'
+            className='absolute h-full w-full z-0'
           >
             {
               data?.images.map((elem: any, index: any) => {
