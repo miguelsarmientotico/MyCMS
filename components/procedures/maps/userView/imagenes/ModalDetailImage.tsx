@@ -27,14 +27,11 @@ const ModalDetailImage = ({ resource, visible, close }: PropsModalDetailImage) =
   const footer = () => {
     return <div className="text-sm text-center text-gray-800">{resource.description}</div>
   }
-  return <Dialog dismissableMask={true} footer={footer} draggable={false} header={header} visible={visible} className='w-11/12 md:w-7/12' onHide={close}>
-    <div className='space-y-3'>
-      <div className='flex items-center justify-center align-cente' style={{ minHeight: "24rem" }}>
-        <div className="flex items-center justify-center align-center ">
-          <img src={resource.url} style={{ maxHeight: "65vh", border: "solid 1px black" }} />
-        </div>
-      </div>
-    </div>
+  return <Dialog maximizable={true}  dismissableMask={true} footer={footer} draggable={false} header={header} visible={visible} style={{ width: '80vw', height: "100vh" }}  onHide={close}>
+    <div className='relative w-full h-full'>
+      <Image src={resource?.url} layout="fill" objectFit="contain" />
+    </div >
+
   </Dialog>
 }
 

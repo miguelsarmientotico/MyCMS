@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { Sidebar } from 'primereact/sidebar';
 import { InformationLazo, Map } from 'types/ProcedureTypes';
 import { Dialog } from 'primereact/dialog';
+import { HeaderModal } from 'components/elements/modals/ComponentsModal';
+import Image from 'next/image';
 type InfoPanelShapeProps = {
   visible: boolean,
   setVisible: React.Dispatch<React.SetStateAction<boolean>>,
@@ -12,6 +14,7 @@ const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProp
   const [currentInfoAction, setCurrentInfoAction] = useState<any>();
   const [dialogVisible, setDialogVisible] = useState(false);
 
+  const headerDetailAction = <HeaderModal className='text-xl' title={"Acción: " + currentInfoAction?.title} />
   return (
     <div className='sidebar-maps'>
 
@@ -58,15 +61,18 @@ const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProp
             }
           </div>
 
-          <Dialog dismissableMask={true} draggable={false} footer={<></>} header={"Acción: " + currentInfoAction?.title} style={{ width: '80vw' }} visible={dialogVisible} onHide={() => { setDialogVisible(false) }}>
-            <img src={currentInfoAction?.content} alt="" width='100%' height={'auto'} />
-            <div dangerouslySetInnerHTML={{ __html: currentInfoAction?.description + "" }} />
+          <Dialog  maximizable={true} dismissableMask={true} draggable={false} footer={< >  <div className='text-center' dangerouslySetInnerHTML={{ __html: currentInfoAction?.description + "" }} /></>} header={headerDetailAction} style={{ width: '80vw', height: "100vh" }} visible={dialogVisible} onHide={() => { setDialogVisible(false) }}>
+
+            <div className='relative w-full h-full'>
+              <Image src={currentInfoAction?.content} layout="fill" objectFit="contain" />
+            </div >
+            
           </Dialog>
 
         </div>
 
-      </Sidebar>
-    </div>
+      </Sidebar >
+    </div >
   )
 }
 

@@ -26,7 +26,7 @@ const ModalDetailImage = ({ image, visible, close }: PropsModalDetailImage) => {
   }
   return <Dialog dismissableMask={true} footer={footer} draggable={false} header={header} visible={visible} className='w-11/12 md:w-7/12' onHide={close}>
     <div className='space-y-3'>
-      <div className='flex items-center justify-center align-cente' style={{ minHeight: "24rem" }}>
+      <div className='flex items-center justify-center align-center' style={{ minHeight: "24rem" }}>
         <div className="flex items-center justify-center align-center ">
           <img src={image.url} style={{ maxHeight: "65vh", border: "solid 1px black" }} />
         </div>
