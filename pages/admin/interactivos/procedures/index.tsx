@@ -14,13 +14,14 @@ import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 import { HeaderTitleBread } from 'components/elements/breadcrumb/Breadcrumb';
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 import { EnumInteractivoType } from 'types/interactivo/InteractivoProcedure';
+import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
   const file_id = context.query.file;
 
-  if (session && file_id) {
+  const getPropsData = async(session:any)=>{
     const getProcedures = getProceduresByFile(file_id, session.accessToken);
     const getBread = getBreadCrum(file_id, 2, session.accessToken);
     const [res, requestBread] = await Promise.all([getProcedures, getBread]);
@@ -32,6 +33,14 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
         procedures: data.data,
         breadcrumb: breadcrumb.data,
       }
+    }
+  }
+  if (session && file_id) {
+    let pathname = context.resolvedUrl;
+    if (hasPermissionRole(pathname, session.rol)) {
+      return getPropsData(session);
+    } else {
+      return redirectError403();
     }
   }
   else {

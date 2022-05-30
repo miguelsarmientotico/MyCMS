@@ -8,25 +8,22 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import { getMapsByProcedure } from 'api/FetchData/procedures/MapService';
 import TableMapPfd from 'components/procedures/mapsPfd/tableMap';
-import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 import { HeaderTitleBread } from 'components/elements/breadcrumb/Breadcrumb';
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
+import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
   const procedure_id = context.query.procedure;
   const file_id = context.query.file;
-
-
-  if (session && procedure_id) {
+  
+  const getPropsData = async (session: any) => {
     const getBread = getBreadCrum(file_id, 2, session.accessToken);
     const getMaps = getMapsByProcedure(procedure_id, session.accessToken);
 
     const [requestBread, res] = await Promise.all([getBread, getMaps]);
-
     const breadcrumb = requestBread.data;
-
 
     const data = res.data;
     return {
@@ -34,6 +31,15 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
         maps: data.data,
         breadcrumb: breadcrumb.data,
       }
+    }
+  }
+
+  if (session && procedure_id) {
+    let pathname = context.resolvedUrl;
+    if (hasPermissionRole(pathname, session.rol)) {
+      return getPropsData(session);
+    } else {
+      return redirectError403();
     }
   }
   else {

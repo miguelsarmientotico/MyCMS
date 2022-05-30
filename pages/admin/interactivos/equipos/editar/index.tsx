@@ -13,11 +13,12 @@ import { Toast } from 'primereact/toast';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { updateEquipmetById } from 'api/FetchData/procedures/EquipmentService';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
+import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const session = await getServerSession(context, authOptions);
-  if (session) {
+  const getPropsData = async (session: any) => {
     try {
       const request = await getEquipoInteractivoById(queryID, session.accessToken);
       const response = await request.data;
@@ -38,9 +39,20 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       }
     }
   }
+
+  if (session) {
+
+    let pathname = context.resolvedUrl;
+    if (hasPermissionRole(pathname, session.rol)) {
+      return getPropsData(session);
+    } else {
+      return redirectError403();
+    }
+
+  }
   else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -67,10 +79,10 @@ const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSide
     setStateLoading(false);
     toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
   }
-  
+
   const editData = async (fullData: any) => {
     setStateLoading(true);
-    const responseOk =  await updateEquipmetById(equipment.id, fullData, session?.accessToken).catch(errorResponse); 
+    const responseOk = await updateEquipmetById(equipment.id, fullData, session?.accessToken).catch(errorResponse);
     if (responseOk) {
       let equipoUpdata = responseOk.data.data.Equipo;
       setEquipment(equipoUpdata);
@@ -82,9 +94,9 @@ const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSide
     <div>
       <Toast ref={toast} />
       <CustomSpinner state={stateLoading} />
-      
+
       <div className='w-11/12 mx-auto  rounded-lg p-5'>
-      <div className='mb-3'>
+        <div className='mb-3'>
           <CustomButtonBack />
         </div>
         <div className='text-xl font-semibold dark:text-white'>{`Equipo: ${equipment.name}`}</div>
@@ -99,14 +111,14 @@ const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSide
             placeholder="Seleccione tipo de Edición"
             noOptionsMessage={() => (<div> No se encontraro resultados </div>)} />
         </div>
-     
+
         <div>
           <div className='w-full h-1 bg-white my-2 transform scale-y-50'></div>
           {
             editType.id == 0 ?
               <EditVideo equipment={equipment} session={session} />
               :
-              <EditDataEquipment equipment={equipment} editData={editData}/>
+              <EditDataEquipment equipment={equipment} editData={editData} />
           }
 
         </div>

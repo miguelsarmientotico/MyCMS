@@ -1,18 +1,8 @@
 
 // layout for page
 import MainMenu from '../../../components/layouts/menus/mainMenu';
-import Pagination from 'components/evaluations/pagination/Pagination';
-import { useRouter } from 'next/router';
 
-
-import { Button } from 'primereact/button';
-import { confirmDialog } from 'primereact/confirmdialog';
-import { Toast } from 'primereact/toast';
 import React, { useEffect, useRef, useState } from 'react'
-import { Badge } from 'primereact/badge';
-
-import UserCreateModal from 'components/users/UserCreateModal';
-import UserEditModal from 'components/users/UserEditModal';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { deleteUsersById, getUsersAll } from 'api/FetchData/evaluations/UserService';
 import { getServerSession } from 'next-auth';
@@ -20,11 +10,14 @@ import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
 import TableUser from 'components/users/tableUser';
 import { HeaderHr, HeaderTitle } from 'components/elements/breadcrumb/Breadcrumb';
+import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
+
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
-  if (session) {
-    const res = await getUsersAll(session.accessToken);
+  
+  const getPropsData = async (session: any) => {
+    const res = await getUsersAll(null);
     const payload = await res.data;
     return {
       props: {
@@ -32,9 +25,20 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       }
     }
   }
+
+  if (session) {
+    let pathname = context.resolvedUrl;
+    if (hasPermissionRole(pathname, session.rol)) {
+      return getPropsData(session);
+    } else {
+      return redirectError403();
+    }
+
+
+  }
   else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -44,7 +48,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 
 
 const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
- 
+
   return (
     <>
       <div className='mx-8 mb-5'>
@@ -52,7 +56,7 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
         <HeaderHr />
       </div>
       <div className='overflow-y-auto'>
-      <TableUser users={dataUsers} />
+        <TableUser users={dataUsers} />
       </div>
     </>
   )

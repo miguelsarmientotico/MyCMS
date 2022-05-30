@@ -20,11 +20,14 @@ import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 import TableEquipmentPart from 'components/equipments/parts/tableEquipmentPart';
 import { getBreadcrumbEquipment } from 'api/FetchData/breadcrumb/BreadcrumbService';
+import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const equipmetId = context.query.equipo;
   const session = await getServerSession(context, authOptions);
-  if (session) {
+
+
+  const getPropsData = async (session: any) => {
     try {
 
       const getEquipos = getEquipoInteractivoPartesById(equipmetId, session.accessToken);
@@ -48,10 +51,19 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
         },
       }
     }
+
+  }
+  if (session) {
+    let pathname = context.resolvedUrl;
+    if (hasPermissionRole(pathname, session.rol)) {
+      return getPropsData(session);
+    } else {
+      return redirectError403();
+    }
   }
   else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
