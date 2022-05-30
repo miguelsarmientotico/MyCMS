@@ -14,18 +14,28 @@ import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner'
 import { Toast } from 'primereact/toast';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
 import FormCreateEquipment from 'components/equipments/create/FormCreateEquipment';
+import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
-  if (session) {
-
+  const getPropsData = async (session: any) => {
     return {
       props: {
       }
     }
   }
+
+
+  if (session) {
+    let pathname = context.resolvedUrl;
+    if (hasPermissionRole(pathname, session.rol)) {
+      return getPropsData(session);
+    } else {
+      return redirectError403();
+    }
+  }
   else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -46,10 +56,10 @@ const CrearEquipo = ({ }: InferGetServerSidePropsType<typeof getServerSideProps>
 
   const successResponse = () => {
     setStateLoading(false);
-    toast.current.show({severity: 'success', summary: 'Operación Completada', detail: "Se creo correctamente", life: 2000 })
+    toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: "Se creo correctamente", life: 2000 })
     resetForm.current();
   }
-  
+
   const saveData = async (procedure: any) => {
     setStateLoading(true);
     const responseOk = await createEquipment(procedure, session?.accessToken).catch(errorResponse)
@@ -72,7 +82,7 @@ const CrearEquipo = ({ }: InferGetServerSidePropsType<typeof getServerSideProps>
 
       </div>
       <FormCreateEquipment reset={resetForm}
-      createData={saveData} />
+        createData={saveData} />
 
     </div>
 

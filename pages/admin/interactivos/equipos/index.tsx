@@ -1,28 +1,21 @@
 import React, { useEffect, useState } from 'react'
-import PageWithLayoutType from '../../../../types/pageWithLayout';
-import Link from 'next/link'
-import Image from 'next/image'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import { Equipments } from 'types/EquipmentType';
-import { Dialog } from 'primereact/dialog';
-import { Accordion, AccordionTab } from 'primereact/accordion';
-import ReactPlayer from 'react-player';
 import MainMenu from 'components/layouts/menus/mainMenu';
-import { useRouter } from 'next/router';
-import { BreadcrumbStructure } from 'types/UsefullTypes';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
 import TableEquipment from 'components/equipments/tableEquipment';
 import { HeaderTitleBread, InteractivoBreadcrumb } from 'components/elements/breadcrumb/Breadcrumb';
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
-import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
+import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const session = await getServerSession(context, authOptions);
-  if (session) {
+
+  const getPropsData = async (session: any) => {
     try {
 
       const getEquipos = getEquiposInteractivos(queryID, session.accessToken);
@@ -51,9 +44,18 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       }
     }
   }
+
+  if (session) {
+    let pathname = context.resolvedUrl;
+    if (hasPermissionRole(pathname, session.rol)) {
+      return getPropsData(session);
+    } else {
+      return redirectError403();
+    }
+  }
   else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },

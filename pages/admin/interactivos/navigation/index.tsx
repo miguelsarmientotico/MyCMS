@@ -21,6 +21,7 @@ import { createFile, deleteFileById } from 'api/FetchData/files/FileService';
 import ModalDelete from 'components/elements/modals/ModalDelete';
 import ModalEditFile from 'components/navigation/files/ModalEditFile';
 import LevelItem from 'components/planosInteractivos/navigation/LevelItem';
+import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 
 const folderTypes = [
   { name: "Carpeta Contendedora de Documentos", id: TIPO_DOCUMENTO_CARPETA_CONTENEDORA },
@@ -49,9 +50,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     const getBread = getBreadCrum(queryID, 1, accessToken);
     return Promise.all([requestIcon, getLevel, getBread]);
   }
-
-  const session = await getServerSession(context, authOptions);
-  if (session) {
+  const getPropsData = async (session: any) => {
     let dataSend;
     let breadcrumb;
     let icons;
@@ -85,9 +84,19 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       }
     }
   }
+
+  const session = await getServerSession(context, authOptions);
+  if (session) {
+    let pathname = context.resolvedUrl;
+    if (hasPermissionRole(pathname, session.rol)) {
+      return getPropsData(session);
+    } else {
+      return redirectError403();
+    }
+  }
   else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -213,7 +222,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
         <div className='flex flex-wrap px-3 mx-3'>
           {
             levelData?.levels.map((level: LevelEstructure) => {
-              return <LevelItem key={level.id} level={level}  />
+              return <LevelItem key={level.id} level={level} />
             })
           }
           {
