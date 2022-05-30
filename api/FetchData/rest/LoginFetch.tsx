@@ -30,3 +30,21 @@ export const getLevelsMainTree = (token: any) => {
     }
   })
 }
+
+
+export const getPermissionsAndRoles = (token: any) => {
+  return apiRest.get(`/user/permission`, {
+    headers: {
+      'Authorization': "Bearer " + token
+    }
+  }).then((response:any)=>{
+     return permissionsAndRoles(response.data.data);
+  });
+}
+
+
+const permissionsAndRoles = (data:{permissions: any[], roles: any[]})=>{
+  let permissions = data.permissions.map((item)=>item.slug);
+  let roles = data.roles.map(item=>item.slug);
+  return { permissions, roles};
+}

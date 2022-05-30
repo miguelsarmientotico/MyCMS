@@ -3,7 +3,7 @@ import NextAuth, { NextAuthOptions } from "next-auth";
 import CredentialProvider from 'next-auth/providers/credentials'
 import jwt from 'jsonwebtoken'
 import axios from 'axios'
-import { sendLoginRequest, singInWithTokenAzure } from "api/FetchData/rest/LoginFetch";
+import { getPermissionsAndRoles, sendLoginRequest, singInWithTokenAzure } from "api/FetchData/rest/LoginFetch";
 import AzureADProvider from "next-auth/providers/azure-ad";
 
 async function refreshAccessToken(token: any) {
@@ -20,10 +20,12 @@ async function refreshAccessToken(token: any) {
     if (!refreshedTokens) {
       throw refreshedTokens;
     }
+    const { roles, permissions } = await getPermissionsAndRoles(refreshedTokens.token);
     return {
       ...token,
       accessToken: refreshedTokens.token,
-      accessTokenExpires: Date.now() + (50 * 60 * 1000)
+      accessTokenExpires: Date.now() + (50 * 60 * 1000),
+      roles, permissions
     };
   } catch (error) {
     console.log(error);
@@ -49,13 +51,15 @@ export const authOptions: NextAuthOptions = {
       authorize: async (credentials) => {
         try {
           const user = await sendLoginRequest(credentials?.email, credentials?.password);
-          console.log(user)
-          const resp = await user.data;
+          const resp = user.data;
+          const { roles, permissions } = await getPermissionsAndRoles(resp.token);
           const dec = jwt.decode(resp.token, { complete: true });
           return {
             status: 'success',
             data: dec,
-            token: resp.token
+            token: resp.token,
+            roles, permissions
+
           }
         } catch (error: any) {
           const errorMessage = error.response.data.message;
@@ -78,18 +82,22 @@ export const authOptions: NextAuthOptions = {
     jwt: async ({ token, user, account, profile, isNewUser }) => {
       if (user && account) {
         if (account.type == "credentials") {
+          let { token, roles, permissions } = user;
           return {
-            accessToken: user.token,
-            accessTokenExpires: Date.now() + (50 * 60 * 1000)
+            accessToken: token,
+            accessTokenExpires: Date.now() + (50 * 60 * 1000),
+            roles, permissions
           };
         }
         if (account.type == "oauth") {
           const request = await singInWithTokenAzure(account.id_token, account.access_token);
-          const customSignIn = await request.data;
+          const token = request.data.token;
+          const { roles, permissions } = await getPermissionsAndRoles(token);
           const tok = {
-            accessToken: customSignIn.token,
+            accessToken: token,
             accessTokenExpires: Date.now() + (50 * 60 * 1000),
-            accessTokenAzure: account.access_token
+            accessTokenAzure: account.access_token,
+            roles, permissions
           }
           return tok;
         }
@@ -122,6 +130,8 @@ export const authOptions: NextAuthOptions = {
       session.email = payload.email;
       session.id = payload.id;
       session.rol = obtenerRol(payload.roles);
+      session.roles = token.roles,
+        session.permissions = token.permissions;
 
       return session;
     }

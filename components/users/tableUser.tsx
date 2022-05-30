@@ -8,21 +8,23 @@ import { useRouter } from 'next/router';
 import ModalDelete from 'components/elements/modals/ModalDelete';
 import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected';
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShow, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
-import {  CustomDataTable, CustomDataTableColums, CustomTableActions,  CustomTableToolbar } from 'components/elements/tables/CustomTable';
+import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
 import ModalCreateUser from './ModalCreateUser';
 import ModalEditUser from './ModalEditUser';
 import { createUser, deleteUsersById, editUser, getUsersAll } from 'api/FetchData/evaluations/UserService';
 import { Badge } from 'primereact/badge';
 import ModalDetailUser from './ModalDetailUser';
+import AccessControl from 'components/AccessControl';
+import { EnumPermission } from 'api/Utils/UtilPermissions';
 
 interface User {
   id?: number | null;
-  name:string;
-  surname:string;
-  phone:string;
-  email:string;
-  role_id:string;
+  name: string;
+  surname: string;
+  phone: string;
+  email: string;
+  role_id: string;
 }
 const TableUser = ({ users }: any) => {
   const router = useRouter();
@@ -31,8 +33,8 @@ const TableUser = ({ users }: any) => {
     name: "",
     surname: "",
     phone: "",
-    email:"",
-    role_id:""
+    email: "",
+    role_id: ""
   };
 
   const [stateLoading, setStateLoading] = useState<boolean>(false);
@@ -54,6 +56,7 @@ const TableUser = ({ users }: any) => {
   }, [users])
 
   const getDataAll = async () => {
+    
     const res = await getUsersAll(session?.accessToken);
     const data = await res.data;
     setDataTable(data.data);
@@ -73,6 +76,7 @@ const TableUser = ({ users }: any) => {
   }
 
   const errorResponse = (message: any) => {
+  
     setStateLoading(false);
     toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
   };
@@ -87,8 +91,9 @@ const TableUser = ({ users }: any) => {
   }
 
   const editData = async (id: any, user: any) => {
+    
     setStateLoading(true);
-    const responseOk = await editUser(id, user, session?.accessToken).catch(errorResponse);
+    const responseOk = await editUser(id, user, null).catch(errorResponse);
     if (responseOk) {
       await getDataAll().catch(errorResponse);
       setStateLoading(false);
@@ -151,11 +156,22 @@ const TableUser = ({ users }: any) => {
    */
   const actionBody = (rowData: any) => {
     //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
+
+
+    let permissions: any = session?.permissions;
     return (
       <CustomTableActions>
-        <CustomButtonShow onClick={()=>showDetail(rowData)}></CustomButtonShow>
-        <CustomButtonEdit onClick={() => showEdit(rowData)} />
-        <CustomButtonDelete onClick={() => showDelete(rowData)} />
+        <AccessControl permission={EnumPermission.USERS_SHOW} permissions={permissions}>
+          <CustomButtonShow onClick={() => showDetail(rowData)}></CustomButtonShow>
+        </AccessControl>
+        <AccessControl permission={EnumPermission.USERS_EDIT} permissions={permissions}>
+          <CustomButtonEdit onClick={() => showEdit(rowData)} />
+        </AccessControl>
+
+        <AccessControl permission={EnumPermission.USERS_DELETE} permissions={permissions}>
+          <CustomButtonDelete onClick={() => showDelete(rowData)} />
+        </AccessControl>
+
       </CustomTableActions>
     );
   }
@@ -170,20 +186,20 @@ const TableUser = ({ users }: any) => {
       title: 'APELLIDOS',
     },
     {
-      name:'email',
-      title:'EMAIL'
+      name: 'email',
+      title: 'EMAIL'
     },
     {
-      name:'role_to_string', // Valor que se inserta en el servicio getUsers
-      title:"ROL",
-      body: (rowData:any)=>{
-       return <> {rowData.role_to_string}</>
+      name: 'role_to_string', // Valor que se inserta en el servicio getUsers
+      title: "ROL",
+      body: (rowData: any) => {
+        return <> {rowData.role_to_string}</>
       }
     },
     {
-      name:'sso_to_string',  // Valor que se inserta en el servicio getUsers
-      title:'AUTENTICACIÓN',
-      body: (rowData:any)=>{
+      name: 'sso_to_string',  // Valor que se inserta en el servicio getUsers
+      title: 'AUTENTICACIÓN',
+      body: (rowData: any) => {
         return <div className='text-center'>{rowData?.sso === 1 ?
           <Badge value={rowData.sso_to_string} className="mr-2" severity="info"></Badge>
           :
@@ -216,7 +232,7 @@ const TableUser = ({ users }: any) => {
                     actions={actionBody}
                     colums={columns}
                   >
-                   
+
                   </CustomDataTable>
                 }
               </div>
@@ -226,7 +242,7 @@ const TableUser = ({ users }: any) => {
                 createData={saveData}
                 close={hideCreate}
               />
-               <ModalDetailUser user={user} visible={visibleDetail} close={()=>setVisibleDetail(false)} />
+              <ModalDetailUser user={user} visible={visibleDetail} close={() => setVisibleDetail(false)} />
               <ModalEditUser
                 user={user}
                 visible={visibleEdit}
