@@ -5,7 +5,7 @@ import { ImageOverlay, MapContainer } from 'react-leaflet';
 import { Shape } from 'types/ShapeType';
 import L from "leaflet";
 import 'leaflet-draw'
-import { bounds } from '../../alarm/Custom/StaticData';
+import { bounds } from '../../StaticData';
 import { getMapTypes, getProcedureByIdType } from 'api/FetchData/procedures/MapService';
 import { InformationLazo, Map, Procedure } from 'types/ProcedureTypes';
 import InfoPanel from './components/InfoPanel';

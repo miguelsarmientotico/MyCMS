@@ -1,5 +1,5 @@
 import { useMap, useMapEvents } from "react-leaflet";
-import { bounds } from "../../../alarm/Custom/StaticData";
+import { bounds } from "../../../StaticData";
 import L, { DrawOptions, LeafletEvent } from "leaflet";
 import { Shape } from "types/ShapeType";
 

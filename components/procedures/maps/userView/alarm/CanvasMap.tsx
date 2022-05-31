@@ -5,7 +5,7 @@ import { ImageOverlay, MapContainer } from 'react-leaflet';
 import { Shape } from 'types/ShapeType';
 import L from "leaflet";
 import 'leaflet-draw'
-import { bounds } from '../../alarm/Custom/StaticData';
+import { bounds } from '../../StaticData';
 import { getProcedureByIdType } from 'api/FetchData/procedures/MapService';
 import { Map, Procedure } from 'types/ProcedureTypes';
 import InfoPanel from './components/InfoPanel';
@@ -13,7 +13,6 @@ import { getMapWithShapeEnclavamientoChild } from 'api/FetchData/maps_shapes/Sha
 import InfoShapePanel from './components/InfoShape';
 import { DrawAlarmShapes } from './components/DrawAlarmShapes';
 import { ALARMA } from 'types/ConstantesShape';
-import DataImagenes from '../imagenes/DataImagenesButton';
 import DataImagenesButton from '../imagenes/DataImagenesButton';
 
 const CanvasMap = () => {
