@@ -18,54 +18,66 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
 import { LEVEL_ROOT_ID } from 'types/Constantes';
+import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const level = context.query.level;
   const file = context.query.file;
   const session = await getServerSession(context, authOptions);
-  if (level && session) {
 
-    const resLevel = await getLevel(level, session?.accessToken);
-    const resBread = await getBreadCrumEvaluations(level, 1, session?.accessToken)
-    const payloadLevel = await resLevel.data;
-    const payloadBread = await resBread.data;
+  const getPropsData = async (session: any) => {
+    if (level) {
 
-    const dataLevel: LevelEstructure = payloadLevel.data[0];
-    const dataBread: BreadcrumbStructure[] = payloadBread.data;
-    return { props: { dataLevel, dataBread, source: 0, session } }
+      const resLevel = await getLevel(level, session?.accessToken);
+      const resBread = await getBreadCrumEvaluations(level, 1, session?.accessToken)
+      const payloadLevel = await resLevel.data;
+      const payloadBread = await resBread.data;
 
-  }
-  else if (file && session) {
-    const resFile = await getQuestionInFile(file, session?.accessToken);
-    const resBread = await getBreadCrumEvaluations(file, 2, session?.accessToken);
+      const dataLevel: LevelEstructure = payloadLevel.data[0];
+      const dataBread: BreadcrumbStructure[] = payloadBread.data;
+      return { props: { dataLevel, dataBread, source: 0, session } }
 
-    const payloadBread = await resBread.data;
-    const payloadFile = await resFile.data;
+    }
+    else if (file) {
+      const resFile = await getQuestionInFile(file, session?.accessToken);
+      const resBread = await getBreadCrumEvaluations(file, 2, session?.accessToken);
 
-    const payloadFileQuestion: QuestionLiteStructure[] = payloadFile.data;
-    const dataBread: BreadcrumbStructure[] = payloadBread.data;
+      const payloadBread = await resBread.data;
+      const payloadFile = await resFile.data;
 
-    return { props: { payloadFileQuestion, dataBread, source: 1, session } }
-  }
-  else if (session) {
-    const resLevel = await getLevel(LEVEL_ROOT_ID, session?.accessToken);
-    const payloadLevel = await resLevel.data;
-    const dataLevel: LevelEstructure = payloadLevel.data[0];
+      const payloadFileQuestion: QuestionLiteStructure[] = payloadFile.data;
+      const dataBread: BreadcrumbStructure[] = payloadBread.data;
 
-    const resBread = await getBreadCrumEvaluations(LEVEL_ROOT_ID, 1, session?.accessToken)
-    const payloadBread = await resBread.data;
+      return { props: { payloadFileQuestion, dataBread, source: 1, session } }
+    }
+    else {
+      const resLevel = await getLevel(LEVEL_ROOT_ID, session?.accessToken);
+      const payloadLevel = await resLevel.data;
+      const dataLevel: LevelEstructure = payloadLevel.data[0];
 
-    const dataBread: BreadcrumbStructure[] = payloadBread.data;
-    return {
-      props: {
-        dataLevel, source: 2, session,
-        dataBread
+      const resBread = await getBreadCrumEvaluations(LEVEL_ROOT_ID, 1, session?.accessToken)
+      const payloadBread = await resBread.data;
+
+      const dataBread: BreadcrumbStructure[] = payloadBread.data;
+      return {
+        props: {
+          dataLevel, source: 2, session,
+          dataBread
+        }
       }
+    }
+  }
+  if (session) {
+    let pathname = context.resolvedUrl;
+    if (hasPermissionRole(pathname, session.rol)) {
+      return getPropsData(session);
+    } else {
+      return redirectError403();
     }
   }
   else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -166,7 +178,7 @@ const QuestionManager = ({ dataLevel, payloadFileQuestion, dataBread, source }: 
       <Toast ref={toast} />
       <QuestionCreateModal visible={stateCreate} close={closeModalCreate} onSuccess={() => onSuccessSave()} onError={errorToast}></QuestionCreateModal>
       <QuestionEditModal question={questionCurrent} visible={stateEdit} close={closeModalEdit} onSuccess={() => onSuccessSave()} onError={errorToast}></QuestionEditModal>
-      <QuestionDeleteModal update={updateListView} state={deleteModal} closeModal={setDeleteModal} session={session} question={focusQuestion} onError={errorToast}/>
+      <QuestionDeleteModal update={updateListView} state={deleteModal} closeModal={setDeleteModal} session={session} question={focusQuestion} onError={errorToast} />
       <div className="font-bold text-2xl text-mainfontcolor">
         Gestor de Preguntas
       </div>
