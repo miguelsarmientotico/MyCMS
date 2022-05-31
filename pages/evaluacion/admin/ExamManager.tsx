@@ -7,16 +7,26 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
 import TableExam from 'components/evaluations/admin/examManager/tableExam';
+import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
-  if (session) {
+
+  const getPropsData = async (session: any) => {
     const res = await getExamsAll(session.accessToken);
     const payload = await res.data;
     return {
       props: {
         examsData: payload.data
       }
+    }
+  }
+  if (session) {
+    let pathname = context.resolvedUrl;
+    if (hasPermissionRole(pathname, session.rol)) {
+      return getPropsData(session);
+    } else {
+      return redirectError403();
     }
   }
   else {
