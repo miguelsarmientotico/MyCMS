@@ -4,7 +4,7 @@ import { MapMode, SHAPE_FILL_OPACITY, SHAPE_OPACITY } from "types/ConstantesShap
 import { useEffect } from "react";
 import { ShapeAlarm } from "types/map/MapShape";
 import L from "leaflet";
-import { ICoordenada } from "./MapVirtualEdit";
+import { ICoordenada } from "../MapVirtualEdit";
 interface PropsCustomDraw {
   plants: any[];
   area: any;

@@ -22,25 +22,21 @@ const ModalEditPlant = ({ plant, visible, editData, close }: any) => {
       name: "",
       description: "",
       location: "",
-      latitud: "",
-      longitud:"",
     },
     validationSchema: Yup.object({
       name: Yup.string().required("Campo requerido"),
-      latitud:Yup.number().typeError('Debes especificar un numero'),
-      longitud:Yup.number().typeError('Debes especificar un numero'),
     }),
     onSubmit: (valores) => onSubmit(valores)
   });
 
   const onSubmit = async (formulario: any) => {
     console.log("FORMULARIO", formulario);
-    formulario = { ...formulario, coordinates_plant: getCoordenadaNew()};
+    formulario = { ...formulario };
     let formData = formToFormData(formulario);
 
     const file_id = router.query.file + "";
     formData.append('file_id', file_id);
-    
+
     if (imageFile) {
       formData.append('image', imageFile);
     }
@@ -56,7 +52,7 @@ const ModalEditPlant = ({ plant, visible, editData, close }: any) => {
     setImageUrl(null);
   }
 
-  
+
 
 
   const setFormImageCurrent = () => {
@@ -67,34 +63,14 @@ const ModalEditPlant = ({ plant, visible, editData, close }: any) => {
       });
     }
   }
- 
-  const getCoordenadaNew = () => {
-    let cordenada = "";
-    if(formik.values.latitud && formik.values.longitud ){
-      let obj = { latitud: formik.values.latitud, longitud: formik.values.longitud};
-       cordenada = JSON.stringify(obj);
-    }
-    return cordenada;
-  }
-  const getCordenada = ()=>{
-    if(plant.coordinates_plant){
-      return JSON.parse(plant?.coordinates_plant);
-    }
-    return {
-      latitud:"",
-      longitud:""
-    }
-  }
+
   const setFormikValues = () => {
-    let cordenada = getCordenada();
     let dataMapeada = {
       code: plant.code,
       name: plant.name,
       description: plant.description,
       location: plant.location,
       file_id: plant.file_id,
-      latitud:cordenada?.latitud,
-      longitud:cordenada?.longitud,
     };
     formik.setValues(dataMapeada);
     setFormImageCurrent();
@@ -139,7 +115,7 @@ const ModalEditPlant = ({ plant, visible, editData, close }: any) => {
         touchedError={formik.errors.name && formik.touched.name}
         errors={formik.errors.name}
       />
-     
+
       <CustomInput
         label="Path Compilado"
         name="description"
@@ -159,28 +135,7 @@ const ModalEditPlant = ({ plant, visible, editData, close }: any) => {
         errors={formik.errors.location}
       />
       <div>
-        
-       <div className="grid grid-cols-2 gap-6">
-        <div>
-          <CustomInput
-            label="Latitud"
-            name="latitud"
-            value={formik.values.latitud}
-            onChange={formik.handleChange}
-            onBlur={formik.handleBlur}
-            touchedError={formik.errors.latitud && formik.touched.latitud}
-            errors={formik.errors.latitud}
-          /></div>
-        <div><CustomInput
-          label="Longitud"
-          name="longitud"
-          value={formik.values.longitud}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
-          touchedError={formik.errors.longitud && formik.touched.longitud}
-          errors={formik.errors.longitud}
-        /></div>
-        </div>
+
       </div>
 
 

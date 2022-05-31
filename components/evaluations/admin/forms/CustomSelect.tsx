@@ -39,6 +39,7 @@ const CustomSelect = ({ label, options, optionLabel, optionValue, onChange, valu
       <label htmlFor="a" className="my-1 block">{label}</label>
       <Select
         name="colors"
+        placeholder="Seleccionar..."
         options={dataOptions}
         classNamePrefix="select"
         onChange={onChange}
