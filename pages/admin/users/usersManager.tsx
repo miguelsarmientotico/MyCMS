@@ -17,7 +17,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
   
   const getPropsData = async (session: any) => {
-    const res = await getUsersAll(null);
+    const res = await getUsersAll(session?.accessToken);
     const payload = await res.data;
     return {
       props: {
