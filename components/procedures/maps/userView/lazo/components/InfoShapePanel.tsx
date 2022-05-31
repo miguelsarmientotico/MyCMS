@@ -49,7 +49,7 @@ const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProp
             {
               information?.actions?.map((action: any) => {
                 return (
-                  <button className='p-2 bg-important-var2 text-white mx-3 rounded-md' onClick={() => {
+                  <button className='p-2 bg-important-var2 text-white my-2 mx-3 rounded-md' onClick={() => {
                     setCurrentInfoAction(action);
                     setDialogVisible(true)
                   }}
