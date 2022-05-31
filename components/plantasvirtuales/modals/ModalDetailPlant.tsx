@@ -6,17 +6,17 @@ import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
 
-const Equipments = ({equipments}:any) => {
+const Equipments = ({ equipments }: any) => {
   return <div className="mx-1 text-sm ">
-  <div className="font-bold">EQUIPOS RELACIONADOS</div>
-  <div className=" text-gray-500">
-    <ol>
-      {equipments.map((item: any) => {
-        return <EquipmentItem equipment={item}></EquipmentItem>
-      })}
-    </ol>
+    <div className="font-bold">EQUIPOS RELACIONADOS</div>
+    <div className=" text-gray-500">
+      <ol>
+        {equipments.map((item: any) => {
+          return <EquipmentItem equipment={item}></EquipmentItem>
+        })}
+      </ol>
+    </div>
   </div>
-</div>
 }
 const EquipmentItem = ({ equipment }: any) => {
 
@@ -121,7 +121,7 @@ const ModalDetailPlant = ({ plant, visible, close }: any) => {
         </div>
       </div>
       <hr className="my-4"></hr>
-      {equipments?.length > 0 && <Equipments equipments={equipments}/>
+      {equipments?.length > 0 && <Equipments equipments={equipments} />
       }
     </Dialog >
   )
