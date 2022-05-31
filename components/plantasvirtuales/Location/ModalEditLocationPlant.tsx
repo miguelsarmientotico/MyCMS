@@ -18,14 +18,14 @@ import * as Yup from 'yup'
 import { ICoordenada } from './MapVirtualEdit';
 
 
-interface PropsEditLocationPlant {
+interface PropsModalEditLocationPlant {
   visible: boolean;
   close: any;
   save: (idPlant: any, form:{ coordenada: ICoordenada, name: string}) => void;
   plants: any[];
   currentLocation: ICoordenada;
 }
-const EditLocationPlant = ({ visible, close, save, plants, currentLocation }: PropsEditLocationPlant) => {
+const ModalEditLocationPlant = ({ visible, close, save, plants, currentLocation }: PropsModalEditLocationPlant) => {
 
   const router = useRouter();
   const session = useGetCustomSession();
@@ -125,10 +125,10 @@ const EditLocationPlant = ({ visible, close, save, plants, currentLocation }: Pr
 
   return (
     <div>
-      <Dialog draggable={false} header="Crear" visible={visible} footer={footer} style={{ width: '60vw', minHeight: "32rem" }} onHide={close}>
+      <Dialog draggable={false} header="Actualizar Ubicación" visible={visible} footer={footer} style={{ width: '60vw', minHeight: "32rem" }} onHide={close}>
         <div>
           <CustomSelect
-            label="Seleccione el plano"
+            label="Seleccione la Planta Virtual"
             onChange={handleSelectMap}
             options={plantsSelect}
             optionLabel="name"
@@ -172,4 +172,4 @@ const EditLocationPlant = ({ visible, close, save, plants, currentLocation }: Pr
   )
 }
 
-export default EditLocationPlant
+export default ModalEditLocationPlant
