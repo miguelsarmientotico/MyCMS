@@ -22,8 +22,6 @@ const ModalCreatePlant = ({ visible, close, saveData }: any) => {
       name: "",
       description: "",
       location: "",
-      latitud: "",
-      longitud: "",
     },
     validationSchema: Yup.object({
       name: Yup.string().required("Campo requerido"),
@@ -33,18 +31,11 @@ const ModalCreatePlant = ({ visible, close, saveData }: any) => {
     onSubmit: (valores) => onSubmit(valores)
   });
 
-  const getCoordenada = () => {
-    let cordenada = "";
-    if (formik.values.latitud && formik.values.longitud) {
-      let obj = { latitud: formik.values.latitud, longitud: formik.values.longitud };
-      cordenada = JSON.stringify(obj);
-    }
-    return cordenada;
-  }
+
 
   const onSubmit = async (formulario: any) => {
 
-    formulario = { ...formulario, coordinates_plant: getCoordenada() };
+    formulario = { ...formulario };
     const file_id = router.query.file + "";
     let formData = formToFormData(formulario);
     formData.append('file_id', file_id);
@@ -110,30 +101,6 @@ const ModalCreatePlant = ({ visible, close, saveData }: any) => {
         touchedError={formik.errors.location && formik.touched.location}
         errors={formik.errors.location}
       />
-      <div>
-
-        <div className="grid grid-cols-2 gap-6">
-          <div>
-            <CustomInput
-              label="Latitud"
-              name="latitud"
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              touchedError={formik.errors.latitud && formik.touched.latitud}
-              errors={formik.errors.latitud}
-            /></div>
-          <div><CustomInput
-            label="Longitud"
-            name="longitud"
-            onChange={formik.handleChange}
-            onBlur={formik.handleBlur}
-            touchedError={formik.errors.longitud && formik.touched.longitud}
-            errors={formik.errors.longitud}
-          /></div>
-        </div>
-      </div>
-
-
       <CustomInputImage label="Imagen" imageFile={imageFile} setImageFile={setImageFile} error={imageError} setError={setImageError}></CustomInputImage>
 
     </Dialog>
