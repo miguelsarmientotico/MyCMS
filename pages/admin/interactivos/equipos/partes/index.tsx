@@ -14,11 +14,11 @@ import { BreadcrumbStructure } from 'types/UsefullTypes';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
-import TableEquipment from 'components/equipments/tableEquipment';
+import TableEquipment from 'components/admin/equipments/tableEquipment';
 import { HeaderTitleBread, HeaderTitleBreadInteractivo, InteractivoBreadcrumb } from 'components/elements/breadcrumb/Breadcrumb';
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
-import TableEquipmentPart from 'components/equipments/parts/tableEquipmentPart';
+import TableEquipmentPart from 'components/admin/equipments/parts/tableEquipmentPart';
 import { getBreadcrumbEquipment } from 'api/FetchData/breadcrumb/BreadcrumbService';
 import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 

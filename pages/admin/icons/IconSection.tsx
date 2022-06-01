@@ -4,7 +4,7 @@ import MainMenu from '../../../components/layouts/menus/mainMenu';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
-import ListIcons from 'components/icons/ListIcons';
+import ListIcons from 'components/admin/icons/ListIcons';
 import { getIcons } from 'api/FetchData/icons/IconsService';
 import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 

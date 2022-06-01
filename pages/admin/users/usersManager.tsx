@@ -8,7 +8,7 @@ import { deleteUsersById, getUsersAll } from 'api/FetchData/evaluations/UserServ
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
-import TableUser from 'components/users/tableUser';
+import TableUser from 'components/admin/users/tableUser';
 import { HeaderHr, HeaderTitle } from 'components/elements/breadcrumb/Breadcrumb';
 import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 

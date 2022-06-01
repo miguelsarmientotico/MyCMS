@@ -1,4 +1,4 @@
-import Pagination from 'components/evaluations/pagination/Pagination';
+
 import { useEffect, useState } from 'react';
 import ResultDetailModal from 'components/evaluations/user/resultados/ResultDetailModal';
 import { getExamsByUserId } from 'api/FetchData/evaluations/ExamsService';

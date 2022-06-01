@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic'
 import { useRouter } from 'next/router';
 
 const DynamicComponentWithNoSSR = dynamic(
-  () => import('../../components/plantasvirtuales/Map/MapVirtual'),
+  () => import('../../components/admin/plantasvirtuales/Map/MapVirtual'),
   { ssr: false }
 )
 

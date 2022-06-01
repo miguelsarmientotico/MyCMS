@@ -6,7 +6,7 @@ import MainMenu from 'components/layouts/menus/mainMenu';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
-import TableEquipment from 'components/equipments/tableEquipment';
+import TableEquipment from 'components/admin/equipments/tableEquipment';
 import { HeaderTitleBread, InteractivoBreadcrumb } from 'components/elements/breadcrumb/Breadcrumb';
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';

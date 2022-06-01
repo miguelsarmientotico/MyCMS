@@ -1,4 +1,4 @@
-import { ICoordenada } from "components/plantasvirtuales/Location/MapVirtualEdit";
+import { ICoordenada } from "components/admin/plantasvirtuales/Location/MapVirtualEdit";
 import axiosInstance from "../evaluations/AxiosInstance";
 
 export const getPlants = (token: any) => {

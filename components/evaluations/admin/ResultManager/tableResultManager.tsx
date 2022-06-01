@@ -9,7 +9,6 @@ import ModalDelete from 'components/elements/modals/ModalDelete';
 import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected';
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShow, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableToolbar } from 'components/elements/tables/CustomTable';
-import ModalDetailEquipment from 'components/equipments/ModalDetailEquipment';
 import DateExam from '../common/DateExam';
 import ResultDetailQuestionModal from './ResultDetailQuestionModal';
 

@@ -13,7 +13,7 @@ import { createEquipment } from 'api/FetchData/procedures/EquipmentService';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { Toast } from 'primereact/toast';
 import CustomTextHtml from 'components/evaluations/admin/forms/CustomTextHtml';
-import FormCreateEquipment from 'components/equipments/create/FormCreateEquipment';
+import FormCreateEquipment from 'components/admin/equipments/create/FormCreateEquipment';
 import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);

@@ -12,7 +12,6 @@ import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTable
 import { CustomButtonCreate, CustomButtonCreateLink, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
 import { getEquiposInteractivos } from 'api/FetchData/rest/InteractivosFetch';
 import ModalDetailEquipment from './ModalDetailEquipment';
-import ModalCreateEquipment from './ModalCreateEquipment';
 import { createEquipment, deleteEquipmentById } from 'api/FetchData/procedures/EquipmentService';
 
 
@@ -30,7 +29,6 @@ const TableEquipment = ({ equipments }: any) => {
 
   const [stateLoading, setStateLoading] = useState<boolean>(false);
   const session = useGetCustomSession();
-  const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleDetail, setVisibleDetail] = useState(false);
   const [visibleDelete, setVisibleDelete] = useState(false);
   const [visibleDeleteSelected, setVisibleDeleteSelected] = useState(false);
@@ -52,9 +50,7 @@ const TableEquipment = ({ equipments }: any) => {
     setDataTable(data.data);
   }
 
-  const hideCreate = () => {
-    setVisibleCreate(false);
-  }
+
 
   const hideDelete = () => {
     setVisibleDelete(false);
@@ -67,15 +63,7 @@ const TableEquipment = ({ equipments }: any) => {
     setStateLoading(false);
     toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
   };
-  const saveData = async (procedure: any) => {
-    setStateLoading(true);
-    const responseOk = await createEquipment(procedure, session?.accessToken).catch(errorResponse)
-    if (responseOk) {
-      await getDataAll().catch(errorResponse);
-      setStateLoading(false);
-      setVisibleCreate(false);
-    }
-  }
+  
 
 
   const deleteData = async () => {
@@ -98,11 +86,6 @@ const TableEquipment = ({ equipments }: any) => {
     setVisibleDeleteSelected(false);
   }
 
-
-  const showCreate = () => {
-    setProcedure(emptyProduct);
-    setVisibleCreate(true);
-  }
 
   const showDetail = (procedure: Procedure) => {
     setProcedure({ ...procedure });
@@ -228,11 +211,7 @@ const TableEquipment = ({ equipments }: any) => {
                 }
               </div>
 
-              <ModalCreateEquipment
-                visible={visibleCreate}
-                createData={saveData}
-                close={hideCreate}
-              />
+           
               <ModalDetailEquipment
                 equipment={procedure}
                 visible={visibleDetail}

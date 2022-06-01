@@ -14,7 +14,7 @@ import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 import { HeaderTitleBread } from 'components/elements/breadcrumb/Breadcrumb';
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 import { getPlantsByFile } from 'api/FetchData/plantasvirtuales/PlantaVirtualService';
-import TablePlant from 'components/plantasvirtuales/tablePlant';
+import TablePlant from 'components/admin/plantasvirtuales/tablePlant';
 import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 
 

@@ -2,7 +2,6 @@
 import { useSession } from "next-auth/react"
 import { useRouter } from "next/router";
 import { useEffect } from "react";
-import LoaderPage from "../generals/LoaderPage";
 import NavigationMenu from "../generals/NavigationMenu";
 import Footer from 'components/Footer';
 const Layout = ({ children }: { children: React.ReactNode }) => {

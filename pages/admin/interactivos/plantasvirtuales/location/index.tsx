@@ -6,7 +6,7 @@ import { useRouter } from 'next/router';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 
 const DynamicComponentWithNoSSR = dynamic(
-  () => import('components/plantasvirtuales/Location/MapVirtualEdit'),
+  () => import('components/admin/plantasvirtuales/Location/MapVirtualEdit'),
   { ssr: false }
 )
 

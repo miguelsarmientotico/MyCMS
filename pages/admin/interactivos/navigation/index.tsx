@@ -10,17 +10,17 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
 import { getLevelById, getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
-import FolderItems from 'components/planosInteractivos/navigation/FolderItems';
+import FolderItems from 'components/admin/interactivos/utils/FolderItems';
 import { InteractivoBreadcrumb } from 'components/elements/breadcrumb/Breadcrumb';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 import { LEVEL_ROOT_ID } from 'types/Constantes';
-import InteractivoTitle from 'components/navigation/InteractivoTitle';
-import ModalCreateFile from 'components/navigation/files/ModalCreateFile';
+import InteractivoTitle from 'components/admin/interactivos/InteractivoTitle';
+import ModalCreateFile from 'components/admin/interactivos/files/ModalCreateFile';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { createFile, deleteFileById } from 'api/FetchData/files/FileService';
 import ModalDelete from 'components/elements/modals/ModalDelete';
-import ModalEditFile from 'components/navigation/files/ModalEditFile';
-import LevelItem from 'components/planosInteractivos/navigation/LevelItem';
+import ModalEditFile from 'components/admin/interactivos/files/ModalEditFile';
+import LevelItem from 'components/admin/interactivos/utils/LevelItem';
 import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 
 const folderTypes = [

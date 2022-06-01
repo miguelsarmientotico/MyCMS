@@ -10,10 +10,10 @@ import { Toast } from 'primereact/toast';
 import useCustomSession from 'hooks/useCustomSession';
 import { getLevelById, getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
 import * as Yup from 'yup'
-import FolderItems from 'components/planosInteractivos/navigation/FolderItems';
+import FolderItems from 'components/admin/interactivos/utils/FolderItems';
 import { InputText } from 'primereact/inputtext';
 import { useFormik } from 'formik';
-import ModalCreateFile from 'components/navigation/files/ModalCreateFile';
+import ModalCreateFile from 'components/admin/interactivos/files/ModalCreateFile';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { createFile, deleteFileById } from 'api/FetchData/files/FileService';
 import ModalDelete from 'components/elements/modals/ModalDelete';

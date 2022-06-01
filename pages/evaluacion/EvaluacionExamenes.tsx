@@ -1,4 +1,4 @@
-import Pagination from 'components/evaluations/pagination/Pagination';
+
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';

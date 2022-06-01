@@ -5,7 +5,7 @@ import { MenuIcon, XIcon } from '@heroicons/react/outline'
 import Link from 'next/link';
 import { useSession, signOut } from 'next-auth/react';
 import axios from 'axios';
-import UserPasswordModal from './users/UserPasswordModal';
+import UserPasswordModal from './admin/users/modals/UserPasswordModal';
 import router from 'next/router';
 
 const navigation = [
