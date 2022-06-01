@@ -9,9 +9,10 @@ import { authOptions } from 'pages/api/auth/[...nextauth]';
 import { getMapsByProcedure } from 'api/FetchData/procedures/MapService';
 import TableMap from 'components/procedures/maps/tableMap';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
-import { HeaderTitleBread } from 'components/elements/breadcrumb/Breadcrumb';
+import { HeaderTitleBread, HeaderTitleBreadInteractivo } from 'components/elements/breadcrumb/Breadcrumb';
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
+import { getBreadcrumbProcedure } from 'api/FetchData/breadcrumb/BreadcrumbService';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
@@ -20,16 +21,16 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const file_id = context.query.file;
 
   const getPropsData = async (session: any) => {
-    const getBread = getBreadCrum(file_id, 2, session.accessToken);
+    const getBread = getBreadcrumbProcedure(procedure_id, session.accessToken);
     const getMaps = getMapsByProcedure(procedure_id, session.accessToken);
 
-    const [requestBread, res] = await Promise.all([getBread, getMaps]);
-    const breadcrumb = requestBread.data;
+    const [breadcrumb, res] = await Promise.all([getBread, getMaps]);
+    
     const data = res.data;
     return {
       props: {
         maps: data.data,
-        breadcrumb: breadcrumb.data,
+        breadcrumb,
       }
     }
   }
@@ -57,7 +58,7 @@ const RegisterProcedure = ({ maps, breadcrumb }: InferGetServerSidePropsType<typ
   return (
     <>
       <div>
-        <HeaderTitleBread title={'Planos Interactivos'} breadcrumbFile={breadcrumbFile} />
+        <HeaderTitleBreadInteractivo title={'Planos Interactivos'} breadcrumb={breadcrumbFile} />
       </div>
       <div className='overflow-y-auto h-full'> 
         <TableMap maps={maps} />

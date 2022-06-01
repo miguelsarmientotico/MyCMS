@@ -8,9 +8,9 @@ import axios from 'axios';
 import UserPasswordModal from './admin/users/modals/UserPasswordModal';
 import router from 'next/router';
 
-const navigation = [
+export const navigationAdmin = [
   { name: 'Documentos', href: '/admin/files/FileSection', current: false },
-  { name: 'Imagen Nivel', href: '/admin/imagelevel/ImageSection', current: false },
+  { name: 'Interactivos', href: '/admin/interactivos/navigation', current: false },
   { name: 'Evaluaciones', href: '/evaluacion/admin/QuestionManager', current: false },
 ]
 function classNames(...classes: any) {
@@ -85,7 +85,7 @@ export default function AdminTopBanner() {
                         Inicio
                       </a>
                     </Link>
-                    {session?.rol == 'admin' && navigation.map((item) => (
+                    {session?.rol == 'admin' && navigationAdmin.map((item) => (
                       <Link href={item.href}>
                         <a
                           key={item.name}
@@ -184,7 +184,7 @@ export default function AdminTopBanner() {
 
           <Disclosure.Panel className="sm:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1">
-              {navigation.map((item) => (
+              {navigationAdmin.map((item) => (
                 <Link key={item.name} href={{
                   pathname: item.href,
                 }}>

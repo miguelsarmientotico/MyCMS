@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Button } from 'primereact/button';
 import React from 'react'
+import { EnumInteractivoType } from 'types/interactivo/InteractivoProcedure';
 import { UrlObject } from 'url';
 import { CustomButtonBack } from '../buttons/CustomButtons';
 
@@ -132,9 +133,14 @@ enum EnumTypeData {
   LEVEL = 1,
   FILE = 2,
   EQUIPMENT = 3,
+  PLANE = 4,
+  PLANT = 5,
+  PROCEDURE = 6,
 }
 enum EnumDocumentFileType {
   EQUIPMENT = 10,
+  PIDS = 11,
+  PFDS = 12,
 }
 
 export const HeaderTitleBreadInteractivo = ({ title, breadcrumb }: PropsHeaderTitleBreadInteractivo) => {
@@ -164,6 +170,18 @@ const InteractivoBreadcrumbType2 = ({ breadcrumb }: PropsInteractivoBreadcrumbTy
           query: { id: stepFile.id }
         })
         break;
+      case EnumDocumentFileType.PIDS:
+        router.push({
+          pathname: '/admin/interactivos/procedures',
+          query: { file: stepFile.id }
+        })
+        break;
+      case EnumDocumentFileType.PFDS:
+        router.push({
+          pathname: '/admin/interactivos/procedures',
+          query: { file: stepFile.id, type: EnumInteractivoType.PFD }
+        })
+        break;
     }
 
   }
@@ -186,7 +204,7 @@ const InteractivoBreadcrumbType2 = ({ breadcrumb }: PropsInteractivoBreadcrumbTy
           query: { equipo: step.id }
         })
         break;
-
+     
     }
 
   }

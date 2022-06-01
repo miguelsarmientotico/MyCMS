@@ -7,6 +7,7 @@ import axios from 'axios';
 import { logoutService } from 'api/FetchData/evaluations/Evaluations';
 import Link from 'next/link';
 import { useGetCustomSession } from 'hooks/useCustomSession';
+import { navigationAdmin } from 'components/AdminTopBanner';
 
 
 interface Rol {
@@ -19,11 +20,7 @@ const TopBanner: React.FunctionComponent = () => {
   const session = useGetCustomSession();
   const [name, setName] = useState<any>();
   const [email, setEmail] = useState<any>();
-  const navigation = [
-    { name: 'Documentos', href: '/admin/files/FileSection', current: false },
-    { name: 'Imagen Nivel', href: '/admin/imagelevel/ImageSection', current: false },
-    { name: 'Evaluaciones', href: '/evaluacion/admin/QuestionManager', current: false },
-  ]
+  const navigation = navigationAdmin;
 
   function classNames(...classes: any) {
 

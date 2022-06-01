@@ -7,7 +7,7 @@ const getFirstLevel = (token: any) => {
       'Content-Type': 'application/json',
       accept: 'application/json',
     }
-  }).then((response: any) => response.data);
+  }).then((response: any) => response.data.data[0]);
 }
 
 const getEspecificArea = async (id: number, token: any, level: any) => {
@@ -28,8 +28,8 @@ const getEspecificArea = async (id: number, token: any, level: any) => {
 export const getAllAreas = async (token: any) => {
   const firstLevel = await getFirstLevel(token);
   //console.log("first level",firstLevel);
-  const levels = firstLevel.data[0].levels;
-  
+  const levels = firstLevel.levels;
+  levels.unshift(firstLevel);
   const dataPromises = levels.map((level: any) => {
     let promiseArea = getEspecificArea(level.id, token, level);
     return promiseArea

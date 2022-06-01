@@ -45,7 +45,10 @@ function DashboardInitial ({data}:any) {
   const [data2, setData2] = React.useState<any>(data);
   const dashboard:DashboardService = new DashboardService();
   React.useEffect(()=>{
+   
     dashboard.getAllAreas().then((value:any)=>{
+      console.log("dasboardData Props", data);
+      console.log("dashboard DATA", value)
       //console.log("value dash",value);
       setData2(value);
     });
