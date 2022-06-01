@@ -10,11 +10,11 @@ import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected'
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShow, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
-import ModalCreateUser from './ModalCreateUser';
-import ModalEditUser from './ModalEditUser';
+import ModalCreateUser from './modals/ModalCreateUser';
+import ModalEditUser from './modals/ModalEditUser';
 import { createUser, deleteUsersById, editUser, getUsersAll } from 'api/FetchData/evaluations/UserService';
 import { Badge } from 'primereact/badge';
-import ModalDetailUser from './ModalDetailUser';
+import ModalDetailUser from './modals/ModalDetailUser';
 import AccessControl from 'components/AccessControl';
 import { EnumPermission } from 'api/Utils/UtilPermissions';
 
