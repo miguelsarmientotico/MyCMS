@@ -32,6 +32,7 @@
         "jsonwebtoken": "^8.5.1",
         "leaflet": "^1.7.1",
         "leaflet-draw": "^1.0.4",
+        "leaflet.polyline.snakeanim": "^0.2.0",
         "moment": "^2.29.1",
         "next": "^12.1.0",
         "next-auth": "^4.2.1",

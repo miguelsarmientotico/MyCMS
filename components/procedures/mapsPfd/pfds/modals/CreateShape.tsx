@@ -16,9 +16,11 @@ import * as Yup from 'yup'
 interface PropsCreateShape {
   visible: boolean;
   close: any;
-  save: (shape: ShapePfdStore) => void;
+  save: (shape: ShapePfdStore, leyend: string) => void;
+  coordinates: any,
+  setCoordinates: any
 }
-const CreateShape = ({ visible, close, save }: PropsCreateShape) => {
+const CreateShape = ({ visible, close, save, coordinates, setCoordinates }: PropsCreateShape) => {
 
   const router = useRouter();
 
@@ -28,6 +30,7 @@ const CreateShape = ({ visible, close, save }: PropsCreateShape) => {
       color_shape: "FFE100",
       name: "",
       description: "",
+      leyend: ""
     },
     validationSchema: Yup.object({
       item_shape: Yup.string().required("Campo Requerido"),
@@ -49,7 +52,7 @@ const CreateShape = ({ visible, close, save }: PropsCreateShape) => {
         map_id: map_id,
         type_shape: TypeShapeContent.INFORMATION
       }
-      save(readyShape);
+      save(readyShape, values.leyend);
     }
   })
 
@@ -72,7 +75,7 @@ const CreateShape = ({ visible, close, save }: PropsCreateShape) => {
   const handleChangeDescription = (text: any) => {
     formik.values.description = text;
   }
- 
+
   const resetForm = () => {
     formik.resetForm();
   }
@@ -86,45 +89,90 @@ const CreateShape = ({ visible, close, save }: PropsCreateShape) => {
     </React.Fragment>
   );
 
-
+  useEffect(() => {
+  }, [coordinates])
 
 
   return (
     <div>
       <Dialog draggable={false} header="Crear" visible={visible} footer={footer} style={{ width: '60vw' }} onHide={close}>
-        <CustomColorPickerInput
-          name={"color_shape"}
-          label="Seleccione Color de las formas"
-          value={formik.values.color_shape}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
-          touchedError={formik.errors.color_shape && formik.touched.color_shape}
-          errors={formik.errors.color_shape}
-        />
-        <CustomInput
-          label="Item"
-          name="item_shape"
-          value={formik.values.item_shape}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
-          touchedError={formik.errors.item_shape && formik.touched.item_shape}
-          errors={formik.errors.item_shape}
-        />
-        <CustomInputArea
-          label="Nombre"
-          name="name"
-          value={formik.values.name}
-          onChange={formik.handleChange}
-          onBlur={formik.handleBlur}
-          touchedError={formik.errors.name && formik.touched.name}
-          errors={formik.errors.name}
-        />
+        {
+          coordinates?.leyend ?
+            <>
+              <CustomColorPickerInput
+                name={"color_shape"}
+                label="Seleccione Color de las formas"
+                value={formik.values.color_shape}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                touchedError={formik.errors.color_shape && formik.touched.color_shape}
+                errors={formik.errors.color_shape}
+              />
+              <CustomInputArea
+                label="Nombre"
+                name="name"
+                value={formik.values.name}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                touchedError={formik.errors.name && formik.touched.name}
+                errors={formik.errors.name}
+              />
+              <CustomInput
+                label="Item"
+                name="item_shape"
+                value={formik.values.item_shape}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                touchedError={formik.errors.item_shape && formik.touched.item_shape}
+                errors={formik.errors.item_shape}
+              />
+              <CustomInput
+                label="Leyenda"
+                name="leyend"
+                value={formik.values.leyend}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                touchedError={formik.errors.leyend && formik.touched.leyend}
+                errors={formik.errors.leyend}
+              />
+            </> :
+            <>
+              <CustomColorPickerInput
+                name={"color_shape"}
+                label="Seleccione Color de las formas"
+                value={formik.values.color_shape}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                touchedError={formik.errors.color_shape && formik.touched.color_shape}
+                errors={formik.errors.color_shape}
+              />
+              <CustomInput
+                label="Item"
+                name="item_shape"
+                value={formik.values.item_shape}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                touchedError={formik.errors.item_shape && formik.touched.item_shape}
+                errors={formik.errors.item_shape}
+              />
+              <CustomInputArea
+                label="Nombre"
+                name="name"
+                value={formik.values.name}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                touchedError={formik.errors.name && formik.touched.name}
+                errors={formik.errors.name}
+              />
 
-      
-        <div className='w-full'>
-          <CustomTextHtml label="Descripción" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
-        </div>
-      
+
+              <div className='w-full'>
+                <CustomTextHtml label="Descripción" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
+              </div>
+            </>
+        }
+
+
       </Dialog>
     </div>
   )
