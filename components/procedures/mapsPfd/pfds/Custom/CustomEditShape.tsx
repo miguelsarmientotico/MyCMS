@@ -19,16 +19,23 @@ export interface PropsSetEditSystem {
   loaded: boolean;
   setLoaded: any;
   openCreate: (coordinates: any) => void;
-  setDrawing: (boolean:any)=>void;
+  setDrawing: (boolean: any) => void;
 }
-export const SetEditSystem = ({ loaded, setLoaded, openCreate, setDrawing}: PropsSetEditSystem) => {
+export const SetEditSystem = ({ loaded, setLoaded, openCreate, setDrawing }: PropsSetEditSystem) => {
   if (!loaded) {
 
     const map = useMap();
     map.addLayer(new L.FeatureGroup())
     const itemcolor = "red";
     const draw: L.Control.DrawOptions = {
-      polyline: false,
+      polyline: {
+        shapeOptions: {
+          color: itemcolor,
+          fill: true,
+          weight: 8,
+          fillOpacity: 0.1
+        }
+      },
       marker: false,
       circlemarker: false,
       polygon: {
@@ -78,11 +85,13 @@ export const SetEditSystem = ({ loaded, setLoaded, openCreate, setDrawing}: Prop
       let itemcolor = "000"
       let type = e.layerType;//tipo
       let layer = e.layer;
+      console.log(e)
       e.layer.options.color = itemcolor;
       let shape, latlng, obj;
 
       if (type == "polygon" || type == "rectangle") {
         shape = JSON.stringify(layer._latlngs[0]);
+        openCreate({ shape: shape, type: type });
       }
       else if (type == "circle") {
         latlng = layer._latlng;
@@ -91,9 +100,11 @@ export const SetEditSystem = ({ loaded, setLoaded, openCreate, setDrawing}: Prop
           radius: layer._mRadius
         }
         shape = JSON.stringify(obj);
+        openCreate({ shape: shape, type: type });
+      } else if (type == "polyline") {
+        shape = JSON.stringify(layer._latlngs);
+        openCreate({ shape: shape, type: type, leyend: "create" })
       }
-      openCreate({ shape: shape, type: type });
-      console.log()
     })
     setLoaded(true);
   }

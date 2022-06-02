@@ -12,11 +12,12 @@ import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
 import CustomSpinner, { CustomLoadMap } from 'components/evaluations/admin/utilities/CustomSpinner';
 import { Toast } from 'primereact/toast';
-import { MapMode} from 'types/ConstantesShape';
+import { MapMode } from 'types/ConstantesShape';
 import ActionsButtonAlarma from './Custom/ActionsButton';
 import ModalEditOnlyShape from './modals/ModalEditOnlyShape';
 import useMapPfd from 'hooks/maps/HookPfd';
 import { ShapePfdStore } from 'types/map/Pfd';
+import LeyendButtons from './Custom/LeyendButtons';
 
 
 const PlaneSVG = () => {
@@ -42,6 +43,8 @@ const PlaneSVG = () => {
   const [modeMap, setModeMap] = useState(MapMode.CREATE);
 
   const { shapes, currentShape, setShapes, setCurrentShape, addShape, deleteShape, editShape } = useMapPfd();
+
+  const [currentPFDLine, setCurrentPFDLine] = useState<string>();
 
 
   useEffect(() => {
@@ -92,9 +95,9 @@ const PlaneSVG = () => {
     setLoad(false);
   }
 
-  const save = async (shape: ShapePfdStore) => {
+  const save = async (shape: ShapePfdStore, leyend: string) => {
     setStateLoading(true);
-    let coordinates_shape = coordinates;
+    let coordinates_shape = { ...coordinates, leyend: leyend };
     let data = { ...shape, coordinates_shape };
     try {
       const response = await createShape(data, session?.accessToken);
@@ -204,13 +207,15 @@ const PlaneSVG = () => {
     }
   }
 
+
   return (
     <div>
       <CustomLoadMap load={load} />
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
-      <ActionsButtonAlarma changeModeMap={changeModeMapMemo} modeMap={modeMap}></ActionsButtonAlarma>
-      
+      <ActionsButtonAlarma changeModeMap={changeModeMapMemo} modeMap={modeMap} />
+      <LeyendButtons shapes={shapes} current={currentPFDLine} setCurrent={setCurrentPFDLine} />
+
 
       <MapContainer
         crs={L.CRS.Simple}
@@ -242,12 +247,15 @@ const PlaneSVG = () => {
           setCurrentShape={setCurrentShape}
           isDrawing={isDrawing}
           modeMap={modeMap}
+          leyend={currentPFDLine}
         />
       </MapContainer>
 
       <CreateShape visible={visibleCreate}
         close={() => setVisibleCreate(false)}
         save={save}
+        coordinates={coordinates}
+        setCoordinates={setCoordinates}
       />
 
       <ModalInformationShape visible={visibleInfo}
