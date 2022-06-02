@@ -6,13 +6,7 @@ import { UserIcon, LockClosedIcon } from '@heroicons/react/solid';
 import { signIn, useSession } from 'next-auth/react';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
-import CryptoJS, { AES, } from 'crypto-js';
-import sha256 from 'crypto-js/sha256';
-import hmacSHA512 from 'crypto-js/hmac-sha512';
-import Base64 from 'crypto-js/enc-base64';
-import Utf8 from 'crypto-js/enc-utf8';
-import Hex from 'crypto-js/enc-hex';
-import axios from 'axios';
+
 import { encryptarPassword } from 'api/FetchData/evaluations/UserService';
 const Login: React.FunctionComponent = () => {
   const [email, setUsername] = useState('');
@@ -37,29 +31,44 @@ const Login: React.FunctionComponent = () => {
    * Función para procesar la Autenticación mediante el uso de credenciales
    * @param e Object
    */
+
+  const isValidForm = () => {
+    setErrMsj("");
+    let valid = true;
+    if (!email) {
+      setErrMsj("Campo usuario requerido");
+      valid = false;
+    } else if (!password) {
+      setErrMsj('Campo contraseña requerido')
+      valid = false;
+    }
+    return valid;
+  }
+
+
   const handleLogin = async (e: any) => {
     e.preventDefault();
-    console.log("handleLogin");
-    console.log(password);
-    console.log(email);
-    const res: any = await signIn('credentials',
-      {
-        password: encryptarPassword(password),
-        email: email,
-        callbackUrl: `${window.location.origin}/main`,
-        redirect: false,
-      }
-    );
-    console.log(res);
+    if (isValidForm()) {
+      const res: any = await signIn('credentials',
+        {
+          password: encryptarPassword(password),
+          email: email,
+          callbackUrl: `${window.location.origin}/main`,
+          redirect: false,
+        }
+      );
+      console.log(res);
 
-    if (res.url == null || res?.error) {
-      setErrMsj(res.error)
-      console.log("on error");
+      if (res.url == null || res?.error) {
+        setErrMsj(res.error)
+        console.log("on error");
+      }
+      if (res.ok && res.url) {
+        redirectLoginSuccess();
+      }
+
     }
-    if (res.ok && res.url) {
-      redirectLoginSuccess();
-    }
-    console.log(res);
+
 
   };
 
@@ -154,11 +163,19 @@ const Login: React.FunctionComponent = () => {
                   >
                   </input>
                 </div>
+
+            
+
                 {
-                  (<div>
-                    <span className="text-xs text-red-600">{errMsj}</span>
+                  errMsj && (<div className='w-full'>
+                    <span className="px-1.5 py-0.5 text-xs text-red-700 bg-red-100 rounded-sm text-xs font-bold  opacity-80">{errMsj}</span>
                   </div>)
                 }
+
+              
+
+
+
                 {
                   /*
                 <div>
@@ -169,12 +186,7 @@ const Login: React.FunctionComponent = () => {
                 </div>
                    **/
                 }
-                <div>
-                  <input className="w-5 h-5 align-middle bg-gray-100 border-transparent rounded-sm opacity-50 " type="checkbox" />
-                  <span className="ml-2 text-sm text-white">
-                    Recuerdame
-                  </span>
-                </div>
+                
                 <div>
                   <button
                     className="min-w-full px-3 py-2 text-center text-white bg-blueloginbutton rounded-md"
