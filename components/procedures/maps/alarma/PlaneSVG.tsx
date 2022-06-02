@@ -1,8 +1,7 @@
 import { MapContainer, ImageOverlay } from 'react-leaflet'
 import L from "leaflet";
 import 'leaflet-draw'
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
-import { Shape } from 'types/ShapeType';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
 import CreateShape from './modals/CreateShape';
@@ -11,16 +10,13 @@ import { createShape, deleteShape as deleteShapeById, editeShape, getMapWithShap
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
-import CustomSpinner, { CustomLoadMap } from 'components/evaluations/admin/utilities/CustomSpinner';
+import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { Toast } from 'primereact/toast';
-import { MapMode, MAP_MODE_CREATE, MAP_MODE_EDIT, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
-import ActionsButtonEnclavamiento from './Custom/ActionsButtonAlarma';
-import ActionsButtonAlarma from './Custom/ActionsButtonAlarma';
+import { MapMode } from 'types/ConstantesShape';
 import ModalEditOnlyShape from './modals/ModalEditOnlyShape';
-import { set } from 'nprogress';
-import reducer, { initialState } from 'store/shapeReducer';
 import useMapAlarma from 'hooks/maps/HookAlarma';
 import { ShapeAlarm, ShapeAlarmStore, ShapeAlarmUpdate, TypeShapeContent } from 'types/map/MapShape';
+import HUD from './Custom/HUD';
 
 
 export const emptyAlarma: ShapeAlarm = {
@@ -95,10 +91,6 @@ const PlaneSVG = () => {
     [],
   );
 
-  const changeModeMap = (modo: MapMode) => {
-
-  }
-
   const requesMapData = async () => {
     const request = await getMapWithShape(router.query.map, session?.accessToken);
     const data = await request.data;
@@ -112,6 +104,7 @@ const PlaneSVG = () => {
     setShapes(rshape);
     setLoad(false);
 
+    
   }
 
   const save = async (shape: ShapeAlarmStore) => {
@@ -229,12 +222,11 @@ const PlaneSVG = () => {
 
   return (
     <div>
-      <CustomLoadMap load={load} />
+    
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
-      <ActionsButtonAlarma changeModeMap={changeModeMapMemo} modeMap={modeMap}></ActionsButtonAlarma>
+      <HUD changeModeMap={changeModeMapMemo} modeMap={modeMap} load={load}></HUD>
       
-
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
@@ -287,8 +279,6 @@ const PlaneSVG = () => {
         edit={editOnlyShape}
         currentShape={currentShape}
       ></ModalEditOnlyShape>
-
-
 
     </div >
   )

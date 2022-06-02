@@ -2,7 +2,6 @@ import { MapContainer, ImageOverlay } from 'react-leaflet'
 import L from "leaflet";
 import 'leaflet-draw'
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Shape } from 'types/ShapeType';
 import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
 import CreateShape from './modals/CreateShape';
@@ -11,12 +10,13 @@ import { createShape, deleteShape as deleteShapeById, editeShape, getMapWithShap
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
-import CustomSpinner, { CustomLoadMap } from 'components/evaluations/admin/utilities/CustomSpinner';
+import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { Toast } from 'primereact/toast';
-import { MapMode, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
-import ActionsButtonEnclavamiento from './Custom/ActionsButtonEnclavamientoChildren';
+import { MapMode } from 'types/ConstantesShape';
 import ModalEditOnlyShape from '../modals/ModalEditOnlyShape';
 import useMapEnclavamientoChildren, { emptyEnclavamientoChildren } from 'hooks/maps/HookEnclavamientoChildren';
+import HUD from './Custom/HUD';
+
 
 const PlaneSVG = () => {
 
@@ -129,7 +129,7 @@ const PlaneSVG = () => {
 
   }, [openModal, visibleCreate, visibleOnlyShapeEdit])
 
-  
+
 
 
 
@@ -189,7 +189,7 @@ const PlaneSVG = () => {
     }
   }
 
- 
+
 
   const shapeDelete = async () => {
     setStateLoading(true);
@@ -212,8 +212,8 @@ const PlaneSVG = () => {
     <div>
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
-      <CustomLoadMap load={load}></CustomLoadMap>
-      <ActionsButtonEnclavamiento modeMap={modeMap} changeModeMap={changeModeMapMemo}></ActionsButtonEnclavamiento>
+     
+      <HUD modeMap={modeMap} changeModeMap={changeModeMapMemo} load={load}></HUD>
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}

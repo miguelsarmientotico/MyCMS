@@ -2,7 +2,6 @@ import { MapContainer, ImageOverlay } from 'react-leaflet'
 import L from "leaflet";
 import 'leaflet-draw'
 import { useEffect, useRef, useState } from 'react';
-import { Shape } from 'types/ShapeType';
 import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
 import { bounds } from './Custom/StaticData';
 import CreateShape from './modals/CreateShape';
@@ -15,10 +14,10 @@ import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner'
 import { Toast } from 'primereact/toast';
 import ModalEditShape from "./modals/ModalEditShape"
 import { createAction, deleteActionById, editActionById } from 'api/FetchData/procedures/ActionsService';
-import ActionsButtonLazo from './Custom/ActionsButtonLazo';
 import ConfirmSaveShape from './modals/ConfirmSaveShape';
 import useMapLazo from 'hooks/maps/HookLazo';
 import { ActionShape, ShapeLazo, ShapeLazoStore, TypeShapeContent } from 'types/map/MapShape';
+import HUD from './Custom/HUD';
 
 
 const PlaneSVG = () => {
@@ -243,7 +242,7 @@ const PlaneSVG = () => {
 
       <Toast ref={toast} />
       <CustomSpinner state={stateLoading} />
-      <ActionsButtonLazo actions={items} load={load}></ActionsButtonLazo>
+      <HUD actions={items} load={load}></HUD>
       <MapContainer
         crs={L.CRS.Simple}
         minZoom={-2}
