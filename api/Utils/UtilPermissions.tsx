@@ -17,12 +17,12 @@ export const hasPermission = (permissions: string[] | undefined, permission: str
 }
 
 export const hasPermissionRole = (pathname: string, role: EnumRoleSession | any): boolean => {
-    
+
     switch (role) {
         case EnumRoleSession.ADMIN:
             return true;
         case EnumRoleSession.USER:
-            if (pathname.startsWith("/admin")) {
+            if (isPathDashboardDocuments(pathname) || isPathDashboardEvaluaciones(pathname)) {
                 return false;
             }
             return true;
@@ -30,6 +30,14 @@ export const hasPermissionRole = (pathname: string, role: EnumRoleSession | any)
             return false;
     }
 }
+const isPathDashboardDocuments = (pathname: string)=>{
+    return pathname.startsWith("/admin" )
+}
+const isPathDashboardEvaluaciones = (pathname: string)=>{
+    return pathname.startsWith("/evaluacion/admin" )
+}
+
+
 
 export const redirectError403 = () => {
     return {

@@ -13,10 +13,12 @@ import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected'
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableHeader, CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShow, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
-import ModalEditPlant from './ModalEditPlant';
-import ModalCreatePlant from './ModalCreatePlant';
+import ModalEditPlant from './modals/ModalEditPlant';
+import ModalCreatePlant from './modals/ModalCreatePlant';
 import { createPlant, deletePlantById, editPlantById, getPlantsByFile } from 'api/FetchData/plantasvirtuales/PlantaVirtualService';
-import ModalDetailPlant from './ModalDetailPlant';
+import ModalDetailPlant from './modals/ModalDetailPlant';
+import Link from 'next/link';
+import { Button } from 'primereact/button';
 const TablePlant = ({ plants }: any) => {
   const router = useRouter();
 
@@ -47,7 +49,6 @@ const TablePlant = ({ plants }: any) => {
 
   const toast = useRef<any>(null);
   const dt = useRef(null);
-
 
 
   useEffect(() => {
@@ -145,6 +146,14 @@ const TablePlant = ({ plants }: any) => {
       <CustomTableToolbar>
         <CustomButtonCreate onClick={showCreate} />
         <CustomButtonDeleteToolbar onClick={showDeleteSelected} disabled={!selectedItems || !selectedItems.length} />
+     
+        <Link
+          href={{pathname:"plantasvirtuales/location", query:{file:router.query.file}} }
+        >
+          <a className="text-indigo-600 "  >
+            <Button label={"Diagrama de Plantas"} className="p-button-outlined  p-button-sm" />
+          </a>
+        </Link>
       </CustomTableToolbar>
     )
   }
