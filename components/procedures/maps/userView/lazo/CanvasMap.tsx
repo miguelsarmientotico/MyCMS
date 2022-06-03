@@ -1,11 +1,7 @@
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react'
-import { ImageOverlay, MapContainer } from 'react-leaflet';
 import { Shape } from 'types/ShapeType';
-import L from "leaflet";
-import 'leaflet-draw'
-import { bounds } from '../../StaticData';
 import { getMapTypes, getProcedureByIdType } from 'api/FetchData/procedures/MapService';
 import { InformationLazo, Map, Procedure } from 'types/ProcedureTypes';
 import InfoPanel from './components/InfoPanel';
@@ -13,6 +9,7 @@ import { getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { DrawLazoShapes } from './components/DrawLazoShapes';
 import InfoShapePanel from './components/InfoShapePanel';
 import DataImagenesButton from '../imagenes/DataImagenesButton';
+import CustomMapContainerView from '../../utils/MapContainer/CustomMapContainerView ';
 
 const CanvasMap = () => {
   const { data: session, status } = useSession()
@@ -107,26 +104,7 @@ const CanvasMap = () => {
         visible={showShapeInfo}
         setVisible={setShowShapeInfo}
       />
-      <MapContainer
-        crs={L.CRS.Simple}
-        minZoom={-2}
-        maxZoom={1}
-        zoom={-1}
-
-        zoomDelta={0.25}
-        zoomSnap={0.25}
-        zoomControl={false}
-        wheelPxPerZoomLevel={240}
-        bounds={bounds}
-        style={{ height: 'calc(100vh - 80px)', width: '100vw' }}
-        className="bg-white"
-      >
-        <ImageOverlay
-          url={currentMap?.image_url + ""}
-          bounds={bounds}
-          opacity={0.9}
-          zIndex={10}
-        />
+      <CustomMapContainerView url={currentMap?.image_url + ""}>
         <DrawLazoShapes
           shapes={currenMapShapes}
           shapeSelect={shapeSelect}
@@ -137,7 +115,7 @@ const CanvasMap = () => {
           setStatusView={setShowShapeInfo}
         />
         <DataImagenesButton map={currentMap}></DataImagenesButton>
-      </MapContainer>
+      </CustomMapContainerView>
 
     </div >
   )

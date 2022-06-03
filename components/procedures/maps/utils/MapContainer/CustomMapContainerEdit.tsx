@@ -3,17 +3,16 @@ import { SetEditSystem } from "./config/EditMapConfig";
 import CustomMapContainer from "./CustomMapContainer";
 
 
-interface PropsCustomMapContainer {
+interface PropsCustomMapContainerEdit {
   url: string;
   onDrawCreated?: (object: { shape: any, type: any }) => void;
   onDrawStart?: () => void;
   onDrawStop?: () => void;
   maxZoom?: number;
   children?: any;
-
 }
 
-const CustomMapContainerEdit = ({ url, maxZoom = 1, children, onDrawCreated, onDrawStart, onDrawStop }: PropsCustomMapContainer) => {
+const CustomMapContainerEdit = ({ url, maxZoom = 1, children, onDrawCreated, onDrawStart, onDrawStop }: PropsCustomMapContainerEdit) => {
   const [loaded, setLoaded] = useState(false);
 
   return (
