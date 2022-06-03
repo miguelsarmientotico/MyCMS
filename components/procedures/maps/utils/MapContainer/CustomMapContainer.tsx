@@ -33,10 +33,10 @@ interface PropsCustomMapContainer {
   url: string;
   maxZoom?: number;
   children?: any;
-  
+
 }
 
-const CustomMapContainer = ({ url, maxZoom = 1, children  }: PropsCustomMapContainer) => {
+const CustomMapContainer = ({ url, children, maxZoom = 1, }: PropsCustomMapContainer) => {
 
   return (
     <MapContainer
@@ -52,7 +52,7 @@ const CustomMapContainer = ({ url, maxZoom = 1, children  }: PropsCustomMapConta
       style={{ height: '100vh', width: '100wh' }}
       className="bg-white"
 
-      >
+    >
       <ImageOverlay
         url={url}
         bounds={bounds}
@@ -60,7 +60,7 @@ const CustomMapContainer = ({ url, maxZoom = 1, children  }: PropsCustomMapConta
         zIndex={10}
       />
       <CustomizationDetails />
-     {children}
+      {children}
 
 
     </MapContainer>

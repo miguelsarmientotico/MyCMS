@@ -1,5 +1,4 @@
 import { useMap, useMapEvents } from "react-leaflet";
-import { bounds } from "../../../enclavamiento/Custom/StaticData";
 import L, { DrawOptions, LeafletEvent } from "leaflet";
 import {  parseTextArea } from 'api/Utils/ParseTextArea';
 interface PropsDrawShape {
