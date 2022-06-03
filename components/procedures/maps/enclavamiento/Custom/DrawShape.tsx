@@ -1,5 +1,4 @@
 import { useMap, useMapEvents } from "react-leaflet";
-import { bounds } from "./StaticData";
 import L, { DrawOptions, LeafletEvent } from "leaflet";
 import { parseText, parseTextArea } from 'api/Utils/ParseTextArea';
 import { useEffect } from "react";

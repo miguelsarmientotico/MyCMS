@@ -1,22 +1,18 @@
-import { MapContainer, ImageOverlay } from 'react-leaflet'
-import L from "leaflet";
-import 'leaflet-draw'
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Shape } from 'types/ShapeType';
-import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
-import { bounds } from './Custom/StaticData';
 import CreateShape from './modals/CreateShape';
 import ModalInformationShape from './modals/ModalInformationShape';
 import { createShape, deleteShape as deleteShapeById, editeShape, getMapWithShapeEnclavamientoChild } from 'api/FetchData/maps_shapes/ShapesFetch';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
 import { DrawShapes } from './Custom/DrawShape';
-import CustomSpinner, { CustomLoadMap } from 'components/evaluations/admin/utilities/CustomSpinner';
+import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { Toast } from 'primereact/toast';
-import { MapMode, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
-import ActionsButtonEnclavamiento from './Custom/ActionsButtonEnclavamientoChildren';
+import { MapMode } from 'types/ConstantesShape';
 import ModalEditOnlyShape from '../modals/ModalEditOnlyShape';
 import useMapEnclavamientoChildren, { emptyEnclavamientoChildren } from 'hooks/maps/HookEnclavamientoChildren';
+import HUD from './Custom/HUD';
+import CustomMapContainerEdit from '../../utils/MapContainer/CustomMapContainerEdit';
+
 
 const PlaneSVG = () => {
 
@@ -35,8 +31,6 @@ const PlaneSVG = () => {
   const [visibleInfo, setVisibleInfo] = useState(false);
   const [visibleEdit, setVisibleEdit] = useState(false)
 
-
-  const [loaded, setLoaded] = useState(false);
 
   const [maps_id, setMaps_id] = useState<any>();
   const [mapUrl, setMapUrl] = useState<any>("")
@@ -100,12 +94,18 @@ const PlaneSVG = () => {
   const toastShowError = () => {
     toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
   }
-  const openCreate = (coordinates: any) => {
+  const handleDrawCreated = (coordinates: any) => {
     setCoordinates(coordinates);
     setOpenModal(true);
     // setVisibleEdit(true);
   }
 
+  const handleDrawStart = () => {
+    setDrawing(true);
+  }
+  const handleDrawStop = () => {
+    setDrawing(false);
+  }
   useEffect(() => {
     if (openModal) {
       if (modeMap == MapMode.CREATE) {
@@ -129,7 +129,7 @@ const PlaneSVG = () => {
 
   }, [openModal, visibleCreate, visibleOnlyShapeEdit])
 
-  
+
 
 
 
@@ -189,7 +189,7 @@ const PlaneSVG = () => {
     }
   }
 
- 
+
 
   const shapeDelete = async () => {
     setStateLoading(true);
@@ -212,35 +212,15 @@ const PlaneSVG = () => {
     <div>
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
-      <CustomLoadMap load={load}></CustomLoadMap>
-      <ActionsButtonEnclavamiento modeMap={modeMap} changeModeMap={changeModeMapMemo}></ActionsButtonEnclavamiento>
-      <MapContainer
-        crs={L.CRS.Simple}
-        minZoom={-2}
+
+      <HUD modeMap={modeMap} changeModeMap={changeModeMapMemo} load={load}></HUD>
+      <CustomMapContainerEdit
+        url={mapUrl}
         maxZoom={4}
-        zoom={-1}
-
-        zoomDelta={0.25}
-        zoomSnap={0.25}
-        zoomControl={false}
-        wheelPxPerZoomLevel={240}
-        bounds={bounds}
-
-        style={{ height: '100vh', width: '100wh' }}
-        className="bg-white"
+        onDrawCreated={handleDrawCreated}
+        onDrawStart={handleDrawStart}
+        onDrawStop={handleDrawStop}
       >
-        <ImageOverlay
-          url={mapUrl}
-          bounds={bounds}
-          opacity={0.9}
-          zIndex={10}
-        />
-        <CustomizationDetails />
-        <SetEditSystem
-          loaded={loaded}
-          setLoaded={setLoaded}
-          openCreate={openCreate}
-          setDrawing={setDrawing} />
         <DrawShapes
           shapes={shapes}
           currentShape={currentShape}
@@ -250,7 +230,7 @@ const PlaneSVG = () => {
           isDrawing={isDrawing}
           modeMap={modeMap}
         />
-      </MapContainer>
+      </CustomMapContainerEdit>
 
       <CreateShape
         visible={visibleCreate}
