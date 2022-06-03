@@ -1,27 +1,16 @@
 import { useMap, useMapEvents } from "react-leaflet";
-import { bounds } from "./StaticData";
+
 import L, { DrawOptions, LeafletEvent } from "leaflet";
 
-export const CustomizationDetails = () => {
-  const mapEvents = useMapEvents(
-    {
-      drag: () => {
-        //      mapEvents.panInsideBounds(bounds, { animate: false })
-      },
-    })
-  const map = useMap();
-  // map.setMaxBounds(bounds);
-  //map.fitBounds(bounds)
-  //map.setView(L.latLng(800, 1200), -1)
-  return null;
-}
+
 export interface PropsSetEditSystem {
   loaded: boolean;
   setLoaded: any;
-  openCreate: (coordinates: any) => void;
-  setDrawing: (boolean:any)=>void;
+  onDrawCreated?: (object: { shape: any, type: any }) => void;
+  onDrawStart?: () => void;
+  onDrawStop?: () => void;
 }
-export const SetEditSystem = ({ loaded, setLoaded, openCreate, setDrawing}: PropsSetEditSystem) => {
+export const SetEditSystem = ({ loaded, setLoaded, onDrawCreated, onDrawStart, onDrawStop }: PropsSetEditSystem) => {
   if (!loaded) {
 
     const map = useMap();
@@ -66,15 +55,15 @@ export const SetEditSystem = ({ loaded, setLoaded, openCreate, setDrawing}: Prop
     const drawer = new L.Control.Draw(options);
     map.addControl(drawer)
     map.on(L.Draw.Event.DRAWSTART, (e: any) => {
-      console.log("Drawing")
-      setDrawing(true);
+      if (onDrawStart)
+        onDrawStart();
+
     });
     map.on(L.Draw.Event.DRAWSTOP, (e: any) => {
-      console.log("Drawing OFF")
-      setDrawing(false);
+      if (onDrawStop)
+        onDrawStop();
     });
     map.on(L.Draw.Event.CREATED, (e: any) => {
-      console.log("CREANDO");
       let itemcolor = "000"
       let type = e.layerType;//tipo
       let layer = e.layer;
@@ -92,8 +81,9 @@ export const SetEditSystem = ({ loaded, setLoaded, openCreate, setDrawing}: Prop
         }
         shape = JSON.stringify(obj);
       }
-      openCreate({ shape: shape, type: type });
-      console.log()
+      if (onDrawCreated)
+        onDrawCreated({ shape: shape, type: type });
+
     })
     setLoaded(true);
   }

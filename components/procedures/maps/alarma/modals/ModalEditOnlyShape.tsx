@@ -1,4 +1,4 @@
-import CustomColorPicker, { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
+import  { CustomColorPickerInput } from 'components/evaluations/admin/forms/CustomColorPicker';
 
 import { useFormik } from 'formik';
 import { Button } from 'primereact/button';

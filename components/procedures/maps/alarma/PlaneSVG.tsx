@@ -1,9 +1,4 @@
-import { MapContainer, ImageOverlay } from 'react-leaflet'
-import L from "leaflet";
-import 'leaflet-draw'
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
-import { bounds } from './Custom/StaticData';
 import CreateShape from './modals/CreateShape';
 import ModalInformationShape from './modals/ModalInformationShape';
 import { createShape, deleteShape as deleteShapeById, editeShape, getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
@@ -18,7 +13,7 @@ import useMapAlarma from 'hooks/maps/HookAlarma';
 import { ShapeAlarm, ShapeAlarmStore, ShapeAlarmUpdate, TypeShapeContent } from 'types/map/MapShape';
 import HUD from './Custom/HUD';
 
-
+import CustomMapContainerEdit from '../utils/MapContainer/CustomMapContainerEdit';
 export const emptyAlarma: ShapeAlarm = {
   id: 0,
   item_shape: "",
@@ -38,7 +33,6 @@ const PlaneSVG = () => {
   const toast = useRef<any>(null);
   const router = useRouter();
   const [stateLoading, setStateLoading] = useState(false);
-  const [loaded, setLoaded] = useState(false);
 
   const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleEdit, setVisibleEdit] = useState(false)
@@ -47,7 +41,6 @@ const PlaneSVG = () => {
   const [visibleInfo, setVisibleInfo] = useState(false);
 
   const [mapUrl, setMapUrl] = useState<string>("")
-
   const [coordinates, setCoordinates] = useState<any>(null);
 
   const [isDrawing, setDrawing] = useState(false);
@@ -104,7 +97,7 @@ const PlaneSVG = () => {
     setShapes(rshape);
     setLoad(false);
 
-    
+
   }
 
   const save = async (shape: ShapeAlarmStore) => {
@@ -116,7 +109,7 @@ const PlaneSVG = () => {
       let shapeAlarm = { ...data, id: response.data.data.id };
       addShape(shapeAlarm);
       setVisibleCreate(false)
-    //  setVisibleInfo(true);
+      //  setVisibleInfo(true);
       toastShowOk();
 
     } catch (error) {
@@ -197,11 +190,7 @@ const PlaneSVG = () => {
 
 
 
-  const openCreate = (coordinates: any) => {
-    setCoordinates(coordinates);
-    setOpenModal(true);
-    // setVisibleEdit(true);
-  }
+
   const shapeDelete = async () => {
     setStateLoading(true);
     try {
@@ -220,36 +209,30 @@ const PlaneSVG = () => {
     }
   }
 
+  const handleDrawCreated = (coordinates: any) => {
+    setCoordinates(coordinates);
+    setOpenModal(true);
+    // setVisibleEdit(true);
+  }
+  const handleDrawStart = () => {
+    setDrawing(true);
+  }
+  const handleDrawStop = () => {
+    setDrawing(false);
+  }
+
   return (
     <div>
-    
+
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
       <HUD changeModeMap={changeModeMapMemo} modeMap={modeMap} load={load}></HUD>
-      
-      <MapContainer
-        crs={L.CRS.Simple}
-        minZoom={-2}
-        maxZoom={1}
-        zoom={-1}
-
-        zoomDelta={0.25}
-        zoomSnap={0.25}
-        zoomControl={false}
-        wheelPxPerZoomLevel={240}
-        bounds={bounds}
-
-        style={{ height: '100vh', width: '100wh' }}
-        className="bg-white"
+      <CustomMapContainerEdit
+        url={mapUrl}
+        onDrawCreated={handleDrawCreated}
+        onDrawStart={handleDrawStart}
+        onDrawStop={handleDrawStop}
       >
-        <ImageOverlay
-          url={mapUrl}
-          bounds={bounds}
-          opacity={0.9}
-          zIndex={10}
-        />
-        <CustomizationDetails />
-        <SetEditSystem loaded={loaded} setLoaded={setLoaded} openCreate={openCreate} setDrawing={setDrawing} />
         <DrawShapes
           shapes={shapes}
           currentShape={currentShape}
@@ -258,7 +241,9 @@ const PlaneSVG = () => {
           isDrawing={isDrawing}
           modeMap={modeMap}
         />
-      </MapContainer>
+
+      </CustomMapContainerEdit>
+
 
       <CreateShape visible={visibleCreate}
         close={() => setVisibleCreate(false)}

@@ -1,11 +1,11 @@
-import { useMap, useMapEvents } from "react-leaflet";
-import { bounds } from "./StaticData";
-import L, { DrawOptions, LeafletEvent, Point } from "leaflet";
+import { useMap } from "react-leaflet";
+import L from "leaflet";
 import { parseText, parseTextArea } from 'api/Utils/ParseTextArea';
 import { emptyAlarma } from "../PlaneSVG";
 import { MapMode, SHAPE_FILL_OPACITY, SHAPE_OPACITY } from "types/ConstantesShape";
 import { useEffect } from "react";
 import { ShapeAlarm } from "types/map/MapShape";
+
 interface PropsDrawShape {
   shapes: ShapeAlarm[];
   setDisplayInfoSidebar: any;
