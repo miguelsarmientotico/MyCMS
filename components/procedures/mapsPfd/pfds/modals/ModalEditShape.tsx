@@ -14,18 +14,41 @@ import * as Yup from 'yup'
 interface PropsModalEditShape {
   visible: boolean;
   close: () => void;
-  edit: (id: number, shape: ShapePfdUpdate) => void;
+  edit: (id: number, shape: ShapePfdUpdate, leyend: string | null) => void;
   currentShape: ShapePfd;
 }
 const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditShape) => {
-  
+
+
   const setFormikValues = () => {
-    formik.setValues({
-      item_shape: currentShape?.item_shape,
-      color_shape: getColorInput(currentShape?.color_shape),
-      name: currentShape?.name,
-      description: currentShape?.description,
-    })
+    const leyend = getPathPFD();
+    if (leyend)
+      formik.setValues({
+        ...formik.values,
+        item_shape: currentShape?.item_shape,
+        color_shape: getColorInput(currentShape?.color_shape),
+        name: currentShape?.name,
+        description: currentShape?.description,
+        leyend: leyend
+      })
+    else
+      formik.setValues({
+        ...formik.values,
+        item_shape: currentShape?.item_shape,
+        color_shape: getColorInput(currentShape?.color_shape),
+        name: currentShape?.name,
+        description: currentShape?.description
+      })
+  }
+
+  const getPathPFD = () => {
+    if (currentShape && currentShape.coordinates_shape) {
+      let leyend = currentShape.coordinates_shape.leyend;
+      if (leyend) {
+        return leyend;
+      } else
+        return null;
+    }
   }
 
   const formik = useFormik({
@@ -34,6 +57,7 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
       color_shape: "FFE100",
       name: "",
       description: "",
+      leyend: "",
     },
     validationSchema: Yup.object({
       item_shape: Yup.string().required("Ingrese el identificador"),
@@ -54,7 +78,7 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
         type_shape: TypeShapeContent.INFORMATION
       }
 
-      edit(currentShape.id, readyShape);
+      edit(currentShape.id, readyShape, values.leyend);
     }
   })
 
@@ -131,12 +155,21 @@ const ModalEditShape = ({ visible, close, edit, currentShape }: PropsModalEditSh
         touchedError={formik.errors.name && formik.touched.name}
         errors={formik.errors.name}
       />
-
-      <div className='w-full'>
-        <CustomTextHtml label="Descripción" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
-      </div>
-     
-
+      {
+        getPathPFD() ?
+          <CustomInput
+            label="Leyenda"
+            name="leyend"
+            value={formik.values.leyend}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            touchedError={formik.errors.leyend && formik.touched.leyend}
+            errors={formik.errors.leyend}
+          /> :
+          <div className='w-full'>
+            <CustomTextHtml label="Descripción" onChange={handleChangeDescription} errors={formik.errors.description} value={formik.values.description} items={HTML_EDITOR_INFORMATION_SHAPE}></CustomTextHtml>
+          </div>
+      }
     </Dialog>
   );
 }

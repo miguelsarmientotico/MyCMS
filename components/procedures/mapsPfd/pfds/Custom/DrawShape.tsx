@@ -83,6 +83,7 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
               fillOpacity: 0.5,
               fillColor: color,
               className: "animate-flicker",
+              weight: 10
               /* snakingSpeed: 100, */
             });
 
@@ -180,6 +181,7 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
             fillOpacity: 0.5,
             fillColor: color,
             className: "animate-flicker",
+            weight: 10
             /* snakingSpeed: 100, */
           });
 

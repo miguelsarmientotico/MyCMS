@@ -11,7 +11,7 @@ interface PropsModalInformationShape {
   visible: boolean;
   close: () => void;
   deleteShape: any;
-  edit: (id: number, shape: ShapePfdUpdate) => void;
+  edit: (id: number, shape: ShapePfdUpdate, leyend: string | null) => void;
   currentShape: ShapePfd;
   visibleEdit: boolean;
   setVisibleEdit: any;
@@ -47,7 +47,7 @@ const ModalInformationShape = ({ visible, close, deleteShape, edit, currentShape
 
           <span className="text-lg text-pantone-325 font-medium">Descripción</span>
           <div dangerouslySetInnerHTML={{ __html: currentShape?.description }} />
-         
+
         </div>
         <div>
           <div className="text-right ">

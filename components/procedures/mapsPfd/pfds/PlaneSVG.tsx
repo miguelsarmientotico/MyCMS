@@ -119,9 +119,11 @@ const PlaneSVG = () => {
     toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 2000 });
   }
 
-  const edit = async (id: number, shape: any) => {
+  const edit = async (id: number, shape: any, leyend: string | null) => {
     setStateLoading(true);
-    let data = { ...shape, id };
+    let newCoord = { ...shape.coordinates_shape, leyend: leyend }
+    console.log(newCoord)
+    let data = { ...shape, id, coordinates_shape: newCoord };
     try {
       const response = await editeShape(id, data, session?.accessToken);
       editShape(data);
