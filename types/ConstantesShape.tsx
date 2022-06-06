@@ -20,11 +20,12 @@ export const HTML_EDITOR_EQUIPMENT =
         '|',
         'Alignments', 'NumberFormatList', 'BulletFormatList', 'SuperScript', 'SubScript',
         'Outdent', 'Indent', '|',
-        'CreateTable', '|', 
+        'CreateTable', '|',
     ];
 export const ALARMA = 1;
 export const ENCLAVAMIENTO = 2;
 export const LAZO = 3;
+export const PFD_ID = 4;
 
 export const REGEX_COLOR_HEXADECIMAL = /^([a-fA-F0-9]){6}$/;
 

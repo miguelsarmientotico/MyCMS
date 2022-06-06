@@ -24,6 +24,7 @@ export const getMapById = async (id: any, token: any) => {
     return response.data.data;
   })
 }
+
 const mapDataTitleDescription = (images: any[]) => {
   images.forEach(item => {
     item.title = item.name;
@@ -91,4 +92,24 @@ export const getProcedureByIdType = (fileId: any, typeId: any, token: any) => {
         accept: 'application/json',
       },
     })
+}
+
+export const getMapInfoById = (id: any, token: any) => {
+  return axiosInstance.get(`/maps/getEspecific/${id}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      accept: 'application/json',
+    },
+  })
+}
+
+export const getShapesFromByMapID = (id: any, token: any) => {
+  return axiosInstance.get(`/maps/mapShapes/${id}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      accept: 'application/json',
+    },
+  })
 }

@@ -121,16 +121,16 @@ const CanvasMap = () => {
           zIndex={10}
         />
 
-          <DrawAlarmShapes
+        <DrawAlarmShapes
           shapes={currenMapShapes}
           shapeSelect={shapeSelect}
           setStatusView={setShowShapeInfo}
           setCurrentShape={setCurrentShape}
         />
-       <DataImagenesButton map={currentMap}></DataImagenesButton>
+        <DataImagenesButton map={currentMap}></DataImagenesButton>
 
       </MapContainer>
-      
+
     </div >
   )
 }
