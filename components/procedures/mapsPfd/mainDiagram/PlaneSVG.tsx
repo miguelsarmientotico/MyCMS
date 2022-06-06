@@ -1,9 +1,4 @@
-import { MapContainer, ImageOverlay } from 'react-leaflet'
-import L from "leaflet";
-import 'leaflet-draw'
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
-import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
-import { bounds } from './Custom/StaticData';
 import CreateShape from './modals/CreateShape';
 import ModalInformationShape from './modals/ModalInformationShape';
 import { useRouter } from 'next/router';
@@ -12,10 +7,11 @@ import { DrawShapes } from './Custom/DrawShape';
 import CustomSpinner, { CustomLoadMap } from 'components/evaluations/admin/utilities/CustomSpinner';
 import { Toast } from 'primereact/toast';
 import { MapMode } from 'types/ConstantesShape';
-import ActionsButtonAlarma from './Custom/ActionsButton';
-import { DiagramaMainPfdStore, DiagramaMainPfdUpdate, EnumDiagramLocation  } from 'types/map/Pfd';
+import HUD from './Custom/HUD';
+import { DiagramaMainPfdStore, DiagramaMainPfdUpdate, EnumDiagramLocation } from 'types/map/Pfd';
 import useDiagramPfd from 'hooks/maps/HookDiagramPfd';
 import { editMapUbication, getMapsPfd, resetMapUbication } from 'api/FetchData/pfds/DiagramMainPfdService';
+import CustomMapContainerEdit from '../../maps/utils/MapContainer/CustomMapContainerEdit';
 
 const PlaneSVG = () => {
 
@@ -107,7 +103,7 @@ const PlaneSVG = () => {
     let data = { ...shape };
     try {
       const response = await editMapUbication(id, data, session?.accessToken);
-      let mapUpdate = { ...currentMap, ...data};
+      let mapUpdate = { ...currentMap, ...data };
       editMap(mapUpdate);
       setVisibleEdit(false)
       toastShowOk();
@@ -137,7 +133,7 @@ const PlaneSVG = () => {
 
 
 
-  const openCreate = (coordinates: any) => {
+  const handleDrawCreated = (coordinates: any) => {
     setCoordinates(coordinates);
     setOpenModal(true);
     // setVisibleEdit(true);
@@ -147,10 +143,10 @@ const PlaneSVG = () => {
     try {
       if (currentMap?.id) {
         let body: DiagramaMainPfdStore = {
-            coordinates_shape: "",
-            color_shape:"",
-            map_id: currentMap.id,
-            location: EnumDiagramLocation.LOCATION_1
+          coordinates_shape: "",
+          color_shape: "",
+          map_id: currentMap.id,
+          location: EnumDiagramLocation.LOCATION_1
         }
         await resetMapUbication(currentMap?.id, session?.accessToken);
         editMap(body);
@@ -166,37 +162,27 @@ const PlaneSVG = () => {
     }
   }
 
+  const handleDrawStart = () => {
+    setDrawing(true);
+  }
+  const handleDrawStop = () => {
+    setDrawing(false);
+  }
+
   return (
     <div>
-      <CustomLoadMap load={load} />
+    
       <CustomSpinner state={stateLoading} />
       <Toast ref={toast} />
-      <ActionsButtonAlarma changeModeMap={changeModeMapMemo} modeMap={modeMap}></ActionsButtonAlarma>
+      <HUD load={load} changeModeMap={changeModeMapMemo} modeMap={modeMap}></HUD>
 
-
-      <MapContainer
-        crs={L.CRS.Simple}
-        minZoom={-2}
+      <CustomMapContainerEdit
+        url={mapUrl}
+        onDrawCreated={handleDrawCreated}
+        onDrawStart={handleDrawStart}
+        onDrawStop={handleDrawStop}
         maxZoom={4}
-        zoom={-1}
-
-        zoomDelta={0.25}
-        zoomSnap={0.25}
-        zoomControl={false}
-        wheelPxPerZoomLevel={240}
-        bounds={bounds}
-
-        style={{ height: '100vh', width: '100wh' }}
-        className="bg-white"
       >
-        <ImageOverlay
-          url={mapUrl}
-          bounds={bounds}
-          opacity={0.9}
-          zIndex={10}
-        />
-        <CustomizationDetails />
-        <SetEditSystem loaded={loaded} setLoaded={setLoaded} openCreate={openCreate} setDrawing={setDrawing} />
         <DrawShapes
           shapes={maps}
           currentShape={currentMap}
@@ -205,8 +191,9 @@ const PlaneSVG = () => {
           isDrawing={isDrawing}
           modeMap={modeMap}
         />
-      </MapContainer>
 
+      </CustomMapContainerEdit>
+   
       <CreateShape visible={visibleCreate}
         close={() => setVisibleCreate(false)}
         save={save}
@@ -220,9 +207,6 @@ const PlaneSVG = () => {
         visibleEdit={visibleEdit}
         setVisibleEdit={setVisibleEdit}
       />
-     
-
-
 
     </div >
   )
