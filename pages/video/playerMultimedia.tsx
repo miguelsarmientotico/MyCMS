@@ -86,7 +86,7 @@ const playerMultimedia: React.FunctionComponent = ({ dataFile }: InferGetServerS
                 <div className='md:col-span-7'>
 
                   <div className="flex items-center justify-center w-full  border-2 shadow-xl rounded-xl ">
-                    <ReactPlayer url={file.file_url} /*light={file.cover_url ? file.cover_url : '/banner/videoINCO.png'}*/ controls={true} width="100%" height="100%"></ReactPlayer>
+                    <ReactPlayer url={file.file_url}  config={{ file: { attributes: { controlsList: 'nodownload' } } }} controls={true} width="100%" height="100%"></ReactPlayer>
                   </div>
                 </div>
               </div>
