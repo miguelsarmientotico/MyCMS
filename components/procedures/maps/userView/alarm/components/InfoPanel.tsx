@@ -40,8 +40,9 @@ const InfoPanel = ({ visible, setVisible, mapas, currentMap, setCurrentMap, requ
         position="left"
         onHide={() => setVisible(false)}
         modal={false}
-        className="sidebar-maps"
-        style={{ height: '83.1%', 'box-shadow': '0 0 6px 2px rgba(92, 195, 192)', 'border-radius': '10px', top: '6%', width: '25%' }}>
+        className="custom-sidebar-maps"
+        
+       >
         <div className='mt-4'>
           <div className='mb-3'>Seleccione plano de Alarma:</div>
           <Select
