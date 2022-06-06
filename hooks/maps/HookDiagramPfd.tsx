@@ -1,4 +1,3 @@
-import 'leaflet-draw'
 import {  useState } from 'react';
 import { DiagramaMainPfdStore, MapPfd } from 'types/map/Pfd';
 

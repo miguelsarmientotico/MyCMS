@@ -204,7 +204,8 @@ const TablePlant = ({ plants }: any) => {
         return <>
           {checkValidDate(rowData?.description) && <CustomButtonShowLink
             href={{
-              pathname: rowData.description,
+              pathname: "/plantasvirtuales",
+              query: { path: rowData.description}
             }}
             label="Compilado"
             target_blank={true}
@@ -213,6 +214,7 @@ const TablePlant = ({ plants }: any) => {
       }
     }
   ];
+
   return (
     <>
       <CustomSpinner state={stateLoading} />

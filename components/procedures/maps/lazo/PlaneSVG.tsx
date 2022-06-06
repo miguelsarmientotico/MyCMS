@@ -1,10 +1,4 @@
-import { MapContainer, ImageOverlay } from 'react-leaflet'
-import L from "leaflet";
-import 'leaflet-draw'
 import { useEffect, useRef, useState } from 'react';
-import { Shape } from 'types/ShapeType';
-import { CustomizationDetails, SetEditSystem } from './Custom/CustomEditShape';
-import { bounds } from './Custom/StaticData';
 import CreateShape from './modals/CreateShape';
 import ModalInformationShape from './modals/ModalInformationShape';
 import { createShape, editeShape, getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
@@ -15,10 +9,11 @@ import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner'
 import { Toast } from 'primereact/toast';
 import ModalEditShape from "./modals/ModalEditShape"
 import { createAction, deleteActionById, editActionById } from 'api/FetchData/procedures/ActionsService';
-import ActionsButtonLazo from './Custom/ActionsButtonLazo';
 import ConfirmSaveShape from './modals/ConfirmSaveShape';
 import useMapLazo from 'hooks/maps/HookLazo';
 import { ActionShape, ShapeLazo, ShapeLazoStore, TypeShapeContent } from 'types/map/MapShape';
+import HUD from './Custom/HUD';
+import CustomMapContainerEdit from '../utils/MapContainer/CustomMapContainerEdit';
 
 
 const PlaneSVG = () => {
@@ -37,7 +32,6 @@ const PlaneSVG = () => {
   }
 
   const router = useRouter();
-  const [loaded, setLoaded] = useState(false);
   const [mapUrl, setMapUrl] = useState<any>("")
 
   const [stateLoading, setStateLoading] = useState<boolean>(false);
@@ -54,7 +48,7 @@ const PlaneSVG = () => {
   const [actions, setActions] = useState<ActionShape[]>([]);
 
   const { coordinates, setCoordinates, currentCoordinate, setCurrentCoordenada, addCoordenada, deleteCoordenada } = useMapLazo();
-  
+
   const [load, setLoad] = useState(true);
 
 
@@ -73,7 +67,7 @@ const PlaneSVG = () => {
       setShape({ ...shape });
       setCoordinates([...shape.coordinates_shape]);
       setActions([...shape.actions]);
-     
+
     }
   }
   const getMapData = async () => {
@@ -122,7 +116,7 @@ const PlaneSVG = () => {
         console.log("EDITAR");
         await editeShape(shape?.id, data, session?.accessToken);
         setVisitbleSave(false)
-      toastOk()
+        toastOk()
 
       } else {
         console.log("CREATE");
@@ -147,7 +141,7 @@ const PlaneSVG = () => {
     setVisibleEdit(false);
   }
 
-  const toastOk = ()=> {
+  const toastOk = () => {
     toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 3000 });
   }
   const toastError = () => {
@@ -219,7 +213,8 @@ const PlaneSVG = () => {
     }];
 
 
-  const openCreateShape = (coordinate: any) => {
+
+  const handleDrawCreated = (coordinate: any) => {
     setCoordinate(coordinate);
     setViewCreate(true);
   }
@@ -233,7 +228,7 @@ const PlaneSVG = () => {
     setCurrentCoordenada(coordinate)
   }
 
-  const deleteCoordenadaLocal = ()=>{
+  const deleteCoordenadaLocal = () => {
     deleteCoordenada();
     setVisibleInfo(false);
   }
@@ -243,35 +238,17 @@ const PlaneSVG = () => {
 
       <Toast ref={toast} />
       <CustomSpinner state={stateLoading} />
-      <ActionsButtonLazo actions={items} load={load}></ActionsButtonLazo>
-      <MapContainer
-        crs={L.CRS.Simple}
-        minZoom={-2}
-        maxZoom={1}
-        zoom={-1}
-        zoomDelta={0.25}
-        zoomSnap={0.25}
-        zoomControl={false}
-        wheelPxPerZoomLevel={240}
-        bounds={bounds}
-
-        style={{ height: '100vh', width: '100wh' }}
-        className="bg-white"
+      <HUD actions={items} load={load}></HUD>
+      <CustomMapContainerEdit
+        url={mapUrl}
+        onDrawCreated={handleDrawCreated}
       >
-        <ImageOverlay
-          url={mapUrl}
-          bounds={bounds}
-          opacity={0.9}
-          zIndex={10}
-        />
         <DrawShapes
           selectCoordinateShape={selectCoordinateShape}
           infoShape={shape}
           coordenadas={coordinates}
           currentCoordenada={currentCoordinate} />
-        <CustomizationDetails />
-        <SetEditSystem loaded={loaded} updateLoader={setLoaded} openCreate={openCreateShape} />
-      </MapContainer>
+      </CustomMapContainerEdit>
 
       <CreateShape
         visible={viewCreate}

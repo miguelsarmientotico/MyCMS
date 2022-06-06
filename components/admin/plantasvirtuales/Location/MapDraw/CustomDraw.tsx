@@ -1,8 +1,5 @@
 import { useMap, useMapEvents } from "react-leaflet";
-import { parseText, parseTextArea } from 'api/Utils/ParseTextArea';
-import { MapMode, SHAPE_FILL_OPACITY, SHAPE_OPACITY } from "types/ConstantesShape";
 import { useEffect } from "react";
-import { ShapeAlarm } from "types/map/MapShape";
 import L from "leaflet";
 import { ICoordenada } from "../MapVirtualEdit";
 interface PropsCustomDraw {
@@ -44,8 +41,6 @@ export const CustomDraw = ({ plants, area, openEditModal }: PropsCustomDraw) => 
     {
       'className': 'place-detail',
     };
-
-
 
     plants.map((planta: any) => {
       let coordinates = planta?.coordinates_plant;

@@ -28,7 +28,7 @@ const InfoPanel = ({ visible, setVisible, mapas, currentMap, setCurrentMap, requ
         icons={() => (
           <React.Fragment >
             <div className="text-left text-white font-extrabold text-lg w-full flex">
-              <span className='flex-none text-shadow-titleMap'>Enclavamientos</span>
+              <span className='flex-none text-shadow-titleMap'>Lazos de Control</span>
               <span className='flex justify-end w-full items-center text-shadow-titleMap cursor-pointer' onClick={() => { setVisible(false) }}>
                 <i className='pi pi-chevron-left text-left' />
               </span>
@@ -40,10 +40,9 @@ const InfoPanel = ({ visible, setVisible, mapas, currentMap, setCurrentMap, requ
         position="left"
         onHide={() => setVisible(false)}
         modal={false}
-        className="sidebar-maps"
-        style={{ height: '83.1%', 'box-shadow': '0 0 6px 2px rgba(92, 195, 192)', 'border-radius': '10px', top: '6%', width: '25%' }}>
+        className="custom-sidebar-maps">
         <div className='mt-4'>
-          <div>Seleccione plano de Alarmas:</div>
+          <div>Seleccione plano de Lazo de Control:</div>
           <Select
             options={mapas}
             value={currentMap}

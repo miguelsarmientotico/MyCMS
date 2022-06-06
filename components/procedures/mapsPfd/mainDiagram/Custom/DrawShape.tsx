@@ -1,11 +1,9 @@
 import { useMap, useMapEvents } from "react-leaflet";
-import { bounds } from "./StaticData";
 import L, { DrawOptions, LeafletEvent, Point } from "leaflet";
 import { parseText, parseTextArea } from 'api/Utils/ParseTextArea';
 import { MapMode, SHAPE_FILL_OPACITY, SHAPE_OPACITY } from "types/ConstantesShape";
 import { useEffect } from "react";
 import { MapPfd, ShapePfd } from "types/map/Pfd";
-import { emptyShapePfd } from "hooks/maps/HookPfd";
 import { emptyMapPfd } from "hooks/maps/HookDiagramPfd";
 
 interface PropsDrawShape {

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import PageWithLayoutType from '../../../types/pageWithLayout';
 import MenuBar from '../../../layouts/interactivos/MenuBar';
 import dynamic from 'next/dynamic'
+import MenuBar2 from 'layouts/interactivos/MenuBar2';
 
 type MenuItemsNavbar = {
   id?: any,
@@ -26,5 +27,5 @@ const Alarma: React.FunctionComponent = () => {
     </div>
   )
 }
-(Alarma as PageWithLayoutType).layout = MenuBar;
+(Alarma as PageWithLayoutType).layout = MenuBar2;
 export default Alarma

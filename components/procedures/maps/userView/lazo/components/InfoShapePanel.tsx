@@ -22,7 +22,7 @@ const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProp
         icons={() => (
           <React.Fragment >
             <div className="text-left text-white font-extrabold text-lg w-full flex">
-              <span className='flex-none text-shadow-titleMap'>Enclavamientos</span>
+              <span className='flex-none text-shadow-titleMap'>Lazos de Control</span>
               <span className='flex justify-end w-full items-center text-shadow-titleMap cursor-pointer' onClick={() => { setVisible(false) }}>
                 <i className='pi pi-chevron-left text-left' />
               </span>
@@ -34,8 +34,7 @@ const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProp
         position="left"
         onHide={() => setVisible(false)}
         modal={false}
-        className="sidebar-maps"
-        style={{ height: '83.1%', 'box-shadow': '0 0 6px 2px rgba(92, 195, 192)', 'border-radius': '10px', top: '6%', width: '25%' }}>
+        className="custom-sidebar-maps">
         <div className='mt-4'>
           <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
             <span className="text-lg text-pantone-325 font-medium">Propósito</span>
