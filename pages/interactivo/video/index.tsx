@@ -87,24 +87,30 @@ const Detalle: React.FunctionComponent = ({ origin, breadcrum, equipo }: InferGe
                   </div>
                 </button>
               </div>
-               
-                  <div>
-                    <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-                     <BreadManual bread={bread}></BreadManual>
-                      <p className="px-3 font-sans text-2xl font-bold text-ant-blue-600"> {equipo.name} </p>
+
+              <div>
+                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                  <BreadManual bread={bread}></BreadManual>
+                  <p className="px-3 font-sans text-2xl font-bold text-ant-blue-600"> {equipo.name} </p>
+                </div>
+
+                <div className="flex-1 mt-5">
+                  <div className="max-w-3xl mx-auto">
+                    <div className="border-2 shadow-xl rounded-xl my mb-2 ">
+                      <ReactPlayer url={equipo.video ? equipo.video : VIDEO_DEFAULT} controls={true} width="100%" height="100%" config={{
+                        file: {
+                          attributes: {
+                            controlsList: 'nodownload'
+                          }
+                        }
+                      }}></ReactPlayer>
                     </div>
-
-                    <div className="flex-1 mt-5">
-                      <div className="max-w-3xl mx-auto">
-                        <div className="border-2 shadow-xl rounded-xl my mb-2 ">
-                          <ReactPlayer url={equipo.video ? equipo.video : VIDEO_DEFAULT} controls={true} width="100%" height="100%"></ReactPlayer>
-                        </div>
-                      </div>
-                    </div>
-
-
                   </div>
-            
+                </div>
+
+
+              </div>
+
 
             </div>
           </section>
