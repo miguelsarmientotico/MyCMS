@@ -105,7 +105,18 @@ const equipment: React.FunctionComponent = ({ data, breadcrumb }: InferGetServer
             {
               multimedia.tipo == 0 ?
                 <div className='relative w-96 h-96'>
-                  <ReactPlayer url={multimedia.link} controls={true} width="100%" height="100%"></ReactPlayer>
+                  <ReactPlayer
+                    url={multimedia.link}
+                    controls={true}
+                    width="100%"
+                    height="100%"
+                    config={{
+                      file: {
+                        attributes: {
+                          controlsList: 'nodownload'
+                        }
+                      }
+                    }}></ReactPlayer>
                 </div>
                 :
                 <div className='relative w-96 h-96'><Image src={multimedia.link} loader={() => multimedia.link} layout='fill'></Image></div>

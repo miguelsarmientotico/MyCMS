@@ -97,7 +97,17 @@ const Detalle: React.FunctionComponent = ({ origin, breadcrum, equipo }: InferGe
                     <div className="flex-1 mt-5">
                       <div className="max-w-3xl mx-auto">
                         <div className="border-2 shadow-xl rounded-xl my mb-2 ">
-                          <ReactPlayer url={equipo.video ? equipo.video : VIDEO_DEFAULT} controls={true} width="100%" height="100%"></ReactPlayer>
+                          <ReactPlayer
+                            url={equipo.video ? equipo.video : VIDEO_DEFAULT}
+                            controls={true}
+                            width="100%"
+                            height="100%"
+                            config={{ file: { 
+                              attributes: {
+                                controlsList: 'nodownload'
+                              }
+                            }}}
+                            />
                         </div>
                       </div>
                     </div>
