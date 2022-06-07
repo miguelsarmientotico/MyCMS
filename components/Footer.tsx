@@ -57,7 +57,7 @@ export const Footer = () => {
                     </div>
                     <div className='flex justify-center'>
                         <button className="p-3 rounded-lg hover:bg-ant-orange-50 duration-300 w-5/6">
-                            <a href="https://antapacay.manualinteractivo.com/troubleshouting/rutinas_operacion_beta2.apk">
+                            <a href="https://antapacay.manualinteractivo.com/troubleshouting/Rutinas-de-Operacion.apk">
                                 <p className="text-sm font-semibold">Descargar Aplicativo RUT-OP</p>
                             </a>
                         </button>
