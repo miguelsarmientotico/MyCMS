@@ -29,7 +29,7 @@ const NavigationMenuUser: React.FunctionComponent = () => {
   return (
     <div>
       <TopBanner></TopBanner>
-      <Disclosure as="nav" className="bg-colorbottom1 ">
+      <Disclosure as="nav" className="bg-display-gray-solid">
         {({ open }) => (
           <>
             <div className="max-w-8xl mx-10 md:mx-36">
@@ -50,13 +50,13 @@ const NavigationMenuUser: React.FunctionComponent = () => {
                     {/**Display Solo Logo de acuerdo al tamaño de la pantalla */}
                     <img
                       className="block lg:hidden h-8 w-14"
-                      src="/img/logoSolo.png"
+                      src="/img/logo.png"
                       alt="Workflow"
                     />
                     {/**Display Logo y texto de acuerdo al tamaño de la pantalla */}
                     <img
                       className="hidden lg:block h-8 w-auto"
-                      src="/img/logo2.png"
+                      src="/img/logo.png"
                       alt="Workflow"
                     />
                   </div>

@@ -119,8 +119,8 @@ const MenuBar = ({ children }: { children: React.ReactNode }) => {
       <div className='relative gradient-for-customNav' style={{ height: '80px', zIndex: 1100 }}>
         <div className='flex justify-start items-center h-full'>
           <img src='/banner/left-arrow.png' className='h-8 w-auto mx-2 cursor-pointer' onClick={() => { router.back() }} />
-          <div className='relative w-56 h-14 mx-5 cursor-pointer' onClick={() => { router.push({ pathname: "/general", query: { id: parentObj.id } }) }}>
-            <Image src={'/img/logo2.png'} layout='fill' />
+          <div className='relative w-48 h-14 mx-1 cursor-pointer' onClick={() => { router.push({ pathname: "/general", query: { id: parentObj.id } }) }}>
+            <Image src={'/img/logo.png'} layout='fill' objectFit='contain'  />
           </div>
           <Menubar model={items} className={'menubarpids-pdf '} />
         </div>

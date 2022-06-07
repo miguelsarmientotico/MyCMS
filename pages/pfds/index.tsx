@@ -37,7 +37,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 const PFDS: React.FunctionComponent = ({ idArea, path }: any) => {
 
-  const items = menuBarPFD(idArea, path);
+  const items:any = []
   const nombre = tituloMenuBarPFD(path);
 
   const start = <LogoInteractivoBack />;

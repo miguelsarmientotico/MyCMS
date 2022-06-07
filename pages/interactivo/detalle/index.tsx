@@ -130,7 +130,7 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo,
                             <div className="cursor-pointer" onClick={() => { router.push({ pathname: '/interactivo/despiece', query: { equipo_id: equipo.id } }) }}>
                               <div className="flex flex-col w-60 h-64 my-4 rounded-lg shadow-2xl  lg:w-80 lg:h-96  text-cyan-600 hover:text-yellow-500 transform hover:scale-105 duration-100 ">
                                 <div className='h-4/5'>
-                                  <img className="relative flex items-center justify-center flex-1 w-full h-full " src={equipo.main ? equipo.main : IMAGEN_DAFULT}></img>
+                                  <img className="relative flex items-center justify-center flex-1 w-full h-full " style={{objectFit:"contain"}}  src={equipo.main ? equipo.main : IMAGEN_DAFULT}></img>
                                 </div>
                                 <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
 

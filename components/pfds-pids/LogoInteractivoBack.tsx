@@ -18,7 +18,7 @@ export const LogoInteractivoBack = () => {
     }}>
       
         <i className='pi pi-arrow-circle-left'></i>
-        <img alt="logo" src="/img/logo2.png" className="pids-logo mx-2"></img>
+        <img alt="logo" src="/img/logo.png" className="pids-logo mx-2"></img>
       
     </button>
   </div>;

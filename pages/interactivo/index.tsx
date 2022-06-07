@@ -146,16 +146,19 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
                               <div className="mx-3" onMouseEnter={() => activarGift(item.id)}
                                 onMouseLeave={() => desactivarGift(item.id)} >
                                 <button className="">
-                                  <div className="flex flex-col w-44 h-48 my-4 rounded-lg shadow-2xl bg-colorbottom1 lg:w-56 lg:h-60 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 ">
+                                  <div className="flex flex-col w-44 h-48 my-4 rounded-lg shadow-2xl  lg:w-56 lg:h-60 bg-display-gray-solid hover:bg-display-orange-light transform hover:scale-105 duration-500 ">
                                     <div className='h-4/5'>
 
                                       <img
                                         alt=""
                                         className={`relative flex items-center justify-center flex-1 w-full h-full  ${item.state_gift ? 'hidden' : ''}`}
                                         src={item.cover ? item.cover : IMAGEN_DAFULT}
+                                        style={{objectFit:"contain"}} 
                                       />
                                       <img className={`relative flex items-center justify-center flex-1 w-full h-full  ${item.state_gift ? '' : 'hidden'}`}
-                                        src={item.gift ? item.gift : IMAGEN_DAFULT} >
+                                        src={item.gift ? item.gift : IMAGEN_DAFULT}
+                                        style={{objectFit:"contain"}} 
+                                        >
                                       </img>
                                     </div>
                                     <div className="px-2 flex flex-col items-center justify-center flex-1 w-full h-full">
