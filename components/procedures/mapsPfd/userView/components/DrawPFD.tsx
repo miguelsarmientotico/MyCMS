@@ -78,7 +78,7 @@ const DrawPFD = ({ shapes, currentShape, setStatusView, setCurrentShape, leyend 
         }
       }
       else {
-        shape?.bindPopup(parseText(e?.item_shape));
+        shape?.bindPopup(parseText(e?.name));
 
         shape?.on('mouseover', (e: any) => {
           shape?.openPopup();
