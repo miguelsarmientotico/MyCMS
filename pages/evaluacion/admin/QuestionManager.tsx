@@ -112,7 +112,7 @@ const QuestionManager = ({ dataLevel, payloadFileQuestion, dataBread, source }: 
         setFquestion(payload.data);
       }
       if (source == 2) {
-        const resp = await getLevel(6, session?.accessToken);
+        const resp = await getLevel(LEVEL_ROOT_ID, session?.accessToken);
         const payload = await resp.data;
         setLdata(payload.data[0]);
       }

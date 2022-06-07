@@ -218,7 +218,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
           </div>
         </div>
       </div>
-      <div className='overflow-y-auto '>
+      <div className='overflow-y-auto h-full'>
         <div className='flex flex-wrap px-3 mx-3'>
           {
             levelData?.levels.map((level: LevelEstructure) => {
