@@ -92,7 +92,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin, dataLevelsMain
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <SidebarNav session={session} origin={origen} />
+      {/* <SidebarNav session={session} origin={origen} /> */}
       <main>
         <div className="static w-full h-screen" style={{ minHeight: "25rem", maxHeight: "50rem" }}>
           <div className="relative w-full h-full">
@@ -120,7 +120,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin, dataLevelsMain
                   {
                     data?.levels.map((elem: any) => {
                       return (
-                        <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl lg:w-64 bg-colorbottom1 xl:h-80 lg:h-72 w-44 h-64">
+                        <div className="flex flex-col mx-px my-4 rounded-lg shadow-2xl lg:w-64 bg-display-gray-solid xl:h-80 lg:h-72 w-44 h-64">
                           <div className="relative flex items-center justify-center flex-1 w-full h-full">
                             {
                               elem.images.length > 0 ?
@@ -190,7 +190,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin, dataLevelsMain
         </div>
         <div className="container flex flex-col justify-between max-h-full min-h-full mt-14 mx-auto ">
           <div className="w-full h-auto p-3 rounded-lg bg-e-200 bg-opacity-40 space-y-2">
-            <p className="px-3 font-sans text-3xl font-bold text-center text-yellow-500 uppercase"> Información General</p>
+            <p className="px-3 font-sans text-3xl font-bold text-center text-display-orange-solid uppercase"> Información General</p>
           </div>
           <Bullets files={data?.files} ></Bullets>
         </div>

@@ -67,7 +67,7 @@ const General: React.FunctionComponent = ({ levelData, origin, dataLevelsMain }:
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <SidebarNav session={session} origin={origin} reload={reload} />
+      {/* <SidebarNav session={session} origin={origin} reload={reload} /> */}
       <div style={{height:"90vh"}}>
         <div className='relative w-full h-full'>
           <div className='absolute top-0 w-full  z-50'>

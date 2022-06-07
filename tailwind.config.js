@@ -32,8 +32,7 @@ module.exports = {
     },
     backgroundColor: theme => ({
       ...theme('colors'),
-      'bluelogin': '#428b91',
-      'blueloginbutton': '#00637B',
+      'bluelogin': '#455660',
       'colorcard1': '#5cc3c0',
       'colorcard2': '#8a3035',
       'colorcardactivate1': '#eb9806',
@@ -113,6 +112,11 @@ module.exports = {
           'pantone-1725': '#d22630',
           'pantone-cool-gray-10': '#4d4d4d',
           'dark-text': '#919EAB',
+        },
+        display: {
+          'orange-light': '#f9a25d',
+          'orange-solid': '#d86719',
+          'gray-solid': '#455660'
         }
       },
       maxHeight: {
@@ -167,7 +171,7 @@ module.exports = {
         'greenINCO': '#53c2be'
       }),
       backgroundImage: theme => ({
-        'fondo-login': "url('/banner/banner-3.jpg')",
+        'fondo-login': "url('/banner/banner-main.jpg')",
         'login-pattern': "linear-gradient(to top, rgba(67, 124, 144, 0.9), rgba(190, 227, 219, 0.7))",
         'fondo-main': "url('../public/fondo.png')",
       }),
@@ -182,26 +186,6 @@ module.exports = {
       }),
     },
   },
-  backgroundColor: theme => ({
-    ...theme('colors'),
-    'bluelogin': '#428b91',
-    'blueloginbutton': '#00637B',
-    'colorcard1': '#5cc3c0',
-    'colorcard2': '#8a3035',
-    'colorcardactivate1': '#eb9806',
-    'colorbottom1': '#0f6b82',
-    'colorbottom2': '#b7e0de',
-    'coloroff': '#f4f4f5',
-    'var1-pantone-inco': '#8ccccd',
-    'var2-pantone-inco': '#00758c',
-    'colortop': '#303030',
-    'bgmaincolor': '#0f6b82',
-    'hover-skyblue': '#eef9fe',
-    'gray-inco': '#5a5c61',
-    'yellow-inco': '#eaa200',
-    'onColor': '#a0c1d1',
-    'important-var2': '#00758c !important'
-  }),
   textColor: {
     'colorfont': '#0f6b82',
   },

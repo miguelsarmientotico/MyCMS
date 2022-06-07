@@ -112,7 +112,7 @@ const Login: React.FunctionComponent = () => {
           <div className="flex-1 hidden md:block">
           </div>
           <div className="relative flex flex-col items-center justify-center flex-1 h-full shadow-2xl bg-bluelogin bg-opacity-80">
-            <div className="absolute top-4 right-4 h-14 w-52">
+            <div className="absolute top-4 right-4 h-24 w-52">
               <Image src="/img/logo.png" alt="Logo" layout="fill" objectFit="cover" />
             </div>
             <div className="flex items-center w-5/6 px-4 py-4 shadow-2xl sm:px-8 2xl:px-16 lg:py-20 bg-bluelogin rounded-xl sm:w-3/6 bg-opacity-60">
@@ -128,7 +128,7 @@ const Login: React.FunctionComponent = () => {
                 </div>
                 <div>
                   <div className="flex flex-row">
-                    <UserIcon className="w-5 h-5 mr-2 text-yellow-500" />
+                    <UserIcon className="w-5 h-5 mr-2 text-display-orange-light" />
                     <p className="text-white">
                       Usuario
                     </p>
@@ -146,7 +146,7 @@ const Login: React.FunctionComponent = () => {
                 </div>
                 <div>
                   <div className="flex flex-row">
-                    <LockClosedIcon className="w-5 h-5 mr-2 text-yellow-500" />
+                    <LockClosedIcon className="w-5 h-5 mr-2 text-display-orange-light" />
                     <p className="text-white">
                       Contraseña
                     </p>
@@ -168,7 +168,7 @@ const Login: React.FunctionComponent = () => {
 
                 {
                   errMsj && (<div className='w-full'>
-                    <span className="px-1.5 py-0.5 text-xs text-red-700 bg-red-100 rounded-sm text-xs font-bold  opacity-80">{errMsj}</span>
+                    <span className="px-1.5 py-0.5 text-red-700 bg-red-100 rounded-sm text-xs font-bold  opacity-80">{errMsj}</span>
                   </div>)
                 }
 
@@ -189,7 +189,7 @@ const Login: React.FunctionComponent = () => {
                 
                 <div>
                   <button
-                    className="min-w-full px-3 py-2 text-center text-white bg-blueloginbutton rounded-md"
+                    className="min-w-full px-3 py-2 text-center text-white bg-display-orange-solid rounded-md"
                     type="submit"
                   >
                     Iniciar Sesión
