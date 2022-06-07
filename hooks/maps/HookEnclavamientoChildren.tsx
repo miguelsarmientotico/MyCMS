@@ -1,17 +1,5 @@
-import { MapContainer, ImageOverlay } from 'react-leaflet'
-import L from "leaflet";
-import 'leaflet-draw'
 import { useEffect, useReducer, useRef, useState } from 'react';
-import { Shape } from 'types/ShapeType';
-import { createShape, deleteShape, editeShape, getMapWithShape } from 'api/FetchData/maps_shapes/ShapesFetch';
-import { useRouter } from 'next/router';
-import { useSession } from 'next-auth/react';
-import CustomSpinner, { CustomLoadMap } from 'components/evaluations/admin/utilities/CustomSpinner';
-import { Toast } from 'primereact/toast';
-import { MapMode, MAP_MODE_CREATE, MAP_MODE_EDIT, TYPE_INFORMATION_SHAPE } from 'types/ConstantesShape';
 import { TypeShapeContent } from 'types/map/MapShape';
-
-
 
 export const emptyEnclavamientoChildren: any = {
   id: "",

@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Toast } from 'primereact/toast';
 import { Toolbar } from 'primereact/toolbar';
-
 import { useGetCustomSession } from 'hooks/useCustomSession';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { useRouter } from 'next/router';
@@ -56,7 +55,7 @@ const TableUser = ({ users }: any) => {
   }, [users])
 
   const getDataAll = async () => {
-    
+
     const res = await getUsersAll(session?.accessToken);
     const data = await res.data;
     setDataTable(data.data);
@@ -76,7 +75,7 @@ const TableUser = ({ users }: any) => {
   }
 
   const errorResponse = (message: any) => {
-  
+
     setStateLoading(false);
     toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
   };
@@ -91,7 +90,7 @@ const TableUser = ({ users }: any) => {
   }
 
   const editData = async (id: any, user: any) => {
-    
+
     setStateLoading(true);
     const responseOk = await editUser(id, user, null).catch(errorResponse);
     if (responseOk) {
@@ -161,16 +160,16 @@ const TableUser = ({ users }: any) => {
     let permissions: any = session?.permissions;
     return (
       <CustomTableActions>
-        <AccessControl permission={EnumPermission.USERS_SHOW} permissions={permissions}>
-          <CustomButtonShow onClick={() => showDetail(rowData)}></CustomButtonShow>
-        </AccessControl>
-        <AccessControl permission={EnumPermission.USERS_EDIT} permissions={permissions}>
-          <CustomButtonEdit onClick={() => showEdit(rowData)} />
-        </AccessControl>
 
-        <AccessControl permission={EnumPermission.USERS_DELETE} permissions={permissions}>
-          <CustomButtonDelete onClick={() => showDelete(rowData)} />
-        </AccessControl>
+        <CustomButtonShow onClick={() => showDetail(rowData)}></CustomButtonShow>
+
+
+        <CustomButtonEdit onClick={() => showEdit(rowData)} />
+
+
+
+        <CustomButtonDelete onClick={() => showDelete(rowData)} />
+
 
       </CustomTableActions>
     );

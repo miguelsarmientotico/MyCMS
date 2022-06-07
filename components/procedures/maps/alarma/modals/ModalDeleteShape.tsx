@@ -1,6 +1,3 @@
-import { deleteShape } from 'api/FetchData/maps_shapes/ShapesFetch';
-import { parseTextArea } from 'api/Utils/ParseTextArea';
-import { useSession } from 'next-auth/react';
 import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import React from 'react';
