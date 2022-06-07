@@ -18,7 +18,7 @@ const CanvasMapPFD = () => {
   const { data: session, status } = useSession()
   const router = useRouter();
 
-  const [currentShape, setCurrentShape] = useState();
+  const [currentShape, setCurrentShape] = useState<Shape>();
   const [mapInfo, setMapInfo] = useState<Map>();
   const [shapes, setShapes] = useState<Shape[]>([]);
 

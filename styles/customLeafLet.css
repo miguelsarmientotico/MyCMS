@@ -34,22 +34,27 @@
         opacity: 1.0;
         stroke-width: 2px;
     }
+
     20% {
         opacity: 0.9;
         stroke-width: 4px;
     }
+
     40% {
         opacity: 0.8;
         stroke-width: 6px;
     }
+
     60% {
         opacity: 0.6;
         stroke-width: 7px;
     }
+
     80% {
         opacity: 0.4;
         stroke-width: 8px;
     }
+
     100% {
         opacity: 0.2;
         stroke-width: 9px;
@@ -61,22 +66,27 @@
         opacity: 1.0;
         stroke-width: 2px;
     }
+
     20% {
         opacity: 0.9;
         stroke-width: 4px;
     }
+
     40% {
         opacity: 0.8;
         stroke-width: 6px;
     }
+
     60% {
         opacity: 0.6;
         stroke-width: 7px;
     }
+
     80% {
         opacity: 0.4;
         stroke-width: 8px;
     }
+
     100% {
         opacity: 0.2;
         stroke-width: 9px;
@@ -88,22 +98,27 @@
         opacity: 1.0;
         stroke-width: 2px;
     }
+
     20% {
         opacity: 0.9;
         stroke-width: 4px;
     }
+
     40% {
         opacity: 0.8;
         stroke-width: 6px;
     }
+
     60% {
         opacity: 0.6;
         stroke-width: 7px;
     }
+
     80% {
         opacity: 0.4;
         stroke-width: 8px;
     }
+
     100% {
         opacity: 0.2;
         stroke-width: 9px;
@@ -115,22 +130,27 @@
         opacity: 1.0;
         stroke-width: 2px;
     }
+
     20% {
         opacity: 0.9;
         stroke-width: 4px;
     }
+
     40% {
         opacity: 0.8;
         stroke-width: 6px;
     }
+
     60% {
         opacity: 0.6;
         stroke-width: 7px;
     }
+
     80% {
         opacity: 0.4;
         stroke-width: 8px;
     }
+
     100% {
         opacity: 0.2;
         stroke-width: 9px;
@@ -148,18 +168,23 @@
     0% {
         opacity: 1.0;
     }
+
     20% {
         opacity: 1.0;
     }
+
     40% {
         opacity: 1.0;
     }
+
     60% {
         opacity: 0.0;
     }
+
     80% {
         opacity: 0.0;
     }
+
     100% {
         opacity: 0.0;
     }
@@ -169,18 +194,23 @@
     0% {
         opacity: 1.0;
     }
+
     20% {
         opacity: 1.0;
     }
+
     40% {
         opacity: 1.0;
     }
+
     60% {
         opacity: 0.0;
     }
+
     80% {
         opacity: 0.0;
     }
+
     100% {
         opacity: 0.0;
     }
@@ -190,18 +220,23 @@
     0% {
         opacity: 1.0;
     }
+
     20% {
         opacity: 1.0;
     }
+
     40% {
         opacity: 1.0;
     }
+
     60% {
         opacity: 0.0;
     }
+
     80% {
         opacity: 0.0;
     }
+
     100% {
         opacity: 0.0;
     }
@@ -211,18 +246,23 @@
     0% {
         opacity: 1.0;
     }
+
     20% {
         opacity: 1.0;
     }
+
     40% {
         opacity: 1.0;
     }
+
     60% {
         opacity: 0.0;
     }
+
     80% {
         opacity: 0.0;
     }
+
     100% {
         opacity: 0.0;
     }
@@ -250,8 +290,8 @@
 }
 
 .leaflet-container a.leaflet-popup-close-button {
-    background: #0065bd;
-    padding: 20px;
+    text-shadow: 0px 0px 8px #b2e0ff;
+    color: white;
 }
 
 .place-detail .place-title {

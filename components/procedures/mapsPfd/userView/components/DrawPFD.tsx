@@ -64,6 +64,7 @@ const DrawPFD = ({ shapes, currentShape, setStatusView, setCurrentShape, leyend 
           fillOpacity: 0.5,
           fillColor: color,
           snakingSpeed: 100,
+          weight:6
         });
       }
 
