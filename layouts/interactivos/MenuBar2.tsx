@@ -1,3 +1,5 @@
+import { MenuItem } from 'primereact/menuitem';
+import { getNavbarPIDS} from 'api/FetchData/breadcrumb/NavbarPIDS'
 import { getBreadCrum } from 'api/FetchData/levelfile/LevelFilesService'
 import { getNavigationData } from 'api/FetchData/rest/LevelsFetch'
 import { useSession } from 'next-auth/react'
@@ -6,6 +8,7 @@ import { useRouter } from 'next/router'
 import { Menubar } from 'primereact/menubar'
 import React, { Children, useEffect, useState } from 'react'
 import { FilesChild, Navigation } from 'types/NavigationTypes'
+import { transformMenuPids } from 'api/Utils/MenuPIDS';
 
 type MenuItemsNavbar = {
   id?: any,
@@ -21,6 +24,7 @@ const MenuBar = ({ children }: { children: React.ReactNode }) => {
   const router = useRouter();
   const [items, setItems] = useState<any[]>([]);
   const [parentObj, setParentObj] = useState<any>();
+  const [menu, setMenu] = useState<MenuItem[]>([]);
   let type = 0;
   let fID = 0;
 
@@ -41,6 +45,10 @@ const MenuBar = ({ children }: { children: React.ReactNode }) => {
     const breadcrum = await reqBread.data;
     generateMenu(navigation, breadcrum.data);
     setParentObj(breadcrum.data[breadcrum.data.length - 1])
+
+    let navbar = await getNavbarPIDS(session?.accessToken);
+    let menuNavbar = transformMenuPids(navbar, fID, type);
+    setMenu(menuNavbar);
   }
 
   const setActiveClass = (menu: any[], breadcrum: any) => {
@@ -124,9 +132,13 @@ const MenuBar = ({ children }: { children: React.ReactNode }) => {
       </div>
 
     </div>
+
+
   return (
+
     <div>
-      <div className='relative gradient-for-customNav' style={{ height: '80px', zIndex: 1100 }}>
+      {console.log(items)}
+      <div className='relative gradient-for-customNav' style={{ height: '80px', zIndex: 1110 }}>
         <div className='flex justify-start items-center h-full'>
           <Menubar model={items} className={'menubarpids-pdf '} start={start} />
         </div>

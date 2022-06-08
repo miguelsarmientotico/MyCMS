@@ -5,8 +5,9 @@ type InfoPanelShapeProps = {
   visible: boolean,
   setVisible: React.Dispatch<React.SetStateAction<boolean>>,
   information?: any;
+  children?:any;
 }
-const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProps) => {
+const InfoShapePanel = ({ information, visible, setVisible, children }: InfoPanelShapeProps) => {
 
   return (
     <div className='sidebar-maps'>
@@ -39,7 +40,7 @@ const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProp
           </div>
          
         </div>
-
+          {children}
       </Sidebar>
     </div>
   )

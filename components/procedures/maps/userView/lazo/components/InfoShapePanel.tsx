@@ -7,9 +7,10 @@ import Image from 'next/image';
 type InfoPanelShapeProps = {
   visible: boolean,
   setVisible: React.Dispatch<React.SetStateAction<boolean>>,
-  information?: InformationLazo
+  information?: InformationLazo,
+   children?: any;
 }
-const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProps) => {
+const InfoShapePanel = ({ information, visible, setVisible, children }: InfoPanelShapeProps) => {
 
   const [currentInfoAction, setCurrentInfoAction] = useState<any>();
   const [dialogVisible, setDialogVisible] = useState(false);
@@ -34,7 +35,7 @@ const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProp
         position="left"
         onHide={() => setVisible(false)}
         modal={false}
-        className="custom-sidebar-maps">
+        className="custom-sidebar-maps custom-sidebar-maps-footer">
         <div className='mt-4'>
           <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
             <span className="text-lg text-pantone-325 font-medium">Propósito</span>
@@ -69,7 +70,7 @@ const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProp
           </Dialog>
 
         </div>
-
+            {children}
       </Sidebar >
     </div >
   )

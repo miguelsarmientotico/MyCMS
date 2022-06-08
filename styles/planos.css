@@ -58,6 +58,10 @@
     width: 75% !important;
 }
 
+.custom-sidebar-maps-footer .p-sidebar-content {
+    margin-bottom: 40px;
+}
+
 @media only screen and (min-width: 576px) {
     .custom-sidebar-maps {
         height: 83.1% !important;

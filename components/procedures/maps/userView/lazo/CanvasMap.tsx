@@ -10,6 +10,9 @@ import { DrawLazoShapes } from './components/DrawLazoShapes';
 import InfoShapePanel from './components/InfoShapePanel';
 import DataImagenesButton from '../imagenes/DataImagenesButton';
 import CustomMapContainerView from '../../utils/MapContainer/CustomMapContainerView ';
+import FooterSidebar from '../utils/FooterSidebar';
+import ModalDetailImage from '../imagenes/ModalDetailImage';
+import { title } from 'process';
 
 const CanvasMap = () => {
   const { data: session, status } = useSession()
@@ -103,7 +106,11 @@ const CanvasMap = () => {
         information={currentInfo}
         visible={showShapeInfo}
         setVisible={setShowShapeInfo}
-      />
+      >
+        <FooterSidebar>
+          <DataImagenesButton map={currentMap}></DataImagenesButton>
+        </FooterSidebar>
+      </InfoShapePanel>
       <CustomMapContainerView url={currentMap?.image_url + ""}>
         <DrawLazoShapes
           shapes={currenMapShapes}
@@ -114,7 +121,7 @@ const CanvasMap = () => {
           statusView={showShapeInfo}
           setStatusView={setShowShapeInfo}
         />
-        <DataImagenesButton map={currentMap}></DataImagenesButton>
+
       </CustomMapContainerView>
 
     </div >
