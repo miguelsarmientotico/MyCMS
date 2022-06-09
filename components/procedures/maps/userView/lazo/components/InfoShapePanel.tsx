@@ -60,7 +60,7 @@ const InfoShapePanel = ({ information, visible, setVisible, children }: InfoPane
               })
             }
           </div>
-
+            
           <Dialog  maximizable={true} dismissableMask={true} draggable={false} footer={< >  <div className='text-center' dangerouslySetInnerHTML={{ __html: currentInfoAction?.description + "" }} /></>} header={headerDetailAction} style={{ width: '80vw', height: "100vh" }} visible={dialogVisible} onHide={() => { setDialogVisible(false) }}>
 
             <div className='relative w-full h-full'>

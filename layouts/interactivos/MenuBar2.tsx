@@ -10,6 +10,7 @@ import React, { Children, useEffect, useState } from 'react'
 import { FilesChild, Navigation } from 'types/NavigationTypes'
 import { transformMenuPids } from 'api/Utils/MenuPIDS';
 
+
 type MenuItemsNavbar = {
   id?: any,
   label: string,
@@ -138,7 +139,7 @@ const MenuBar = ({ children }: { children: React.ReactNode }) => {
 
     <div>
       {console.log(items)}
-      <div className='relative gradient-for-customNav' style={{ height: '80px', zIndex: 1110 }}>
+      <div className='relative gradient-for-customNav' style={{ height: '80px', zIndex: 1102 }}>  {/**Z Index es importante, relacion con modales de imanges*/}
         <div className='flex justify-start items-center h-full'>
           <Menubar model={items} className={'menubarpids-pdf '} start={start} />
         </div>

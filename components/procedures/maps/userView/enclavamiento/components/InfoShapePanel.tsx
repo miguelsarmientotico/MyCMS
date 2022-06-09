@@ -28,7 +28,7 @@ const InfoShapePanel = ({ information, visible, setVisible, children }: InfoPane
         position="left"
         onHide={() => setVisible(false)}
         modal={false}
-        className="custom-sidebar-maps"
+        className="custom-sidebar-maps custom-sidebar-maps-footer"
        >
         <div className='mt-4'>
           <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">

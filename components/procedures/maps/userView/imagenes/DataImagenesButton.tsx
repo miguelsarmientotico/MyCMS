@@ -19,9 +19,9 @@ const DataImagenesButton = ({ map }: PropsDataImagenesButton) => {
   const ButtonInfo = () => {
     if (map?.attachments_count > 0) {
       return (
-        <div>
+        <div >
           <div className='py-1  px-2 bg-var2-pantone-inco rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer ' onClick={() => setVisible(true)}>
-            <i className='pi pi-info-circle text-white mr-0.5'></i> Informacion
+            <i className='pi pi-info-circle text-white mr-0.5'></i> Información Adicional
           </div>
         </div>
 

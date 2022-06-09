@@ -93,6 +93,8 @@ const CanvasMap = () => {
 
   return (
     <div>
+
+
       <div id="map" className={`preloader ${loader ? 'z-1100' : 'complete z-0'}`}></div>
       <InfoPanel
         visible={showSideInfo}
