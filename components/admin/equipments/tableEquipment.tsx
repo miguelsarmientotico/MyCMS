@@ -183,25 +183,6 @@ const TableEquipment = ({ equipments }: any) => {
         </>
       }
     },
-    {
-      name: '',
-      title: "COMPILADO TEST",
-      body: (rowData: any) => {
-
-        return <>{
-          checkValidDate(rowData?.url_iteractivo) &&
-          <CustomButtonShowLink
-            target_blank={true}
-            href={{
-              pathname: '/interactivo/despiece/testcompilado',
-              query: { equipo_id: rowData.id }
-            }}
-            label="Test"
-          />
-
-        }</>
-      }
-    }
 
 
   ];

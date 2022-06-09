@@ -66,7 +66,7 @@ const Despiece: React.FunctionComponent = ({ equipo, dataLevelsMain}: InferGetSe
                   </div>
                 </div>
                 {equipment?.url_iteractivo &&  <div className='w-full h-screen'>
-                  <iframe allowFullScreen src={equipment.url_iteractivo + ""} frameBorder="0" className='w-full h-full'></iframe>
+                  <iframe allowFullScreen src={router.query.path+""} frameBorder="0" className='w-full h-full'></iframe>
                 </div>}
                
               </div>
