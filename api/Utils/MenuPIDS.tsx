@@ -32,7 +32,7 @@ const isActiveClass = (data: ItemPidsDTO, file_content_id: number, type: number)
 const elementMenu = (data: ItemPidsDTO, file_content_id: number, type: number): MenuItem | null => {
 
     if (!data.items || data.items.length == 0) {
-        if (data.count) {
+        if (data.parent_file_id) {
             if (isActiveClass(data, file_content_id, type)) {
                 return {
                     label: data.name,
@@ -70,20 +70,36 @@ const elementMenu = (data: ItemPidsDTO, file_content_id: number, type: number): 
             if (item.style) isActiveStyle = true;
         }
     })
+    
 
-    if (isActiveStyle) {
-        return {
-            style: styleActiveClass,
-            label: data.name,
-            items: items
-        };
+    if(items.length > 0){
+        if (isActiveStyle) {
+            return {
+                style: styleActiveClass,
+                label: data.name,
+                items: items
+            };
+        }
+        else {
+            return {
+                label: data.name,
+                items: items
+            };
+        }
+    } else {
+        if (isActiveStyle) {
+            return {
+                style: styleActiveClass,
+                label: data.name,
+            };
+        }
+        else {
+            return {
+                label: data.name,
+            };
+        }
     }
-    else {
-        return {
-            label: data.name,
-            items: items
-        };
-    }
+   
 
 }
 const redirect = (file_content_id: number, type: number) => {
@@ -107,7 +123,6 @@ export interface ItemPidsDTO {
     id: number;
     name: string;
     items?: ItemPidsDTO[];
-    count?: number,
     parent_file_id?: number;
 }
 

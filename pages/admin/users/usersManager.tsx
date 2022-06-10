@@ -11,6 +11,7 @@ import useCustomSession from 'hooks/useCustomSession';
 import TableUser from 'components/admin/users/tableUser';
 import { HeaderHr, HeaderTitle } from 'components/elements/breadcrumb/Breadcrumb';
 import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
+import TableUser2 from 'components/admin/users/tableUser2';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
