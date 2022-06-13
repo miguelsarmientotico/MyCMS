@@ -1,3 +1,5 @@
+import { mainLevel } from "api/FetchData/rest/LevelsFetch";
+
 //Paginación
 export const PAGE_SIZE = 20;
 
@@ -33,4 +35,4 @@ export const tableSize="small";
 export const tableRowsPerPageOptions=[5, 10, 25];
 export const tableRows=10;
 // Estructura de Carpetas
-export const LEVEL_ROOT_ID = 6;
+export const LEVEL_ROOT_ID = mainLevel;

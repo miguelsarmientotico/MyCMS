@@ -216,7 +216,7 @@ const TableMap = ({ maps }: any) => {
     }).catch(errorResponse).finally(() => setStateLoading(false));
   }
 
-  
+
 
   const saveCategory = async (data: CategoryStore) => {
     setStateLoading(true);
@@ -248,13 +248,13 @@ const TableMap = ({ maps }: any) => {
     }
     return (
       <CustomTableToolbar>
-        
+
         <CustomButtonCreate onClick={showCreate} />
         <CustomButtonDeleteToolbar onClick={showDeleteSelected} disabled={!selectedItems || !selectedItems.length} />
         <Link
           href={pathName}
         >
-          <a className="text-indigo-600 "  target="_blank" >
+          <a className="text-indigo-600 " target="_blank" >
             <Button icon="pi pi-external-link" label={"Diagrama Principal"} className="p-button-outlined  p-button-sm" />
           </a>
         </Link>
@@ -298,6 +298,10 @@ const TableMap = ({ maps }: any) => {
         <CustomButtonShowLinkBlank
           href={typeMap(rowData)}
           label="Formas"
+        />
+        <CustomButtonShowLinkBlank
+          href={{ pathname: "/planosInteractivos/pfd", query: { map: rowData.id } }}
+          label="Usuario"
         />
         <CustomButtonEdit onClick={() => showEdit(rowData)} />
         <CustomButtonDelete onClick={() => showDelete(rowData)} />

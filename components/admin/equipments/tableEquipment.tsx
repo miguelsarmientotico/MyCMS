@@ -63,7 +63,7 @@ const TableEquipment = ({ equipments }: any) => {
     setStateLoading(false);
     toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
   };
-  
+
 
 
   const deleteData = async () => {
@@ -125,10 +125,11 @@ const TableEquipment = ({ equipments }: any) => {
     //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
     return (
       <CustomTableActions>
-         <CustomButtonShowLink
+
+        <CustomButtonShowLink
           href={{
             pathname: 'equipos/partes',
-            query: { equipo: rowData.id  }
+            query: { equipo: rowData.id }
           }}
           label="Partes"
         />
@@ -150,7 +151,7 @@ const TableEquipment = ({ equipments }: any) => {
     {
       name: 'id',
       title: 'ID',
-      minWidth:"3rem"
+      minWidth: "3rem"
     },
     {
       name: 'name',
@@ -173,14 +174,17 @@ const TableEquipment = ({ equipments }: any) => {
         return <>
           {checkValidDate(rowData?.url_iteractivo) && <CustomButtonShowLink
             href={{
-              pathname: rowData.url_iteractivo,
+              pathname: "/interactivo/despiece",
+              query: { equipo_id: rowData.id }
             }}
             label="Compilado"
             target_blank={true}
           />}
         </>
       }
-    }
+    },
+
+
   ];
 
 
@@ -211,7 +215,7 @@ const TableEquipment = ({ equipments }: any) => {
                 }
               </div>
 
-           
+
               <ModalDetailEquipment
                 equipment={procedure}
                 visible={visibleDetail}

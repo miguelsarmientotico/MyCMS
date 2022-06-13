@@ -19,6 +19,7 @@ import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
 import { LEVEL_ROOT_ID } from 'types/Constantes';
 import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
+import { mainLevel } from 'api/FetchData/rest/LevelsFetch';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const level = context.query.level;
@@ -112,7 +113,7 @@ const QuestionManager = ({ dataLevel, payloadFileQuestion, dataBread, source }: 
         setFquestion(payload.data);
       }
       if (source == 2) {
-        const resp = await getLevel(6, session?.accessToken);
+        const resp = await getLevel(mainLevel, session?.accessToken);
         const payload = await resp.data;
         setLdata(payload.data[0]);
       }
@@ -161,7 +162,7 @@ const QuestionManager = ({ dataLevel, payloadFileQuestion, dataBread, source }: 
         setFquestion(payload.data);
       }
       if (source == 2) {
-        const resp = await getLevel(6, session?.accessToken);
+        const resp = await getLevel(LEVEL_ROOT_ID, session?.accessToken);
         const payload = await resp.data;
         setLdata(payload.data[0]);
       }

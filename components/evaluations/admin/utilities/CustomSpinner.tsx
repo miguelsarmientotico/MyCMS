@@ -3,14 +3,15 @@ import { IMG_LOADER_GIF } from 'types/Constantes';
 import { ProgressSpinner } from 'primereact/progressspinner';
 import Image from 'next/image';
 
+
 //<-------------------------------------------------------------------------------------------------------------------------------------------------------------->
-const CustomSpinner = ({ state }: any) => {
+const CustomSpinner = ({ state }: { state: boolean }) => {
   return (
-    <CustomSpinnerV2 state={state}/>
+    <CustomSpinnerV2 state={state} />
   )
 }
 
-const CustomSpinnerV1 = ({ state }: any) => {
+const CustomSpinnerV1 = ({ state }: { state: boolean }) => {
   return (
     <div id="spinner" className={state ? "show" : ""}>
       <img src={IMG_LOADER_GIF} />
@@ -20,7 +21,7 @@ const CustomSpinnerV1 = ({ state }: any) => {
 
 export const CustomSpinnerV2 = ({ state }: { state: boolean }) => {
   return (
-    <div id="spinner2"  className={`${state?"":"hidden"} bg-black bg-opacity-30`}
+    <div id="spinner2" className={`${state ? "" : "hidden"} bg-black bg-opacity-30`}
     >
       <div className='flex items-center justify-center align-center h-full ' >
         <div className="h-52 w-52 flex">

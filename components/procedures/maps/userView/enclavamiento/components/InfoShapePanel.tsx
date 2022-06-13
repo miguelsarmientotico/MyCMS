@@ -5,8 +5,9 @@ type InfoPanelShapeProps = {
   visible: boolean,
   setVisible: React.Dispatch<React.SetStateAction<boolean>>,
   information?: any;
+  children?:any;
 }
-const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProps) => {
+const InfoShapePanel = ({ information, visible, setVisible, children }: InfoPanelShapeProps) => {
 
   return (
     <div className='sidebar-maps'>
@@ -27,7 +28,7 @@ const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProp
         position="left"
         onHide={() => setVisible(false)}
         modal={false}
-        className="custom-sidebar-maps"
+        className="custom-sidebar-maps custom-sidebar-maps-footer"
        >
         <div className='mt-4'>
           <div className="mt-4 mb-4 border-t-4 border-b-2 border-var2-pantone-inco">
@@ -39,7 +40,7 @@ const InfoShapePanel = ({ information, visible, setVisible }: InfoPanelShapeProp
           </div>
          
         </div>
-
+          {children}
       </Sidebar>
     </div>
   )

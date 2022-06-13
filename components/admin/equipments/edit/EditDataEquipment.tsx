@@ -75,8 +75,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
       fullData.append("description_2", description_2);
     if (formik.values.file_id && formik.values.file_id != '')
       fullData.append("file_id", formik.values.file_id);
-    if (formik.values.url_iteractivo && formik.values.url_iteractivo != '')
-      fullData.append("url_iteractivo", formik.values.url_iteractivo);
+
     if (image_gift)
       fullData.append("image_gift", image_gift);
     if (image_main)
@@ -86,6 +85,7 @@ const EditDataEquipment = ({ equipment, editData }: any) => {
     if (video_imagen)
       fullData.append("video_imagen_new", video_imagen);
 
+    fullData.append("url_iteractivo", formik.values.url_iteractivo ? formik.values.url_iteractivo : "");
     editData(fullData);
 
     //const requestUpdate = await updateEquipoInteractivo(equipment.id, fullData, session.accessToken);

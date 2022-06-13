@@ -11,6 +11,7 @@ import { DrawLazoShapes } from './components/DrawLazoShapes';
 import { ENCLAVAMIENTO } from 'types/ConstantesShape';
 import DataImagenesButton from '../imagenes/DataImagenesButton';
 import CustomMapContainerView from '../../utils/MapContainer/CustomMapContainerView ';
+import FooterSidebar from '../utils/FooterSidebar';
 
 const CanvasMap = () => {
   const { data: session, status } = useSession()
@@ -104,7 +105,11 @@ const CanvasMap = () => {
         information={currentShape}
         visible={showShapeInfo}
         setVisible={setShowShapeInfo}
-      />
+      >
+        <FooterSidebar>
+          <DataImagenesButton map={currentMap}></DataImagenesButton>
+        </FooterSidebar>
+      </InfoShapePanel>
       <CustomMapContainerView
         url={currentMap?.image_url + ""}
       >
@@ -115,7 +120,7 @@ const CanvasMap = () => {
           setStatusView={setShowShapeInfo}
           setCurrentShape={setCurrentShape}
         />
-        <DataImagenesButton map={currentMap}></DataImagenesButton>
+
       </CustomMapContainerView>
 
     </div >
