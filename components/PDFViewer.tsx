@@ -112,7 +112,7 @@ export const PDFViewer = ({ closeModal, fileInfo }: any) => {
         {/*PDF Viewer*/}
         <div className="w-full h-full mt-3">
           {
-            <><Worker workerUrl="https://unpkg.com/pdfjs-dist@2.4.456/build/pdf.worker.min.js">
+            <><Worker workerUrl="/resources/pdf.worker.min.js">
               <Viewer
                 fileUrl={fileInfo.file_url}
                 defaultScale={1.3}
