@@ -4,7 +4,7 @@ import MainMenu from '../../../components/layouts/menus/mainMenu';
 
 import React, { useEffect, useRef, useState } from 'react'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { deleteUsersById, getUsersAll } from 'api/FetchData/evaluations/UserService';
+import { deleteUsersById, getUsersAll, getUsersAllPaginate } from 'api/FetchData/evaluations/UserService';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import useCustomSession from 'hooks/useCustomSession';
@@ -16,13 +16,12 @@ import TableUser2 from 'components/admin/users/tableUser2';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
-  
+
   const getPropsData = async (session: any) => {
-    const res = await getUsersAll(session?.accessToken);
-    const payload = await res.data;
+    const usuariosPaginate = await getUsersAllPaginate(session?.accessToken);
     return {
       props: {
-        dataUsers: payload.data
+        dataUsers: usuariosPaginate
       }
     }
   }
@@ -57,7 +56,7 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
         <HeaderHr />
       </div>
       <div className='overflow-y-auto'>
-        <TableUser users={dataUsers} />
+        <TableUser2 usersPaginate={dataUsers} />
       </div>
     </>
   )

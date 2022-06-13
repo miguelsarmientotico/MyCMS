@@ -49,7 +49,7 @@ export interface CustomDataTableColums {
     body?: any
 }
 
-export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, actions, colums, isSelection = true, minWithActionBody = '14rem' }: PropsCustomDataTable) => {
+export const CustomDataTable = ({ titulo, value, selection, onSelectionChange, actions, colums, isSelection = true, minWithActionBody = WithActionBody  }: PropsCustomDataTable) => {
 
     const dt = useRef(null);
     const [globalFilter, setGlobalFilter] = useState<null | string>();
@@ -146,6 +146,6 @@ const CustomColumnBody = (field: string, header: string, body: any, minWidth = "
 
 }
 
-
-const FONT_SIZE_TABLE = '14px';
-const PADDING_TABLE_CELL = '6px';
+export const WithActionBody = "14rem"
+export const FONT_SIZE_TABLE = '14px';
+export const PADDING_TABLE_CELL = '6px';
