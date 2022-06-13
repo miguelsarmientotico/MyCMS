@@ -16,10 +16,6 @@ export const dataPFD: ItemData[] = [
                         label: 'Diagrama Balance General de Agua',
                         url: '/planos_interactivos/pfds/diagrama_balAgua/index.html',
                     },
-                    {
-                        label: 'Diagrama Repotenciamiento de Agua Recuperada',
-                        url: '/planos_interactivos/pfds/diagrama_repAgua/index.html',
-                    }
                 ]
             },
             {
@@ -29,7 +25,7 @@ export const dataPFD: ItemData[] = [
                         label: 'Diagrama Molienda y Retorno De Pebbles',
                         url: '/planos_interactivos/pfds/diagrama_moliendapebbles/index.html',
                     },
-                  
+
                 ]
             },
             {
@@ -39,7 +35,7 @@ export const dataPFD: ItemData[] = [
                         label: 'Diagrama Flotación Primaria',
                         url: '/planos_interactivos/pfds/diagrama_flotprimaria/index.html',
                     },
-                  
+
                 ]
             },
             {
@@ -69,7 +65,7 @@ export const dataPFD: ItemData[] = [
                         label: 'Diagrama Planta de Cal',
                         url: '/planos_interactivos/pfds/diagrama_plantacal/index.html',
                     },
-                  
+
                 ]
             },
             {
@@ -85,10 +81,23 @@ export const dataPFD: ItemData[] = [
                     }
                 ]
             },
-            
 
-          
+
+
         ]
+    },
+    {
+        label: 'Sistema de Agua Recuperada',
+        items: [
+            {
+                label: 'Repotenciamiento de Agua Recuperada',
+                items: [
+                    {
+                        label: 'Diagrama Repotenciamiento de Agua Recuperada',
+                        url: '/planos_interactivos/pfds/diagrama_repAgua/index.html',
+                    }
+                ]
+            },]
     },
     {
         label: 'Planta Desalinizadora',
