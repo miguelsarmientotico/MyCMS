@@ -8,11 +8,17 @@ import { getUsersRoles } from "api/FetchData/evaluations/RolesService";
 import { useGetCustomSession } from "hooks/useCustomSession";
 import CustomDropdown from "components/evaluations/admin/forms/CustomDropdown";
 
+import { Role, User, UserStore } from "types/Users/Users";
 
-
-const ModalEditUser = ({ user, visible, editData, close }: any) => {
-  const [roles, setRoles] = useState<any[]>([]);
-  const session= useGetCustomSession();
+interface PropsModalEditUser {
+  user: User,
+  visible: boolean;
+  editData: (id: number, data: UserStore) => void;
+  close: () => void;
+}
+const ModalEditUser = ({ user, visible, editData, close }: PropsModalEditUser) => {
+  const [roles, setRoles] = useState<Role[]>([]);
+  const session = useGetCustomSession();
   const formik = useFormik({
     initialValues: {
       name: "",
@@ -23,16 +29,17 @@ const ModalEditUser = ({ user, visible, editData, close }: any) => {
     },
 
     validationSchema: Yup.object({
-      name: Yup.string().required("Campo requerido"),
+      name: Yup.string().nullable().required("Campo requerido"),
+      surname: Yup.string().nullable().required("Campo requerido"),
+      email: Yup.string().nullable().required("Campo requerido").email("El correo electrónico debe ser un correo electrónico válido"),
+      role_id: Yup.string().required("Seleccione un rol")
     }),
-    onSubmit: (valores) => onSubmit(valores)
+    onSubmit: (valores) => {
+      let roles = [valores.role_id];
+      let data = { ...valores, roles };
+      editData(user.id, data);
+    }
   });
-
-  const onSubmit = async (formulario: any) => {
-    let roles = [formulario.role_id];
-    let data = { ...formulario, roles };
-    editData(user.id, data);
-  }
 
   const resetForm = () => {
     formik.resetForm();
@@ -44,13 +51,15 @@ const ModalEditUser = ({ user, visible, editData, close }: any) => {
     setRoles(payloadLevelData.data);
   }
 
-  
+
   const setFormikValues = () => {
-    let role_id = "";
+    console.log("Set Roles", user.roles);
+    let role_id:any = "";
     if (user.roles && user.roles.length > 0) {
       role_id = user.roles[0].id;
     }
-    formik.setValues({ ...user, role_id: role_id  });
+    console.log(role_id);
+    formik.setValues({ ...user, role_id: role_id });
   }
   useEffect(() => {
     if (visible) {
@@ -106,8 +115,10 @@ const ModalEditUser = ({ user, visible, editData, close }: any) => {
       <CustomInput
         label="Teléfono"
         name="phone"
-        value={formik.values.phone}
         onChange={formik.handleChange}
+        onBlur={formik.handleBlur}
+        touchedError={formik.errors.phone && formik.touched.phone}
+        errors={formik.errors.phone}
       />
 
       <CustomDropdown
