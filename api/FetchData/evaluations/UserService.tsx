@@ -38,7 +38,7 @@ export const getUsersAll = async (token: any) => {
 export const getUsersAllPaginate = async (token: any, pagination = { page: 0, rows: tableRows, search: "" }) => {
     
     const query = buildQueyPagination(pagination);
-    return evaluations.get(`/user/getAll?${query}`, {
+    return evaluations.get(`/user/search?${query}`, {
         headers: {
             'Authorization': `Bearer ${token}`,
         }
@@ -55,10 +55,7 @@ export const getUsersAllPaginate = async (token: any, pagination = { page: 0, ro
 
 const buildQueyPagination = (pagination: { page: number, rows: number, search: string}) => {
     const { page, rows, search } = pagination;
-    let query = `page=${page}&pageSize=${rows}`;
-    if (search) {
-        query += `&search=${search}`;
-    }
+    let query = `page=${page}&pageSize=${rows}&search=${search}`;
     return query;
 }
 

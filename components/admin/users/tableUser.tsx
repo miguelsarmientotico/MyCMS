@@ -7,59 +7,59 @@ import { useRouter } from 'next/router';
 import ModalDelete from 'components/elements/modals/ModalDelete';
 import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected';
 import { CustomButtonDelete, CustomButtonEdit, CustomButtonShow, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
-import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableToolbar } from 'components/elements/tables/CustomTable';
+import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableHeader, CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
 import ModalCreateUser from './modals/ModalCreateUser';
 import ModalEditUser from './modals/ModalEditUser';
-import { createUser, deleteUsersById, editUser, getUsersAll } from 'api/FetchData/evaluations/UserService';
+import { createUser, deleteUsersById, editUser, getUsersAllPaginate } from 'api/FetchData/evaluations/UserService';
 import { Badge } from 'primereact/badge';
 import ModalDetailUser from './modals/ModalDetailUser';
-import AccessControl from 'components/AccessControl';
-import { EnumPermission } from 'api/Utils/UtilPermissions';
+import { tableRows } from 'types/Constantes';
 
-interface User {
-  id?: number | null;
-  name: string;
-  surname: string;
-  phone: string;
-  email: string;
-  role_id: string;
+import { CustomDataTableLazy } from 'components/elements/tables/CustomTableLazy';
+import CustomInputSearch from 'components/evaluations/admin/forms/CustomInputSearch';
+import { EnumTypeSSO, User, UserStore } from 'types/Users/Users';
+import { TypeSSO } from './utils/TypeSSO';
+
+interface PropsTableUser2 {
+  usersPaginate: { usuarios: any[], total: number };
 }
-const TableUser = ({ users }: any) => {
+
+const emptyUser: User = {
+  id: 0,
+  name: "",
+  surname: "",
+  phone: "",
+  email: "",
+  roles: [],
+  role_to_string: "",
+  sso_to_string: "",
+  sso: EnumTypeSSO.EMAIL,
+};
+
+const TableUser = ({ usersPaginate }: PropsTableUser2) => {
   const router = useRouter();
-  let emptyProduct = {
-    id: null,
-    name: "",
-    surname: "",
-    phone: "",
-    email: "",
-    role_id: ""
-  };
+  const session = useGetCustomSession();
+  const [data, setData] = useState<User[]>(usersPaginate.usuarios);
+  const [loading, setLoading] = useState(false);
+  const [totalRecords, setTotalRecords] = useState(usersPaginate.total);
+
+  const [selectedItems, setSelectedItems] = useState<User[]>([]);
+  const [lazyParams, setLazyParams] = useState({
+    first: 0,
+    rows: tableRows,
+    page: 0,
+  });
 
   const [stateLoading, setStateLoading] = useState<boolean>(false);
-  const session = useGetCustomSession();
   const [visibleDetail, setVisibleDetail] = useState(false);
   const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleEdit, setVisibleEdit] = useState(false);
   const [visibleDelete, setVisibleDelete] = useState(false);
   const [visibleDeleteSelected, setVisibleDeleteSelected] = useState(false);
 
-  const [dataTable, setDataTable] = useState(users);
-  const [user, setUser] = useState<User>(emptyProduct);
-  const [selectedItems, setSelectedItems] = useState<any>([]);
-
-  const toast = useRef<any>(null);
-
-  useEffect(() => {
-    setDataTable(users);
-  }, [users])
-
-  const getDataAll = async () => {
-
-    const res = await getUsersAll(session?.accessToken);
-    const data = await res.data;
-    setDataTable(data.data);
-  }
+  const [user, setUser] = useState<User>(emptyUser);
+  const [search, setSearch] = useState("");
 
   const hideCreate = () => {
     setVisibleCreate(false);
@@ -75,41 +75,50 @@ const TableUser = ({ users }: any) => {
   }
 
   const errorResponse = (message: any) => {
-
     setStateLoading(false);
     toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
   };
-  const saveData = async (user: any) => {
+
+  const toastOk = () => {
+    toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 2000 });
+  }
+
+  const saveData = async (user: UserStore) => {
     setStateLoading(true);
     const responseOk = await createUser(user, session?.accessToken).catch(errorResponse)
     if (responseOk) {
       await getDataAll().catch(errorResponse);
+      toastOk();
       setStateLoading(false);
       setVisibleCreate(false);
     }
   }
 
-  const editData = async (id: any, user: any) => {
-
+  const editData = async (id: number, user: UserStore) => {
     setStateLoading(true);
-    const responseOk = await editUser(id, user, null).catch(errorResponse);
+    const responseOk = await editUser(id, user, session?.accessToken).catch(errorResponse);
     if (responseOk) {
       await getDataAll().catch(errorResponse);
+      toastOk()
       setStateLoading(false);
       setVisibleEdit(false);
     }
   }
+
   const deleteData = async () => {
     setStateLoading(true);
-    await deleteUsersById(user.id, session?.accessToken).catch(errorResponse);
-    await getDataAll().catch(errorResponse);
-    setStateLoading(false);
-    setVisibleDelete(false);
+    const rptaOk = await deleteUsersById(user.id, session?.accessToken).catch(errorResponse);
+    if (rptaOk) {
+      await getDataAll().catch(errorResponse);
+      toastOk();
+      setStateLoading(false);
+      setVisibleDelete(false);
+    }
   }
 
   const deleteSelectedData = async () => {
     setStateLoading(true);
-    await Promise.all(selectedItems.map(async (user: any) => {
+    await Promise.all(selectedItems.map(async (user) => {
       await deleteUsersById(user.id, session?.accessToken);
     })).catch(errorResponse);
     await getDataAll().catch(errorResponse);
@@ -120,10 +129,8 @@ const TableUser = ({ users }: any) => {
 
 
   const showCreate = () => {
-    setUser(emptyProduct);
     setVisibleCreate(true);
   }
-
   const showDetail = (user: User) => {
     setUser({ ...user });
     setVisibleDetail(true);
@@ -141,6 +148,47 @@ const TableUser = ({ users }: any) => {
   }
 
 
+  const actionBody = (rowData: User) => {
+    return (
+      <CustomTableActions>
+        <CustomButtonShow onClick={() => showDetail(rowData)}></CustomButtonShow>
+        <CustomButtonEdit onClick={() => showEdit(rowData)} />
+        <CustomButtonDelete onClick={() => showDelete(rowData)} />
+      </CustomTableActions>
+    );
+  }
+
+  const handleSearch = (value: string) => {
+    setLazyParams({ ...lazyParams, page: 0, first: 0 });
+    setSearch(value);
+  }
+
+  const loadLazyData = () => {
+    setLoading(true)
+    getDataAll().finally(() => { setLoading(false) });
+  }
+
+  const getDataAll = async () => {
+    const pagination = {
+      rows: lazyParams.rows,
+      page: lazyParams.page + 1,
+      search,
+    }
+    const res = await getUsersAllPaginate(session?.accessToken, pagination);
+    setData(res.usuarios);
+    setTotalRecords(res.total);
+  }
+
+
+  useEffect(() => {
+    loadLazyData();
+  }, [lazyParams]);
+
+  const onPage = (event: any) => {
+    setLazyParams(event);
+  }
+  const toast = useRef<any>(null);
+
   const leftToolbarTemplate = () => {
     return (
       <CustomTableToolbar>
@@ -148,31 +196,14 @@ const TableUser = ({ users }: any) => {
         <CustomButtonDeleteToolbar onClick={showDeleteSelected} disabled={!selectedItems || !selectedItems.length} />
       </CustomTableToolbar>
     )
+
   }
-
-  /**
-   * Botones de Opciones de cada umo de los elementos de la tabla
-   */
-  const actionBody = (rowData: any) => {
-    //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
-
-
-    let permissions: any = session?.permissions;
+  const rightToolbarTemplate = () => {
     return (
-      <CustomTableActions>
-
-        <CustomButtonShow onClick={() => showDetail(rowData)}></CustomButtonShow>
-
-
-        <CustomButtonEdit onClick={() => showEdit(rowData)} />
-
-
-
-        <CustomButtonDelete onClick={() => showDelete(rowData)} />
-
-
-      </CustomTableActions>
-    );
+      <CustomTableToolbar>
+        <CustomInputSearch onSubmit={handleSearch} />
+      </CustomTableToolbar>
+    )
   }
 
   const columns: CustomDataTableColums[] = [
@@ -189,84 +220,82 @@ const TableUser = ({ users }: any) => {
       title: 'EMAIL'
     },
     {
-      name: 'role_to_string', // Valor que se inserta en el servicio getUsers
+      name: 'role_to_string',
       title: "ROL",
-      body: (rowData: any) => {
+      body: (rowData: User) => {
         return <> {rowData.role_to_string}</>
       }
     },
     {
-      name: 'sso_to_string',  // Valor que se inserta en el servicio getUsers
+      name: 'sso_to_string', 
       title: 'AUTENTICACIÓN',
-      body: (rowData: any) => {
-        return <div className='text-center'>{rowData?.sso === 1 ?
-          <Badge value={rowData.sso_to_string} className="mr-2" severity="info"></Badge>
-          :
-          <Badge value={rowData.sso_to_string} className="mr-2" severity="success"></Badge>
-        }</div>
+      body: (rowData: User) => {
+        return <div className='text-center'>
+          <TypeSSO user={rowData} />
+        </div>
       }
     }
 
   ];
 
-
-  if (!dataTable) return <p>Loading...</p>
   return (
     <>
       <CustomSpinner state={stateLoading} />
       <div className="w-full h-screen">
         <div className='px-5'>
-
           <div className="table-responsive-prime p-5 overflow-y-auto border-2 shadow-2xl rounded-xl">
             <div className="datatable-crud-demo">
               <Toast ref={toast} />
               <div className="card">
-                <Toolbar className="p-mb-4" left={leftToolbarTemplate} ></Toolbar>
-                {dataTable &&
-                  <CustomDataTable
-                    titulo="USUARIOS"
-                    value={dataTable}
-                    selection={selectedItems}
-                    onSelectionChange={(e: any) => setSelectedItems(e.value)}
-                    actions={actionBody}
-                    colums={columns}
-                  >
-
-                  </CustomDataTable>
-                }
+                <Toolbar className="p-mb-4" left={leftToolbarTemplate} right={rightToolbarTemplate}></Toolbar>
+                <CustomDataTableLazy
+                  titulo='Usuarios'
+                  search={search}
+                  value={data}
+                  lazyParams={lazyParams}
+                  totalRecords={totalRecords}
+                  onPage={onPage}
+                  loading={loading}
+                  selection={selectedItems}
+                  onSelectionChange={(e: any) => setSelectedItems(e.value)}
+                  actions={actionBody}
+                  colums={columns}
+                />
               </div>
 
-              <ModalCreateUser
-                visible={visibleCreate}
-                createData={saveData}
-                close={hideCreate}
-              />
-              <ModalDetailUser user={user} visible={visibleDetail} close={() => setVisibleDetail(false)} />
-              <ModalEditUser
-                user={user}
-                visible={visibleEdit}
-                editData={editData}
-                close={hideEdit}
-              />
-
-              <ModalDelete
-                item={user}
-                itemLabel={'name'}
-                deleteData={deleteData}
-                visible={visibleDelete}
-                close={hideDelete}
-              />
-
-              <ModalDeleteSelected
-                items={selectedItems}
-                itemLabel={'name'}
-                visible={visibleDeleteSelected}
-                close={hideDeleteSelected}
-                deleteSelectedData={deleteSelectedData}
-              />
             </div>
           </div>
         </div>
+        <ModalCreateUser
+          visible={visibleCreate}
+          createData={saveData}
+          close={hideCreate}
+        />
+        <ModalDetailUser
+          user={user}
+          visible={visibleDetail}
+          close={() => setVisibleDetail(false)} />
+
+        <ModalEditUser
+          user={user}
+          visible={visibleEdit}
+          editData={editData}
+          close={hideEdit}
+        />
+
+        <ModalDelete
+          item={user}
+          itemLabel={'email'}
+          deleteData={deleteData}
+          visible={visibleDelete}
+          close={hideDelete}
+        />
+        <ModalDeleteSelected
+          items={selectedItems}
+          itemLabel={'email'}
+          visible={visibleDeleteSelected}
+          close={hideDeleteSelected}
+          deleteSelectedData={deleteSelectedData} />
 
       </div>
     </>

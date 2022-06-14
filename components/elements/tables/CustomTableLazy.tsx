@@ -19,7 +19,7 @@ export const CustomTableHeader = ({ title, search = "" }: PropsTableHeader) => {
 interface PropsCustomDataTableLazy {
     titulo: string,
     search?: string;
-    value: any,
+    value: any[],
     selection: any[] | null,
     onSelectionChange: any,
     actions: any; // Acciones dentro de la tabla: Crear, Modificar ...

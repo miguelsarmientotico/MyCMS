@@ -11,7 +11,7 @@ import useCustomSession from 'hooks/useCustomSession';
 import TableUser from 'components/admin/users/tableUser';
 import { HeaderHr, HeaderTitle } from 'components/elements/breadcrumb/Breadcrumb';
 import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
-import TableUser2 from 'components/admin/users/tableUser2';
+
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
@@ -56,7 +56,7 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
         <HeaderHr />
       </div>
       <div className='overflow-y-auto'>
-        <TableUser2 usersPaginate={dataUsers} />
+        <TableUser usersPaginate={dataUsers} />
       </div>
     </>
   )
