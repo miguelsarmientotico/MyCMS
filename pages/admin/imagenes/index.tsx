@@ -4,16 +4,11 @@ import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
-import { BreadcrumbImagenes, HeaderHr, HeaderTitle, InteractivoBreadcrumb } from 'components/elements/breadcrumb/Breadcrumb';
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 import { getLevelById, getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
-import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
-import { PlusIcon } from '@heroicons/react/outline';
-import ImagenesTitle from 'components/admin/imagenes/ImagenesTitle';
-import { LevelList } from 'components/admin/imagenes/LevelList';
-import { ImageList } from 'components/admin/imagenes/ImageList';
+import { ImageLevels } from 'components/admin/imagenes/ImageLevels';
 
-const TEST_ID = 6;
+export const TEST_ID = 152;
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
   const queryID = context.query.id;
@@ -69,22 +64,10 @@ const ImagenesManager = ({ breadcrumb, level }: InferGetServerSidePropsType<type
 
   return (
     <>
-      <div className='mx-8 mt-4'>
-        <ImagenesTitle title='Imagenes' onClick={() => { }} />
-        <div className='my-2 mb-3'>
-          {level.id != TEST_ID && <CustomButtonBack />}
-          <BreadcrumbImagenes breadcrumb={breadcrumb} />
-        </div>
 
-      </div>
+      <ImageLevels levelData={level} breadcrumb={breadcrumb} />
 
-      <div className='overflow-y-auto h-full'>
-        <div className='flex flex-wrap px-3 mx-3'>
-          <LevelList levels={level.levels} />
-          <ImageList images={level.images} />
-        </div>
-
-      </div></>
+    </>
   );
 }
 

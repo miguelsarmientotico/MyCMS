@@ -16,7 +16,8 @@ export type ImagesEstructure = {
   format: string,
   url: string,
   level_id: number,
-  status: boolean
+  status: boolean,
+  name?:any;
 }
 export type FileFolder = {
   id: number,
