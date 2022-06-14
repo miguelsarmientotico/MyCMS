@@ -2,11 +2,11 @@
 import { PlusIcon } from '@heroicons/react/outline';
 import { HeaderHr } from 'components/elements/breadcrumb/Breadcrumb';
 import React from 'react'
-interface PropsImagenesTitle {
+interface PropsHeaderTitle {
     title: string;
     onClick: ()=>void
 }
-const ImagenesTitle = ({ title, onClick }: PropsImagenesTitle) => {
+const HeaderTitle = ({ title, onClick }: PropsHeaderTitle) => {
     return (
         <div>
             <div className='mb-3'>
@@ -31,4 +31,4 @@ const ImagenesTitle = ({ title, onClick }: PropsImagenesTitle) => {
     )
 }
 
-export default ImagenesTitle;
+export default HeaderTitle;

@@ -7,8 +7,8 @@ import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 import { getBreadCrum } from 'api/FetchData/rest/FilesFetch';
 import { getLevelById, getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
 import { ImageLevels } from 'components/admin/imagenes/ImageLevels';
+import { LEVEL_ROOT_ID } from 'types/Constantes';
 
-export const TEST_ID = 152;
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
   const queryID = context.query.id;
@@ -24,9 +24,9 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       level = getLevel.data.data[0];
     }
     else {
-      const getBreadP = getBreadCrum(TEST_ID, 1, session.accessToken);
+      const getBreadP = getBreadCrum(LEVEL_ROOT_ID, 1, session.accessToken);
       //  const getLevelP = getMainLevelData(session.accessToken);
-      const getLevelP = getLevelById(TEST_ID, session.accessToken);
+      const getLevelP = getLevelById(LEVEL_ROOT_ID, session.accessToken);
       const [getBread, getLevel] = await Promise.all([getBreadP, getLevelP]);
       breadcrumb = getBread.data.data;
       level = getLevel.data.data[0];
