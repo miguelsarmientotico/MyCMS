@@ -118,7 +118,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
   const [listIcon, setListIcon] = useState<IconStructure[]>();
 
   //Flags - Controladores de Eventos
-  const toastOk = useRef<any>(null);
+  const toast = useRef<any>(null);
 
   //Información Recabada por el Usuario
   const [currentFile, setCurrentFile] = useState<FilesStructure>(fileEmpty);
@@ -146,16 +146,21 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
     setLevelData(dataSend.data[0])
   }
 
+  const toastOk = () => {
+    toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 2000 });
+  }
   const errorResponse = (message: any) => {
     setStateLoading(false);
-    toastOk.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
+    toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
   };
 
   const saveDataFile = async (formData: any) => {
     setStateLoading(true);
-    const responseOk = await createFile(formData, session?.accessToken).catch(errorResponse)
+    let data = { ...formData, level_id: levelData.id };
+    const responseOk = await createFile(data, session?.accessToken).catch(errorResponse)
     if (responseOk) {
       await updateFiles();
+      toastOk();
       setStateLoading(false);
       setVisibleCreate(false);
     }
@@ -163,10 +168,15 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
 
   const deleteDataFile = async () => {
     setStateLoading(true);
-    await deleteFileById(currentFile.id, session?.accessToken).catch(errorResponse);
-    await updateFiles();
-    setStateLoading(false);
-    setVisibleDelete(false);
+
+    const responseOk = await deleteFileById(currentFile.id, session?.accessToken).catch(errorResponse);
+    if (responseOk) {
+      await updateFiles();
+      toastOk();
+      setStateLoading(false);
+      setVisibleDelete(false);
+    }
+
   }
 
   const editDataFile = async (id: any, body: any) => {
@@ -174,10 +184,10 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
       setStateLoading(true);
       const request = await updateTypeFolder(id, body, session?.accessToken);
       await updateFiles();
-      toastOk.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
+      toastOk();
 
     } catch (err) {
-      toastOk.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
+      toast.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
     } finally {
       setStateLoading(false);
       setVisibleDelete(false);
@@ -188,12 +198,13 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
   return (
     <>
       <div className="bg-white dark:bg-dark-option-general">
-        <Toast ref={toastOk} position="top-right" />
+        <Toast ref={toast} position="top-right" />
         <CustomSpinner state={stateLoading} />
         <ModalCreateFile
           visible={visibleCreate}
           saveData={saveDataFile}
           close={() => setVisibleCreate(false)}
+          folderTypes={folderTypes}
         />
         <ModalEditFile
           currentFile={currentFile}
@@ -213,7 +224,7 @@ const Equipos = ({ data, breadcrumb, icons }: InferGetServerSidePropsType<typeof
         <div className='px-4 mx-4'>
           <InteractivoTitle title="Interactivo" onClick={() => setVisibleCreate(true)} />
           <div className='my-2 mb-3'>
-            {levelData.id != LEVEL_ROOT_ID && <CustomButtonBack />}
+            {breadcrumLvel.length > 1 && <CustomButtonBack />}
             <InteractivoBreadcrumb breadcrumb={breadcrumLvel} />
           </div>
         </div>

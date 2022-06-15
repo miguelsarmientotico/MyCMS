@@ -7,14 +7,26 @@ import CustomInput from "components/evaluations/admin/forms/CustomInput";
 import { useRouter } from "next/router";
 import { LEVEL_ROOT_ID } from "types/Constantes";
 import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA } from "types/FolderTypes";
+import CustomSelect from "components/evaluations/admin/forms/CustomSelect";
 
 
-const ModalCreateFile = ({ visible, close, saveData }: any) => {
+interface FolderType {
+  id: number;
+  name: string;
+}
+interface PropsModalCreateFile {
+  visible: boolean,
+  close: () => void,
+  saveData: (data: any) => void;
+  folderTypes: FolderType[]
+}
+
+const ModalCreateFile = ({ visible, close, saveData, folderTypes }: PropsModalCreateFile) => {
   const router = useRouter();
+  const [documentType, setDocumentType] = useState<number>(TIPO_DOCUMENTO_CARPETA_CONTENEDORA);
   const formik = useFormik({
     initialValues: {
       name: "",
-      documentType: TIPO_DOCUMENTO_CARPETA_CONTENEDORA
     },
     validationSchema: Yup.object({
       name: Yup.string().required("Campo requerido"),
@@ -23,20 +35,25 @@ const ModalCreateFile = ({ visible, close, saveData }: any) => {
   });
 
   const onSubmit = async (formulario: any) => {
-    const level_id = router.query.id? router.query.id : LEVEL_ROOT_ID;
-    let data = { ...formulario, level_id };
-    saveData(data);
+    let data = { ...formulario, documentType};
+   saveData(data);
   }
 
   const resetForm = () => {
     formik.resetForm();
+    setDocumentType(TIPO_DOCUMENTO_CARPETA_CONTENEDORA);
   }
 
   useEffect(() => {
-    resetForm();
+    if (visible) {
+      resetForm();
+    }
+
   }, [visible])
 
-
+  const handleSelect = (objectSelect: { value: any }) => {
+    setDocumentType(objectSelect.value);
+  }
   const renderFooter = () => {
     return (
       <div>
@@ -48,17 +65,27 @@ const ModalCreateFile = ({ visible, close, saveData }: any) => {
   }
 
   return (
-    <Dialog header="Crear Folder" draggable={false} visible={visible} breakpoints={{ '960px': '50vw', '640px': '90vw' }} style={{ width: '40vw' }} footer={renderFooter} onHide={close}>
-       <CustomInput
-        label="Nombre"
-        name="name"
-        onChange={formik.handleChange}
-        onBlur={formik.handleBlur}
-        touchedError={formik.errors.name && formik.touched.name}
-        errors={formik.errors.name}
-      />
-     
+    <Dialog header="Crear Folder" draggable={false} visible={visible} breakpoints={{ '960px': '50vw', '640px': '90vw' }} style={{ width: '40vw', minHeight: "30rem" }} footer={renderFooter} onHide={close}>
+      <div >
+        <CustomSelect
+          label="Seleccione el Tipo de carpeta nuevo"
+          onChange={handleSelect}
+          options={folderTypes}
+          optionLabel="name"
+          optionValue='id'
+          value={documentType}
+          maxMenuHeight={200}
+        />
 
+        <CustomInput
+          label="Nombre"
+          name="name"
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          touchedError={formik.errors.name && formik.touched.name}
+          errors={formik.errors.name}
+        />
+      </div>
     </Dialog>
   )
 }
