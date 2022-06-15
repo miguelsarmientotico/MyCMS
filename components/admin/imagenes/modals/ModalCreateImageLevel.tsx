@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Dialog } from 'primereact/dialog';
 import { isFormatImageFiles } from 'api/Utils/ValidateFilesImage';
 import CustomFileUpload from 'components/evaluations/admin/forms/CustomFileUpload';
-import ErrorMessageForm from '../utils/ErrorMessageForm';
+import ErrorMessageForm from 'components/admin/utils/ErrorMessageForm';
+
 
 interface PropsCreateImageLevel {
   visible: boolean;

@@ -4,6 +4,8 @@ import { Menu } from 'primereact/menu';
 import { useRouter } from 'next/router';
 import { LevelEstructure } from 'types/UsefullTypes';
 import LevelItem from './LevelItem';
+import ItemFile from 'components/admin/utils/ItemFile';
+import { ICON_LEVEL } from 'types/ConstantesImage';
 
 interface PropsLevelList {
   levels: LevelEstructure[];
@@ -35,9 +37,15 @@ export const LevelList = ({ levels }: PropsLevelList) => {
           }
         ]
         return (
-          <LevelItem key={level.id} level={level} items={items} redirect={()=>{
-            redirect(level);
-          }}/>
+          <ItemFile
+            key={level.id}
+            id={level.id}
+            name={level.name}
+            imgSrc={ICON_LEVEL}
+            items={items}
+            redirect={() => {
+              redirect(level);
+            }} />
         )
       })
     }

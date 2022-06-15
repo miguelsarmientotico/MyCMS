@@ -15,7 +15,6 @@ const LevelItem = ({ level, items, redirect }: PropsLevelItem) => {
   const menu = useRef<any>(null);
   const router = useRouter();
 
-
   return (<button className='relative w-48 h-48  border-gray-100 bg-gray-100 rounded-lg mx-2 my-2 dark:border-white dark:bg-gray-400 cursor-pointer ring-gray-200 hover:ring-2 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none dark:bg-opacity-5'>
     <div className='relative w-48 h-48' onDoubleClick={redirect}>
       <div className='relative w-24 h-24 mx-auto mt-3'>
