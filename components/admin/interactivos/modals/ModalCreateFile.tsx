@@ -5,7 +5,6 @@ import { useFormik } from "formik";
 import * as Yup from 'yup'
 import CustomInput from "components/evaluations/admin/forms/CustomInput";
 import { useRouter } from "next/router";
-import { LEVEL_ROOT_ID } from "types/Constantes";
 import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA } from "types/FolderTypes";
 import CustomSelect from "components/evaluations/admin/forms/CustomSelect";
 
