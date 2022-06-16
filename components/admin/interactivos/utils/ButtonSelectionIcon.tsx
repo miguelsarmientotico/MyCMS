@@ -1,8 +1,6 @@
-
 import { useState } from "react";
-
 import Image from "next/image";
-import ModalSelectionIcon from "./ModalSelectionIcon";
+import ModalSelectionIcon from "../modals/ModalSelectionIcon";
 import { IconStructure } from "types/UsefullTypes";
 
 
