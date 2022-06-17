@@ -1,3 +1,5 @@
+import { buildQueyPagination } from "api/Utils/UtilPagination";
+import { tableRows } from "types/Constantes";
 import evaluations from "./AxiosInstance";
 import { endDateExamLocal } from "./UtilDate";
 
@@ -12,13 +14,21 @@ export const createExam = async (exam: any, token: any) => {
         });
 }
 
-export const getExamsAll = async (token: any) => {
-    return evaluations.get('/exam/getAll', {
+export const getExamsAllPaginate = async (token: any, pagination = { page: 0, rows: tableRows, search: "" }) => {
+    const query = buildQueyPagination(pagination);
+    return evaluations.get(`/exam/getAll?${query}`, {
         headers: {
             'Authorization': `Bearer ${token}`,
         }
+    }).then((response) => {
+        let exams: any[] = response.data.data;
+        return {
+            data: exams,
+            total: exams.length
+        }
     });
 }
+
 export const changeStateExamById = async (id: any, state: any, token: any) => {
     return evaluations.put(`/exam/updateState/${id}`,
         {

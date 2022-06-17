@@ -6,6 +6,7 @@ import Base64 from 'crypto-js/enc-base64';
 import Utf8 from 'crypto-js/enc-utf8';
 import Hex from 'crypto-js/enc-hex';
 import { tableRows } from "types/Constantes";
+import { buildQueyPagination } from "api/Utils/UtilPagination";
 
 export const encryptarPassword = (data: string) => {
     const secret_key = '6pG2PLEFhkowyYqjl9ecMl6e51NLDHJuiLQ6azxu75MILqdsUIW1LCv9B3JGlopq';
@@ -53,11 +54,6 @@ export const getUsersAllPaginate = async (token: any, pagination = { page: 0, ro
     });
 }
 
-const buildQueyPagination = (pagination: { page: number, rows: number, search: string}) => {
-    const { page, rows, search } = pagination;
-    let query = `page=${page}&pageSize=${rows}&search=${search}`;
-    return query;
-}
 
 
 const setAuthenticationMethodAndRole = (usuarios: any[]) => {

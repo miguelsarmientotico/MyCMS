@@ -1,7 +1,7 @@
 import Layout from 'components/evaluations/layouts/Layout';
 import React from 'react'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { getExamsAll} from 'api/FetchData/evaluations/ExamsService';
+import {  getExamsAllPaginate} from 'api/FetchData/evaluations/ExamsService';
 import PageWithLayoutType from 'types/pageWithLayout';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
@@ -13,11 +13,10 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
 
   const getPropsData = async (session: any) => {
-    const res = await getExamsAll(session.accessToken);
-    const payload = await res.data;
+    const examsData = await getExamsAllPaginate(session.accessToken);
     return {
       props: {
-        examsData: payload.data
+        examsData
       }
     }
   }
@@ -56,7 +55,7 @@ const ExamManager = ({ examsData }: InferGetServerSidePropsType<typeof getServer
           
       </div>
      
-      <TableExam exams={examsData}></TableExam>
+      <TableExam examsPaginate={examsData}></TableExam>
 
     </div >
   )
