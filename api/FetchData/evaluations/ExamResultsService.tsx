@@ -10,12 +10,13 @@ export const getResultExamsPaginate = async (token: any, pagination = { page: 0,
             'Authorization': `Bearer ${token}`,
         }
     }).then((response: any) => {
-        let results = response.data.data;
+        const payload = response.data.data;
+        let results:any[] = payload.data;
+        let total = payload.total;
         setNameSurname(results);
-        
         return {
             data: results,
-            total: results.length
+            total
         };
     });
 }

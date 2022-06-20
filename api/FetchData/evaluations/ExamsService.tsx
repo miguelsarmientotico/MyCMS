@@ -20,11 +20,12 @@ export const getExamsAllPaginate = async (token: any, pagination = { page: 0, ro
         headers: {
             'Authorization': `Bearer ${token}`,
         }
-    }).then((response) => {
-        let exams: any[] = response.data.data;
+    }).then((response: any) => {
+        const payload = response.data.data;
+        const data:any[] = payload.data;
+        const total = payload.total;
         return {
-            data: exams,
-            total: exams.length
+            data, total
         }
     });
 }

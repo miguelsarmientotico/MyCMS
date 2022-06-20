@@ -27,12 +27,12 @@ export const EXAM_CHECK_DATE_ERROR = "505"
 // TABLEP
 
 export const tablePaginatorTemplate = "FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown";
-export const tableCurrentPageReportTemplate="Mostrando del {first} al {last} de {totalRecords} registros";
-export const tableEmptyMessage="No hay registros";
-export const tableResponsiveLayout="scroll";
-export const tableSize="small";
+export const tableCurrentPageReportTemplate = "Mostrando del {first} al {last} de {totalRecords} registros";
+export const tableEmptyMessage = "No hay registros";
+export const tableResponsiveLayout = "scroll";
+export const tableSize = "small";
 
-export const tableRowsPerPageOptions=[5, 10, 25];
-export const tableRows=10;
+export const tableRowsPerPageOptions = [1, 2, 4];
+export const tableRows = 1;
 // Estructura de Carpetas
 export const LEVEL_ROOT_ID = mainLevel;
