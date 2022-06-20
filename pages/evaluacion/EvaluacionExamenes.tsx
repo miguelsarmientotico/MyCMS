@@ -2,7 +2,7 @@
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { getExamsByUserId, getExamsByUserIdPendientes } from 'api/FetchData/evaluations/ExamsService';
+import { getExamsByUserId, getExamsByUserIdPaginate, getExamsByUserIdPendientes } from 'api/FetchData/evaluations/ExamsService';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import LayoutUser from 'components/evaluations/layouts/LayoutUser';
 import PageWithLayoutType from 'types/pageWithLayout';
@@ -23,7 +23,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   if (session) {
     const idUser = session.id;
     const idArea = context.query.id;
-    const data = await getExamsByUserIdPendientes(idUser, session.accessToken, idArea);
+    const data = await getExamsByUserIdPaginate(idUser, session.accessToken, idArea);
     return {
       props: {
         dataExams: data
@@ -63,7 +63,7 @@ const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof ge
 
   const getExamenesFiltro = async (idArea: any) => {
     setLoading(true)
-    getExamsByUserIdPendientes(session?.id, session?.accessToken, idArea).then(data => {
+    getExamsByUserIdPaginate(session?.id, session?.accessToken, idArea).then(data => {
       setLoading(false);
       setExams(data)
       setCurrentPage(1);
@@ -82,11 +82,7 @@ const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof ge
     setExams(dataExams);
   }, [dataExams])
 
-  const fechaValidaParaResolverExamen = (examItem: any) => {
-    let begind_date_local = begindDateExamLocal(examItem);
-    let end_date_local = endDateExamLocal(examItem);
-    return Date.now() > Date.parse(begind_date_local) && Date.now() < Date.parse(end_date_local);
-  }
+ 
   return (
     <div className="max-w-4xl mx-auto">
       <CustomSpinner state={loading}></CustomSpinner>
@@ -97,13 +93,11 @@ const EvaluacionExamenes = ({ dataExams }: InferGetServerSidePropsType<typeof ge
           </div>
           <div className='w-80'>
             <FilterExam handleChange={handleChange} filterCurrent={filtroCurrent} handleFilterDefault={setFiltroCurrent}></FilterExam>
-
           </div>
-
         </div>
       </div>
       <div className='mt-2'>
-        <TableExamUser exams={exams}></TableExamUser>
+        <TableExamUser exams={exams} title={filtroCurrent.label}></TableExamUser>
       </div>
 
 

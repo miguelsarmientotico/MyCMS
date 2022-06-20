@@ -9,8 +9,11 @@ import { begindDateExamLocal, endDateExamLocal } from 'api/FetchData/evaluations
 import ButtonExamDate from 'components/evaluations/admin/common/ButtonExamDate';
 
 
-
-const TableExamUser = ({ exams }: any) => {
+interface PropsTableExamUser {
+  exams: any;
+  title?: string;
+}
+const TableExamUser = ({ exams, title = "EXÁMENES" }: PropsTableExamUser) => {
 
 
   const [visibleDetail, setVisibleDetail] = useState(false);
@@ -93,7 +96,7 @@ const TableExamUser = ({ exams }: any) => {
 
               {dataTable &&
                 <CustomDataTable
-                  titulo="EXÁMENES"
+                  titulo={title}
                   value={dataTable}
                   selection={[]}
                   onSelectionChange={null}

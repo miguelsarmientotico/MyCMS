@@ -32,7 +32,7 @@ export const tableEmptyMessage = "No hay registros";
 export const tableResponsiveLayout = "scroll";
 export const tableSize = "small";
 
-export const tableRowsPerPageOptions = [1, 2, 4];
-export const tableRows = 1;
+export const tableRowsPerPageOptions = [5,10,15];
+export const tableRows = 10;
 // Estructura de Carpetas
 export const LEVEL_ROOT_ID = mainLevel;

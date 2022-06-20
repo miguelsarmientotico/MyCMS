@@ -1,7 +1,7 @@
 import { buildQueyPagination } from "api/Utils/UtilPagination";
 import { tableRows } from "types/Constantes";
 import evaluations from "./AxiosInstance";
-import { endDateExamLocal } from "./UtilDate";
+import { begindDateExamLocal, endDateExamLocal } from "./UtilDate";
 
 export const createExam = async (exam: any, token: any) => {
     return evaluations.post(`/exam/create`, exam,
@@ -22,7 +22,7 @@ export const getExamsAllPaginate = async (token: any, pagination = { page: 0, ro
         }
     }).then((response: any) => {
         const payload = response.data.data;
-        const data:any[] = payload.data;
+        const data: any[] = payload.data;
         const total = payload.total;
         return {
             data, total
@@ -115,6 +115,14 @@ export const getExamsByUserIdPendientes = async (id: any, token: any, idArea: an
     });
 }
 
+export const getExamsByUserIdPaginate = async (id: any, token: any, idArea: any = null,) => {
+    return getExamsByUserId(id, token, idArea).then(res => {
+        const payload = res.data;
+        let data = addAtributteCustomStatusExam(payload.data);
+        return data;
+    });
+}
+
 const esExamenPasado = (examItem: any) => {
     let end_date_local = endDateExamLocal(examItem)
     return (Date.now() > Date.parse(end_date_local));
@@ -122,4 +130,41 @@ const esExamenPasado = (examItem: any) => {
 const filtrarExamenesPendientes = (data: any[]) => {
     data = data.filter(item => !esExamenPasado(item))
     return data;
+}
+
+export enum EnumExamDateStatus {
+    PASADO = 1,
+    PRESENTE = 2,
+    FUTURO = 3
+}
+
+
+const addAtributteCustomStatusExam = (data: any[]) => {
+    data = data.map(item => {
+        if (esExamenPasado(item)) {
+            return {
+                ...item,
+                customStatusExam: EnumExamDateStatus.PASADO
+            };
+        }
+        else if (fechaValidaParaResolverExamen(item)) {
+            return {
+                ...item,
+                customStatusExam: EnumExamDateStatus.PRESENTE
+            };
+        }
+        else {
+            return {
+                ...item,
+                customStatusExam: EnumExamDateStatus.FUTURO
+            }
+        }
+    })
+    return data;
+}
+
+const fechaValidaParaResolverExamen = (examItem: any) => {
+    let begind_date_local = begindDateExamLocal(examItem);
+    let end_date_local = endDateExamLocal(examItem);
+    return Date.now() > Date.parse(begind_date_local) && Date.now() < Date.parse(end_date_local);
 }

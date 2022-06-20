@@ -1,3 +1,4 @@
+import { EnumExamDateStatus } from 'api/FetchData/evaluations/ExamsService';
 import { begindDateExamLocal, endDateExamLocal, toStringBegindDateExamLocal, toStringEndDateExamLocal } from 'api/FetchData/evaluations/UtilDate';
 import Link from 'next/link';
 import React from 'react'
@@ -9,7 +10,34 @@ interface PropsButtonExamDate {
   href: UrlObject;
   exam: any
 }
- const ButtonExamDate = ({ exam, href, label }: PropsButtonExamDate) => {
+
+interface ButtonLink {
+  href: UrlObject,
+  label: string,
+  disabled?: boolean;
+}
+const ButtonLink = ({ href, label, disabled = false }: ButtonLink) => {
+
+  if (disabled) {
+    return <Link href={href}>
+
+      <button className="disabled:text-gray-300 disabled:opacity-50 cursor-not-allowed" disabled >
+        {label}
+      </button>
+
+    </Link>
+  } else {
+
+    return <Link href={href}>
+      {
+        <button className="text-indigo-600 hover:text-indigo-900">
+          {label}
+        </button>
+      }
+    </Link>
+  }
+}
+const ButtonExamDate = ({ exam, href, label }: PropsButtonExamDate) => {
 
   const fechaValidaParaResolverExamen = (examItem: any) => {
     let begind_date_local = begindDateExamLocal(examItem);
@@ -17,26 +45,21 @@ interface PropsButtonExamDate {
     return Date.now() > Date.parse(begind_date_local) && Date.now() < Date.parse(end_date_local);
   }
 
-  return (
-    <>
-    <Link href={href}>
-      {
-        fechaValidaParaResolverExamen(exam) ?
-          (
-            <button className="text-indigo-600 hover:text-indigo-900">
-              {label}
-            </button>
-          )
-          :
-          (
-            <button className="disabled:text-gray-300 disabled:opacity-50 cursor-not-allowed" disabled >
-              {label}
-            </button>
-          )
-      }
-    </Link>
-    </>
-    )
+
+
+  switch (exam?.customStatusExam) {
+    case EnumExamDateStatus.PASADO:
+      return <ButtonLink href={href} label="Fecha Vencida" disabled={true}/>;
+    case EnumExamDateStatus.PRESENTE:
+      return <ButtonLink href={href} label="Resolver" />
+    case EnumExamDateStatus.FUTURO:
+      return <ButtonLink href={href} label="Resolver" disabled />
+    default:
+      return <></>
+  }
+
+
+
 }
 
 export default ButtonExamDate

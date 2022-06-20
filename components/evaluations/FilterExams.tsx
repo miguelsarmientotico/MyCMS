@@ -67,6 +67,10 @@ export const FilterExam = ({ handleChange, handleFilterDefault, filterCurrent }:
   }, [session])
 
 
-  return <CustomSelectGroup options={filtro} value={filterCurrent} onChange={handleChange}></CustomSelectGroup>
+  return <CustomSelectGroup
+    options={filtro}
+    value={filterCurrent}
+    onChange={handleChange}>
+  </CustomSelectGroup>
 
 }
