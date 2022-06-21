@@ -48,7 +48,9 @@ const ButtonExamDate = ({ exam, href, label }: PropsButtonExamDate) => {
 
 
   switch (exam?.customStatusExam) {
-    case EnumExamDateStatus.PASADO:
+    case EnumExamDateStatus.PASADO_RESUELTO:
+      return <ButtonLink href={href} label="Resuelto" disabled={true}/>;
+    case EnumExamDateStatus.PASADO_SIN_REVOLVER:
       return <ButtonLink href={href} label="Fecha Vencida" disabled={true}/>;
     case EnumExamDateStatus.PRESENTE:
       return <ButtonLink href={href} label="Resolver" />

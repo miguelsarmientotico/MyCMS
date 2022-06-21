@@ -5,12 +5,11 @@ import CustomSelectGroup from './admin/forms/CustomSelectGroup';
 import { useGetCustomSession } from 'hooks/useCustomSession';
 
 
-export const FilterExam = ({ handleChange, handleFilterDefault, filterCurrent }: any) => {
+
+export const FilterExam = ({ handleChange, handleFilterDefault, filterCurrent, areas }: any) => {
 
   const Router = useRouter();
-  const session = useGetCustomSession();
   const defaultFiltro = { value: 0, label: "Todos", id: -1 }
-
   const [filtro, setFiltro] = useState<any>([]);
 
   const agruparArearSegunNivel = (areas: any[]) => {
@@ -41,36 +40,35 @@ export const FilterExam = ({ handleChange, handleFilterDefault, filterCurrent }:
     return groups;
   }
 
-  const getAreas = () => {
-    getGeneralQuestions(session?.accessToken).then(data => {
-      console.log(data.data.data);
-      let areas = data.data.data;
-      let grupo = agruparArearSegunNivel(areas);
-      setFiltro(grupo);
-      if (Router.query.id) {
-        let area = areas.find((area: any) => area.id == Router.query.id);
-        if (area) {
-          handleFilterDefault({ label: area.name, value: area.id })
-        }
+  const setAreasSelect = () => {
+    let grupo = agruparArearSegunNivel(areas);
+    setFiltro(grupo);
+    if (Router.query.id) {
+      let area = areas.find((area: any) => area.id == Router.query.id);
+      if (area) {
+        handleFilterDefault({ label: area.name, value: area.id })
       }
-      else {
-        handleFilterDefault(defaultFiltro);
-      }
-
-    });
+    }
+    else {
+      handleFilterDefault(defaultFiltro);
+    }
   }
 
   useEffect(() => {
-    if (session) {
-      getAreas();
+    if (areas) {
+      setAreasSelect();
     }
-  }, [session])
+  }, [areas])
 
 
-  return <CustomSelectGroup
-    options={filtro}
-    value={filterCurrent}
-    onChange={handleChange}>
-  </CustomSelectGroup>
-
+  return <>
+    <div className='w-full'>
+      <CustomSelectGroup
+        options={filtro}
+        value={filterCurrent}
+        onChange={handleChange}
+      >
+      </CustomSelectGroup>
+    </div>
+  </>
 }

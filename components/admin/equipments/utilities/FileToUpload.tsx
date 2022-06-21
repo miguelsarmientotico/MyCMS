@@ -1,5 +1,5 @@
 export default class FileToUpload {
-  static chunkSize = 1000000;
+  static chunkSize = 5000000;
   uploadUrl: string;
   readonly request: XMLHttpRequest;
   readonly file: File;
