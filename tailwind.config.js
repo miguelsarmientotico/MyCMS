@@ -12,6 +12,12 @@ module.exports = {
       '7': '7px',
       '8': '8px',
     },
+    height: {
+      '150': '35rem'
+    },
+    minHeight: {
+      '150': '35rem'
+    },
     zIndex: {
       '0': 0,
       '10': 10,

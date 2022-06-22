@@ -25,6 +25,9 @@ interface DashboardData {
   videoTotal: number;
   withUrl: number;
   withVideo: number;
+  revisionV1: number;
+  revisionV2: number;
+  revisionV3: number;
 }
 interface DashboardType {
   dashboardData: DashboardData
@@ -274,6 +277,36 @@ export const DashboardSingle:React.FC<DashboardType> = ({dashboardData}) => {
         return 'Error';
     }
   };
+
+  const [charData] = useState({
+    labels: ['Version 1','Version 2','Version 3'],
+    datasets: [
+      {
+        data: [dashboardData.revisionV1, dashboardData.revisionV2, dashboardData.revisionV3],
+        backgroundColor: [
+          "#42A5F5",
+          "#66BB6A",
+          "#FFA726"
+        ],
+        hoverBackgroundColor: [
+          "#64B5F6",
+          "#81C784",
+          "#FFB74D"
+        ]
+      }
+    ]
+  });
+
+  const [lightOptions] = useState({
+    plugins: {
+      legend: {
+        labels: {
+          color: '#495057'
+        }
+      }
+    }
+  });
+
   console.log("dashboardData", dashboardData);
   return (
           <>
@@ -360,16 +393,15 @@ export const DashboardSingle:React.FC<DashboardType> = ({dashboardData}) => {
             </div>
             <div className="flex flex-row flex-wrap w-full">
               <div className="w-full h-auto px-4 py-2 xl:w-1/2 lg:w-1/2">
-                <div className="relative flex flex-col w-full h-auto px-4 py-4 bg-white border-2 border-gray-200 shadow-lg rounded-2xl">
+                <div className="relative flex flex-col w-full px-4 py-4 bg-white border-2 border-gray-200 shadow-lg min-h-150 rounded-2xl">
                   <p className="w-4/5 text-xl font-semibold text-gray-600 align-middle min-h-8">
                     Documentos Recientes
                   </p>
-                  <div className="p-3">
-                    <DataTable value={products} header="Documentos Subidos" responsiveLayout="scroll" scrollable scrollHeight="600px" emptyMessage="No Existen Documentos Recientes">
-                      <Column field="id" header="ID" style={{maxWidth:"3rem", fontSize:"14px"}} />
-                      <Column field="description" header="Descripción" style={{fontSize:"14px"}} />
-                      <Column field="tag" header="Tag" style={{ fontSize:"14px"}}/>
-                      <Column  header="Tipo" body={getTipo} style={{ fontSize:"14px"}} />
+                  <div className="p-6">
+                    <DataTable value={products} header="Documentos Subidos" responsiveLayout="scroll" scrollable scrollHeight="400px" emptyMessage="No Existen Documentos Recientes" showGridlines >
+                      <Column field="id" header="ID"/> 
+                      <Column field="name" header="Nombre"/>
+                      <Column  header="Tipo" body={getTipo} />
                     </DataTable>
                   </div>
                 </div>
@@ -380,7 +412,19 @@ export const DashboardSingle:React.FC<DashboardType> = ({dashboardData}) => {
                     Documentos-Videos-Interactivos
                   </p>
                   <div className="p-6">
-                    <Chart type="line" data={multiAxisData} options={multiAxisOptions} />
+                    <Chart type="line" data={multiAxisData} options={multiAxisOptions} style={{height: '450px'}}/>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-row flex-wrap w-full">
+              <div className="w-full h-auto px-4 py-2 xl:w-1/2 lg:w-1/2">
+                <div className="relative flex flex-col w-full px-4 py-4 bg-white border-2 border-gray-200 shadow-lg min-h-150 rounded-2xl">
+                  <p className="w-4/5 text-xl font-semibold text-gray-600 align-middle min-h-8">
+                    Documentos Version
+                  </p>
+                  <div className="p-16">
+                    <Chart type="pie" data={charData} options={lightOptions} style={{position: 'relative'}}/>
                   </div>
                 </div>
               </div>
