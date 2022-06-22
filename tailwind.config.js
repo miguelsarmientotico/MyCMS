@@ -12,12 +12,6 @@ module.exports = {
       '7': '7px',
       '8': '8px',
     },
-    height: {
-      '150': '35rem'
-    },
-    minHeight: {
-      '150': '35rem'
-    },
     zIndex: {
       '0': 0,
       '10': 10,
@@ -81,6 +75,12 @@ module.exports = {
       'dark-text': '#919EAB',
     },
     extend: {
+      height: {
+        '150': '35rem'
+      },
+      minHeight: {
+        '150': '35rem'
+      },
       spacing: {
         '440': '440px',
         '540': '540px',
