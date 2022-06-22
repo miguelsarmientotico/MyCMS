@@ -93,10 +93,6 @@ export const dataPFD: ItemData[] = [
                 label: 'Repotenciamiento de Agua Recuperada',
                 items: [
                     {
-                        label: 'Diagrama Repotenciamiento de Agua Recuperada',
-                        url: '/planos_interactivos/pfds/diagrama_repAgua/index.html',
-                    },
-                    {
                         label: 'Sistema de Impulsión de Agua Recuperada Estación de Recirculación (ER1)',
                         url: '/planos_interactivos/pfds/estacion_recirculacion_er1/index.html',
                     },
