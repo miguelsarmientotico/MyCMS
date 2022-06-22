@@ -1,14 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react'
 import MainMenu from 'components/layouts/menus/mainMenu';
-import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
 import { getServerSession } from 'next-auth';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 import { Menu } from 'primereact/menu';
-import { getLevelById, getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
-import { getFilesById } from 'api/FetchData/rest/FilesFetch';
 import { getButtonsOptions, getInformationLevelFile } from 'components/files/fileManager/utils/Functions';
 import useCustomSession from 'hooks/useCustomSession';
+import { OptionsButton } from 'types/fileManager';
+import ModalCreate from 'components/files/fileManager/utils/ModalCreate';
+import BreadCrumFileAndLevel from 'components/files/fileManager/utils/BreadCrumFileAndLevel';
+import { BreadCrumFull } from 'types/UsefullTypes';
+import { CREATE_FILE, CREATE_LEVEL } from 'types/Constantes';
+import ModalUpdateFile from 'components/files/fileManager/utils/ModalUpdateFile';
+import { Toast } from 'primereact/toast';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
@@ -29,26 +33,51 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const FileManager = ({ data }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const FileManager = ({ data, breadcrum }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+
   const { session, router } = useCustomSession("login");
+  const toast = useRef<any>(null);
+
   const menu = useRef<any>(null);
-  const [dataContent, setDataContent] = useState();
-  const [buttonsInteractions, setButtonsInteractions] = useState<any>([]);
+  const [dataContent, setDataContent] = useState<any[]>();
+  const [breadcrumContent, setBreadcrumContent] = useState<BreadCrumFull[]>([]);
+
+  const [buttonsInteractions, setButtonsInteractions] = useState<OptionsButton[]>([]);
+
+  const [visibleModal, setVisibleModal] = useState(false);
+  const [typeModalOpen, setTypeModalOpen] = useState<any>();
+  const [visibleUploadModal, setVisibleUploadModal] = useState(false);
 
   useEffect(() => {
-    if (router.query.type)
-      setButtonsInteractions(getButtonsOptions(openModal, router.query.type))
+    setButtonsInteractions(getButtonsOptions(openModal, router.query.type))
   }, [])
 
-  const openModal = () => {
+  useEffect(() => {
+    setDataContent(data);
+    setBreadcrumContent(breadcrum);
+  }, [data])
 
+
+  const openModal = (type: any) => {
+    if (type == CREATE_LEVEL || type == CREATE_FILE) {
+      setTypeModalOpen(type);
+      setVisibleModal(true);
+    } else {
+      setVisibleUploadModal(true);
+    }
   }
 
-
+  const closeModal = () => {
+    setVisibleModal(false);
+    setVisibleUploadModal(false);
+  }
 
   return (
     <>
       <div className="px-8 ">
+        <Toast ref={toast} />
+        <ModalCreate type={typeModalOpen} closeModal={closeModal} status={visibleModal} toast={toast} />
+        <ModalUpdateFile closeModal={closeModal} status={visibleUploadModal} toast={toast} />
         <div className="flex flex-row items-center justify-between flex-none w-full h-28">
           <div className="flex flex-col w-full space-y-5">
             <div className="flex flex-row justify-between w-full ">
@@ -57,53 +86,23 @@ const FileManager = ({ data }: InferGetServerSidePropsType<typeof getServerSideP
               </p>
               <div className="flex flex-row items-center flex-none invisible h-8 px-2 space-x-6 lg:visible">
                 {
-                  //isLevel && <button onClick={openAddLevel} className="flex items-center justify-center h-8 bg-opacity-30 space-x-1">
-                  <button onClick={() => {/* openDialog("AddLevel") */ }} className="flex items-center justify-center px-3 bg-gray-700 rounded-lg h-9 space-x-1">
-                    {/* <PlusIcon className="w-4 h-4 text-white" /> */}
-                    <i className='pi pi-plus w-4 h-4 text-white' />
-                    <p className="text-sm font-medium text-white">
-                      Nuevo Nivel
-                    </p>
-                  </button>
+                  buttonsInteractions?.map((option) => {
+                    return (
+                      <button onClick={() => option.command()} className={`flex items-center justify-center px-3 rounded-lg h-9 space-x-2 ${option.class}`}>
+                        {/* <PlusIcon className="w-4 h-4 text-white" /> */}
+                        <i className='pi pi-plus w-4 h-4 text-white' />
+                        <p className="text-sm font-medium text-white">
+                          {option.label}
+                        </p>
+                      </button>
+                    )
+                  })
                 }
-                {
-                  <button onClick={() => {/* openDialog("AddFolder") */ }} className="flex items-center justify-center px-3 bg-blue-700 rounded-lg h-9 space-x-1">
-                    {/* <PlusIcon className="w-4 h-4 text-white" /> */}
-                    <i className='pi pi-plus w-4 h-4 text-white' />
-                    <p className="text-sm font-medium text-white">
-                      Nuevo Folder
-                    </p>
-                  </button>
-                }
-                {
-                  <button onClick={() => {/* openDialog("AddFile") */ }} className="flex items-center justify-center px-3 bg-green-700 rounded-lg h-9 space-x-1">
-                    {/* <PlusIcon className="w-4 h-4 text-white" /> */}
-                    <i className='pi pi-plus w-4 h-4 text-white' />
-                    <p className="text-sm font-medium text-white">
-                      Nuevo Archivo
-                    </p>
-                  </button>
-                }
-                {
-                  <button onClick={() => {/* openDialog("AddFileEspecific") */ }} className="flex items-center justify-center px-3 bg-green-600 rounded-lg h-9 space-x-2">
-                    {/* <PlusIcon className="w-4 h-4 text-white" /> */}
-                    <i className='pi pi-plus w-4 h-4 text-white' />
-                    <p className="text-sm font-medium text-white">
-                      Nuevo Documento
-                    </p>
-                  </button>
-                }
-
               </div>
             </div>
             <div className="flex flex-row items-center space-x-1">
               <div className="flex flex-grow items-center space-x-1">
-                <span className="pl-2 text-xs cursor-pointer dark:text-white" onClick={() => {/* changeReturnLevel(index) */ }}>
-                  {"AsdasdaS"}
-                </span>
-                <span className="text-xs dark:text-white">
-                  <i className="pi pi-angle-right w-4 h-4" />
-                </span>
+                <BreadCrumFileAndLevel breadcrum={breadcrumContent} />
               </div>
             </div>
           </div>
@@ -130,87 +129,7 @@ const FileManager = ({ data }: InferGetServerSidePropsType<typeof getServerSideP
           <div
             className="flex flex-row flex-wrap w-full pb-8 overflow-y-auto border-t-4"
           >
-            {/* <Datas
-              response={issues}
-              functionsLevel={{
-                SelectLevel: {
-                  function: (SelectCurrentLevel),
-                  name: "seleccionar",
-                  args: null
-                },
-                OpenLevel: {
-                  function: (changeLevel),
-                  name: "seleccionar",
-                  args: null
-                },
-                AddLevel: {
-                  function: (SelectCurrentLevel),
-                  name: "seleccionar",
-                  args: null
-                },
-                AddFolder: {
-                  function: (SelectCurrentLevel),
-                  name: "seleccionar",
-                  args: null
-                },
-                UpdateLevel: {
-                  function: (openDialog),
-                  name: 'Actualizar',
-                  args: 'UpdateLevel'
-                },
-                DeleteLevel: {
-                  function: (openDialog),
-                  name: 'Eliminar',
-                  args: 'RemoveLevel'
-                }
-              }}
-              functionsFile={{
-                SelectFile: (SelectCurrentFile),
-                OpenFile: {
-                  function: (changeFile),
-                  name: "seleccionar",
-                  args: null
-                },
-                OpenPDF: {
-                  function: (openDialog),
-                  name: "Eliminar",
-                  args: "ViewDocument"
-                },
-                OpenVideo: {
-                  function: (openDialog),
-                  name: "Eliminar",
-                  args: "ViewVideo"
-                },
-                OpenImage: {
-                  function: (openDialog),
-                  name: "Eliminar",
-                  args: "ViewImage"
-                },
-                AddFile: (() => { }),
-                UpdateCommonFile: {
-                  function: (openDialog),
-                  name: "Eliminar",
-                  args: "UpdateCommonFile"
-                },
-                UpdateFile: {
-                  function: (openDialog),
-                  name: "Eliminar",
-                  args: "UpdateFile"
-                },
-                UpdateFolder: {
-                  function: (openDialog),
-                  name: "Eliminar",
-                  args: "UpdateFolder"
-                },
-                DeleteFile: {
-                  function: (openDialog),
-                  name: "Eliminar",
-                  args: "RemoveFolder"
-                },
-                DownloadFile: (() => console.log),
-                ViewInfoFile: (() => console.log)
-              }}
-            /> */}
+
 
           </div>
         </div>

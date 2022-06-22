@@ -57,4 +57,37 @@ export default class FileToUpload {
     formData.append(this.parameter, chunk, this.file.name);
     this.request.send(formData);
   }
+
+  async uploadFileWithProgress(setProgress: any) {
+    this.request.open('POST', `${this.uploadUrl}/${this.id}`, true);
+    this.request.setRequestHeader('Accept', 'application/json');
+    this.request.setRequestHeader('Authorization', this.token);
+
+
+    let chunk: Blob = this.file.slice(this.currentChunkStartByte, this.currentChunkFinalByte);
+    this.request.setRequestHeader('Content-Range', `bytes ${this.currentChunkStartByte}-${this.currentChunkFinalByte}/${this.file.size}`);
+
+    this.request.onload = () => {
+      const remainingBytes = this.file.size - this.currentChunkFinalByte;
+
+      if (this.currentChunkFinalByte === this.file.size) {
+        return;
+      } else if (remainingBytes < FileToUpload.chunkSize) {
+        this.currentChunkStartByte = this.currentChunkFinalByte;
+        this.currentChunkFinalByte = this.currentChunkStartByte + remainingBytes;
+      }
+      else {
+        this.currentChunkStartByte = this.currentChunkFinalByte;
+        this.currentChunkFinalByte = this.currentChunkStartByte + FileToUpload.chunkSize;
+      }
+      let status = ((this.currentChunkFinalByte / this.file.size) * 100).toFixed(2);
+      setProgress(status)
+
+      this.uploadFileWithProgress(setProgress);
+    }
+
+    const formData = new FormData();
+    formData.append(this.parameter, chunk, this.file.name);
+    this.request.send(formData);
+  }
 }
