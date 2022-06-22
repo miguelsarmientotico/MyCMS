@@ -365,9 +365,9 @@ export const DashboardSingle:React.FC<DashboardType> = ({dashboardData}) => {
                     Documentos Recientes
                   </p>
                   <div className="p-6">
-                    <DataTable value={products} header="Documentos Subidos" responsiveLayout="scroll" scrollable scrollHeight="flex" emptyMessage="No Existen Documentos Recientes">
-                      <Column field="id" header="ID" />
-                      <Column field="name" header="Nombre" />
+                    <DataTable value={products} header="Documentos Subidos" responsiveLayout="scroll" scrollable scrollHeight="400px" emptyMessage="No Existen Documentos Recientes" showGridlines >
+                      <Column field="id" header="ID"/> 
+                      <Column field="name" header="Nombre"/>
                       <Column  header="Tipo" body={getTipo} />
                     </DataTable>
                   </div>
@@ -379,7 +379,7 @@ export const DashboardSingle:React.FC<DashboardType> = ({dashboardData}) => {
                     Documentos-Videos-Interactivos
                   </p>
                   <div className="p-6">
-                    <Chart type="line" data={multiAxisData} options={multiAxisOptions} />
+                    <Chart type="line" data={multiAxisData} options={multiAxisOptions} style={{height: '450px'}}/>
                   </div>
                 </div>
               </div>
