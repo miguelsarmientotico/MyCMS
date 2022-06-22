@@ -12,7 +12,7 @@ export const getEquipoInteractivoPartesById = async (id: any, token: any) => {
         headers: {
             'Authorization': `Bearer ${token}`
         }
-    }).then((response:any)=>{
+    }).then((response: any) => {
         return response.data.data;
     })
 }
@@ -39,4 +39,12 @@ export const updateEquipoInteractivo = async (id: any, body: any, token: any) =>
 }
 
 
-
+export const getEquipoAndDetailsFiles = (id: any, token: any) => {
+    return apiRest.get(`/equipments/getFilesEquipment/${id}`, {
+        headers: {
+            'Authorization': `Bearer ${token}`
+        }
+    }).then((response) => {
+        return response.data.data.documents;
+    })
+}
