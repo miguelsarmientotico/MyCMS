@@ -283,7 +283,7 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
             opacity: 1,
             fillOpacity: 0.5,
             fillColor: color,
-            snakingSpeed: 100,
+            className: "animate-flicker"
           });
 
           /* console.log(shape)
@@ -298,16 +298,11 @@ export const DrawShapes = ({ shapes, setDisplayInfoSidebar, setCurrentShape, cur
               setDisplayInfoSidebar(true)
               setCurrentShape(shapeInfo);
             })
-            shape?.addTo(map).snakeIn();
-            shape?.on('snakeend', () => {
-              shape?.snakeIn();
-            })
             shape?.addTo(map);
           }
         }
         else {
           shape?.bindPopup(parseText(shapeInfo?.item_shape));
-
           shape?.on('mouseover', (e: any) => {
             shape?.openPopup();
           })
