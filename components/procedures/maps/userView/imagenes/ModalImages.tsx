@@ -8,6 +8,8 @@ import { CustomProgressSpineer } from "components/evaluations/admin/utilities/Cu
 import { HeaderModal } from "components/elements/modals/ComponentsModal";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation, Pagination } from "swiper";
+import CustomSwipper from "components/utils/CustomSwipper";
+import CustomSwipper2 from "components/utils/CustomSwipper2";
 
 interface PropsModalImages {
   visible: boolean;
@@ -34,8 +36,8 @@ const ModalImages = ({ visible, close, map }: PropsModalImages) => {
 
     setLoad(true);
     const mapImages = await getMapById(map?.id, session?.accessToken).finally(() => setLoad(false));
-    const imagesData = mapImages.attachments.concat([{ url: mapImages.attachments[0].url, title: "Referencia 2", description: "Descripción 2" }]);
-    //const imagesData = mapImages.attachments;
+   // const imagesData = mapImages.attachments.concat([{ url: mapImages.attachments[0].url, title: "Referencia 2", description: "Descripción 2" }]);
+    const imagesData = mapImages.attachments;
     setImages(imagesData);
     if (imagesData.length > 0) {
       setCurrentImage(imagesData[0]);
@@ -52,39 +54,15 @@ const ModalImages = ({ visible, close, map }: PropsModalImages) => {
     close();
   }
 
-  const onIndexSwipper = (dataSwipper: any) => {
-    const index = dataSwipper.realIndex;
+  const handleIndexSwipper = (index: number) => {
     setCurrentImage(images[index]);
   }
 
   const mapImages = () => {
-    if (true) {
-      return (<Swiper
-        modules={[Navigation, Pagination, Autoplay]}
-        autoplay={{ delay: 30000 }}
-        slidesPerView={1}
-        spaceBetween={10}
-        loop={false}
-        pagination={{ clickable: true }}
-        navigation
-        className='h-full relative'
-        onRealIndexChange={onIndexSwipper}
-      >
-        {
-          images.map((elem: any, index: any) => {
-            return (
-              <SwiperSlide>
-                <div className="w-full h-full">
-                  <Image src={elem.url} layout="fill" objectFit="contain" />
-                </div>
-              </SwiperSlide>
-            )
-          })
-        }
-      </Swiper>)
-    }
 
-
+    return <CustomSwipper items={images}
+      itemKey="url"
+      onIndexSwiper={handleIndexSwipper} />
   }
 
   const CustomProgressSpineerFull = () => {
@@ -107,7 +85,6 @@ const ModalImages = ({ visible, close, map }: PropsModalImages) => {
       <Dialog header={header} footer={footer} maximizable={true} dismissableMask={true} draggable={false} visible={visible} style={{ width: '80vw', height: "100vh" }} onHide={closeModal}>
         {load ? <CustomProgressSpineerFull /> : mapImages()}
       </Dialog>
-
 
     </div>
   )
