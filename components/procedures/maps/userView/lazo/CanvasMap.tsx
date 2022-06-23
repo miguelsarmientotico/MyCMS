@@ -11,8 +11,6 @@ import InfoShapePanel from './components/InfoShapePanel';
 import DataImagenesButton from '../imagenes/DataImagenesButton';
 import CustomMapContainerView from '../../utils/MapContainer/CustomMapContainerView ';
 import FooterSidebar from '../utils/FooterSidebar';
-import ModalDetailImage from '../imagenes/ModalDetailImage';
-import { title } from 'process';
 
 const CanvasMap = () => {
   const { data: session, status } = useSession()

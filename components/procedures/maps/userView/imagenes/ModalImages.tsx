@@ -1,15 +1,14 @@
 import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
-import { IconStructure } from "types/UsefullTypes";
 import Image from "next/image";
 import { MapImage } from "types/map/Map";
-import { map } from "leaflet";
 import { getMapById } from "api/FetchData/procedures/MapService";
 import { useGetCustomSession } from "hooks/useCustomSession";
 import { CustomProgressSpineer } from "components/evaluations/admin/utilities/CustomSpinner";
-import ModalDetailImage from "./ModalDetailImage";
 import { HeaderModal } from "components/elements/modals/ComponentsModal";
-import { Tooltip } from 'primereact/tooltip';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, Navigation, Pagination } from "swiper";
+
 interface PropsModalImages {
   visible: boolean;
   close: () => void;
@@ -26,15 +25,21 @@ const ModalImages = ({ visible, close, map }: PropsModalImages) => {
   const [images, setImages] = useState<MapImage[]>([]);
   const [load, setLoad] = useState(false);
   const session = useGetCustomSession();
-  const [visibleDetail, setVisibleDetail] = useState<any>();
   const [currentImage, setCurrentImage] = useState<MapImage>(empty);
 
 
   const setValues = async () => {
+    setImages([]);
+    setCurrentImage(empty);
+
     setLoad(true);
     const mapImages = await getMapById(map?.id, session?.accessToken).finally(() => setLoad(false));
-    const imagesData = mapImages.attachments;
+    const imagesData = mapImages.attachments.concat([{ url: mapImages.attachments[0].url, title: "Referencia 2", description: "Descripción 2" }]);
+    //const imagesData = mapImages.attachments;
     setImages(imagesData);
+    if (imagesData.length > 0) {
+      setCurrentImage(imagesData[0]);
+    }
   }
 
   useEffect(() => {
@@ -46,45 +51,63 @@ const ModalImages = ({ visible, close, map }: PropsModalImages) => {
   const closeModal = () => {
     close();
   }
-  const openModal = (image: MapImage) => {
-    setVisibleDetail(true);
-    setCurrentImage(image);
+
+  const onIndexSwipper = (dataSwipper: any) => {
+    const index = dataSwipper.realIndex;
+    setCurrentImage(images[index]);
   }
 
   const mapImages = () => {
-    return <div className="flex flex-row flex-wrap justify-center ">
-
-      {
-        images.map(icon => {
-
-          if (icon.url) {
+    if (true) {
+      return (<Swiper
+        modules={[Navigation, Pagination, Autoplay]}
+        autoplay={{ delay: 30000 }}
+        slidesPerView={1}
+        spaceBetween={10}
+        loop={false}
+        pagination={{ clickable: true }}
+        navigation
+        className='h-full relative'
+        onRealIndexChange={onIndexSwipper}
+      >
+        {
+          images.map((elem: any, index: any) => {
             return (
-              <div>
-                <Tooltip target=".customClassName1" mouseTrack mouseTrackLeft={10} />
-                <div key={icon.id} data-pr-tooltip={icon.title} className="customClassName1 w-72 h-72 border border-gray-900  rounded-md m-1.5  cursor-pointer ring-gray-900 hover:ring-2"
-                  style={{ cursor: "pointer", justifyContent: "center" }}
-                  onClick={() => openModal(icon)}
-                >
-                  <img src={icon.url} className="custom-img-fill rounded-md" ></img>
+              <SwiperSlide>
+                <div className="w-full h-full">
+                  <Image src={elem.url} layout="fill" objectFit="contain" />
                 </div>
-              </div>
+              </SwiperSlide>
             )
-          }
-        })
-      }
-    </div>
+          })
+        }
+      </Swiper>)
+    }
+
+
+  }
+
+  const CustomProgressSpineerFull = () => {
+    return <>
+      <div className='flex items-center justify-center align-center h-full ' >
+        <CustomProgressSpineer />
+      </div>
+    </>
   }
   const header = () => {
-    return <HeaderModal title={map.title} className="text-xl" />
+    const title = currentImage.title ? currentImage.title : map.title;
+    return <HeaderModal title={title} className="text-xl" />
+  }
+
+  const footer = () => {
+    return <div className="text-sm text-center text-gray-800">{currentImage.description}</div>
   }
   return (
     <div>
-      <Dialog header={header} footer={<></>} draggable={false} visible={visible} className='w-11/12 md:w-7/12 xl:3/6 m-5' onHide={closeModal}>
-        
-        {load ? <CustomProgressSpineer  /> : mapImages()}
-        
+      <Dialog header={header} footer={footer} maximizable={true} dismissableMask={true} draggable={false} visible={visible} style={{ width: '80vw', height: "100vh" }} onHide={closeModal}>
+        {load ? <CustomProgressSpineerFull /> : mapImages()}
       </Dialog>
-      <ModalDetailImage visible={visibleDetail} close={() => setVisibleDetail(false)} resource={currentImage} />
+
 
     </div>
   )
