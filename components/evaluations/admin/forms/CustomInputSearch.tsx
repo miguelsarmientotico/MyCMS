@@ -1,19 +1,29 @@
 import { Button } from "primereact/button";
 import { InputText } from "primereact/inputtext";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface CustomInputSearch {
   onSubmit: (value: string) => void;
+  reset?: any;
 }
-const CustomInputSearch = ({ onSubmit }: CustomInputSearch) => {
+const CustomInputSearch = ({ onSubmit, reset }: CustomInputSearch) => {
 
   const [text, setText] = useState<string>("");
 
+  useEffect(() => {
+    if (reset) {
+      reset.current = resetForm;
+    }
+
+  }, [])
 
   const handleSubmit = () => {
     onSubmit(text);
   }
 
+  const resetForm = () => {
+    setText("");
+  }
   const handleKeypress = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       handleSubmit();
@@ -33,7 +43,7 @@ const CustomInputSearch = ({ onSubmit }: CustomInputSearch) => {
         <Button icon="pi pi-search" className="p-button-primary" onClick={handleSubmit} />
 
       </div>
-   
+
     </div>
 
   )

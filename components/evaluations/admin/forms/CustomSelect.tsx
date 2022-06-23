@@ -8,9 +8,10 @@ interface PropsCustomSelect {
   optionValue: string;
   onChange: any;
   value: any;
-  maxMenuHeight?: number
+  maxMenuHeight?: number,
+  placeholder?:string,
 }
-const CustomSelect = ({ label, options, optionLabel, optionValue, onChange, value, maxMenuHeight = 180 }: PropsCustomSelect) => {
+const CustomSelect = ({ label, options, optionLabel, optionValue, onChange, value, maxMenuHeight = 180, placeholder="Seleccionar..." }: PropsCustomSelect) => {
 
   const optionsSelect = () => {
     let dataValue = null
@@ -39,12 +40,13 @@ const CustomSelect = ({ label, options, optionLabel, optionValue, onChange, valu
       <label htmlFor="a" className="my-1 block">{label}</label>
       <Select
         name="colors"
-        placeholder="Seleccionar..."
+        placeholder={placeholder}
         options={dataOptions}
         classNamePrefix="select"
         onChange={onChange}
         value={dataValue}
         maxMenuHeight={maxMenuHeight}
+        noOptionsMessage={() => (<div> No se encontraron resultados </div>)}
       />
 
 

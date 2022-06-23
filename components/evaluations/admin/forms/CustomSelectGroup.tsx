@@ -8,7 +8,7 @@ export interface GroupedOption {
   readonly options: readonly any[];
 }
 
-const CustomSelectGroup = ({ options, onChange, value}: any) => {
+const CustomSelectGroup = ({ options, onChange, value }: any) => {
   const groupStyles = {
     display: 'flex',
     alignItems: 'center',
@@ -34,15 +34,18 @@ const CustomSelectGroup = ({ options, onChange, value}: any) => {
     </div>
   );
 
-  
-  
+
+
   return (
-    <Select<any, false, any>
-      value={value}
-      options={options}
-      formatGroupLabel={formatGroupLabel}
-      onChange={onChange}
-    />
+    <div className="p-field">
+
+      <Select<any, false, any>
+        value={value}
+        options={options}
+        formatGroupLabel={formatGroupLabel}
+        onChange={onChange}
+      />
+    </div>
   );
 
 }

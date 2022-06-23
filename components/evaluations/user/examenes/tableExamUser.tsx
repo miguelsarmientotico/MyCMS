@@ -1,40 +1,89 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Toast } from 'primereact/toast';
 import { CustomButtonShow } from 'components/elements/buttons/CustomButtonActionsBody';
-import { CustomDataTable, CustomDataTableColums, CustomTableActions } from 'components/elements/tables/CustomTable';
+import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import DateExam from '../../admin/common/DateExam';
 import ResultDetailModal from '../resultados/ResultDetailModal';
 import Link from 'next/link';
 import { begindDateExamLocal, endDateExamLocal } from 'api/FetchData/evaluations/UtilDate';
 import ButtonExamDate from 'components/evaluations/admin/common/ButtonExamDate';
+import { tableRows } from 'types/Constantes';
+import { getExamsByUserIdPaginate } from 'api/FetchData/evaluations/ExamsService';
+import { useGetCustomSession } from 'hooks/useCustomSession';
+import CustomInputSearch from 'components/evaluations/admin/forms/CustomInputSearch';
+import { Toolbar } from 'primereact/toolbar';
+import { CustomDataTableLazy } from 'components/elements/tables/CustomTableLazy';
+import CustomSelect from 'components/evaluations/admin/forms/CustomSelect';
+import { FilterExamStatus } from '../utls/FilterExamStatus';
+
+export const TYPE_RESOLVER_AHORA = 1;
+
+interface PropsTableExamUser {
+  examsPaginate: { data: any[], total: number };
+  area: { label: string, value: any };
+}
 
 
+const TableExamUser = ({ examsPaginate, area = { label: "", value: "" } }: PropsTableExamUser) => {
 
-const TableExamUser = ({ exams }: any) => {
-
-
-  const [visibleDetail, setVisibleDetail] = useState(false);
-  const [dataTable, setDataTable] = useState(exams);
-  const [result, setResult] = useState<any>(null);
-  const [currentExamTitle, setCurrentExamTitle] = useState<any>();
+  const session = useGetCustomSession();
+  const [dataTable, setDataTable] = useState(examsPaginate.data);
+  const [totalRecords, setTotalRecords] = useState(examsPaginate.total);
 
   const toast = useRef<any>(null);
+  const [loading, setLoading] = useState(false);
+  const [lazyParams, setLazyParams] = useState({
+    first: 0,
+    rows: tableRows,
+    page: 0,
+  });
+
+  const [search, setSearch] = useState("");
+
+  const [type, setType] = useState<any>(TYPE_RESOLVER_AHORA);
+  const resetForm = useRef<any>(null);
 
   useEffect(() => {
-    setDataTable(exams);
-  }, [exams])
+    loadLazyData();
+  }, [lazyParams]);
 
-  const showDetail = (result: any, titleExam: any) => {
-    setResult({ ...result });
-    setCurrentExamTitle(titleExam);
-    setVisibleDetail(true);
+  useEffect(() => {
+    resetSearchForm();
+    setLazyParams({ ...lazyParams, page: 0, first: 0 });
+  }, [area]);
+
+  const resetSearchForm = () => {
+    setSearch("");
+    resetForm.current();
   }
 
-  const fechaValidaParaResolverExamen = (examItem: any) => {
-    let begind_date_local = begindDateExamLocal(examItem);
-    let end_date_local = endDateExamLocal(examItem);
-    return Date.now() > Date.parse(begind_date_local) && Date.now() < Date.parse(end_date_local);
+  const onPage = (event: any) => {
+    setLazyParams(event);
   }
+
+  const loadLazyData = () => {
+    setLoading(true)
+    getDataAll().finally(() => { setLoading(false) });
+  }
+
+
+  const getDataAll = async () => {
+    const pagination = {
+      rows: lazyParams.rows,
+      page: lazyParams.page + 1,
+      search,
+      time: type
+    }
+
+    const idArea = area.value;
+    const { data, total } = await getExamsByUserIdPaginate(session?.id, session?.accessToken, idArea, pagination);
+    setDataTable(data);
+    setTotalRecords(total);
+
+
+  }
+
+
   /**
    * Botones de accion CREAR, EDITAR, ELIMINAR de cada umo de los elementos de la tabla
    */
@@ -54,6 +103,36 @@ const TableExamUser = ({ exams }: any) => {
       </CustomTableActions>
     );
   }
+
+  const rightToolbarTemplate = () => {
+    return (
+      <CustomTableToolbar>
+        <CustomInputSearch onSubmit={handleSearch} reset={resetForm} />
+      </CustomTableToolbar>
+    )
+  }
+
+  const handleSelectType = (value: any) => {
+    setType(value);
+    setLazyParams({ ...lazyParams, page: 0, first: 0 });
+  }
+  const leftToolbarTemplate = () => {
+
+    return (
+      <FilterExamStatus
+        value={type}
+        onChange={handleSelectType} />
+
+    )
+  }
+
+
+
+  const handleSearch = (value: string) => {
+    setLazyParams({ ...lazyParams, page: 0, first: 0 });
+    setSearch(value);
+  }
+
 
 
   const columns: CustomDataTableColums[] = [
@@ -90,27 +169,25 @@ const TableExamUser = ({ exams }: any) => {
           <div className="datatable-crud-demo">
             <Toast ref={toast} />
             <div className="card">
+              <Toolbar className="p-mb-4" left={rightToolbarTemplate} right={leftToolbarTemplate} />
 
-              {dataTable &&
-                <CustomDataTable
-                  titulo="EXÁMENES"
-                  value={dataTable}
-                  selection={[]}
-                  onSelectionChange={null}
-                  actions={actionBody}
-                  colums={columns}
-                  isSelection={false}
-                  minWithActionBody="5rem"
-                >
-                </CustomDataTable>
-              }
+              <CustomDataTableLazy
+                titulo={area.label}
+                search={search}
+                value={dataTable}
+                lazyParams={lazyParams}
+                totalRecords={totalRecords}
+                onPage={onPage}
+                loading={loading}
+                selection={[]}
+                onSelectionChange={null}
+                actions={actionBody}
+                colums={columns}
+                isSelection={false}
+              />
             </div>
 
-            <ResultDetailModal
-              data={result}
-              title={currentExamTitle}
-              visible={visibleDetail}
-              close={() => setVisibleDetail(false)} />
+
 
           </div>
         </div>

@@ -94,7 +94,7 @@ const TableExam = ({ examsPaginate }: PropsExam) => {
     if (responseOk) {
       await getDataAll().catch(errorResponse);
       setStateLoading(false);
-      setVisibleCreate(false);
+   //   setVisibleCreate(false);
     }
   }
 

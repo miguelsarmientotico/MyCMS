@@ -1,10 +1,4 @@
-import { getMapById } from 'api/FetchData/procedures/MapService';
-import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
-import useCustomSession, { useGetCustomSession } from 'hooks/useCustomSession';
-import { Dropdown } from 'primereact/dropdown';
 import React, { useEffect, useState } from 'react';
-import { MapMode } from 'types/ConstantesShape';
-import { MapImage } from 'types/map/Map';
 import ModalImages from './ModalImages';
 
 
@@ -21,7 +15,7 @@ const DataImagenesButton = ({ map }: PropsDataImagenesButton) => {
       return (
         <div >
           <div className='py-1  px-2 bg-var2-pantone-inco rounded-lg shadow-navbtn hover:shadow-navbtn-focus transition duration-200 cursor-pointer ' onClick={() => setVisible(true)}>
-            <i className='pi pi-info-circle text-white mr-0.5'></i> Información Adicional
+            <i className='pi pi-info-circle text-white mr-0.5'></i> Referencias
           </div>
         </div>
 
