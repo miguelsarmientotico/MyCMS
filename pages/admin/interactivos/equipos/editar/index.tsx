@@ -14,6 +14,10 @@ import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner'
 import { updateEquipmetById } from 'api/FetchData/procedures/EquipmentService';
 import { CustomButtonBack } from 'components/elements/buttons/CustomButtons';
 import { hasPermissionRole, redirectError403 } from 'api/Utils/UtilPermissions';
+import EditInteractivo from 'components/admin/equipments/edit/EditInteractivo';
+import { EnumEditEquipment } from 'types/equipment/EquipmentPart';
+import { FilterEditEquipment } from 'components/admin/equipments/utilities/FilterEditEquipment';
+import { type } from 'os';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
@@ -60,13 +64,15 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const tipo = [{ id: 0, value: "Editar Video" }, { id: 1, value: "Editar Datos" }]
-const EDITAR_VIDEO = tipo[0];
-const EDITAR_DATOS = tipo[1];
+
+const defaultType = EnumEditEquipment.VIDEO;
+
+
+
 const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const { session, router } = useCustomSession('login');
   const [equipment, setEquipment] = useState<Equipments>(data);
-  const [editType, setEditType] = useState<any>(EDITAR_VIDEO);
+  const [editType, setEditType] = useState<any>(defaultType);
   const [stateLoading, setStateLoading] = useState<boolean>(false);
   const toast = useRef<any>();
 
@@ -87,7 +93,22 @@ const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSide
       let equipoUpdata = responseOk.data.data.Equipo;
       setEquipment(equipoUpdata);
       successResponse();
-      setEditType(EDITAR_VIDEO);
+      setEditType(defaultType);
+    }
+  }
+
+
+  const ContenidoMain = () => {
+    switch (editType) {
+      case EnumEditEquipment.VIDEO:
+        return <EditVideo equipment={equipment} session={session} setEquipment={setEquipment} />
+      case EnumEditEquipment.DATA:
+        return <EditDataEquipment equipment={equipment} editData={editData} />
+      case EnumEditEquipment.INTERACTIVO:
+        return <EditInteractivo equipment={equipment} session={session} setEquipment={setEquipment} />
+
+      default:
+        return <></>
     }
   }
   return (
@@ -100,26 +121,18 @@ const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSide
           <CustomButtonBack />
         </div>
         <div className='text-xl font-semibold dark:text-white'>{`Equipo: ${equipment.name}`}</div>
-        <div className='mt-5'>
-          <Select
-            className="z-20"
-            options={tipo}
+        <div className='my-5 w-full'>
+          <FilterEditEquipment
+            onChange={(value) => { setEditType(value) }}
             value={editType}
-            onChange={(option) => setEditType(option)}
-            getOptionLabel={(option) => option.value}
-            getOptionValue={(option) => option.value}
-            placeholder="Seleccione tipo de Edición"
-            noOptionsMessage={() => (<div> No se encontraro resultados </div>)} />
+          />
         </div>
 
         <div>
-          <div className='w-full h-1 bg-white my-2 transform scale-y-50'></div>
-          {
-            editType.id == 0 ?
-              <EditVideo equipment={equipment} session={session} />
-              :
-              <EditDataEquipment equipment={equipment} editData={editData} />
-          }
+          <div className='w-full h-1 bg-white my-2 transform scale-y-50'>
+            <ContenidoMain />
+
+          </div>
 
         </div>
       </div>

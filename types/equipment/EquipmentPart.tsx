@@ -10,3 +10,9 @@ export type EquipmentPart = {
     cover: string; // url image
 };
 
+
+export enum EnumEditEquipment {
+    VIDEO = 0,
+    DATA = 1,
+    INTERACTIVO = 2
+}
