@@ -299,7 +299,7 @@ const TableMap = ({ maps }: any) => {
 
     return (
       <CustomTableActions>
-        <CustomButtonShow onClick={() => showImages(rowData)} label="Contenido" />
+        <CustomButtonShow onClick={() => showImages(rowData)} label="Referencias" />
         <CustomButtonShowLinkBlank
           href={typeMap(rowData)}
           label="Formas"
@@ -355,7 +355,7 @@ const TableMap = ({ maps }: any) => {
     },
     {
       name: '',
-      title: 'Contenido',
+      title: 'Referencias',
       body: (raw: any) => {
         return <div className='text-center'>{raw?.attachments_count}</div>
       },
