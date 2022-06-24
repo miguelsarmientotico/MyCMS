@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 
 
-import { TileLayer, Map, VectorLayer, Marker, MapTool, control, Polygon, ui} from 'maptalks';
+import { TileLayer, Map, VectorLayer, Marker, MapTool, control, Polygon, ui } from 'maptalks';
 
 const IMG = "/maps/PlantaVirtual.jpg";
 const MapLimit = () => {
@@ -22,7 +22,7 @@ const MapLimit = () => {
 
 
     const toolbar = () => {
-        var toolbar = new control.Toolbar({
+        let toolbar = new control.Toolbar({
             items: [
                 {
                     'item': 'pause',
@@ -76,8 +76,8 @@ const MapLimit = () => {
     }
 
 
-    const objectFit = () =>{
-        const currentMap:any = map;
+    const objectFit = () => {
+        const currentMap: any = map;
         let extent = currentMap.getExtent();
         currentMap.setZoom(currentMap.getZoom() - 2, { animation: false });
         // set map's max extent to map's extent at zoom 14
@@ -98,7 +98,7 @@ const MapLimit = () => {
                 zoom: 14,
 
                 baseLayer: new TileLayer('base', {
-                    urlTemplate: IMG,
+                    urlTemplate: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',
                     subdomains: ["a", "b", "c", "d"],
                     attribution: '&copy; <a href="http://osm.org">OpenStreetMap</a> contributors, &copy; <a href="https://carto.com/">CARTO</a>'
                 }),
@@ -110,7 +110,7 @@ const MapLimit = () => {
             objectFit();
             //changePitch(50, 50);
 
-          
+
 
             toolbar();
             addMarkersHtml();
@@ -121,31 +121,111 @@ const MapLimit = () => {
 
     const addMarkers = () => {
         let currentMap: any = map;
-        var center = map.getCenter();
-        var m1 = new Marker(center.add(-0.008, -0.008));
-        var m2 = new Marker(center.add(0.008, -0.008));
-        var m3 = new Marker(center.add(-0.008, 0.008));
-        var m4 = new Marker(center.add(0.008, 0.008));
+        let center = map.getCenter();
+        let m1 = new Marker(center.add(-0.008, -0.008));
+        let m2 = new Marker(center.add(0.008, -0.008));
+        let m3 = new Marker(center.add(-0.008, 0.008));
+        let m4 = new Marker(center.add(0.008, 0.008));
         currentMap.getLayer('v').addGeometry(m1, m2, m3, m4);
     }
 
+    const addCustomMarker = () =>{
+        let currentMap: any = map;
+        let layer = currentMap.getLayer('v');
+
+        let markerCustom = new Marker([-0.153049, 51.49856]).addTo(layer);
+
+        markerCustom.setInfoWindow({
+            'single' : false,
+           
+            'custom' : true,
+            'dx' : -3,
+            'dy' : -12,
+            'content'   : '<div class="content">' +
+              '<div class="pop_title">Custom InfoWindow</div>' +
+              '<div class="pop_time">' + "new Date().toLocaleTimeString()" + '</div><br>' +
+              '<div class="arrow"></div>' +
+              '</div>'
+        });
+
+    }
+
+
     const addMarkersHtml = () => {
         let currentMap: any = map;
-        var center = map.getCenter();
-        var m1 = new Marker(center.add(-0.008, -0.008));
-        var m2 = new Marker(center.add(0.008, -0.008));
-        var m3 = new Marker(center.add(-0.008, 0.008));
-        var m4 = new Marker(center.add(0.008, 0.008));
-        currentMap.getLayer('v').addGeometry(m1, m2, m3, m4);
+        let center = map.getCenter();
+        let layer = currentMap.getLayer('v');
 
+        let m1 = new Marker(center.add(-0.008, -0.008));
+        let m2 = new Marker(center.add(0.008, -0.008));
+        let m3 = new Marker(center.add(-0.008, 0.008));
+        let m4 = new Marker(center.add(0.008, 0.008));
 
-        let content = `<img class="place-icon" src="/maps/PlantaVirtual.jpg"> <a href="/a" class="place-title">Nombre Planta</a>`
-        const marker = new ui.UIMarker([-0.113049,51.49856], {
-            'draggable'     : false,
-            'single'        : false,
-            'content'       : content
-          });
-          marker.addTo(map).show();
+        layer.addGeometry(m1, m2, m3, m4);
+        m1.setInfoWindow({
+            'title': 'Marker\'s InfoWindow 1',
+            'content': 'Click on marker to open.',
+
+            // 'autoPan': true,
+            'width': 300,
+            'minHeight': 120,
+            // 'custom': false,
+            //'autoOpenOn' : 'click',  //set to null if not to open when clicking on marker
+            //'autoCloseOn' : 'click'
+        });
+
+        m2.setInfoWindow({
+            'title': 'Marker\'s InfoWindow 2',
+            'content': 'Click on marker to open.',
+
+            // 'autoPan': true,
+            'width': 300,
+            'minHeight': 120,
+            // 'custom': false,
+            //'autoOpenOn' : 'click',  //set to null if not to open when clicking on marker
+            //'autoCloseOn' : 'click'
+        });
+
+        m3.setInfoWindow({
+            'title': 'Marker\'s InfoWindow 3',
+            'content': 'Click on marker to open.',
+
+            // 'autoPan': true,
+            'width': 300,
+            'minHeight': 120,
+            // 'custom': false,
+            //'autoOpenOn' : 'click',  //set to null if not to open when clicking on marker
+            //'autoCloseOn' : 'click'
+        });
+
+        m4.setInfoWindow({
+            'title': 'Marker\'s InfoWindow 4',
+            'content': 'Click on marker to open.',
+
+            // 'autoPan': true,
+            'width': 300,
+            'minHeight': 120,
+            // 'custom': false,
+            //'autoOpenOn' : 'click',  //set to null if not to open when clicking on marker
+            //'autoCloseOn' : 'click'
+        });
+        let marker = new Marker([-0.113049, 51.49856]).addTo(layer);
+
+        marker.setInfoWindow({
+            'title': 'Marker\'s InfoWindow 5',
+            'content': 'Click on marker to open.',
+
+            // 'autoPan': true,
+            'width': 300,
+            'minHeight': 120,
+            // 'custom': false,
+            //'autoOpenOn' : 'click',  //set to null if not to open when clicking on marker
+            //'autoCloseOn' : 'click'
+        });
+
+      addCustomMarker();
+       
+
     }
 
 
