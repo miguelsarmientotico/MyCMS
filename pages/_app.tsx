@@ -44,6 +44,8 @@ import 'leaflet-draw/dist/leaflet.draw.css'
 import 'leaflet/dist/leaflet.css'
 import '../styles/customLeafLet.css'
 
+import 'maptalks/dist/maptalks.css'
+import 'maptalks';
 
 interface AppLayoutProps {
   Component: PageWithLayoutType,
