@@ -1,4 +1,5 @@
 import React, { ChangeEvent, DragEvent, useState } from 'react'
+import { getNameAndExtension } from './Functions';
 interface PropsDrop {
   files: File[] | null;
   setFiles: any;
@@ -21,15 +22,14 @@ const DropZoneMultiple = ({ files, setFiles, errors, setErrors, format, size }: 
     let err = "";
     let error = false;
     if (file) {
-      console.log(file)
       err = file.name;
       if (file?.size && file?.size > size) {
         error = true;
         err = err + ` El archivo debe tener un tamaño menor a ${size / 1024000}MB`;
       }
-      let idxDot = file.name.lastIndexOf(".") + 1;
-      let extFile = file.name.substring(idxDot, file.name.length).toLowerCase();
-      if (!format.toLowerCase().includes(extFile)) {
+      let fileName = getNameAndExtension(file.name);
+      console.log(fileName)
+      if (!format.toLowerCase().includes(fileName.extension)) {
         error = true;
         err = err + "\n No es un tipo de archivo valido"
       }

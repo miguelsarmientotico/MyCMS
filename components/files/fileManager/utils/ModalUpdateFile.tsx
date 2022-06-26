@@ -9,6 +9,8 @@ import { AiOutlineClear } from "@react-icons/all-files/ai/AiOutlineClear";
 import { ImBoxRemove } from "@react-icons/all-files/im/ImBoxRemove";
 import { ImCancelCircle } from "@react-icons/all-files/im/ImCancelCircle";
 import RowFileUpload from './RowFileUpload';
+import { UPLOADING } from 'types/Constantes';
+import { useRouter } from 'next/router';
 
 
 interface PropsModalUpdate {
@@ -18,34 +20,16 @@ interface PropsModalUpdate {
 }
 
 const ModalUpdateFile = ({ status, closeModal, toast }: PropsModalUpdate) => {
-
-  const session = useGetCustomSession();
   const [errors, setErrors] = useState<string[]>([]);
   const [files, setFiles] = useState<File[]>([]);
-  const [infoFiles, setInfoFiles] = useState<any[]>([]);
-  const [progressFiles, setProgressFiles] = useState<any[]>([]);
+  const route = useRouter();
+  const session = useGetCustomSession();
 
   const closeAndClean = () => {
     closeModal();
   }
 
-  useEffect(() => {
-    const info = files.map((file) => {
-      return {
-        name: file.name,
-        size: `${(file.size / 1024000).toFixed(3)} MB`,
-        type: file.type
-      }
-    })
-    const prb = files.map(() => {
-      return 0
-    })
-    setInfoFiles(info);
-    setProgressFiles(prb)
-  }, [files])
-
   const clearItems = () => {
-    setInfoFiles([]);
     setFiles([]);
   }
 
@@ -54,13 +38,8 @@ const ModalUpdateFile = ({ status, closeModal, toast }: PropsModalUpdate) => {
       <div className='flex justify-end'>
         <div className='justify-end'>
           <div className='flex'>
-            <button className='flex items-center bg-gray-50 text-black p-2 mx-1 rounded border-2 border-gray-900' autoFocus onClick={() => {
-              console.log("Subiendo archivos")
-            }} >
-              <ImBoxRemove />Subir
-            </button>
             <button className='flex items-center bg-red-500 text-white p-2 mx-1 rounded' onClick={() => { clearItems(); closeModal(); }} >
-              <ImCancelCircle />Cancelar
+              <ImCancelCircle />Cerrar
             </button>
           </div>
         </div>
@@ -68,8 +47,10 @@ const ModalUpdateFile = ({ status, closeModal, toast }: PropsModalUpdate) => {
     )
   }
 
-
-
+  const removeItemFIle = (index: number) => {
+    let newArray = files.filter((e, pos) => index != pos)
+    setFiles(newArray);
+  }
 
   return (
     <Dialog visible={status} onHide={closeAndClean} header={"Subir archivos"} className="w-w90 md:w-w80 xl:w-w90 max-h-10/12 overflow-y-auto" footer={footerContent}>
@@ -105,7 +86,7 @@ const ModalUpdateFile = ({ status, closeModal, toast }: PropsModalUpdate) => {
                   <tr className='text-gray-500 rounded'>
                     <th className='w-1/12 p-2'>N°</th>
                     <th className='w-6/12 p-2'>Campos</th>
-                    <th className='w-2/12 p-2'>Tipo</th>
+                    <th className='w-1/12 p-2'>Revisión</th>
                     <th className='w-3/12 p-2'>Estado</th>
                   </tr>
                 </thead>
@@ -113,7 +94,7 @@ const ModalUpdateFile = ({ status, closeModal, toast }: PropsModalUpdate) => {
                   {
                     files.map((file, index) => {
                       return (
-                        <RowFileUpload file={file} ord={index} />
+                        <RowFileUpload file={file} ord={index} removeItem={removeItemFIle} token={`${session?.accessToken}`} parent={`${route.query.id}`} />
                       )
                     })
                   }

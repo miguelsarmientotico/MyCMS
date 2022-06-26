@@ -8,6 +8,11 @@ interface Authentication {
   pathname: string,
   session: any,
 }
+interface NameAndExtension {
+  name: string,
+  extension: string
+}
+
 export const getInformationLevelFile = async (id: any, type: any, auth: Authentication) => {
   if (hasPermissionRole(auth.pathname, auth.session.rol)) {
     let data = null;
@@ -93,4 +98,14 @@ export const getButtonsOptions = (openDialog: any, type: any): OptionsButton[] =
       class: "bg-blue-700"
     }
   ];
+}
+
+export const getNameAndExtension = (name: string): NameAndExtension => {
+  let idxDot = name.lastIndexOf(".");
+  let extFile = name.substring(idxDot + 1, name.length).toLowerCase();
+  let onlyName = name.substring(0, idxDot).toLowerCase();
+  return ({
+    name: onlyName,
+    extension: extFile
+  })
 }

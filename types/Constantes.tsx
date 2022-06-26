@@ -45,3 +45,15 @@ export const CREATE_ESPECIFIC_FILE = 3;
 
 export const FILE_CONTENT = "file";
 export const LEVEL_CONTENT = "level";
+
+//DOCUMENTOS
+export const REV_A = 1;
+export const REV_B = 2;
+export const REV_C = 3;
+
+//UPLOAD STATUS
+export const READY_TO_UPLOAD = 0;
+export const UPLOADING = 1;
+export const CANCEL_UPLOADING = 2;
+export const ERROR_UPLOADING = 3;
+export const UPLOADED_SUCCESSFULL = 4;
