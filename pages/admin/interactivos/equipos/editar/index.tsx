@@ -8,7 +8,7 @@ import EditDataEquipment from 'components/admin/equipments/edit/EditDataEquipmen
 import MainMenu from 'components/layouts/menus/mainMenu';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
-import useCustomSession from 'hooks/useCustomSession';
+import useCustomSession, { useGetCustomSession } from 'hooks/useCustomSession';
 import { Toast } from 'primereact/toast';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { updateEquipmetById } from 'api/FetchData/procedures/EquipmentService';
@@ -70,20 +70,29 @@ const defaultType = EnumEditEquipment.VIDEO;
 
 
 const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
-  const { session, router } = useCustomSession('login');
+
+  const { session, router } = useCustomSession("/login");
   const [equipment, setEquipment] = useState<Equipments>(data);
   const [editType, setEditType] = useState<any>(defaultType);
   const [stateLoading, setStateLoading] = useState<boolean>(false);
   const toast = useRef<any>();
 
+
+  const toastSuccess = () => {
+    toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
+  }
+  const toastError = () => {
+    toast.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
+  }
+
   const errorResponse = (message: any) => {
     setStateLoading(false);
-    toast.current.show({ severity: 'error', summary: 'Ocurrio un problema', detail: 'No se pudo completar la operación', life: 3000 });
+    toastError();
   };
 
   const successResponse = () => {
     setStateLoading(false);
-    toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
+    toastSuccess();
   }
 
   const editData = async (fullData: any) => {
@@ -98,19 +107,7 @@ const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSide
   }
 
 
-  const ContenidoMain = () => {
-    switch (editType) {
-      case EnumEditEquipment.VIDEO:
-        return <EditVideo equipment={equipment} session={session} setEquipment={setEquipment} />
-      case EnumEditEquipment.DATA:
-        return <EditDataEquipment equipment={equipment} editData={editData} />
-      case EnumEditEquipment.INTERACTIVO:
-        return <EditInteractivo equipment={equipment} session={session} setEquipment={setEquipment} />
 
-      default:
-        return <></>
-    }
-  }
   return (
     <div>
       <Toast ref={toast} />
@@ -130,7 +127,10 @@ const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSide
 
         <div>
           <div className='w-full h-1 bg-white my-2 transform scale-y-50'>
-            <ContenidoMain />
+           
+            {editType == EnumEditEquipment.VIDEO && <EditVideo equipment={equipment} session={session} setEquipment={setEquipment}/>}
+            {editType == EnumEditEquipment.DATA && <EditDataEquipment equipment={equipment} editData={editData} />}
+            {editType == EnumEditEquipment.INTERACTIVO && <EditInteractivo equipment={equipment} session={session} setEquipment={setEquipment} />}
 
           </div>
 

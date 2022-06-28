@@ -1,11 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
-import FileToUpload from '../utilities/FileToUpload';
 import DropZone from './DropZone';
-import { Toast } from 'primereact/toast';
-import router from 'next/router';
 import { ProgressBar } from 'primereact/progressbar';
 import { Button } from 'primereact/button';
 import ReactPlayer from 'react-player';
+import UploadFileService from 'api/Utils/Upload/UploadFileService';
+import CustomAlertMessage, { EnumStateResponse } from 'components/admin/utils/CustomAlertMessage';
 const Video = ({ url }: any) => {
   if (url) {
     return (
@@ -24,45 +23,62 @@ const Video = ({ url }: any) => {
   return null;
 }
 
-const EditVideo = ({ equipment, session, setEquipment }: any) => {
+
+interface PropsEditVideo {
+  equipment: any;
+  session: any;
+  setEquipment: any;
+}
+
+const EditVideo = ({ equipment, session, setEquipment }: PropsEditVideo) => {
 
   const [file, setFile] = useState<File | null>();
   const [progressL, setprogressL] = useState(0);
   const [viewProgress, setViewProgress] = useState(false);
-  const toast = useRef<any>();
-  const uploaderVideo = useRef<any>(null);
+  const uploaderVideo = useRef<UploadFileService | null>(null);
+  const [state, setState] = useState(EnumStateResponse.NULL);
 
   // Component Destroy
   useEffect(() =>
-    () => cancelarUpload()
+    () => {
+      cancelarUpload()
+    }
     , []);
 
-  const updateEquipmentHandler = () => {
+  const uploadFile = () => {
     if (file) {
       setViewProgress(true)
+      setState(EnumStateResponse.NULL);
+
       let url = `/equipments/update/${equipment.id}`;
-      let uploader = new FileToUpload(file, session.accessToken, 'new_video', url);
-      uploader.uploadFile(setprogressL, uploadSuccess, uploadFiled);
+      let uploader = new UploadFileService(file, session.accessToken, 'new_video', url);
+      uploader.uploadFile(setprogressL, uploadSuccess, uploadFailed);
       uploaderVideo.current = uploader;
     }
   }
+
   const resetForm = () => {
     setFile(null);
-    setprogressL(0);
-    setViewProgress(false);
+    resetProgress();
   }
   const uploadSuccess = (payload: any) => {
     let equipo = payload.data.Equipo;
     setEquipment(equipo);
     resetForm();
-    toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
+    setState(EnumStateResponse.SUCCESS);
   }
-  const uploadFiled = () => {
-    resetForm();
-    toast.current.show({ severity: 'error', summary: 'Error', detail: 'Ocurrio un error', life: 3000 });
+
+  const resetProgress = () => {
+    setprogressL(0);
+    setViewProgress(false);
   }
+  const uploadFailed = () => {
+    resetProgress();
+    setState(EnumStateResponse.FAILED);
+  }
+
   const cancelarUpload = () => {
-    if (uploaderVideo && uploaderVideo.current) {
+    if (uploaderVideo.current) {
       uploaderVideo.current.cancelUpload();
     }
     resetForm();
@@ -76,12 +92,11 @@ const EditVideo = ({ equipment, session, setEquipment }: any) => {
   }
 
 
-
   return (
     <div className='mt-5'>
-      <Toast ref={toast} position="top-right" />
       <Video url={equipment.video} />
       <div className='text-lg text-black dark:text-white font-semibold'>Actualizar Video del Interactivo</div>
+      <CustomAlertMessage state={state} />
       <div>
         <DropZone files={file} setFiles={changeFile} format={".mp4, |video/*"} size={1228800000} />
       </div>
@@ -95,7 +110,7 @@ const EditVideo = ({ equipment, session, setEquipment }: any) => {
         {
 
           <Button label="ACTUALIZAR" disabled={viewProgress} icon="pi pi-check" className="p-button-outlined p-button-success p-button-sm" onClick={() => {
-            updateEquipmentHandler();
+            uploadFile();
           }} />
         }
         <Button label="CANCELAR" icon="pi pi-times" className="p-button-outlined p-button-danger p-button-sm" onClick={() => {
