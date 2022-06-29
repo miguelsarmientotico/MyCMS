@@ -64,16 +64,6 @@ module.exports = {
     scale: {
       '102': '1.02',
     },
-    textColor: {
-      'colorfont': '#0f6b82',
-      'yellow-inco': '#eaa200',
-      'pantone-325': '#00778b',
-      'pantone-3145': '#64ccc9',
-      'pantone-124': '#eaaa00',
-      'pantone-1725': '#d22630',
-      'pantone-cool-gray-10': '#4d4d4d',
-      'dark-text': '#919EAB',
-    },
     extend: {
       height: {
         '150': '35rem'
@@ -119,6 +109,14 @@ module.exports = {
           'pantone-1725': '#d22630',
           'pantone-cool-gray-10': '#4d4d4d',
           'dark-text': '#919EAB',
+        },
+        goldf: {
+          'blue-hard': '#001d39',
+          'green-light':'#52c3c9',
+          'yellow-var':'#c8a064',
+          'red-hard':'#9b2743',
+          'green-xlight':'#6fa287',
+          'blue-light':'#123064'
         }
       },
       maxHeight: {
@@ -159,25 +157,26 @@ module.exports = {
         '11/12': '91.3%',
         '12/12': '100%',
       },
-      textColor: theme => ({
-        ...theme('colors'),
+      textColor: {
+        'colorfont': '#0f6b82',
+        'yellow-inco': '#eaa200',
+        'pantone-325': '#00778b',
+        'pantone-3145': '#64ccc9',
+        'pantone-124': '#eaaa00',
+        'pantone-1725': '#d22630',
+        'pantone-cool-gray-10': '#4d4d4d',
+        'dark-text': '#919EAB',
         'mainfontcolor': '#0f6b82',
         'greenINCO': '#53c2be'
-      }),
-      borderColor: theme => ({
-        ...theme('colors'),
+      },
+      borderColor: {
         'bordermaincolor': '#0f6b82',
         'var1-pantone-inco': '#8ccccd',
         'var2-pantone-inco': '#00758c',
         'yellow-inco': '#eaa200',
         'greenINCO': '#53c2be'
-      }),
-      backgroundImage: theme => ({
-        'fondo-login': "url('/banner/banner-3.jpg')",
-        'login-pattern': "linear-gradient(to top, rgba(67, 124, 144, 0.9), rgba(190, 227, 219, 0.7))",
-        'fondo-main': "url('../public/fondo.png')",
-      }),
-      boxShadow: theme => ({
+      },
+      boxShadow: {
         'navbtn': ' 0 0 6px 2px rgba(92, 195, 192)',
         'navbtn-focus': ' 0 0 6px 7px rgba(92, 195, 192)',
         'side-level-link': ' 0 0 6px 2px rgba(92, 195, 192)',
@@ -185,59 +184,11 @@ module.exports = {
         'docleft': '-15px 0px 15px 0px rgba(131,131,131)',
         'docbot': '0px 15px 15px 0px rgba(131,131,131)',
         'doc': '-35px 35px 50px rgba(0,0,0,1)'
-      }),
+      },
+      backgroundImage: {
+        'login': "url('/banner/GF-Banner-07.jpg')",
+      }
     },
-  },
-  backgroundColor: theme => ({
-    ...theme('colors'),
-    'bluelogin': '#428b91',
-    'blueloginbutton': '#00637B',
-    'colorcard1': '#5cc3c0',
-    'colorcard2': '#8a3035',
-    'colorcardactivate1': '#eb9806',
-    'colorbottom1': '#0f6b82',
-    'colorbottom2': '#b7e0de',
-    'coloroff': '#f4f4f5',
-    'var1-pantone-inco': '#8ccccd',
-    'var2-pantone-inco': '#00758c',
-    'colortop': '#303030',
-    'bgmaincolor': '#0f6b82',
-    'hover-skyblue': '#eef9fe',
-    'gray-inco': '#5a5c61',
-    'yellow-inco': '#eaa200',
-    'onColor': '#a0c1d1',
-    'important-var2': '#00758c !important'
-  }),
-  textColor: {
-    'colorfont': '#0f6b82',
-  },
-  extend: {
-    zIndex: {
-      '100': 100,
-    },
-    textColor: theme => ({
-      ...theme('colors'),
-      'mainfontcolor': '#0f6b82'
-    }),
-    borderColor: theme => ({
-      ...theme('colors'),
-      'bordermaincolor': '#0f6b82',
-      'var1-pantone-inco': '#8ccccd',
-      'var2-pantone-inco': '#00758c',
-      'yellow-inco': '#eaa200'
-    }),
-    backgroundImage: theme => ({
-      'fondo-login': "url('../public/img/login/minaLogin.jpg')",
-      'login-pattern': "linear-gradient(to top, rgba(67, 124, 144, 0.9), rgba(190, 227, 219, 0.7))",
-      'fondo-main': "url('../public/fondo.png')",
-    }),
-    boxShadow: theme => ({
-      'navbtn': ' 0 0 6px 2px rgba(92, 195, 192)',
-      'navbtn-focus': ' 0 0 6px 7px rgba(92, 195, 192)',
-      'docleft': '-15px 0px 15px 0px rgba(131,131,131)',
-      'docbot': '0px 15px 15px 0px rgba(131,131,131)',
-      'doc': '-35px 35px 50px rgba(0,0,0,1)'
-    }),
   },
 
   variants: {

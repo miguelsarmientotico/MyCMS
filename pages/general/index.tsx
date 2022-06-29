@@ -67,7 +67,7 @@ const General: React.FunctionComponent = ({ levelData, origin, dataLevelsMain }:
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <SidebarNav session={session} origin={origin} reload={reload} />
+      {/* <SidebarNav session={session} origin={origin} reload={reload} /> */}
       <div style={{height:"90vh"}}>
         <div className='relative w-full h-full'>
           <div className='absolute top-0 w-full  z-50'>
@@ -124,7 +124,7 @@ const General: React.FunctionComponent = ({ levelData, origin, dataLevelsMain }:
       </div>
       <div className="container flex flex-col justify-between max-h-full min-h-full  mx-auto">
         <div className="w-full h-auto p-3 rounded-lg bg-e-200 bg-opacity-40 space-y-2">
-          <p className="px-3 font-sans text-2xl md:text-3xl font-bold text-center text-yellow-500 uppercase"> Información General</p>
+          <p className="px-3 font-sans text-2xl md:text-3xl font-bold text-center text-goldf-green-light uppercase"> Información General</p>
         </div>
         <Bullets files={data?.files} ></Bullets>
       </div>

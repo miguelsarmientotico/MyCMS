@@ -102,7 +102,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum, da
         <meta name="description" content="Login de la aplicacion" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <SidebarNav session={session} origin={origen} />
+      {/* <SidebarNav session={session} origin={origen} /> */}
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
@@ -119,9 +119,9 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum, da
                 </button>
               </div>
               <div>
-                <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
+                <div className="w-full h-auto p-3 rounded-lg bg-goldf-blue-hard bg-opacity-80 space-y-2">
                   <BreadManual bread={bread}></BreadManual>
-                  <p className="px-3 font-sans text-3xl font-bold text-green-600">{fileFolder.name} </p>
+                  <p className="px-3 font-sans text-3xl font-bold text-white">{fileFolder.name} </p>
                 </div>
 
                 {
@@ -137,7 +137,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum, da
                                 Nombre
                               </th>
                               <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-4/12" >
-                                Código INCO
+                                Código
                               </th>
                             </tr>
                           </thead>

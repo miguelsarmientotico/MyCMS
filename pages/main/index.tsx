@@ -101,8 +101,8 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
               <section className="container flex flex-1 h-full px-8 py-8 ml-auto bg-white bg-opacity-80">
                 <div className="flex flex-col flex-grow h-full">
                   <div className="w-full h-auto">
-                    <p className="px-3 py-2 text-base font-semibold text-yellow-600">Menu Interactivo</p>
-                    <p className="px-3 py-1 font-sans text-2xl font-bold text-green-600 lg:text-4xl">Menu Principal</p>
+                    <p className="px-3 py-2 text-base font-semibold text-goldf-blue-light">Menu Interactivo</p>
+                    <p className="px-3 py-1 font-sans text-2xl font-bold text-goldf-green-light lg:text-4xl">Menu Principal</p>
                   </div>
                   <Bullets files={levelData?.files} />
                 </div>
@@ -114,9 +114,9 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
             <div className="flex flex-col justify-between flex-1" ref={refHeight}>
               <div className="flex flex-row justify-end min-w-full">
                 <div>
-                  <div className="flex flex-col h-auto max-w-full py-2 pl-5 text-white bg-gray-500 md:py-5 pr-14 space-y-2 md:space-y-6 bg-opacity-50">
+                  <div className="flex flex-col h-auto max-w-full py-2 pl-5 text-white bg-goldf-green-xlight md:py-5 pr-14 space-y-2 md:space-y-6 bg-opacity-50">
                     <p className="flex justify-end text-2xl font-bold lg:text-5xl ">
-                      PROYECTO INCO
+                      GOLD FIELDS - SALARES NORTE
                     </p>
                     <p className="flex justify-end text-xl font-normal lg:text-4xl ">
                       Infraestructura Complementaria
@@ -125,7 +125,7 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
                 </div>
               </div>
               <div className="flex flex-row items-center justify-end flex-1 min-w-full py-2">
-                <div className={`${active ? 'md:w-2/3' : 'md:w-full mx-8'} flex flex-col w-2/3 text-white bg-colorcard2 md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
+                <div className={`${active ? 'md:w-2/3' : 'md:w-full mx-8'} flex flex-col w-2/3 text-white bg-goldf-red-hard md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
                   <p className="pb-4 text-lg font-semibold border-b-4 lg:text-2xl">Planta Concentradora</p>
                   <div className="flex-1">
                     <div

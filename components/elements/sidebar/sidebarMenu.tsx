@@ -16,7 +16,7 @@ const SidebarMenu:React.FC<PropsMenu> = (props:PropsMenu) => {
     <div className="flex flex-col flex-none  w-72">
       <div className="relative flex-none w-full h-auto ">
         <div className="relative h-8 mx-1 ml-4 w-36 lg:ml-5 lg:mx-3 lg:my-5 lg:h-12 lg:w-44">
-          <Image src="/img/logo3.png" alt="Logo" layout="fill" objectFit="contain" />
+          <Image src="/img/salares-norte-color.svg" alt="Logo" layout="fill" objectFit="contain" />
         </div>
       </div>
       {/**Admin*/}

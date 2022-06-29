@@ -5,7 +5,7 @@ const BreadManual = ({ bread }: any) => {
 
 
   return (
-    <p className="px-3 text-base font-semibold text-green-500">
+    <p className="px-3 text-base font-semibold text-white">
       {
         bread.map((step: BreadcrumbStructure, index: number) => {
           if (index == 0) {

@@ -196,7 +196,7 @@ export default function AdminTopBanner() {
                     )}
                     aria-current={item.current ? 'page' : undefined}
                   >
-                    {item.name} sadsadsa
+                    {item.name}
                   </a>
                 </Link>
               ))}

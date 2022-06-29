@@ -38,8 +38,8 @@ const DocumentRow = ({ fileFolder, setOpenModal, setMyFile }: any) => {
       {
         checkDocs(fileFolder?.files) ?
           <div className="mt-3">
-            <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
-              <p className="px-3 font-sans text-xl font-bold text-green-600">{fileFolder.name} </p>
+            <div className="w-full h-auto p-3 rounded-lg bg-goldf-blue-hard bg-opacity-80 space-y-2">
+              <p className="px-3 font-sans text-xl font-bold text-white">{fileFolder.name} </p>
             </div>
             <div className="flex-1">
               <div className="shadow overflow-hidden border border-gray-200 rounded-lg">
@@ -91,7 +91,7 @@ const DocumentRow = ({ fileFolder, setOpenModal, setMyFile }: any) => {
                             query: { id: folder.id }
                           }}>
                             <a
-                              className="flex flex-col w-52 mx-px my-4 rounded-lg shadow-2xl z-90 bg-colorcard1 hover:bg-colorcardactivate1 transform hover:scale-105 duration-500 hover:z-100">
+                              className="flex flex-col w-52 mx-px my-4 rounded-lg shadow-2xl z-90 bg-goldf-yellow-var hover:bg-goldf-green-xlight transform hover:scale-105 duration-500 hover:z-100">
                               <div className="relative w-32 h-32 flex mx-auto">
                                 {
                                   folder.icon_url ? (
