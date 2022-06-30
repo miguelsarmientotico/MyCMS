@@ -110,14 +110,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum, da
           <TopBanner dataLevelsMain={dataLevelsMain} />
           <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col flex-grow min-h-full space-y-3">
-              <div className="flex ">
-                <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={() => { router.back() }}>
-                  <div className="flex items-center">
-                    <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-black" />
-                    <p className="text-black">Atras</p>
-                  </div>
-                </button>
-              </div>
+              
               <div>
                 <div className="w-full h-auto p-3 rounded-lg bg-goldf-blue-hard bg-opacity-80 space-y-2">
                   <BreadManual bread={bread}></BreadManual>

@@ -131,7 +131,7 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
                     <div
                       className={`${active ? 'line-clamp overflow-hidden' : 'max-h-36 lg:max-h-72 overflow-auto'}   text-sm lg:text-lg`}
                     >
-                      El Proyecto consiste en reforzar la capacidad de procesamiento de mineral mediante la instalacion de una nueva línea de molienda y una nueva línea de flotación, para alcanzar la tasa de procesamiento de mineral máxima ambientalmente aprobada. Además, contempla la instalación de una planta desalinizadora de osmosis inversa, obras marinas de captación de agua de mar y descarga de salmuera, y un sistema de impulsión-conducción del agua desalinizada entre la estación de bombeo ubicada en las instalaciones industriales de Minera Los Pelambres en Puerto Punta Chungo y la estación de recirculación existente en el área industrial El Mauro. La planta desalinizadora tendrá una capacidad de producción de 400 1/s de agua desalada de calidad industrial, proyectándose su uso como respaldo en períodos de escasez hídrica.
+                      El Proyecto consiste en reforzar la capacidad de procesamiento de mineral mediante la instalacion de una nueva línea de molienda y una nueva línea de flotación, para alcanzar la tasa de procesamiento de mineral máxima ambientalmente aprobada.
                     </div>
                   </div>
                   <div className="flex justify-center">

@@ -38,7 +38,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     }
   } else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -68,21 +68,12 @@ const General: React.FunctionComponent = ({ levelData, origin, dataLevelsMain }:
         <link rel="icon" href="/favicon.ico" />
       </Head>
       {/* <SidebarNav session={session} origin={origin} reload={reload} /> */}
-      <div style={{height:"90vh"}}>
+      <div style={{ height: "90vh" }}>
         <div className='relative w-full h-full'>
           <div className='absolute top-0 w-full  z-50'>
             <TopBanner dataLevelsMain={dataLevelsMain} />
-            
-            <div className="invisible md:visible flex absolute w-12 h-8 left-3 top-11/12 z-1000">
-                <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={() => { router.back() }}>
-                  <div className="flex items-center">
-                    <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-black" />
-                    <p className="text-black">Atras</p>
-                  </div>
-                </button>
-              </div>
           </div>
-        
+
 
           <div className='absolute w-full  top-4/12 flex'>
             <p className="px-2 py-4 z-10 text-4xl md:text-5xl font-semibold m-auto text-center text-white bg-black rounded-lg bg-opacity-40">
@@ -108,7 +99,7 @@ const General: React.FunctionComponent = ({ levelData, origin, dataLevelsMain }:
                     <div className="w-full h-full">
                       {
                         elem.url ? (
-                          <Image src={elem.url} layout="fill"   objectFit="cover"  />
+                          <Image src={elem.url} layout="fill" objectFit="cover" />
                         ) : (
                           <Image src="/banner/Banner11.png}" layout="fill" />
                         )
@@ -129,7 +120,7 @@ const General: React.FunctionComponent = ({ levelData, origin, dataLevelsMain }:
         <Bullets files={data?.files} ></Bullets>
       </div>
       <div className='mt-10'>
-      <Footer />
+        <Footer />
       </div>
     </div>
   )
