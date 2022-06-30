@@ -3,7 +3,7 @@ import DropZone from './DropZone';
 import { ProgressBar } from 'primereact/progressbar';
 import { Button } from 'primereact/button';
 import ReactPlayer from 'react-player';
-import UploadFileService from 'api/Utils/Upload/UploadFileService';
+import UploadFileService, { ConfiguractionUpload } from 'api/Utils/Upload/UploadFileService';
 import CustomAlertMessage, { EnumStateResponse } from 'components/admin/utils/CustomAlertMessage';
 const Video = ({ url }: any) => {
   if (url) {
@@ -50,12 +50,20 @@ const EditVideo = ({ equipment, session, setEquipment }: PropsEditVideo) => {
       setViewProgress(true)
       setState(EnumStateResponse.NULL);
 
-      let url = `/equipments/update/${equipment.id}`;
-      let uploader = new UploadFileService(file, session.accessToken, 'new_video', url);
+      let config: ConfiguractionUpload = {
+        parameter: "new_video",
+        file,
+        pathUrl: `/equipments/update/${equipment.id}`,
+        fileType: 'mp4'
+      }
+
+
+      let uploader = new UploadFileService(session.accessToken, config);
       uploader.uploadFile(setprogressL, uploadSuccess, uploadFailed);
       uploaderVideo.current = uploader;
     }
   }
+
 
   const resetForm = () => {
     setFile(null);

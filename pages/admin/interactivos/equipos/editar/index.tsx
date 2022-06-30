@@ -65,7 +65,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
 }
 
 
-const defaultType = EnumEditEquipment.VIDEO;
+const defaultType = EnumEditEquipment.INTERACTIVO;
 
 
 

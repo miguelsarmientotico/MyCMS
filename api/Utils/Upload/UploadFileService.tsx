@@ -1,5 +1,13 @@
 import Resumable from "resumablejs";
-import { object } from "yup";
+
+
+
+export interface ConfiguractionUpload {
+    parameter: string;
+    file: File;
+    pathUrl: string;
+    fileType: 'mp4' | 'zip'
+}
 
 export default class UploadFileService {
     private readonly maxChunkRetries: number = 5;
@@ -9,14 +17,19 @@ export default class UploadFileService {
     private token: string;
     private parameter: string;
     private query: Object | undefined;
+    private fileType: string
 
-    constructor(file: File, token: string, parameter: string = "file", pathUrl: any, query: Object | undefined = undefined) {
+    constructor(token: string, config: ConfiguractionUpload, query: Object | undefined = undefined) {
+
+        const { parameter, file, pathUrl, fileType } = config;
+
         this.resumable = null;
         this.file = file;
         this.token = "Bearer " + token;
         this.parameter = parameter;
         this.uploadUrl = process.env.apiURL + pathUrl;
         this.query = query;
+        this.fileType = fileType;
     }
 
     cancelUpload() {
@@ -34,7 +47,7 @@ export default class UploadFileService {
 
         let resumable = new Resumable({
             target: this.uploadUrl,
-            fileType: ['mp4'],
+            fileType: [this.fileType],
             headers: {
                 'Accept': 'application/json',
                 'Authorization': this.token
