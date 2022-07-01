@@ -1,7 +1,6 @@
 import { getPlantById } from "api/FetchData/plantasvirtuales/PlantaVirtualService";
 import { CustomButtonShowLink } from "components/elements/buttons/CustomButtonActionsBody";
 import { useGetCustomSession } from "hooks/useCustomSession";
-import { Badge } from "primereact/badge";
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
