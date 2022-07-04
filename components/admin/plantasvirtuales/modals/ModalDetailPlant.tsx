@@ -86,9 +86,10 @@ const ModalDetailPlant = ({ plant, visible, close }: any) => {
         <div className="font-medium ">Path Compilado</div>
         <div className="col-span-3 text-gray-500">{plant?.description && <CustomButtonShowLink
           href={{
-            pathname: plant.description,
+            pathname: "/plantasvirtuales",
+            query: { path: plant?.description }
           }}
-          label={plant.description}
+          label={plant?.description}
           target_blank={true}
         />}
         </div>

@@ -1,10 +1,8 @@
 import { getEquipoAndDetailsFiles } from "api/FetchData/rest/InteractivosFetch";
+import { CustomButtonShowLink } from "components/elements/buttons/CustomButtonActionsBody";
 import { HeaderModal } from "components/elements/modals/ComponentsModal";
-import PDFViewer from "components/PDFViewer";
+import CustomPDFViewer from "components/utils/CustomPDFViewer";
 import { useGetCustomSession } from "hooks/useCustomSession";
-import Image from "next/image";
-import { Accordion, AccordionTab } from "primereact/accordion";
-import { Badge } from "primereact/badge";
 import { Button } from "primereact/button";
 import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
@@ -13,16 +11,35 @@ import ReactPlayer from "react-player";
 interface PropsDocuments {
   files: any;
 }
+const empty = {
+  url: "",
+  title: "",
+}
 const Documents = ({ files }: PropsDocuments) => {
   let checkeds: any = [];
-  const [openModal, setOpenModal] = useState(false);
-  const [myFile, setMyFile] = useState<any>();
-  
-  if(files.length > 0){
+
+
+  const [visible, setVisible] = useState(false);
+  const [currentPdf, setCurrentPdf] = useState(empty);
+
+
+  const hidePdf = () => {
+    setVisible(false);
+  }
+
+  const openPdf = (file: any) => {
+    let data = {
+      url: file.file_url,
+      title: file.description,
+    }
+    setCurrentPdf(data);
+    setVisible(true)
+  }
+  if (files.length > 0) {
     return (
       <div>
-       <div className="font-bold mb-2">Documentos Asociados</div>
-          {openModal && <PDFViewer closeModal={setOpenModal} fileInfo={myFile} />}
+        <div className="font-bold mb-2">Documentos Asociados</div>
+        <CustomPDFViewer visible={visible} close={hidePdf} resource={currentPdf} />
         {
           files?.map((rows: any) => {
             let currentParent = rows?.parent.id;
@@ -40,20 +57,19 @@ const Documents = ({ files }: PropsDocuments) => {
                           return (
                             <div>
                               <div className='cursor-pointer py-0.5 hover:bg-gray-200' onClick={() => {
-                                setOpenModal(true);
-                                setMyFile(file);
+                                openPdf(file);
                               }}>
                                 <div className='flex flex-row items-center'>
-  
+
                                   <div className='h-8 w-8' style={{ overflowY: "hidden", border: "solid 1px #cccccc" }}>
                                     <img className="" style={{ width: "100%", height: "100%", objectFit: "contain", background: "white" }} src={file.cover_url ? file.cover_url : "/img/document.png"} ></img>
                                   </div>
-  
+
                                   <div className="ml-1 text-sm">
                                     {file.description}
                                   </div>
                                 </div>
-  
+
                               </div>
                               <hr></hr>
                             </div>
@@ -61,7 +77,7 @@ const Documents = ({ files }: PropsDocuments) => {
                         }
                       })
                     }
-  
+
                   </div>
                 </>
               )
@@ -73,7 +89,7 @@ const Documents = ({ files }: PropsDocuments) => {
       </div>
     )
   }
- 
+
   return <></>
 
 }
@@ -202,8 +218,15 @@ const ModalDetailEquipment = ({ equipment, visible, close }: any) => {
           <div><span className='font-bold'>Codigo </span><span className='font-medium'> {equipment?.code}</span></div>
           <div>
             <span className='font-bold'>URL Interactivo </span>
-            <span className='font-medium'> {checkValidDate(equipment?.url_iteractivo) ? equipment?.url_iteractivo : "No tiene una URL agregada"}</span>
-            {checkValidDate(equipment?.url_iteractivo) && <a href={equipment?.url_iteractivo} target="_blank"><i className='pi pi-external-link hover:shadow-md' /></a>}
+            <span className='font-medium'> {checkValidDate(equipment?.url_iteractivo) ? <CustomButtonShowLink
+              href={{
+                pathname: "/interactivo/despiece",
+                query: { equipo_id: equipment?.id }
+              }}
+              label={equipment?.url_iteractivo}
+              target_blank={true}
+            /> : "No tiene una URL agregada"}</span>
+
           </div>
           <div className="mb-5">
             <div className="font-bold">Descripción 1</div>
@@ -223,7 +246,7 @@ const ModalDetailEquipment = ({ equipment, visible, close }: any) => {
           </div>
 
 
-          <Documents files={documents}/>
+          <Documents files={documents} />
 
 
 
