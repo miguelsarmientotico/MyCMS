@@ -79,7 +79,7 @@ const Files = ({ files, navigation, addDocument, isSelectDocument }: PropsFiles)
       if (item?.documentType == EnumTypeDocument.CONTENEDORA) {
         return (<p
           onClick={() => handleNavigation(item.id, item.name)}
-          className="cursor-pointer hover:bg-green-200 dark:text-white">
+          className="cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600  dark:text-white">
           <i className='pi pi-folder-open mr-1 text-gray-900 dark:text-white'></i> {item.name}
         </p>)
       }
@@ -89,7 +89,7 @@ const Files = ({ files, navigation, addDocument, isSelectDocument }: PropsFiles)
         return (<div >
           <div className='' style={{ display: "grid", gridTemplateColumns: "1fr min-content" }} >
             <p onClick={() => openPdf(item)}
-              className="cursor-pointer hover:bg-green-500 dark:text-white truncate">
+              className="cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600  dark:text-white truncate">
               <i className='pi pi-file-pdf'></i> {item.description} ({item.name})
             </p>
             <p className='ml-2'>

@@ -19,7 +19,7 @@ const Levels = ({ levels, navigation }: PropsLevels) => {
     {levels?.map((item: any) => {
       return <p
         onClick={() => handleNavigation(item.id, item.name)}
-        className="cursor-pointer hover:bg-gray-200 dark:text-white">
+        className="cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600  dark:text-white">
         <i className='pi pi-folder mr-1 text-gray-900 dark:text-white'></i>{item.name}
       </p>
     })}

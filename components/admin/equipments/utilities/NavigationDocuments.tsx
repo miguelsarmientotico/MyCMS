@@ -21,12 +21,12 @@ const NavigationDocuments = ({ data, navigation, addDocument, isSelectDocument, 
   return (
       <div>
         <div className='text-lg text-black dark:text-white font-semibold'>Seleccionar</div>
-        <div className='border border-gray-400 rounded  p-4 '>
+        <div className='border border-gray-400 rounded  p-4' style={{minHeight:"16rem"}}>
           <div className='mb-2'>
             {children}
           </div>
           {
-            loading ? <div>Cargando ...</div> :
+            loading ? <div className='dark:text-white'>Cargando ...</div> :
               <div className=''>
 
                 <Levels levels={data?.levels}

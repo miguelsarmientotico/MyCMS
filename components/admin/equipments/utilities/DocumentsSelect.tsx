@@ -28,8 +28,7 @@ const DocumentsSelect = ({ documents, remove, title }: PropsDocuments) => {
 
   const openPdf = (file: any) => {
     let data = {
-      // url: file.file_url,
-      url: "http://localhost:8000/api/storage?path=archivos/file_parent_1615/1656703084_storage.pdf",
+      url: file.file_url,
       title: file.description,
     }
     setCurrentPdf(data);
@@ -47,7 +46,7 @@ const DocumentsSelect = ({ documents, remove, title }: PropsDocuments) => {
             <div >
               <div className='' style={{ display: "grid", gridTemplateColumns: "1fr min-content" }} >
                 <p onClick={() => openPdf(item)}
-                  className="cursor-pointer hover:bg-gray-200 dark:text-white truncate">
+                  className="cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600 dark:text-white truncate">
                   <i className='pi pi-file-pdf'></i> {item.description} ({item.name})
                 </p>
                 <p className='ml-2'>

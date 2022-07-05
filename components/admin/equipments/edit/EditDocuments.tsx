@@ -28,7 +28,6 @@ import Files from '../utilities/Files';
 import NavigationDocuments from '../utilities/NavigationDocuments';
 interface PropsEditDocuments {
   equipment: any;
-  documents: any[];
 }
 
 
@@ -37,7 +36,7 @@ const stateInicial: Item = {
   id: LEVEL_ROOT_ID,
   type: EnumType.LEVEL
 }
-const EditDocuments = ({ equipment, documents }: PropsEditDocuments) => {
+const EditDocuments = ({ equipment }: PropsEditDocuments) => {
 
   const toast = useRef<any>(null);
   const [currentFile, setCurrentFile] = useState(stateInicial);
@@ -45,7 +44,7 @@ const EditDocuments = ({ equipment, documents }: PropsEditDocuments) => {
   const { session } = useCustomSession("*login");
   const [bread, setBread] = useState([stateInicial])
   const [loadingDocuments, setLoadingDocuments] = useState(false);
-  const [currentDocuments, setCurrentDocuments] = useState<FileDocument[]>(documents);
+  const [currentDocuments, setCurrentDocuments] = useState<FileDocument[]>([]);
 
   const [loading, setStateLoading] = useState(false);
   const initLoading = () => {
