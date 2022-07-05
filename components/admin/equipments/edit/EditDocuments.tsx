@@ -2,7 +2,7 @@ import React, { useState, DragEvent, useRef, useEffect } from 'react'
 
 import { useFormik } from 'formik';
 import DropZone from './DropZone';
-import { updateEquipoInteractivo } from 'api/FetchData/rest/InteractivosFetch';
+import { getEquipoAndDetailsFiles, updateEquipoDocuments, updateEquipoInteractivo } from 'api/FetchData/rest/InteractivosFetch';
 import { Toast } from 'primereact/toast';
 import router from 'next/router';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
@@ -20,264 +20,39 @@ import { ChevronRightIcon } from '@heroicons/react/outline';
 import CustomPDFViewer from 'components/utils/CustomPDFViewer';
 import { CustomButtonShow } from 'components/elements/buttons/CustomButtonActionsBody';
 import { Card } from 'primereact/card';
+import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
+import BreadCrumb, { EnumType, Item } from '../utilities/BreadCrumb';
+import DocumentsSelect, { FileDocument } from '../utilities/DocumentsSelect';
+import Levels from '../utilities/Levels';
+import Files from '../utilities/Files';
+import NavigationDocuments from '../utilities/NavigationDocuments';
 interface PropsEditDocuments {
   equipment: any;
+  documents: any[];
 }
 
 
-
-const enum EnumTypeDocument {
-  CONTENEDORA = 1,
-  DOCUMENTO = 2,
-}
-const enum EnumType {
-  LEVEL = 1,
-  FILE = 2,
-  DOCUMENT = 3,
-}
-
-
-const stateInicial = {
+const stateInicial: Item = {
   label: "Inicio",
   id: LEVEL_ROOT_ID,
   type: EnumType.LEVEL
 }
+const EditDocuments = ({ equipment, documents }: PropsEditDocuments) => {
 
-
-interface Item {
-  label: string;
-  id: any;
-  type: EnumType
-}
-
-interface PropsBread {
-  items: Item[],
-  navigation: (index: number) => void
-}
-const BreadCrumb = ({ items, navigation }: PropsBread) => {
-
-  return <div className="flex flex-row items-center space-x-1">
-    {
-      items.map((enlace, index) => {
-        return (
-          <div key={index} className="flex flex-row items-center space-x-1 mt-2 ml-2">
-            {
-              index !== 0 ?
-                <span
-                  className="text-xs dark:text-white"
-                >
-                  <ChevronRightIcon className="w-4 h-4" />
-                </span>
-                :
-                null
-            }
-            <span
-              className="text-xs cursor-pointer dark:text-white"
-              onClick={() => navigation(index)}
-            >
-              {enlace.label}
-            </span>
-          </div>
-        );
-      })
-    }
-  </div>
-}
-
-const Levels = ({ levels, navigation }: any) => {
-
-  const handleNavigation = (id: any, name: any) => {
-    navigation({
-      id: id,
-      type: EnumType.LEVEL,
-      label: name,
-    });
-  }
-  return <>
-  
-    {levels?.map((item: any) => {
-      return <p
-        onClick={() => handleNavigation(item.id, item.name)}
-        className="cursor-pointer hover:bg-gray-200 dark:text-white">
-        <i className='pi pi-folder mr-1 text-gray-900 dark:text-white'></i>{item.name}
-      </p>
-    })}
-  </>
-}
-const empty = {
-  url: "",
-  title: "",
-}
-const DocumentFile = ({ file }: any) => {
-
-
-}
-
-interface PropsCustomButton {
-  label: string,
-  onClick: any,
-  disabled?: any
-}
-const CustomButton = ({ label, onClick, disabled = false }: PropsCustomButton) => {
-  if (disabled) {
-    return (
-      <span className="custom-button">
-        <button className="text-red-500 cursor-not-allowed" disabled>
-          {label}
-        </button>
-
-      </span>)
-  }
-  return <span className="custom-button">
-    <button className="text-indigo-600 hover:text-indigo-900" onClick={onClick}>
-      {label}
-    </button>
-
-  </span>
-}
-
-const Files = ({ files, navigation, addDocument, isSelectDocument }: any) => {
-
-  const [visible, setVisible] = useState(false);
-  const [currentPdf, setCurrentPdf] = useState(empty);
-
-  const hidePdf = () => {
-    setVisible(false);
-  }
-  interface PropsCustomButton {
-    onClick: any;
-    label: string;
-    disabled?: boolean;
-  }
-
-  const openPdf = (file: any) => {
-    let data = {
-      // url: file.file_url,
-      url: "http://localhost:8000/api/storage?path=archivos/file_parent_1615/1656703084_storage.pdf",
-      title: file.description,
-    }
-    setCurrentPdf(data);
-    setVisible(true)
-  }
-
-  const handleNavigation = (id: any, name: any) => {
-    navigation({
-      id: id,
-      type: EnumType.FILE,
-      label: name,
-    });
-  }
-
-
-  return <>
-    <CustomPDFViewer visible={visible} close={hidePdf} resource={currentPdf} />
-    {files?.map((item: any) => {
-      if (item?.documentType == EnumTypeDocument.CONTENEDORA) {
-        return (<p
-          onClick={() => handleNavigation(item.id, item.name)}
-          className="cursor-pointer hover:bg-green-200 dark:text-white">
-           <i className='pi pi-folder-open mr-1 text-gray-900 dark:text-white'></i> {item.name}
-        </p>)
-      }
-
-      if (item?.documentType == EnumTypeDocument.DOCUMENTO) {
-        let data = isSelectDocument(item.id);
-        return (<div >
-          <div className='' style={{ display: "grid", gridTemplateColumns: "1fr min-content" }} >
-            <p onClick={() => openPdf(item)}
-              className="cursor-pointer hover:bg-green-500 dark:text-white truncate">
-              <i className='pi pi-file-pdf'></i> {item.description} ({item.name})
-            </p>
-            <p className='ml-2'>
-              <CustomButton onClick={() => { addDocument(item) }} label="Agregar" disabled={data} />
-            </p>
-          </div>
-
-        </div>)
-      }
-
-
-      return <></>
-    })}
-  </>
-}
-
-interface PropsDocuments {
-  documents: FileDocument[];
-  remove: (id: any) => void
-}
-
-interface FileDocument {
-  id: any;
-  description: any;
-  name: any;
-}
-
-const DocumentsSelect = ({ documents, remove }: PropsDocuments) => {
-  const [visible, setVisible] = useState(false);
-  const [currentPdf, setCurrentPdf] = useState(empty);
-
-  const hidePdf = () => {
-    setVisible(false);
-  }
-
-  const openPdf = (file: any) => {
-    let data = {
-      // url: file.file_url,
-      url: "http://localhost:8000/api/storage?path=archivos/file_parent_1615/1656703084_storage.pdf",
-      title: file.description,
-    }
-    setCurrentPdf(data);
-    setVisible(true)
-  }
-
-  return (<div className='border border-gray-400 rounded  p-4 '>
-    {documents.map((item) => {
-      return (
-        <div className=''>
-          <CustomPDFViewer visible={visible} close={hidePdf} resource={currentPdf} />
-          <div >
-            <div className='' style={{ display: "grid", gridTemplateColumns: "1fr min-content" }} >
-              <p onClick={() => openPdf(item)}
-                className="cursor-pointer hover:bg-gray-200 dark:text-white truncate">
-                <i className='pi pi-file-pdf'></i> {item.description} ({item.name})
-              </p>
-              <p className='ml-2'>
-
-                <span className='text-red-500 hover:bg-red-100 cursor-pointer' onClick={() => { remove(item.id) }}>Eliminar</span>
-
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      )
-    })}
-  </div>)
-
-}
-
-const inicio = {
-  name: "55-RVA",
-  description: "Documento",
-  id: 5,
-}
-const EditDocuments = ({ equipment }: PropsEditDocuments) => {
-
-
+  const toast = useRef<any>(null);
   const [currentFile, setCurrentFile] = useState(stateInicial);
   const [data, setData] = useState<any>({});
   const { session } = useCustomSession("*login");
   const [bread, setBread] = useState([stateInicial])
-  const [loading, setLoading] = useState(false);
-  const [currentDocuments, setCurrentDocuments] = useState<FileDocument[]>([inicio, inicio]);
+  const [loadingDocuments, setLoadingDocuments] = useState(false);
+  const [currentDocuments, setCurrentDocuments] = useState<FileDocument[]>(documents);
 
+  const [loading, setStateLoading] = useState(false);
   const initLoading = () => {
-    setLoading(true);
+    setLoadingDocuments(true);
   }
   const finishLoading = () => {
-    setLoading(false);
+    setLoadingDocuments(false);
   }
   const getLevelDocuments = async (id: any) => {
     initLoading()
@@ -293,9 +68,15 @@ const EditDocuments = ({ equipment }: PropsEditDocuments) => {
     setData(payload.data[0]);
   }
 
+  const getCurrentDocuments = () => {
+    const id = equipment?.id;
+    getEquipoAndDetailsFiles(id, session?.accessToken).then((documents) => {
+      console.log("Documentos", documents);
+      setCurrentDocuments(documents);
+    });
+  }
   const getData = () => {
     const { type, id } = currentFile
-
     switch (type) {
       case EnumType.LEVEL:
         getLevelDocuments(id);
@@ -312,7 +93,11 @@ const EditDocuments = ({ equipment }: PropsEditDocuments) => {
     getData();
   }, [currentFile]);
 
-  const navigation = (data: { id: any, type: EnumType, label: string }) => {
+  useEffect(() => {
+    getCurrentDocuments();
+  }, [])
+
+  const navigation = (data: Item) => {
     setCurrentFile(data);
     let newBread = bread.concat(data);
     setBread(newBread);
@@ -344,33 +129,56 @@ const EditDocuments = ({ equipment }: PropsEditDocuments) => {
     return index == -1 ? false : true;
   }
 
+  const saveDocuments = () => {
+
+    let idsDocuments = currentDocuments.map((item) => item.id);
+    const body = {
+      equipments: idsDocuments,
+    };
+
+    setStateLoading(true);
+    updateEquipoDocuments(equipment.id, body, session?.accessToken).then(() => {
+      toast.current.show({ severity: 'success', summary: 'Operación Completada', detail: 'Se Actualizo Correctamente', life: 3000 });
+    }).catch(errorResponse).finally(() => {
+      setStateLoading(false)
+    })
+
+  }
+  const errorResponse = (message: any) => {
+    toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
+  };
+
+
+  const cancelar = () => {
+    getCurrentDocuments();
+  }
   return (
 
+    <div>
+      <Toast ref={toast} position="top-right" />
+      <CustomSpinner state={loading} />
 
-    <div className='mt-0 '>
+      <DocumentsSelect
+        title={"Documentos Asociados"}
+        documents={currentDocuments}
+        remove={removeDocument} />
 
-      <div>
-        {console.log("Data", data)}
-        <div className='text-lg text-black dark:text-white font-semibold'>Documentos Asociados</div>
-        <DocumentsSelect documents={currentDocuments} remove={removeDocument} />
-      </div>
+      <NavigationDocuments
+        data={data}
+        addDocument={addDocument}
+        isSelectDocument={isPresentDocument}
+        loading={loadingDocuments}
+        navigation={navigation}
+      >
+        <BreadCrumb items={bread} navigation={navigationBread} />
+      </NavigationDocuments>
 
-      <div>
-        <div className='text-lg text-black dark:text-white font-semibold'>Seleccionar</div>
-
-        <div className='border border-gray-400 rounded  p-4 '>
-          <div className='mb-2'>
-            <BreadCrumb items={bread} navigation={navigationBread} />
-          </div>
-          {
-            loading ? <div>Cargando ...</div> :
-              <div className=''>
-                  
-                <Levels levels={data?.levels} navigation={navigation} />
-                <Files files={data?.files} navigation={navigation} addDocument={addDocument} isSelectDocument={isPresentDocument} />
-              </div>
-          }
-        </div>
+      <div className='flex justify-end space-x-4 mt-10'>
+        <Button label="ACTUALIZAR" icon="pi pi-check"
+          className="p-button-outlined p-button-success p-button-sm" onClick={saveDocuments} />
+          
+        <Button label="CANCELAR" icon="pi pi-times"
+          className="p-button-outlined p-button-danger p-button-sm" onClick={cancelar} />
       </div>
     </div>
   )

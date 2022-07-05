@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { getEquipoInteractivoById } from 'api/FetchData/rest/InteractivosFetch';
+import { getEquipoAndDetailsFiles, getEquipoInteractivoById } from 'api/FetchData/rest/InteractivosFetch';
 import { Equipments } from 'types/EquipmentType';
 import Select from 'react-select';
 import EditVideo from 'components/admin/equipments/edit/EditVideo';
@@ -20,17 +20,23 @@ import { FilterEditEquipment } from 'components/admin/equipments/utilities/Filte
 import { type } from 'os';
 import EditDocuments from 'components/admin/equipments/edit/EditDocuments';
 
+
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const session = await getServerSession(context, authOptions);
   const getPropsData = async (session: any) => {
     try {
-      const request = await getEquipoInteractivoById(queryID, session.accessToken);
-      const response = await request.data;
+
+      const getEquipo = getEquipoInteractivoById(queryID, session.accessToken);
+      const getDocuments = getEquipoAndDetailsFiles(queryID, session?.accessToken);
+      const [request, documents] = await Promise.all([getEquipo, getDocuments]);
+
+      const response = request.data;
       const dataSend = response.data;
       return {
         props: {
           data: dataSend,
+          documents,
           session,
           origin: 1
         }
@@ -70,7 +76,7 @@ const defaultType = EnumEditEquipment.VIDEO;
 
 
 
-const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const EditarEquipo = ({ data, documents }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const { session, router } = useCustomSession('login');
   const [equipment, setEquipment] = useState<Equipments>(data);
   const [editType, setEditType] = useState<any>(defaultType);
@@ -120,7 +126,7 @@ const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSide
 
         <div>
 
-          <EditDocuments equipment={equipment} />
+          <EditDocuments equipment={equipment} documents={documents} />
 
 
         </div>

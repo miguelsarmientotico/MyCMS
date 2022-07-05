@@ -38,6 +38,14 @@ export const updateEquipoInteractivo = async (id: any, body: any, token: any) =>
     })
 }
 
+export const updateEquipoDocuments = async (id: any, body: any, token: any) => {
+    return apiRest.put(`/equipments/updateFilesEquipment/${id}`, body, {
+        headers: {
+            'Authorization': `Bearer ${token}`,
+        }
+    })
+}
+
 
 export const getEquipoAndDetailsFiles = (id: any, token: any) => {
     return apiRest.get(`/equipments/getFilesEquipment/${id}`, {
@@ -60,6 +68,9 @@ export const getEquipmentsAll = async (token: any) => {
         return equipments;
     })
 }
+
+
+
 
 const append_code_name = (equipments: any[]) => {
     return equipments.map((data: any) => {

@@ -29,7 +29,7 @@ const InteractivoBreadcrumb2 = ({ breadcrumb }: PropsBread) => {
       })
     }
   }
-  return <div className="flex flex-row items-center space-x-1">
+  return <div className="flex flex-wrap flex-row items-center space-x-1">
     {
       breadcrumb.map((enlace, index) => {
         return (
