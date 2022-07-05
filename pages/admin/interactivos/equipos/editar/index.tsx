@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { getEquipoInteractivoById } from 'api/FetchData/rest/InteractivosFetch';
+import { getEquipoAndDetailsFiles, getEquipoInteractivoById } from 'api/FetchData/rest/InteractivosFetch';
 import { Equipments } from 'types/EquipmentType';
 import Select from 'react-select';
 import EditVideo from 'components/admin/equipments/edit/EditVideo';
@@ -18,14 +18,18 @@ import EditInteractivo from 'components/admin/equipments/edit/EditInteractivo';
 import { EnumEditEquipment } from 'types/equipment/EquipmentPart';
 import { FilterEditEquipment } from 'components/admin/equipments/utilities/FilterEditEquipment';
 import { type } from 'os';
+import EditDocuments from 'components/admin/equipments/edit/EditDocuments';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const session = await getServerSession(context, authOptions);
   const getPropsData = async (session: any) => {
     try {
-      const request = await getEquipoInteractivoById(queryID, session.accessToken);
-      const response = await request.data;
+      const getEquipo = getEquipoInteractivoById(queryID, session.accessToken);
+   
+      const [request] = await Promise.all([getEquipo]);
+
+      const response = request.data;
       const dataSend = response.data;
       return {
         props: {
@@ -104,6 +108,8 @@ const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSide
         return <EditVideo equipment={equipment} session={session} setEquipment={setEquipment} />
       case EnumEditEquipment.DATA:
         return <EditDataEquipment equipment={equipment} editData={editData} />
+      case EnumEditEquipment.DOCUMENTOS:
+        return <EditDocuments equipment={equipment} />
       case EnumEditEquipment.INTERACTIVO:
         return <EditInteractivo equipment={equipment} session={session} setEquipment={setEquipment} />
 
@@ -129,10 +135,11 @@ const EditarEquipo = ({ data }: InferGetServerSidePropsType<typeof getServerSide
         </div>
 
         <div>
-          <div className='w-full h-1 bg-white my-2 transform scale-y-50'>
-            <ContenidoMain />
-
-          </div>
+         
+            {editType == EnumEditEquipment.VIDEO && <EditVideo equipment={equipment} session={session} setEquipment={setEquipment} />}
+            {editType == EnumEditEquipment.DATA && <EditDataEquipment equipment={equipment} editData={editData} />}
+            {editType == EnumEditEquipment.DOCUMENTOS && <EditDocuments equipment={equipment}  />}
+  
 
         </div>
       </div>
