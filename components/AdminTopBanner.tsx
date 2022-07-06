@@ -9,7 +9,7 @@ import UserPasswordModal from './admin/users/modals/UserPasswordModal';
 import router from 'next/router';
 
 export const navigationAdmin = [
-  { name: 'Documentos', href: '/admin/files/FileSection', current: false },
+  { name: 'Documentos', href: '/admin/files/FileManager', current: false },
   { name: 'Interactivos', href: '/admin/interactivos/navigation', current: false },
   { name: 'Evaluaciones', href: '/evaluacion/admin/QuestionManager', current: false },
 ]

@@ -2,15 +2,14 @@ import { useFormik } from 'formik';
 import { Dialog } from 'primereact/dialog'
 import React, { useEffect, useState } from 'react'
 import * as Yup from 'yup'
-
 import { CREATE_ESPECIFIC_FILE, CREATE_FILE, CREATE_FOLDER, CREATE_LEVEL, FILE_CONTENT, LEVEL_CONTENT } from 'types/Constantes';
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import { IconStructure } from 'types/UsefullTypes';
 import { useGetCustomSession } from 'hooks/useCustomSession';
 import { createFolderRequest, getAllIcons } from 'api/FetchData/rest/FilesFetch';
-import ButtonSelectionIcon from 'components/admin/interactivos/files/ButtonSelectionIcon';
 import { useRouter } from 'next/router';
 import { createLevelRequest, mainLevel } from 'api/FetchData/rest/LevelsFetch';
+import ButtonSelectionIcon from 'components/admin/interactivos/utils/ButtonSelectionIcon';
 interface PropsModalCreateContent {
   type: number,
   status: boolean,

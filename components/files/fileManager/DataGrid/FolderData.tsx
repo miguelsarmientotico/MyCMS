@@ -1,5 +1,5 @@
 import { getFilesById, updateFileStoreData, updateTypeFolder } from 'api/FetchData/rest/FilesFetch'
-import ModalEditFile from 'components/admin/interactivos/files/ModalEditFile'
+
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner'
 import { useGetCustomSession } from 'hooks/useCustomSession'
 import { useRouter } from 'next/router'
@@ -14,6 +14,7 @@ import { deleteFileById } from 'api/FetchData/files/FileService'
 import PDFViewer from 'components/PDFViewer'
 import UpdateInfoFileModal from '../modal/UpdateInfoFileModal'
 import DisplayFileModal from '../modal/DisplayFileModal'
+import ModalEditFile from 'components/admin/interactivos/modals/ModalEditFile'
 
 interface PropsFolderData {
   data: FileRecursiveStructure,
