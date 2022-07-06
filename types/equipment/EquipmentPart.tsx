@@ -14,5 +14,6 @@ export type EquipmentPart = {
 export enum EnumEditEquipment {
     VIDEO = 0,
     DATA = 1,
-    INTERACTIVO = 2
+    INTERACTIVO = 2,
+    DOCUMENTOS = 3
 }

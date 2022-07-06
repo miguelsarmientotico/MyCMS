@@ -19,6 +19,7 @@ import { createPlant, deletePlantById, editPlantById, getPlantsByFile } from 'ap
 import ModalDetailPlant from './modals/ModalDetailPlant';
 import Link from 'next/link';
 import { Button } from 'primereact/button';
+import ModalEquipments from './modals/ModalEquipments';
 const TablePlant = ({ plants }: any) => {
   const router = useRouter();
 
@@ -30,7 +31,7 @@ const TablePlant = ({ plants }: any) => {
     description: "",
     location: "",
     latitud: "",
-    longitud:"",
+    longitud: "",
     file_id: "",
   };
 
@@ -40,6 +41,7 @@ const TablePlant = ({ plants }: any) => {
   const [visibleEdit, setVisibleEdit] = useState(false);
   const [visibleDetail, setVisibleDetail] = useState(false);
   const [visibleDelete, setVisibleDelete] = useState(false);
+  const [visibleEquipments, setVisibleEquipments] = useState(false);
   const [visibleDeleteSelected, setVisibleDeleteSelected] = useState(false);
 
   const [dataTable, setDataTable] = useState(plants);
@@ -68,6 +70,9 @@ const TablePlant = ({ plants }: any) => {
   const hideEdit = () => {
     setVisibleEdit(false);
   }
+  const hideEquipments = () => {
+    setVisibleEquipments(false);
+  }
   const hideDelete = () => {
     setVisibleDelete(false);
   }
@@ -75,6 +80,9 @@ const TablePlant = ({ plants }: any) => {
     setVisibleDeleteSelected(false);
   }
 
+  const toastOk = () => {
+    toast.current.show({ severity: 'success', summary: 'Exito', detail: 'Los cambios se guardaron', life: 2000 });
+  }
   const errorResponse = (message: any) => {
     setStateLoading(false);
     toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
@@ -84,18 +92,31 @@ const TablePlant = ({ plants }: any) => {
     const responseOk = await createPlant(formData, session?.accessToken).catch(errorResponse)
     if (responseOk) {
       await getDataAll().catch(errorResponse);
+      toastOk();
       setStateLoading(false);
       setVisibleCreate(false);
     }
   }
 
-  const editData = async (id: any, formData: any) => {
+  const editData = async (id: any, data: any) => {
+    setStateLoading(true);
+    const responseOk = await editPlantById(id, data, session?.accessToken).catch(errorResponse);
+    if (responseOk) {
+      await getDataAll().catch(errorResponse);
+      toastOk()
+      setStateLoading(false);
+      setVisibleEdit(false);
+    }
+  }
+
+  const editDataEquipments = async (id: any, formData: any) => {
     setStateLoading(true);
     const responseOk = await editPlantById(id, formData, session?.accessToken).catch(errorResponse);
     if (responseOk) {
       await getDataAll().catch(errorResponse);
+      toastOk()
       setStateLoading(false);
-      setVisibleEdit(false);
+      setVisibleEquipments(false);
     }
   }
   const deleteData = async () => {
@@ -128,8 +149,13 @@ const TablePlant = ({ plants }: any) => {
     setVisibleEdit(true);
   }
 
+  const showEquipments = (plant: any) => {
+    setCurrentItem({ ...plant });
+    setVisibleEquipments(true);
+  }
+
   const showDetail = (plant: any) => {
-    setCurrentItem({ ...plant});
+    setCurrentItem({ ...plant });
     setVisibleDetail(true);
   }
   const showDelete = (plant: any) => {
@@ -146,9 +172,9 @@ const TablePlant = ({ plants }: any) => {
       <CustomTableToolbar>
         <CustomButtonCreate onClick={showCreate} />
         <CustomButtonDeleteToolbar onClick={showDeleteSelected} disabled={!selectedItems || !selectedItems.length} />
-     
+
         <Link
-          href={{pathname:"plantasvirtuales/location", query:{file:router.query.file}} }
+          href={{ pathname: "plantasvirtuales/location", query: { file: router.query.file } }}
         >
           <a className="text-indigo-600 "  >
             <Button label={"Diagrama de Plantas"} className="p-button-outlined  p-button-sm" />
@@ -165,7 +191,8 @@ const TablePlant = ({ plants }: any) => {
     //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
     return (
       <CustomTableActions>
-        <CustomButtonShow onClick={()=>showDetail(rowData)}></CustomButtonShow>
+        <CustomButtonShow label='Equipos' onClick={() => showEquipments(rowData)} />
+        <CustomButtonShow onClick={() => showDetail(rowData)} />
         <CustomButtonEdit onClick={() => showEdit(rowData)} />
         <CustomButtonDelete onClick={() => showDelete(rowData)} />
       </CustomTableActions>
@@ -173,18 +200,7 @@ const TablePlant = ({ plants }: any) => {
   }
 
 
-  /**
-   * Buscador
-   */
 
-   const checkValidDate = (input: string | undefined | null) => {
-    if (input != null && input) {
-      if (input.trim() != "")
-        return true;
-    }
-    return false;
-  }
-  if (!dataTable) return <p>Loading...</p>
 
   const columns: CustomDataTableColums[] = [
     {
@@ -202,10 +218,10 @@ const TablePlant = ({ plants }: any) => {
       minWidth: "8rem",
       body: (rowData: any) => {
         return <>
-          {checkValidDate(rowData?.description) && <CustomButtonShowLink
+          {rowData?.description && <CustomButtonShowLink
             href={{
               pathname: "/plantasvirtuales",
-              query: { path: rowData.description}
+              query: { path: rowData.description }
             }}
             label="Compilado"
             target_blank={true}
@@ -250,10 +266,17 @@ const TablePlant = ({ plants }: any) => {
                 editData={editData}
                 close={hideEdit}
               />
-              <ModalDetailPlant 
-              plant={currentIten} 
-              visible={visibleDetail} 
-              close={()=>setVisibleDetail(false)} />
+
+              <ModalEquipments
+                plant={currentIten}
+                visible={visibleEquipments}
+                edit={editDataEquipments}
+                close={hideEquipments}
+              />
+              <ModalDetailPlant
+                plant={currentIten}
+                visible={visibleDetail}
+                close={() => setVisibleDetail(false)} />
 
               <ModalDelete
                 item={currentIten}

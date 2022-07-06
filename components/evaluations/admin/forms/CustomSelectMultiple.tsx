@@ -8,9 +8,10 @@ interface PropsCustomSelectMultiple {
   optionValue: string;
   values?: any[];
   onChange: any;
-  maxMenuHeight?:number
+  maxMenuHeight?:number,
+  isClearable?:boolean;
 }
-const CustomSelectMultiple = ({ label="Seleccionar formas padre", options, optionLabel, optionValue, onChange, values = [], maxMenuHeight = 180 }: PropsCustomSelectMultiple) => {
+const CustomSelectMultiple = ({ label="Seleccionar formas padre", options, optionLabel, optionValue, onChange, values = [], maxMenuHeight = 180, isClearable=true }: PropsCustomSelectMultiple) => {
 
 
 
@@ -60,7 +61,9 @@ const CustomSelectMultiple = ({ label="Seleccionar formas padre", options, optio
         value={dataValues}
         maxMenuHeight={maxMenuHeight}
         closeMenuOnSelect={false}
-
+        isClearable={isClearable}
+        placeholder="Seleccionar..."
+        noOptionsMessage={() => (<div> No se encontraron resultados </div>)}
       />
 
 
