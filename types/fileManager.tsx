@@ -15,128 +15,128 @@
  */
 
 
-export interface FunctionsLevel{
+export interface FunctionsLevel {
   SelectLevel: {
-    function: ((level:Level)=>void),
+    function: ((level: Level) => void),
     name: string,
-    args: null|string
+    args: null | string
   };
   OpenLevel: {
-    function: ((level:Level)=>void),
+    function: ((level: Level) => void),
     name: string,
-    args: null|string
+    args: null | string
   };
   AddLevel: {
-    function: ((level:Level)=>void),
+    function: ((level: Level) => void),
     name: string,
-    args: null|string
+    args: null | string
   };
   AddFolder: {
-    function: ((level:Level)=>void),
+    function: ((level: Level) => void),
     name: string,
-    args: null|string
+    args: null | string
   };
   UpdateLevel: {
     function: any,
     name: string,
-    args: null|string
+    args: null | string
   };
   DeleteLevel: {
     function: any,
     name: string
-    args: null|string
+    args: null | string
   };
 }
 
-export interface FunctionsFile{
-  SelectFile: ((file:File)=>void);
+export interface FunctionsFile {
+  SelectFile: ((file: File) => void);
   OpenFile: {
-    function: ((file:File)=>void),
+    function: ((file: File) => void),
     name: string,
-    args: null|string
+    args: null | string
   }
-  OpenPDF:{
+  OpenPDF: {
     function: any,
     name: string,
-    args: null|string
+    args: null | string
   }
-  OpenVideo:{
+  OpenVideo: {
     function: any,
     name: string,
-    args: null|string
+    args: null | string
   }
-  OpenImage:{
+  OpenImage: {
     function: any,
     name: string,
-    args: null|string
+    args: null | string
   }
-  AddFile: (()=>void);
+  AddFile: (() => void);
   UpdateFile: {
     function: any,
     name: string,
-    args: null|string
+    args: null | string
   };
   UpdateCommonFile: {
     function: any,
     name: string,
-    args: null|string
+    args: null | string
   };
   UpdateFolder: {
     function: any,
     name: string,
-    args: null|string
+    args: null | string
   }
   DeleteFile: {
     function: any,
     name: string,
-    args: null|string
+    args: null | string
   }
-;
-  DownloadFile: (()=>void);
-  ViewInfoFile: (()=>void);
+  ;
+  DownloadFile: (() => void);
+  ViewInfoFile: (() => void);
 }
 
-export interface FunctionsImage{
-  SelectImage: ((image:ImageLevel)=>void);
-  OpenImage:{
+export interface FunctionsImage {
+  SelectImage: ((image: ImageLevel) => void);
+  OpenImage: {
     function: any,
     name: string,
-    args: null|string
+    args: null | string
   }
-  UpdateImage: (()=>void);
+  UpdateImage: (() => void);
   DeleteImage: {
     function: any,
     name: string,
-    args: null|string
+    args: null | string
   };
-  DownloadImage: (()=>void);
-  ViewInfoImage: (()=>void);
+  DownloadImage: (() => void);
+  ViewInfoImage: (() => void);
 }
 
-export interface Level{
-  id: number|null;
-  parent_id : number | null;
+export interface Level {
+  id: number | null;
+  parent_id: number | null;
   name: string;
-  description: string|null;
-  imgUrl: string|null;
-  images: ImageLevel[]|null;
-  slug: string|null;
+  description: string | null;
+  imgUrl: string | null;
+  images: ImageLevel[] | null;
+  slug: string | null;
   status: boolean;
   levels: Level[];
   files: File[];
-  functionsLevel: FunctionsLevel|null
+  functionsLevel: FunctionsLevel | null
 }
 
-export interface File{
+export interface File {
   id: number;
   parent_id: null;
   level_id: number;
   name: string;
   description: null;
-  code_primary: string|null;
-  code_secondary: string|null;
-  tag: string|null;
-  slug: string|null;
+  code_primary: string | null;
+  code_secondary: string | null;
+  tag: string | null;
+  slug: string | null;
   icon_url: string;
   cover_url: null;
   documentType: number;
@@ -147,21 +147,21 @@ export interface File{
   historicals?: [];
 };
 
-export interface SelectLevelTemp{
+export interface SelectLevelTemp {
   id: string;
   name: string;
   parent_id: string;
   slug: string
 }
 
-export interface SelectFileTemp{
+export interface SelectFileTemp {
   id: string;
   name: string;
   parent_id: string;
   slug: string
 }
 
-export interface ImageLevel{
+export interface ImageLevel {
   id: string;
   format: string;
   url: string;
@@ -171,8 +171,8 @@ export interface ImageLevel{
   functionsImage: FunctionsImage
 }
 
-export interface Data{
-  response: Response|null;
+export interface Data {
+  response: Response | null;
   functionsLevel: FunctionsLevel;
   functionsFile: FunctionsFile;
   params?: {
@@ -181,8 +181,8 @@ export interface Data{
   }
 }
 
-export interface DataImage{
-  response: ResponseLevelImage|null;
+export interface DataImage {
+  response: ResponseLevelImage | null;
   functionsLevel: FunctionsLevel;
   functionsImage: FunctionsImage;
   params?: {
@@ -191,45 +191,45 @@ export interface DataImage{
   }
 }
 
-export interface Response{
+export interface Response {
   status: string;
   message: string;
   files: File[];
   levels: Level[];
 }
 
-export interface ResponseLevelImage{
+export interface ResponseLevelImage {
   status: string;
   message: string;
   images: ImageLevel[];
   levels: Level[];
 }
 
-export interface EnlaceHistory{
+export interface EnlaceHistory {
   name: string;
   id: string;
-  type: "level"|"file"
+  type: "level" | "file"
 };
 
-export interface Enlace{
+export interface Enlace {
   endpoint: string;
   id: string;
-  type: "level"|"file";
+  type: "level" | "file";
 };
 
-export interface Category{
-  id:number|null;
+export interface Category {
+  id: number | null;
   name: string;
   code: string;
   created_at: string;
   updated_at: string;
 }
-export interface CategoryCreate{
+export interface CategoryCreate {
   name: string;
   code: string;
 }
 
-export interface Icon{
+export interface Icon {
   id: number;
   name: string;
   tag: string | null;
@@ -238,7 +238,7 @@ export interface Icon{
   updated_at?: string
 }
 
-export interface DataIcon{
+export interface DataIcon {
   response: any,
   functionsIcon: any
 }
@@ -246,4 +246,11 @@ export interface DataIcon{
 export interface IconFunction {
   icon: Icon;
   functionsIcon: any;
+}
+
+export interface OptionsButton {
+  label: string,
+  icon?: string,
+  command?: any,
+  class?: string
 }

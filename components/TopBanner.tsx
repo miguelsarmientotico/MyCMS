@@ -9,6 +9,8 @@ import { Menu } from '@headlessui/react';
 import { LevelEstructure } from 'types/UsefullTypes';
 import { getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
 import { useGetCustomSession } from 'hooks/useCustomSession';
+import { Dialog } from 'primereact/dialog';
+import ReadQR from 'components/elements/cameras/ReadQR';
 import { BsFillCaretLeftFill } from '@react-icons/all-files/bs/BsFillCaretLeftFill'
 //NIVEL GENERAL
 interface PropTopBanner {

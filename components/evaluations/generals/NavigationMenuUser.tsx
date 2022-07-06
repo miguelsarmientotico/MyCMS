@@ -131,7 +131,7 @@ const NavigationMenuUser: React.FunctionComponent = () => {
                     if (isCurrentNav(item)) {
                       return (
                         <button onClick={() => { selectTab(item) }}
-                          className="bg-gray-900 text-white block px-3 py-2 rounded-md text-base font-medium"
+                          className="w-full text-left bg-gray-900 text-white block px-3 py-2 rounded-md text-base font-medium"
                         >
                           {item.name}
                         </button>
@@ -139,7 +139,7 @@ const NavigationMenuUser: React.FunctionComponent = () => {
                     } else {
                       return (
                         <button onClick={() => { selectTab(item) }}
-                          className="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium"
+                          className="w-full text-left text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium"
                         >
                           {item.name}
                         </button>

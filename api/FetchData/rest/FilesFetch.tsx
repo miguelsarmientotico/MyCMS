@@ -77,3 +77,23 @@ export const getAllIcons = (token: any) => {
     }
   })
 }
+
+export const updateFileStoreData = (id: any, body: any, token: any) => {
+  return apiRest.put(`/updateFileStore/${id}`, body, {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      accept: 'application/json',
+    }
+  })
+}
+
+export const createFolderRequest = (body: any, token: any) => {
+  return apiRest.post(`/createFiles`, body, {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      accept: 'application/json',
+    }
+  })
+}

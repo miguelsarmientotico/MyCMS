@@ -24,9 +24,31 @@ export const getNavigationData = async (token: any) => {
       'Authorization': `Bearer ${token}`
     }
   })
-
 }
 
+export const updateLevelInfoById = (id: any, body: any, token: any) => {
+  return apiRest.put(`/updateLevel/${id}`, body, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  })
+}
+
+export const deleteLevelInfoById = (id: any, token: any) => {
+  return apiRest.delete(`/deleteLevel/${id}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  })
+}
+
+export const createLevelRequest = (body: any, token: any) => {
+  return apiRest.post(`/createLevel`, body, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  })
+}
 
 
 

@@ -4,7 +4,7 @@ import ModalSelectionIcon from "../modals/ModalSelectionIcon";
 import { IconStructure } from "types/UsefullTypes";
 
 
-interface PropsButtonSelectionIcon  {
+interface PropsButtonSelectionIcon {
   icons: IconStructure[],
   urlIcon: any,
   setUrlIcon: any
@@ -19,7 +19,7 @@ const ButtonSelectionIcon = ({ icons, urlIcon, setUrlIcon }: PropsButtonSelectio
         Cambiar Icono
       </button>
       <div className='relative h-32 w-32 bg-gray-800'>
-        <Image src={urlIcon ? urlIcon : '/file/imagen.svg'} layout='fill' />
+        <Image src={urlIcon || urlIcon == "" ? urlIcon : '/file/imagen.svg'} layout='fill' />
       </div>
 
       <ModalSelectionIcon

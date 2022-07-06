@@ -99,8 +99,6 @@ const Especifico: React.FunctionComponent = ({ levelData, origin, dataLevelsMain
             <div className='absolute top-0 w-full z-50'>
               <TopBanner dataLevelsMain={dataLevelsMain} />
             </div>
-
-
             <div className='absolute w-full top-36 flex flex-col'>
 
               <p className="px-5 py-4 z-10  text-4xl md:text-5xl font-semibold m-auto text-center text-white bg-black rounded-lg bg-opacity-40">

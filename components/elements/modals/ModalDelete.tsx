@@ -3,8 +3,8 @@ import { Button } from 'primereact/button';
 import { Dialog } from 'primereact/dialog';
 import { string } from 'yup/lib/locale';
 
-interface PropsModalDelete  {
-  item : any;
+interface PropsModalDelete {
+  item: any;
   itemLabel: string;
   visible: boolean;
   close: any;
@@ -34,7 +34,7 @@ const ModalDelete = ({ item, itemLabel, visible, deleteData, close }: PropsModal
         <div className="confirmation-content">
           <i className="pi pi-exclamation-triangle p-mr-3 mr-2" />
           ¿Estas Seguro de Eliminar este Registro?
-          <div className='ml-5 mt-3'>Registro a eliminar: <b>{item[itemLabel]}</b></div>
+          <div className='ml-5 mt-3'>Registro a eliminar: <b>{item ? item[itemLabel] : ''}</b></div>
         </div>
       </Dialog>
 

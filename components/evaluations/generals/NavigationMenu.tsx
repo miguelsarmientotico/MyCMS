@@ -61,14 +61,14 @@ const NavigationMenu: React.FunctionComponent = () => {
                     />
                   </div>
                   <div className="hidden sm:block sm:ml-6 self-end">
-                    <div className="flex">
+                    <div className="flex" >
                       {currentNav?.map((item: any) => {
                         if (isCurrentNav(item)) {
                           return (
                             <Link href={item.path}>
                               <a>
                                 <button
-                                  className="bg-gray-800 bg-opacity-50 text-white px-6 py-4 text-sm font-medium"
+                                  className="w-full bg-gray-800 bg-opacity-50 text-white px-6 py-4 text-sm font-medium"
                                 >
                                   {item.name}
                                 </button>
@@ -129,7 +129,7 @@ const NavigationMenu: React.FunctionComponent = () => {
                     if (isCurrentNav(item)) {
                       return (
                         <button onClick={() => { selectTab(item) }}
-                          className="bg-gray-900 text-white block px-3 py-2 rounded-md text-base font-medium"
+                          className="text-left w-full bg-gray-900 text-white block px-3 py-2 rounded-md text-base font-medium"
                         >
                           {item.name}
                         </button>
@@ -137,7 +137,7 @@ const NavigationMenu: React.FunctionComponent = () => {
                     } else {
                       return (
                         <button onClick={() => { selectTab(item) }}
-                          className="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium"
+                          className="text-left w-full text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium"
                         >
                           {item.name}
                         </button>
