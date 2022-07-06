@@ -109,7 +109,7 @@ export const ImageLevels = ({ levelData, breadcrumb }: PropsImageLevels) => {
     <div className='mx-8 mt-4'>
       <HeaderTitle title='Imagenes' onClick={openCreate} />
       <div className='my-2 mb-3'>
-        {level.id != LEVEL_ROOT_ID && <CustomButtonBack />}
+        {breadcrumb.length > 1 && <CustomButtonBack />}
         <BreadcrumbImagenes breadcrumb={breadcrumb} />
       </div>
     </div>

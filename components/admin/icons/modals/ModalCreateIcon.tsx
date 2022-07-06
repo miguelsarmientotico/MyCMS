@@ -1,6 +1,8 @@
-import React, { useRef, useState } from 'react';
-import { FileUpload, FileUploadHandlerParam } from 'primereact/fileupload';
+import React, { useEffect, useRef, useState } from 'react';
 import { Dialog } from 'primereact/dialog';
+import { isFormatImageFiles } from 'api/Utils/ValidateFilesImage';
+import ErrorMessageForm from 'components/admin/utils/ErrorMessageForm';
+import CustomFileUpload from 'components/evaluations/admin/forms/CustomFileUpload';
 
 
 interface PropModalCreateIcon {
@@ -10,9 +12,27 @@ interface PropModalCreateIcon {
 }
 const ModalCreateIcon = ({ visible, close, saveData }: PropModalCreateIcon) => {
 
-  const handleUpload = (e: FileUploadHandlerParam) => {
-    saveData(e.files);
+  const [errors, setErrors] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (visible) {
+      setErrors([]);
+    }
+  }, [visible])
+
+
+  const isFormValid = (files: File[]) => {
+    const { isValid, errorsMessage } = isFormatImageFiles(files);
+    setErrors(errorsMessage)
+    return isValid;
   }
+
+  const handleUpload = (files: File[]) => {
+    if (isFormValid(files)) {
+      saveData(files);
+    }
+  }
+
   return (
     <>
       <Dialog
@@ -24,29 +44,8 @@ const ModalCreateIcon = ({ visible, close, saveData }: PropModalCreateIcon) => {
         style={{ width: '50vw' }}
         baseZIndex={10}
       >
-        <div className="flex flex-col w-full space-y-8">
-          <div className="card">
-            <FileUpload
-              name="files[]"
-              url="https://primefaces.org/primereact/showcase/upload.php"
-              mode="advanced"
-              multiple
-              //onUpload={onUpload} 
-              chooseLabel="Añadir"
-              uploadLabel="Subir"
-              cancelLabel="Cancelar"
-              previewWidth={100}
-              customUpload={true}
-              emptyTemplate={
-                <p className="p-m-0">Arrastre y suelte archivos aquí para subir.</p>
-              }
-
-              itemTemplate={null}
-              headerTemplate={null}
-              uploadHandler={handleUpload}
-            />
-          </div>
-        </div>
+        <ErrorMessageForm errors={errors} />
+        <CustomFileUpload uploadHandler={handleUpload} accept="image/*" />
       </Dialog>
     </>
   );

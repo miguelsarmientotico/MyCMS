@@ -15,9 +15,9 @@ const ImageItem = ({ image, items, openImage }: PropsImageItem) => {
   const menu = useRef<any>(null);
 
 
-  return (<button className='relative w-48 h-48  border-gray-100 bg-gray-100 rounded-lg mx-2 my-2 dark:border-white dark:bg-gray-400 cursor-pointer ring-gray-200 hover:ring-2 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none dark:bg-opacity-5'>
-    <div className='relative w-48 h-48' onDoubleClick={openImage}>
-      <div className='relative w-11/12 h-3/4 mx-auto mt-3'>
+  return (<button className='relative w-48 h-48 box-border pt-3 border-gray-100 bg-gray-100 rounded-lg mx-2 my-2 dark:border-white dark:bg-gray-400 cursor-pointer ring-gray-200 hover:ring-2 ring-2 hover:ring-4 focus:ring-4 focus:ring-blue-400 focus:outline-none dark:bg-opacity-5'>
+    <div className='w-full h-full' onDoubleClick={openImage}>
+      <div className='relative w-11/12 h-3/4 mx-auto '>
         <Image src={image.url} layout='fill' draggable={false} objectFit="cover" />
       </div>
 
