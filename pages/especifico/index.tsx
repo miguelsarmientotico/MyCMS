@@ -97,18 +97,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin, dataLevelsMain
         <div className="static w-full h-screen" style={{ minHeight: "25rem", maxHeight: "50rem" }}>
           <div className="relative w-full h-full">
             <div className='absolute top-0 w-full z-50'><TopBanner dataLevelsMain={dataLevelsMain} />
-
-              <div className="invisible md:visible flex absolute w-12 h-8 left-3 top-11/12 z-1000">
-                <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={() => { router.back() }}>
-                  <div className="flex items-center">
-                    <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-black" />
-                    <p className="text-black">Atras</p>
-                  </div>
-                </button>
-              </div>
             </div>
-
-
             <div className='absolute w-full top-36 flex flex-col'>
 
               <p className="px-5 py-4 z-10  text-4xl md:text-5xl font-semibold m-auto text-center text-white bg-black rounded-lg bg-opacity-40">

@@ -11,6 +11,7 @@ import { getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
 import { useGetCustomSession } from 'hooks/useCustomSession';
 import { Dialog } from 'primereact/dialog';
 import ReadQR from 'components/elements/cameras/ReadQR';
+import { BsFillCaretLeftFill } from '@react-icons/all-files/bs/BsFillCaretLeftFill'
 //NIVEL GENERAL
 interface PropTopBanner {
   dataLevelsMain?: any;
@@ -51,7 +52,8 @@ export const TopBanner = ({ dataLevelsMain = null }: PropTopBanner) => {
 
       <AdminTopBanner />
       <div className={`flex items-center justify-between h-20 shadow-2xl bg-white ${isView ? "bg-opacity-70" : ""}`}>
-        <div className="relative h-28 w-72 mx-4">
+        {Router.pathname != "/main" && <div className='h-full ml-2 flex items-center cursor-pointer' onClick={Router.back}><BsFillCaretLeftFill className='text-3xl' /></div>}
+        <div className="relative h-20 w-56 mr-4">
           <Image src="/img/logo_pelambres.png" alt="Logo" layout="fill" objectFit="contain" />
         </div>
         <div className={`hidden items-center h-full w-full py-2 mr-10 font-semibold tracking-tighter lg:flex cursor-pointer ${isView ? "text-black" : "text-blue-900"} ${Router.pathname == "/main" ? "justify-end" : "justify-start"}`}>
