@@ -1,32 +1,68 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Toast } from 'primereact/toast';
-import { Toolbar } from 'primereact/toolbar';
-import type { Procedure } from 'types/ProcedureTypes';
-import { useGetCustomSession } from 'hooks/useCustomSession';
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner';
 import { useRouter } from 'next/router';
-import ModalDelete from 'components/elements/modals/ModalDelete';
-import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected';
-import { CustomButtonDelete, CustomButtonEdit, CustomButtonShow, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
+import {  CustomButtonShow } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import DateExam from '../common/DateExam';
 import ResultDetailQuestionModal from './ResultDetailQuestionModal';
+import { tableRows } from 'types/Constantes';
+import { getResultExamsPaginate } from 'api/FetchData/evaluations/ExamResultsService';
+import { useGetCustomSession } from 'hooks/useCustomSession';
+import CustomInputSearch from '../forms/CustomInputSearch';
+
+import { CustomDataTableLazy } from 'components/elements/tables/CustomTableLazy';
+import { Toolbar } from 'primereact/toolbar';
 
 
-const TableResultManager = ({ results }: any) => {
+interface PropsResultManager {
+  resultsPaginate: { data: any[], total: number };
+}
+
+const TableResultManager = ({ resultsPaginate }: PropsResultManager) => {
   const router = useRouter();
-
+  const session = useGetCustomSession();
   const [stateLoading, setStateLoading] = useState<boolean>(false);
   const [visibleDetail, setVisibleDetail] = useState(false);
-  const [dataTable, setDataTable] = useState(results);
+  const [data, setData] = useState(resultsPaginate.data);
+  const [totalRecords, setTotalRecords] = useState(resultsPaginate.total);
   const [result, setResult] = useState<any>(null);
   const [currentExamTitle, setCurrentExamTitle] = useState<any>();
 
   const toast = useRef<any>(null);
 
+  const [loading, setLoading] = useState(false);
+  const [lazyParams, setLazyParams] = useState({
+    first: 0,
+    rows: tableRows,
+    page: 0,
+  });
+
+  const [search, setSearch] = useState("");
   useEffect(() => {
-    setDataTable(results);
-  }, [results])
+    loadLazyData();
+  }, [lazyParams]);
+
+  const onPage = (event: any) => {
+    setLazyParams(event);
+  }
+
+  const loadLazyData = () => {
+    setLoading(true)
+    getDataAll().finally(() => { setLoading(false) });
+  }
+
+  const getDataAll = async () => {
+    const pagination = {
+      rows: lazyParams.rows,
+      page: lazyParams.page + 1,
+      search,
+    }
+    const { data, total } = await getResultExamsPaginate(session?.accessToken, pagination);
+    setData(data);
+    setTotalRecords(total);
+  }
+
 
   const showDetail = (result: any, titleExam: any) => {
     setResult({ ...result });
@@ -34,6 +70,17 @@ const TableResultManager = ({ results }: any) => {
     setVisibleDetail(true);
   }
 
+  const rightToolbarTemplate = () => {
+    return (
+      <CustomTableToolbar>
+        <CustomInputSearch onSubmit={handleSearch} />
+      </CustomTableToolbar>
+    )
+  }
+  const handleSearch = (value: string) => {
+    setLazyParams({ ...lazyParams, page: 0, first: 0 });
+    setSearch(value);
+  }
 
   /**
    * Botones de accion CREAR, EDITAR, ELIMINAR de cada umo de los elementos de la tabla
@@ -97,7 +144,7 @@ const TableResultManager = ({ results }: any) => {
   ];
 
 
-  if (!dataTable) return <p className='ml-6'>Loading...</p>
+ 
   return (
     <>
       <CustomSpinner state={stateLoading} />
@@ -105,22 +152,23 @@ const TableResultManager = ({ results }: any) => {
         <div className="p-5 overflow-y-auto border-2 shadow-2xl rounded-xl">
           <div className="datatable-crud-demo">
             <Toast ref={toast} />
-            <div className="card">
-
-              {dataTable &&
-                <CustomDataTable
-                  titulo="RESULTADOS DE LOS EXÁMENES"
-                  value={dataTable}
-                  selection={[]}
-                  onSelectionChange={null}
-                  actions={actionBody}
-                  colums={columns}
-                  isSelection={false}
-                  minWithActionBody="5rem"
-                >
-                </CustomDataTable>
-              }
-            </div>
+           
+            <Toolbar className="p-mb-4"  left={rightToolbarTemplate} />
+              <CustomDataTableLazy
+                titulo='EXÁMENES'
+                search={search}
+                value={data}
+                lazyParams={lazyParams}
+                totalRecords={totalRecords}
+                onPage={onPage}
+                loading={loading}
+                selection={[]}
+                onSelectionChange={null}
+                actions={actionBody}
+                minWithActionBody={"8rem"}
+                colums={columns}
+                isSelection={false}
+              />
 
             <ResultDetailQuestionModal
               data={result}

@@ -1,15 +1,23 @@
+import { buildQueyPagination } from "api/Utils/UtilPagination";
+import { tableRows } from "types/Constantes";
 import evaluations from "./AxiosInstance";
 
 
-export const getResultExams = async (token: any) => {
-    return evaluations.get("/examResult/getAll", {
+export const getResultExamsPaginate = async (token: any, pagination = { page: 0, rows: tableRows, search: "" }) => {
+    const query = buildQueyPagination(pagination);
+    return evaluations.get(`/examResult/getAll?${query}`, {
         headers: {
             'Authorization': `Bearer ${token}`,
         }
     }).then((response: any) => {
-        let results = response.data.data;
+        const payload = response.data.data;
+        let results:any[] = payload.data;
+        let total = payload.total;
         setNameSurname(results);
-        return response;
+        return {
+            data: results,
+            total
+        };
     });
 }
 

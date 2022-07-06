@@ -4,7 +4,7 @@ import { CustomButtonDelete, CustomButtonEdit, CustomButtonShow } from 'componen
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableToolbar } from 'components/elements/tables/CustomTable';
 import DateExam from '../../admin/common/DateExam';
 import { Badge } from 'primereact/badge';
-import { changeStateExamById, createExam, deleteExamById, editExam, getExamsAll } from 'api/FetchData/evaluations/ExamsService';
+import { changeStateExamById, createExam, deleteExamById, editExam, getExamsAllPaginate } from 'api/FetchData/evaluations/ExamsService';
 import { useGetCustomSession } from 'hooks/useCustomSession';
 import ExamDetailQuestionModal from './ExamDetailQuestionModal';
 import ModalDelete from 'components/elements/modals/ModalDelete';
@@ -13,33 +13,63 @@ import ModalCreateExam from './ModalCreateExam';
 import { Toolbar } from 'primereact/toolbar';
 import { CustomButtonCreate } from 'components/elements/buttons/CustomButtons';
 import ModalEditExam from './ModalEditExam';
+import { tableRows } from 'types/Constantes';
+import { CustomDataTableLazy } from 'components/elements/tables/CustomTableLazy';
+import CustomInputSearch from '../forms/CustomInputSearch';
 
+interface PropsExam {
+  examsPaginate: { data: any[], total: number };
+}
 
-
-const TableExam = ({ exams }: any) => {
+const TableExam = ({ examsPaginate }: PropsExam) => {
   let emptyProduct = {
     id: null,
     title: "",
   };
   const session = useGetCustomSession();
   const [visibleDetail, setVisibleDetail] = useState(false);
-  const [dataTable, setDataTable] = useState(exams);
+  const [data, setData] = useState(examsPaginate.data);
+  const [totalRecords, setTotalRecords] = useState(examsPaginate.total);
   const toast = useRef<any>(null);
   const [stateLoading, setStateLoading] = useState<boolean>(false);
   const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleEdit, setVisibleEdit] = useState(false);
   const [visibleDelete, setVisibleDelete] = useState(false);
   const [exam, setExam] = useState<any>(emptyProduct);
+  const [loading, setLoading] = useState(false);
+  const [lazyParams, setLazyParams] = useState({
+    first: 0,
+    rows: tableRows,
+    page: 0,
+  });
+  const [search, setSearch] = useState("");
+
 
   useEffect(() => {
-    setDataTable(exams);
-  }, [exams])
+    loadLazyData();
+  }, [lazyParams]);
+
+  const onPage = (event: any) => {
+    setLazyParams(event);
+  }
+
+  const loadLazyData = () => {
+    setLoading(true)
+    getDataAll().finally(() => { setLoading(false) });
+  }
+
 
   const getDataAll = async () => {
-    const res = await getExamsAll(session?.accessToken);
-    const data = await res.data;
-    setDataTable(data.data);
+    const pagination = {
+      rows: lazyParams.rows,
+      page: lazyParams.page + 1,
+      search,
+    }
+    const { data, total } = await getExamsAllPaginate(session?.accessToken, pagination);
+    setData(data);
+    setTotalRecords(total);
   }
+
   const hideCreate = () => {
     setVisibleCreate(false);
   }
@@ -49,7 +79,7 @@ const TableExam = ({ exams }: any) => {
   const hideDelete = () => {
     setVisibleDelete(false);
   }
- 
+
   const toastError = (message: any = "Ocurrio un error") => {
     toast.current.show({ severity: 'error', summary: 'Error', detail: message, life: 2000 });
   }
@@ -64,7 +94,7 @@ const TableExam = ({ exams }: any) => {
     if (responseOk) {
       await getDataAll().catch(errorResponse);
       setStateLoading(false);
-      setVisibleCreate(false);
+   //   setVisibleCreate(false);
     }
   }
 
@@ -89,16 +119,12 @@ const TableExam = ({ exams }: any) => {
   }
   const changeStateExam = async (examItem: any) => {
     let id = examItem.id;
-    //let newState = !examItem.state;
     let newState = examItem.state == 0 ? 1 : 0;
     const responseOk = await changeStateExamById(id, newState, session?.accessToken).catch(errorResponse);
     if (responseOk) {
       await getDataAll().catch(errorResponse);
-      setStateLoading(false);
-      setVisibleEdit(false);
     }
   }
-
 
   const showCreate = () => {
     setVisibleCreate(true);
@@ -137,6 +163,18 @@ const TableExam = ({ exams }: any) => {
         <CustomButtonCreate onClick={showCreate} />
       </CustomTableToolbar>
     )
+  }
+  const rightToolbarTemplate = () => {
+    return (
+      <CustomTableToolbar>
+        <CustomInputSearch onSubmit={handleSearch} />
+      </CustomTableToolbar>
+    )
+  }
+
+  const handleSearch = (value: string) => {
+    setLazyParams({ ...lazyParams, page: 0, first: 0 });
+    setSearch(value);
   }
 
   const columns: CustomDataTableColums[] = [
@@ -197,7 +235,7 @@ const TableExam = ({ exams }: any) => {
   ];
 
 
-  if (!dataTable) return <p className='ml-6'>Loading...</p>
+
   return (
     <>
       <div className="">
@@ -206,23 +244,26 @@ const TableExam = ({ exams }: any) => {
             <Toast ref={toast} />
             <CustomSpinner state={stateLoading} />
             <div className="card">
-            <Toolbar className="p-mb-4" left={leftToolbarTemplate} ></Toolbar>
-              {dataTable &&
-                <CustomDataTable
-                  titulo="EXÁMENES"
-                  value={dataTable}
-                  selection={[]}
-                  onSelectionChange={null}
-                  actions={actionBody}
-                  colums={columns}
-                  isSelection={false}
-                  minWithActionBody="14rem"
-                  
-                >
-                </CustomDataTable>
-              }
+              <Toolbar className="p-mb-4" left={leftToolbarTemplate} right={rightToolbarTemplate} />
+              <CustomDataTableLazy
+                titulo='EXÁMENES'
+                search={search}
+                value={data}
+                lazyParams={lazyParams}
+                totalRecords={totalRecords}
+                onPage={onPage}
+                loading={loading}
+                selection={[]}
+                onSelectionChange={null}
+                actions={actionBody}
+                colums={columns}
+                isSelection={false}
+              />
             </div>
-            <ExamDetailQuestionModal exam={exam} visible={visibleDetail} close={() => setVisibleDetail(false)} />
+            <ExamDetailQuestionModal
+              exam={exam}
+              visible={visibleDetail}
+              close={() => setVisibleDetail(false)} />
             <ModalDelete
               item={exam}
               itemLabel={'title'}
@@ -236,13 +277,13 @@ const TableExam = ({ exams }: any) => {
               close={hideCreate}
               onError={toastError}
             />
-              <ModalEditExam
-                exam={exam}
-                visible={visibleEdit}
-                editExam={editData}
-                close={hideEdit}
-                onError={toastError}
-              />
+            <ModalEditExam
+              exam={exam}
+              visible={visibleEdit}
+              editExam={editData}
+              close={hideEdit}
+              onError={toastError}
+            />
           </div>
         </div>
       </div>

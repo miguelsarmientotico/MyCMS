@@ -7,9 +7,7 @@ import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_DOCUMENTO_CARPETA_CONTENEDORA_
 import { FilesStructure } from "types/UsefullTypes";
 import Select from 'react-select';
 import CustomInput from "components/evaluations/admin/forms/CustomInput";
-import ButtonSelectionIcon from "./ButtonSelectionIcon";
-
-
+import ButtonSelectionIcon from "../utils/ButtonSelectionIcon";
 
 const ModalEditFile = ({ currentFile, visible, editData, close, icons, folderTypes }: any) => {
 

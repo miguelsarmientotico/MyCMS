@@ -26,7 +26,7 @@ module.exports = {
       '1000': 1000,
       '1100': 1100,
       '1200': 1200,
-      '3000':3000,
+      '3000': 3000,
     },
     fontFamily: {
       'nunito': ['Helvetica'],
@@ -82,6 +82,12 @@ module.exports = {
         'w70': '70vw',
         'w80': '80vw',
         'w90': '90vw'
+      },
+      height: {
+        '150': '35rem'
+      },
+      minHeight: {
+        '150': '35rem'
       },
       spacing: {
         '440': '440px',

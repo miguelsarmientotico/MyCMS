@@ -8,12 +8,17 @@ import { useGetCustomSession } from "hooks/useCustomSession";
 import { useRouter } from "next/router";
 import { getUsersRoles } from "api/FetchData/evaluations/RolesService";
 import CustomDropdown from "components/evaluations/admin/forms/CustomDropdown";
+import { Role, UserStore } from "types/Users/Users";
 
-
-const ModalCreateUser = ({ visible, close, createData }: any) => {
+interface PropsModalCreateUser {
+  visible: boolean;
+  close: () => void;
+  createData: (data: UserStore) => void;
+}
+const ModalCreateUser = ({ visible, close, createData }: PropsModalCreateUser) => {
   const router = useRouter();
-  const session= useGetCustomSession();
-  const [roles, setRoles] = useState<any[]>([]);
+  const session = useGetCustomSession();
+  const [roles, setRoles] = useState<Role[]>([]);
   const formik = useFormik({
     initialValues: {
       name: "",
@@ -28,14 +33,14 @@ const ModalCreateUser = ({ visible, close, createData }: any) => {
       email: Yup.string().required("Campo requerido").email("El correo electrónico debe ser un correo electrónico válido"),
       role_id: Yup.string().required("Seleccione un rol")
     }),
-    onSubmit: (valores) => onSubmit(valores)
+    onSubmit: (valores) => {
+      let roles = [valores.role_id];
+      let data = { ...valores, roles };
+      createData(data);
+    }
   });
 
-  const onSubmit = async (formulario: any) => {
-    let roles = [formulario.role_id];
-    let data = { ...formulario, roles };
-    createData(data);
-  }
+
   const getRoles = async () => {
     const res = await getUsersRoles(session?.accessToken);
     const payloadLevelData = await res.data;
@@ -59,15 +64,20 @@ const ModalCreateUser = ({ visible, close, createData }: any) => {
       <div>
         <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={close} />
         <Button label="Guardar" icon="pi pi-check" className="p-button-text" onClick={() => formik.handleSubmit()} />
-
       </div>
     );
   }
 
   return (
-    <Dialog header="Crear Usuario" draggable={false} visible={visible} breakpoints={{ '960px': '75vw', '640px': '90vw' }} style={{ width: '50vw' }} footer={renderFooter} onHide={close}>
-     
-     <CustomInput
+    <Dialog
+      header="Crear Usuario"
+      draggable={false}
+      visible={visible}
+      breakpoints={{ '960px': '75vw', '640px': '90vw' }}
+      style={{ width: '50vw' }}
+      footer={renderFooter}
+      onHide={close}>
+      <CustomInput
         label="Nombres"
         name="name"
         onChange={formik.handleChange}
@@ -111,7 +121,6 @@ const ModalCreateUser = ({ visible, close, createData }: any) => {
         touchedError={formik.errors.role_id && formik.touched.role_id}
         errors={formik.errors.role_id}
       />
-     
 
     </Dialog>
   )

@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 
 import React, { useEffect, useState } from 'react'
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
-import { getResultExams } from 'api/FetchData/evaluations/ExamResultsService';
+import {  getResultExamsPaginate } from 'api/FetchData/evaluations/ExamResultsService';
 import PageWithLayoutType from 'types/pageWithLayout';
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
@@ -17,11 +17,10 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
 
   const getPropsData = async (session: any) => {
-    const res = await getResultExams(session.accessToken);
-    const payload = await res.data;
+    const examResults = await getResultExamsPaginate(session.accessToken);
     return {
       props: {
-        examResults: payload.data
+        examResults
       }
     }
   }
@@ -55,7 +54,7 @@ const ResultManager = ({ examResults }: InferGetServerSidePropsType<typeof getSe
       <div className="font-bold text-2xl text-mainfontcolor mb-5">
         Resultados de los Exámenes
       </div>
-      <TableResultManager results={examResults}></TableResultManager>
+      <TableResultManager resultsPaginate={examResults} />
     </div >
 
 

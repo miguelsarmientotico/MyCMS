@@ -56,7 +56,7 @@ const ExamDetailQuestionModal = ({ exam, visible, close }: { exam: any, visible:
       <div className="grid  md:grid-cols-4 mx-1 text-sm ">
         <div className="font-medium ">Preguntas</div>
         <div className="col-span-3 text-gray-500">
-          {examDetail?.questions_quantity_file.filter((fileItem: any) => fileItem.number_questions).map((fileItem: any) => (
+          {examDetail?.questions_quantity_file?.filter((fileItem: any) => fileItem.number_questions).map((fileItem: any) => (
             <p key={fileItem.id} className="mb-1"><Badge value={fileItem?.number_questions + ""} severity="warning" className="mr-1"></Badge >{fileItem?.name}</p>
           ))}
         </div>

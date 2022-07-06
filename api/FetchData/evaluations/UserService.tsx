@@ -5,6 +5,8 @@ import sha256 from 'crypto-js/sha256';
 import Base64 from 'crypto-js/enc-base64';
 import Utf8 from 'crypto-js/enc-utf8';
 import Hex from 'crypto-js/enc-hex';
+import { tableRows } from "types/Constantes";
+import { buildQueyPagination } from "api/Utils/UtilPagination";
 
 export const encryptarPassword = (data: string) => {
     const secret_key = '6pG2PLEFhkowyYqjl9ecMl6e51NLDHJuiLQ6azxu75MILqdsUIW1LCv9B3JGlopq';
@@ -33,6 +35,26 @@ export const getUsersAll = async (token: any) => {
         return response;
     });
 }
+
+export const getUsersAllPaginate = async (token: any, pagination = { page: 0, rows: tableRows, search: "" }) => {
+    
+    const query = buildQueyPagination(pagination);
+    return evaluations.get(`/user/search?${query}`, {
+        headers: {
+            'Authorization': `Bearer ${token}`,
+        }
+    }).then((response: any) => {
+        const payload = response.data.data;
+        let usuarios = payload.data;
+        let total = payload.total;
+        setAuthenticationMethodAndRole(usuarios);
+        return {
+            usuarios, total
+        };
+    });
+}
+
+
 
 const setAuthenticationMethodAndRole = (usuarios: any[]) => {
     usuarios?.forEach((user: any) => {

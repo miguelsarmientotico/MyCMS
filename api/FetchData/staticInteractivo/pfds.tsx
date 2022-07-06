@@ -16,10 +16,6 @@ export const dataPFD: ItemData[] = [
                         label: 'Diagrama Balance General de Agua',
                         url: '/planos_interactivos/pfds/diagrama_balAgua/index.html',
                     },
-                    {
-                        label: 'Diagrama Repotenciamiento de Agua Recuperada',
-                        url: '/planos_interactivos/pfds/diagrama_repAgua/index.html',
-                    }
                 ]
             },
             {
@@ -29,7 +25,7 @@ export const dataPFD: ItemData[] = [
                         label: 'Diagrama Molienda y Retorno De Pebbles',
                         url: '/planos_interactivos/pfds/diagrama_moliendapebbles/index.html',
                     },
-                  
+
                 ]
             },
             {
@@ -39,7 +35,7 @@ export const dataPFD: ItemData[] = [
                         label: 'Diagrama Flotación Primaria',
                         url: '/planos_interactivos/pfds/diagrama_flotprimaria/index.html',
                     },
-                  
+
                 ]
             },
             {
@@ -69,7 +65,7 @@ export const dataPFD: ItemData[] = [
                         label: 'Diagrama Planta de Cal',
                         url: '/planos_interactivos/pfds/diagrama_plantacal/index.html',
                     },
-                  
+
                 ]
             },
             {
@@ -85,9 +81,32 @@ export const dataPFD: ItemData[] = [
                     }
                 ]
             },
-            
 
-          
+
+
+        ]
+    },
+    {
+        label: 'Sistema de Agua Recuperada',
+        items: [
+            {
+                label: 'Repotenciamiento de Agua Recuperada',
+                items: [
+                    {
+                        label: 'Sistema de Impulsión de Agua Recuperada Estación de Recirculación (ER1)',
+                        url: '/planos_interactivos/pfds/estacion_recirculacion_er1/index.html',
+                    },
+                    {
+                        label: 'Sistema de Impulsión de Agua Recuperada Estación de Recirculación (ER2)',
+                        url: '/planos_interactivos/pfds/estacion_recirculacion_er2/index.html',
+                    },
+                    {
+                        label: 'DIAGRAMA ETAPA DE GENERAL RAR',
+                        url: '/planos_interactivos/pfds/diagrama_general_rar/index.html',
+                    }
+                ]
+            },
+        
         ]
     },
     {
