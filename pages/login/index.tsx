@@ -17,6 +17,7 @@ const Login: React.FunctionComponent = () => {
 
   useEffect(() => {
     if (session) {
+      console.log(`${router?.query?.origin ? decodeURIComponent(router.query.origin + "") : '/main'}`)
       router.push(`${router?.query?.origin ? decodeURIComponent(router.query.origin + "") : '/main'}`);
     }
   }, [session, status]);
@@ -27,10 +28,7 @@ const Login: React.FunctionComponent = () => {
   const onChangePassword = (e: React.FormEvent<HTMLInputElement>): void => {
     setPassword(e.currentTarget.value);
   };
-  /**
-   * Función para procesar la Autenticación mediante el uso de credenciales
-   * @param e Object
-   */
+  
 
   const isValidForm = () => {
     setErrMsj("");
@@ -57,7 +55,6 @@ const Login: React.FunctionComponent = () => {
           redirect: false,
         }
       );
-      console.log(res);
 
       if (res.url == null || res?.error) {
         setErrMsj(res.error)
@@ -76,6 +73,7 @@ const Login: React.FunctionComponent = () => {
     let origin = router.query.origin;
     if (origin) {
       let urlOrigin = decodeURIComponent(router.query.origin + "");
+      console.log(urlOrigin)
       router.push(urlOrigin);
     } else {
       router.push("/main");
@@ -164,18 +162,13 @@ const Login: React.FunctionComponent = () => {
                   </input>
                 </div>
 
-            
+
 
                 {
                   errMsj && (<div className='w-full'>
-                    <span className="px-1.5 py-0.5 text-xs text-red-700 bg-red-100 rounded-sm text-xs font-bold  opacity-80">{errMsj}</span>
+                    <span className="px-1.5 py-0.5 text-xs text-red-700 bg-red-100 rounded-sm font-bold  opacity-80">{errMsj}</span>
                   </div>)
                 }
-
-              
-
-
-
                 {
                   /*
                 <div>
@@ -186,7 +179,7 @@ const Login: React.FunctionComponent = () => {
                 </div>
                    **/
                 }
-                
+
                 <div>
                   <button
                     className="min-w-full px-3 py-2 text-center text-white bg-blueloginbutton rounded-md"

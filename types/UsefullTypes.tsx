@@ -38,7 +38,7 @@ export type FileFolder = {
   code_secondary: string,
   count_equipments_recent?: number,
   count_maps_recent?: number,
-  count_documents_recent?:number,
+  count_documents_recent?: number,
   files: FilesStructure[]
 }
 export type FilesStructure = {
@@ -62,8 +62,20 @@ export type FilesStructure = {
   code_secondary: string,
   count_equipments_recent?: number,
   count_maps_recent?: number,
-  count_documents_recent?:number,
+  count_documents_recent?: number,
+  historicals?: HistoricalFiles[]
 
+}
+
+export interface HistoricalFiles {
+  id: number;
+  name: string;
+  tag: string;
+  cover_url: string | null;
+  file_url: string;
+  principal: number;
+  file_id: number;
+  revision: number;
 }
 
 export type FileRecursiveStructure = {
@@ -85,9 +97,9 @@ export type FileRecursiveStructure = {
   count_documents: number,
   code_primary: string,
   code_secondary: string,
-  count_equipments_recent?:number,
-  count_maps_recent?:number,
-  count_documents_recent?:number,
+  count_equipments_recent?: number,
+  count_maps_recent?: number,
+  count_documents_recent?: number,
   files: FileRecursiveStructure[]
 }
 

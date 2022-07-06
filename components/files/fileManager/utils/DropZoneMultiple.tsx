@@ -7,6 +7,7 @@ interface PropsDrop {
   setErrors: any;
   format: string;
   size: number;
+  multiple?: boolean
 }
 
 interface ValidateFile {
@@ -15,7 +16,7 @@ interface ValidateFile {
   file: File | null
 }
 
-const DropZoneMultiple = ({ files, setFiles, errors, setErrors, format, size }: PropsDrop) => {
+const DropZoneMultiple = ({ files, setFiles, errors, setErrors, format, size, multiple }: PropsDrop) => {
   const [dropZoneActive, setDropZoneActive] = useState(false);
 
   const validateFile = (file: File | null): ValidateFile => {
@@ -49,7 +50,8 @@ const DropZoneMultiple = ({ files, setFiles, errors, setErrors, format, size }: 
     e.preventDefault();
     let array: any[] = [];
     let errores: any[] = [];
-    for (var i = 0; i < e.dataTransfer.files.length; i++) {
+    let fulled = multiple ? e.dataTransfer.files.length : 1;
+    for (var i = 0; i < fulled; i++) {
       let item = e.dataTransfer.files.item(i)
       let estado = validateFile(item);
       if (estado.status)
@@ -57,8 +59,13 @@ const DropZoneMultiple = ({ files, setFiles, errors, setErrors, format, size }: 
       else
         errores.push(estado.error);
     }
-    setFiles(files?.concat(array));
-    setErrors(errors.concat(errores));
+    if (multiple) {
+      setFiles(files?.concat(array));
+      setErrors(errors.concat(errores));
+    } else {
+      setFiles(array);
+      setErrors(errores);
+    }
   }
   const handleFilesBrowser = (filesList: FileList) => {
     let array: any[] = [];
@@ -71,9 +78,13 @@ const DropZoneMultiple = ({ files, setFiles, errors, setErrors, format, size }: 
       else
         errores.push(estado.error);
     }
-
-    setFiles(files?.concat(array));
-    setErrors(errors.concat(errores));
+    if (multiple) {
+      setFiles(files?.concat(array));
+      setErrors(errors.concat(errores));
+    } else {
+      setFiles(array);
+      setErrors(errores);
+    }
   }
 
   return (
@@ -93,7 +104,7 @@ const DropZoneMultiple = ({ files, setFiles, errors, setErrors, format, size }: 
         <label htmlFor="file-upload" className="custom-file-upload">
           <i className="pi pi-cloud-upload"></i> Subir Archivos
         </label>
-        <input id="file-upload" type="file" multiple={true} accept={format}
+        <input id="file-upload" type="file" multiple={multiple ? true : false} accept={format}
           onChange={(e: ChangeEvent<HTMLInputElement>) => {
             if (e.target.files)
               handleFilesBrowser(e.target.files)

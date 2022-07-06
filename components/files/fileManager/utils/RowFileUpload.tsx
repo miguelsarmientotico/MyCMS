@@ -18,7 +18,10 @@ interface PropsFileUpload {
   ord: number,
   removeItem: (e: number) => void,
   token: string,
-  parent: string
+  parent: string,
+  setAvailability: any,
+  availability: any, toast: any
+
 }
 type StatusFile = {
   status: 0 | 1 | 2 | 3 | 4;
@@ -39,10 +42,11 @@ const rev_s = [
   }
 ]
 
-const RowFileUpload = ({ file, ord, removeItem, token, parent }: PropsFileUpload) => {
+const RowFileUpload = ({ file, ord, removeItem, token, parent, setAvailability, availability, toast }: PropsFileUpload) => {
+  const [fileName, setFileName] = useState(getNameAndExtension(file.name))
 
   const [status, setStatus] = useState<StatusFile>({ status: 0 })
-  const [nombreDocument, setNombreDocument] = useState(file.name);
+  const [nombreDocument, setNombreDocument] = useState("");
   const [firstCode, setFirstCode] = useState("");
   const [secondCode, setSecondCode] = useState("");
   const [orden, setOrden] = useState<string>(`${ord}`);
@@ -50,14 +54,19 @@ const RowFileUpload = ({ file, ord, removeItem, token, parent }: PropsFileUpload
   const [version, setVersion] = useState<any>(rev_s[0]);
   const [uploadingStatus, setUploadingStatus] = useState(0); //0 pause | 1 play
 
-  const uploader = useRef<any>(null);
+  const uploader = useRef<null | Resumable>(null);
 
-  const fileName = getNameAndExtension(file.name);
-  /* let uploader = new FileToUpload(file, `${route.query.id}`, `${session?.accessToken}`, 'file', "/createFilesStorage"); */
+  useEffect(() => {
+    let newname = getNameAndExtension(file.name);
+    setFileName(newname)
+    setNombreDocument(newname.name)
+  }, [file])
 
-  const setResumableForm = async () => {
+
+  const setResumableFormStart = async () => {
     let resumable: Resumable | null = null;
-    if (fileName.extension == ".mp4") {
+
+    if (fileName.extension == "mp4") {
       resumable = new Resumable({
         target: `${process.env.apiURL}/createFilesStorage`,
         query: {
@@ -65,7 +74,7 @@ const RowFileUpload = ({ file, ord, removeItem, token, parent }: PropsFileUpload
           parent_id: parent,
           documentType: 3,
           description: nombreDocument,
-          slug: `${ord}`,
+          slug: `${orden}`,
         },// CSRF token
         fileType: ['pdf', 'mp4'],
         headers: {
@@ -73,8 +82,9 @@ const RowFileUpload = ({ file, ord, removeItem, token, parent }: PropsFileUpload
           'Authorization': `Bearer ${token}`
         },
         testChunks: false,
-        //throttleProgressCallbacks: 1,
+        maxChunkRetries: 5
       });
+      console.log("Setting for MP4")
     } else {
       resumable = new Resumable({
         target: `${process.env.apiURL}/createFilesStorage`,
@@ -85,7 +95,7 @@ const RowFileUpload = ({ file, ord, removeItem, token, parent }: PropsFileUpload
           code_primary: firstCode,
           code_secondary: secondCode,
           description: nombreDocument,
-          slug: `${ord}`,
+          slug: `${orden}`,
         },// CSRF token
         fileType: ['pdf', 'mp4'],
         headers: {
@@ -93,16 +103,21 @@ const RowFileUpload = ({ file, ord, removeItem, token, parent }: PropsFileUpload
           'Authorization': `Bearer ${token}`
         },
         testChunks: false,
-        //throttleProgressCallbacks: 1,
+        maxChunkRetries: 5
       });
+      console.log("Setting for PDF")
     }
 
-    //resumable.assignBrowse(file,true);
-    resumable.addFile(file);
+    resumable.on('fileAdded', function (file: any) { // trigger when file picked
+      //showProgress();
+      resumable?.upload() // to actually start uploading.
+    });
 
     resumable.on('fileProgress', function (file: any) { // trigger when file progress update
-      /* console.log(Math.floor(file.progress() * 100)); */
-      setprogressL(file.progress() * 100)
+      setprogressL(parseInt((file.progress() * 100).toFixed(2)))
+      if (availability) {
+        setAvailability(false)
+      }
     });
 
     resumable.on('pause', () => {
@@ -110,37 +125,46 @@ const RowFileUpload = ({ file, ord, removeItem, token, parent }: PropsFileUpload
     })
 
     resumable.on('uploadStart', () => {
+      console.log("first")
       setUploadingStatus(1);
+      setStatus({ status: UPLOADING })
+      if (availability) {
+        setAvailability(false)
+      }
     })
 
     resumable.on('fileSuccess', () => {
       setStatus({ status: UPLOADED_SUCCESSFULL })
+      setAvailability(true);
     })
 
 
     resumable.on('fileError', function (file, response) { // trigger when there is any error
       /* alert('file uploading error.') */
       setStatus({ status: ERROR_UPLOADING })
+      if (!availability) {
+        setAvailability(true);
+      }
     });
 
     resumable.on('cancel', () => {
       setStatus({ status: CANCEL_UPLOADING })
+      if (!availability) {
+        setAvailability(true);
+      }
     })
 
-    
+    uploader.current = resumable;
+    resumable.addFile(file);
+
 
     const PromiseSuccess = new Promise(resolve => {
       resumable?.on('fileSuccess', async function (file: any, response: any) { // trigger when file upload complete
         response = JSON.parse(response);
-        //console.log(response);
         resolve(response);
-        //return response;
-        //$('#videoPreview').attr('src', response.path);
-        //$('.card-footer').show();
       });
     });
     const response = await PromiseSuccess;
-    //console.log('kjfal;skdjf', response);
     return response;
   }
 
@@ -148,7 +172,7 @@ const RowFileUpload = ({ file, ord, removeItem, token, parent }: PropsFileUpload
     return (
       <button className='flex mx-auto items-center bg-gray-50 text-black p-1 rounded border-2 border-gray-900' onClick={() => {
         console.log("Subiendo archivos");
-        updateEquipmentHandler();
+        setResumableFormStart();
       }} >
         <ImBoxRemove />Subir
       </button>
@@ -156,34 +180,36 @@ const RowFileUpload = ({ file, ord, removeItem, token, parent }: PropsFileUpload
   }
 
   const DocumentStatus = () => {
-    if (status.status == UPLOADING) {
+    if (status.status == READY_TO_UPLOAD) {
       return (
         <div className='flex flex-col justify-center'>
           <UploadButton />
           <div className='font-semibold text-black'>{`(${file.type})`}</div>
         </div>
       )
-    } else if (status.status == READY_TO_UPLOAD) {
+    } else if (status.status == UPLOADING) {
       return (
         <div className='flex'>
           <ProgressBar value={progressL} className="w-3/4" />
           {
-            uploadingStatus == 0 &&
+            uploadingStatus == 1 &&
             <button onClick={() => {
-              setUploadingStatus(1)
+              uploader.current?.pause();
+              setUploadingStatus(0);
             }}>
               <MdPauseCircleFilled className='text-2xl text-yellow-500' />
             </button>
           }
           {
-            uploadingStatus == 1 &&
+            uploadingStatus == 0 &&
             <button onClick={() => {
-              setUploadingStatus(0)
+              uploader.current?.upload();
+              setUploadingStatus(1)
             }}>
               <MdPlayCircleFilled className='text-2xl text-green-500' />
             </button>
           }
-          <button onClick={() => { cancelUpdateHandler() }}>
+          <button onClick={() => { uploader.current?.cancel() }}>
             <MdCancel className='text-2xl text-red-500' />
           </button>
         </div>
@@ -199,44 +225,17 @@ const RowFileUpload = ({ file, ord, removeItem, token, parent }: PropsFileUpload
   }
 
 
-  const updateEquipmentHandler = async () => {
-    /* setStatus({ status: UPLOADING });
-    if (file) {
-      if (fileName.extension == "pdf") {
-        await uploader.uploadFileWithProgress(setprogressL, [
-          { parameter: "file_id", value: `${route.query.id}` },
-          { parameter: "revision", value: `${version.value}` },
-          { parameter: "documentType", value: "2" },
-          { parameter: "description", value: nombreDocument },
-          { parameter: "code_primary", value: firstCode },
-          { parameter: "code_secondary", value: secondCode },
-          { parameter: "slug", value: orden },
-        ], setStatus);
-      } else {
-        await uploader.uploadFileWithProgress(setprogressL, [
-          { parameter: "file_id", value: `${route.query.id}` },
-          { parameter: "documentType", value: "3" },
-          { parameter: "tag", value: nombreDocument },
-          { parameter: "slug", value: orden },
-        ], setStatus);
-      }
-    } */
-  }
-  const cancelUpdateHandler = async () => {
-    /* uploader.canceled = true;
-    setStatus({status:CANCEL_UPLOADING})
-    setprogressL(0); */
-  }
-
-  const pauseUpdateHandler = () => {
-
-  }
-
   return (
     <tr className=''>
       <td className='w-1/12 p-2 text-center border-b-2 border-gray-50'>
         <div className='flex'>
-          <button className='text-2xl text-red-500' onClick={() => { removeItem(ord) }}><BsFillTrashFill /></button>
+          <button className='text-2xl text-red-500' onClick={() => {
+            if (status.status != UPLOADING) {
+              removeItem(ord)
+            } else {
+              toast.current.show({ severity: 'warn', summary: 'Accion negada', detail: 'Cancele la subida del archivo actual' });
+            }
+          }}><BsFillTrashFill /></button>
           <InputText id="username4" className='h-8 w-12' value={orden} onChange={(e) => setOrden(e.target.value)} />
         </div>
       </td>

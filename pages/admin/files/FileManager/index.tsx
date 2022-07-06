@@ -3,16 +3,21 @@ import MainMenu from 'components/layouts/menus/mainMenu';
 import { getServerSession } from 'next-auth';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
-import { Menu } from 'primereact/menu';
 import { getButtonsOptions, getInformationLevelFile } from 'components/files/fileManager/utils/Functions';
 import useCustomSession from 'hooks/useCustomSession';
 import { OptionsButton } from 'types/fileManager';
 import ModalCreate from 'components/files/fileManager/utils/ModalCreate';
 import BreadCrumFileAndLevel from 'components/files/fileManager/utils/BreadCrumFileAndLevel';
-import { BreadCrumFull } from 'types/UsefullTypes';
-import { CREATE_FILE, CREATE_LEVEL } from 'types/Constantes';
+import { BreadCrumFull, FileFolder, FilesStructure, LevelEstructure } from 'types/UsefullTypes';
+import { CREATE_ESPECIFIC_FILE, CREATE_FILE, CREATE_FOLDER, CREATE_LEVEL, FILE_CONTENT, LEVEL_CONTENT } from 'types/Constantes';
 import ModalUpdateFile from 'components/files/fileManager/utils/ModalUpdateFile';
 import { Toast } from 'primereact/toast';
+import { ArrowCircleRightIcon, DotsHorizontalIcon } from '@heroicons/react/outline';
+import { Menu } from 'primereact/menu'
+import FolderData from 'components/files/fileManager/DataGrid/FolderData';
+import LevelData from 'components/files/fileManager/DataGrid/LevelData';
+import { getFilesById } from 'api/FetchData/rest/FilesFetch';
+import { getLevelById, mainLevel } from 'api/FetchData/rest/LevelsFetch';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
@@ -33,13 +38,13 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const FileManager = ({ data, breadcrum }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const FileManager = ({ data, breadcrum, icons }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
   const { session, router } = useCustomSession("login");
   const toast = useRef<any>(null);
 
   const menu = useRef<any>(null);
-  const [dataContent, setDataContent] = useState<any[]>();
+  const [dataContent, setDataContent] = useState<any>(data);
   const [breadcrumContent, setBreadcrumContent] = useState<BreadCrumFull[]>([]);
 
   const [buttonsInteractions, setButtonsInteractions] = useState<OptionsButton[]>([]);
@@ -50,20 +55,18 @@ const FileManager = ({ data, breadcrum }: InferGetServerSidePropsType<typeof get
 
   useEffect(() => {
     setButtonsInteractions(getButtonsOptions(openModal, router.query.type))
-  }, [])
-
-  useEffect(() => {
     setDataContent(data);
     setBreadcrumContent(breadcrum);
   }, [data])
 
 
   const openModal = (type: any) => {
-    if (type == CREATE_LEVEL || type == CREATE_FILE) {
+    console.log(type)
+    if (type == CREATE_LEVEL || type == CREATE_FOLDER) {
       setTypeModalOpen(type);
       setVisibleModal(true);
-    } else {
-      setVisibleUploadModal(true);
+    } else if (type == CREATE_ESPECIFIC_FILE) {
+      setVisibleUploadModal(true)
     }
   }
 
@@ -72,12 +75,36 @@ const FileManager = ({ data, breadcrum }: InferGetServerSidePropsType<typeof get
     setVisibleUploadModal(false);
   }
 
+  const refreshFolderContent = async () => {
+    let request = await getFilesById(router.query.id, session?.accessToken);
+    let payload = await request.data;
+    setDataContent(payload.data[0]);
+  }
+  const refreshLevelContent = async () => {
+    let request = await getLevelById(router.query.id ? router.query.id : mainLevel, session?.accessToken);
+    let payload = await request.data;
+    setDataContent(payload.data[0]);
+  }
+
   return (
     <>
       <div className="px-8 ">
         <Toast ref={toast} />
-        <ModalCreate type={typeModalOpen} closeModal={closeModal} status={visibleModal} toast={toast} />
-        <ModalUpdateFile closeModal={closeModal} status={visibleUploadModal} toast={toast} />
+        <ModalCreate
+          type={typeModalOpen}
+          closeModal={closeModal}
+          status={visibleModal}
+          toast={toast}
+          icons={icons}
+          refreshLevel={refreshLevelContent}
+          refreshFolder={refreshFolderContent} />
+
+        <ModalUpdateFile
+          closeModal={closeModal}
+          status={visibleUploadModal}
+          toast={toast}
+          refresh={refreshFolderContent} />
+
         <div className="flex flex-row items-center justify-between flex-none w-full h-28">
           <div className="flex flex-col w-full space-y-5">
             <div className="flex flex-row justify-between w-full ">
@@ -126,12 +153,14 @@ const FileManager = ({ data, breadcrum }: InferGetServerSidePropsType<typeof get
               <i className='pi pi-plus text-white dark:text-black' style={{ fontSize: "1.3rem" }} />
             </button>
           </div>
-          <div
-            className="flex flex-row flex-wrap w-full pb-8 overflow-y-auto border-t-4"
-          >
-
-
-          </div>
+          {
+            (router.query.type && router.query.type == FILE_CONTENT) &&
+            <FolderData data={dataContent} setData={setDataContent} toast={toast} icons={icons} />
+          }
+          {
+            (router.query.type == LEVEL_CONTENT || router.query.type == undefined) &&
+            <LevelData data={dataContent} setData={setDataContent} toast={toast} icons={icons} />
+          }
         </div>
       </div>
     </>

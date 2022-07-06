@@ -1,4 +1,4 @@
-import { getBreadCrum, getFilesById } from "api/FetchData/rest/FilesFetch";
+import { getAllIcons, getBreadCrum, getFilesById } from "api/FetchData/rest/FilesFetch";
 import { getLevelById, getMainLevelData } from "api/FetchData/rest/LevelsFetch";
 import { hasPermissionRole, redirectError403 } from "api/Utils/UtilPermissions";
 import { CREATE_ESPECIFIC_FILE, CREATE_FILE, CREATE_FOLDER, CREATE_LEVEL, FILE_CONTENT, LEVEL_CONTENT } from "types/Constantes";
@@ -42,13 +42,15 @@ export const getInformationLevelFile = async (id: any, type: any, auth: Authenti
       breadcrum = resp.data;
       data = payload.data[0];
     }
+    const request = await getAllIcons(auth.session.accessToken);
+    const payload = await request.data;
+    const icons = payload.data;
     return {
-      props: { session: auth.session, data, breadcrum }
+      props: { session: auth.session, data, breadcrum, icons }
     }
   } else {
     return redirectError403();
   }
-
 }
 
 export const getButtonsOptions = (openDialog: any, type: any): OptionsButton[] => {
@@ -61,14 +63,6 @@ export const getButtonsOptions = (openDialog: any, type: any): OptionsButton[] =
           openDialog(CREATE_FOLDER)
         },
         class: "bg-blue-700"
-      },
-      {
-        label: 'Nuevo Archivo',
-        icon: 'pi pi-plus',
-        command: () => {
-          openDialog(CREATE_FILE)
-        },
-        class: "bg-green-700"
       },
       {
         label: 'Nuevo Documento',

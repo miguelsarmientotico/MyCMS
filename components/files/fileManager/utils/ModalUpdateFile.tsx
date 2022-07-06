@@ -2,35 +2,35 @@ import { useGetCustomSession } from 'hooks/useCustomSession';
 import { Dialog } from 'primereact/dialog'
 import React, { useState, useEffect, useRef } from 'react'
 import DropZoneMultiple from './DropZoneMultiple';
-import { ProgressBar } from 'primereact/progressbar';
-import { DataTable } from 'primereact/datatable';
-import { Column } from 'primereact/column';
 import { AiOutlineClear } from "@react-icons/all-files/ai/AiOutlineClear";
 import { ImBoxRemove } from "@react-icons/all-files/im/ImBoxRemove";
 import { ImCancelCircle } from "@react-icons/all-files/im/ImCancelCircle";
 import RowFileUpload from './RowFileUpload';
-import { UPLOADING } from 'types/Constantes';
 import { useRouter } from 'next/router';
 
 
 interface PropsModalUpdate {
   status: boolean,
   closeModal: () => void,
-  toast: any
+  toast: any,
+  refresh: () => Promise<void>
 }
 
-const ModalUpdateFile = ({ status, closeModal, toast }: PropsModalUpdate) => {
+const ModalUpdateFile = ({ status, closeModal, toast, refresh }: PropsModalUpdate) => {
   const [errors, setErrors] = useState<string[]>([]);
   const [files, setFiles] = useState<File[]>([]);
+  const [availableToClose, setAvailableToClose] = useState(true);
   const route = useRouter();
   const session = useGetCustomSession();
 
   const closeAndClean = () => {
-    closeModal();
-  }
-
-  const clearItems = () => {
-    setFiles([]);
+    if (availableToClose) {
+      closeModal();
+      setFiles([]);
+      refresh();
+    } else {
+      toast.current.show({ severity: 'warn', summary: 'Accion negada', detail: 'Cancele la descarga de los archivos para cerrar' });
+    }
   }
 
   const footerContent = () => {
@@ -38,7 +38,7 @@ const ModalUpdateFile = ({ status, closeModal, toast }: PropsModalUpdate) => {
       <div className='flex justify-end'>
         <div className='justify-end'>
           <div className='flex'>
-            <button className='flex items-center bg-red-500 text-white p-2 mx-1 rounded' onClick={() => { clearItems(); closeModal(); }} >
+            <button className='flex items-center bg-red-500 text-white p-2 mx-1 rounded' onClick={() => { closeAndClean(); }} >
               <ImCancelCircle />Cerrar
             </button>
           </div>
@@ -52,18 +52,24 @@ const ModalUpdateFile = ({ status, closeModal, toast }: PropsModalUpdate) => {
     setFiles(newArray);
   }
 
+
+
+
   return (
     <Dialog visible={status} onHide={closeAndClean} header={"Subir archivos"} className="w-w90 md:w-w80 xl:w-w90 max-h-10/12 overflow-y-auto" footer={footerContent}>
       <div className=''>
         <div className='text-green-600 border-l-4 border-green-600'><span className='px-2 text-sm'>{`Se han cargado ${files.length} archivos`}</span></div>
-        <DropZoneMultiple errors={errors} files={files} format=".mp4,.pdf" setErrors={setErrors} setFiles={setFiles} size={1228800000} />
+        <DropZoneMultiple errors={errors} files={files} format=".mp4,.pdf" setErrors={setErrors} setFiles={setFiles} size={1228800000} multiple={true} />
         {
           errors.length > 0 &&
           <ul className='mx-2'>
             {
-              errors.map((err) => {
+              errors.map((err, index) => {
                 return (
-                  <li>{err}</li>
+                  <li className='flex items-center'> <ImCancelCircle className='text-red-500 mx-1' onClick={() => {
+                    let nerr = errors.filter((e, pos) => index != pos);
+                    setErrors(nerr);
+                  }} /> {err}</li>
                 )
               })
             }
@@ -75,7 +81,7 @@ const ModalUpdateFile = ({ status, closeModal, toast }: PropsModalUpdate) => {
           <div className="card">
             <div className='flex'>
               <h5 className='text-xl font-semibold mt-3 mb-2 mx-2'>Documentos Cargados {`(${files.length})`}</h5>
-              <button className='my-auto p-1 flex bg-red-400 items-center rounded text-white' onClick={() => { clearItems(); }}>
+              <button className='my-auto p-1 flex bg-red-400 items-center rounded text-white' onClick={() => { setFiles([]); }}>
                 <AiOutlineClear />
               </button>
             </div>
@@ -94,7 +100,15 @@ const ModalUpdateFile = ({ status, closeModal, toast }: PropsModalUpdate) => {
                   {
                     files.map((file, index) => {
                       return (
-                        <RowFileUpload file={file} ord={index} removeItem={removeItemFIle} token={`${session?.accessToken}`} parent={`${route.query.id}`} />
+                        <RowFileUpload
+                          file={file}
+                          ord={index}
+                          removeItem={removeItemFIle}
+                          token={`${session?.accessToken}`}
+                          parent={`${route.query.id}`}
+                          setAvailability={setAvailableToClose}
+                          availability={availableToClose}
+                          toast={toast} />
                       )
                     })
                   }

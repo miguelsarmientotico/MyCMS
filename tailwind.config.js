@@ -26,6 +26,7 @@ module.exports = {
       '1000': 1000,
       '1100': 1100,
       '1200': 1200,
+      '3000':3000,
     },
     fontFamily: {
       'nunito': ['Helvetica'],
