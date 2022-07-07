@@ -115,7 +115,7 @@ const Especifico: React.FunctionComponent = ({ levelData, origin, dataLevelsMain
                             {
                               elem.images.length > 0 ?
                                 (<Image src={elem.images[0].url} alt="Logo" layout="fill" objectFit="cover" />) :
-                                (<Image src="/banner/banner-3.jpg" alt="Logo" layout="fill" objectFit="cover" />)
+                                (<Image src="/banner/GF-Banner-02.jpg" alt="Logo" layout="fill" objectFit="cover" />)
                             }
                           </div>
 

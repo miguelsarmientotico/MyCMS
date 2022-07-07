@@ -101,7 +101,7 @@ const General: React.FunctionComponent = ({ levelData, origin, dataLevelsMain }:
                         elem.url ? (
                           <Image src={elem.url} layout="fill" objectFit="cover" />
                         ) : (
-                          <Image src="/banner/Banner11.png}" layout="fill" />
+                          <Image src="/banner/GF-Banner-04.png" layout="fill" />
                         )
                       }
                     </div>

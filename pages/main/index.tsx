@@ -126,22 +126,22 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
               </div>
               <div className="flex flex-row items-center justify-end flex-1 min-w-full py-2">
                 <div className={`${active ? 'md:w-2/3' : 'md:w-full mx-8'} flex flex-col w-2/3 text-white bg-goldf-red-hard md:w-2/6 p-7 bg-opacity-60 space-y-6`}>
-                  <p className="pb-4 text-lg font-semibold border-b-4 lg:text-2xl">Planta Concentradora</p>
+                  <p className="pb-4 text-lg font-semibold border-b-4 lg:text-2xl">Planta de Procesos</p>
                   <div className="flex-1">
                     <div
                       className={`${active ? 'line-clamp overflow-hidden' : 'max-h-36 lg:max-h-72 overflow-auto'}   text-sm lg:text-lg`}
                     >
-                      El Proyecto consiste en reforzar la capacidad de procesamiento de mineral mediante la instalacion de una nueva línea de molienda y una nueva línea de flotación, para alcanzar la tasa de procesamiento de mineral máxima ambientalmente aprobada.
+                      
                     </div>
                   </div>
-                  <div className="flex justify-center">
+                  {/* <div className="flex justify-center">
                     <button
                       onMouseDown={() => setActive(!active)}
                       className="px-4 py-1 text-base text-white border-2 border-solid lg:border-4 border-colorcard2 lg:text-lg rounded-3xl lg:px-6 lg:py-2"
                     >
                       {active ? 'Ver mas' : 'Ver menos'}
                     </button>
-                  </div>
+                  </div> */}
                 </div>
               </div>
               <div className="flex flex-col justify-end min-w-full ">

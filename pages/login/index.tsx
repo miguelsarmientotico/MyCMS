@@ -111,7 +111,7 @@ const Login: React.FunctionComponent = () => {
           </div>
           <div className="relative flex flex-col items-center justify-center flex-1 h-full shadow-2xl bg-goldf-blue-hard bg-opacity-80">
             <div className="absolute top-4 right-4 h-24 w-52">
-              <Image src="/img/salares-norte-color.svg" alt="Logo" layout="fill" objectFit="fill" />
+              <Image src="/img/salares-norte-white.svg" alt="Logo" layout="fill" objectFit="fill" />
             </div>
             <div className="flex items-center w-5/6 px-4 py-4 shadow-2xl sm:px-8 2xl:px-16 lg:py-20 bg-goldf-blue-hard rounded-xl sm:w-3/6 bg-opacity-60">
               <form className="flex flex-col min-w-full space-y-4"
