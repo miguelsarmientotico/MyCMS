@@ -125,16 +125,16 @@ export const dataPFD: ItemData[] = [
                 label: 'Planta Pre-Tratamiento',
                 items: [
                     {
-                        label: 'NEUTRALIZACIÓN Y RETROLAVADO UF',
-                        url: '/planos_interactivos/pfds/cirpretratamiento/index.html',
-                    },
-                    {
                         label: 'FLOTACIÓN POR AIRE DISUELTO (FAD)',
                         url: '/planos_interactivos/pfds/sistemafad/index.html',
                     },
                     {
                         label: 'TRATAMIENTO DE LODOS DE FAD',
                         url: '/planos_interactivos/pfds/tratlodos/index.html',
+                    },
+                    {
+                        label: 'NEUTRALIZACIÓN Y RETROLAVADO UF',
+                        url: '/planos_interactivos/pfds/cirpretratamiento/index.html',
                     },
                 ]
             },
