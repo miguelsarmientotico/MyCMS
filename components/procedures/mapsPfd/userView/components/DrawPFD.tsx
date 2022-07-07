@@ -64,16 +64,13 @@ const DrawPFD = ({ shapes, currentShape, setStatusView, setCurrentShape, leyend 
           fillOpacity: 0.5,
           fillColor: color,
           snakingSpeed: 100,
-          weight:6
+          weight:6,
+          className: "animate-flicker"
         });
       }
 
       if (tipo == "polyline") {
         if (leyenda && leyenda == leyend) {
-          shape?.addTo(map).snakeIn();
-          shape?.on('snakeend', () => {
-            shape?.snakeIn();
-          })
           shape?.addTo(map);
         }
       }

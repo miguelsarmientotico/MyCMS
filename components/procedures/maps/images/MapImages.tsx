@@ -128,7 +128,7 @@ const MapImages = ({ create, edit, deleteById, images, setImages, setChangeState
     <hr className='mt-1 mb-2'>
     </hr>
     <div className='mb-2'>
-      <Button label="IMAGEN ASOCIADA" icon="pi pi-plus" className="p-button-sm p-button-success text-xs " onClick={() => setVisibleCreate(true)} />
+      <Button label="REFERENCIA" icon="pi pi-plus" className="p-button-sm p-button-success text-xs " onClick={() => setVisibleCreate(true)} />
     </div>
     <hr className='mb-2'>
     </hr>

@@ -98,6 +98,16 @@ export const getPlantById = async (id: any, token: any) => {
   });
 }
 
+export const getPlantByIdEquipments = async (id: any, token: any) => {
+  return axiosInstance.get(`/plants/getEspecificPlant/${id}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`,
+    }
+  }).then((response)=>{
+    return response.data.data.equipments;
+  });
+}
+
 const stringityCoordenada = (coordenada: ICoordenada) => {
   let data = ""
   if (coordenada.latitud && coordenada.longitud) {

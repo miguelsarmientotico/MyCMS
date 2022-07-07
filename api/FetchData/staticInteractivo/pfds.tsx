@@ -95,9 +95,23 @@ export const dataPFD: ItemData[] = [
                     {
                         label: 'Diagrama Repotenciamiento de Agua Recuperada',
                         url: '/planos_interactivos/pfds/diagrama_repAgua/index.html',
+                    },
+                    {
+                        label: 'Sistema de Impulsión de Agua Recuperada Estación de Recirculación (ER1)',
+                        url: '/planos_interactivos/pfds/estacion_recirculacion_er1/index.html',
+                    },
+                    {
+                        label: 'Sistema de Impulsión de Agua Recuperada Estación de Recirculación (ER2)',
+                        url: '/planos_interactivos/pfds/estacion_recirculacion_er2/index.html',
+                    },
+                    {
+                        label: 'DIAGRAMA ETAPA DE GENERAL RAR',
+                        url: '/planos_interactivos/pfds/diagrama_general_rar/index.html',
                     }
                 ]
-            },]
+            },
+        
+        ]
     },
     {
         label: 'Planta Desalinizadora',

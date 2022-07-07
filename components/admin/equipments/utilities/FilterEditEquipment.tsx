@@ -2,10 +2,10 @@ import CustomSelect from "components/evaluations/admin/forms/CustomSelect"
 import { EnumEditEquipment } from "types/equipment/EquipmentPart";
 
 const options =
-    [
-        { value: EnumEditEquipment.INTERACTIVO, label: "Editar Interactivo" },
-        { value: EnumEditEquipment.VIDEO, label: "Editar Video" },
-        { value: EnumEditEquipment.DATA, label: "Editar Datos" },
+    [{ value: EnumEditEquipment.VIDEO, label: "Editar Video" },
+    { value: EnumEditEquipment.DATA, label: "Editar Datos" },
+    { value: EnumEditEquipment.DOCUMENTOS, label: "Editar Documentos Asociados" },
+    { value: EnumEditEquipment.INTERACTIVO, label: "Editar Interactivo" }
     ]
 
 interface PropsFilterEditEquipment {
