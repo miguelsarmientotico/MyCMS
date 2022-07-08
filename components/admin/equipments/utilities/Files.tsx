@@ -11,7 +11,7 @@ interface PropsCustomButton {
   onClick: any,
   disabled?: any
 }
-const CustomButton = ({ label, onClick, disabled = false }: PropsCustomButton) => {
+export const CustomButton = ({ label, onClick, disabled = false }: PropsCustomButton) => {
   if (disabled) {
     return (
       <span className="custom-button">
