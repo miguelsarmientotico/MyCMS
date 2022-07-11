@@ -24,7 +24,7 @@ const SearchDocuments = ({search, files, loading, onSubmit, addDocument, isSelec
   return <>
     <div>
         <div className='text-lg text-black dark:text-white font-semibold'>Buscar</div>
-        <div className='border border-gray-400 rounded  p-4' style={{ minHeight: "16rem" }}>
+        <div className='border border-gray-400 rounded  p-4' style={{ minHeight: "10rem" }}>
           <CustomInputSearch onSubmit={onSubmit} />
 
           <div className='overflow-y-auto '>
@@ -36,7 +36,7 @@ const SearchDocuments = ({search, files, loading, onSubmit, addDocument, isSelec
 
                     {search && <div className='text-sm font-semibold mb-2 dark:text-white ' >Resultados: {files.length}</div>}
 
-                    <div className='max-h-96 overflow-x-auto' >
+                    <div className='' >
                       <FilesSearch
                         files={files}
                         addDocument={addDocument}
