@@ -80,7 +80,7 @@ export const getAllIcons = (token: any) => {
 
 
 export const getDocumentsSearch = async (value: string, token: any) => {
-  return apiRest.get(`/filesDocument?name=${value}`, {
+  return apiRest.get(`/files/search-type?documentType=2&search=${value}`, {
     headers: {
       'Authorization': `Bearer ${token}`
     }
