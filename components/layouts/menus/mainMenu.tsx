@@ -62,7 +62,7 @@ const ElementsMenu = [
   },
   {
     name: "Gestión de Documentos",
-    href: "/admin/files/FileSection",
+    href: "/admin/files/FileManager",
     icon: <CloudIcon className="h-6 " />
   },
   {

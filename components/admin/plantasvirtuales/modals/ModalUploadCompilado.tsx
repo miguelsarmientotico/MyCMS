@@ -102,21 +102,7 @@ const ModalUploadCompilado = ({ visible, close, session, plant }: PropsModalUplo
 
   }, [visible])
 
-  const confirmCloseModal = () => {
-    confirmDialog({
-      message: '¿Estas seguro de cancelar de cancelar la operación?',
-      header: 'Confirmación',
-      icon: 'pi pi-exclamation-triangle',
-      acceptLabel: "Si",
-      rejectLabel: "No",
-      accept: () => {
-        cancelarUpload();
-        close(false);
-      },
-      reject: () => { }
-    });
-  }
-
+ 
   const closeModal = () => {
     cancelarUpload();
     close(false);
@@ -128,7 +114,9 @@ const ModalUploadCompilado = ({ visible, close, session, plant }: PropsModalUplo
     return (
       <div>
         <Button label="Cancelar" icon="pi pi-times" className="p-button-text" onClick={closeModal} />
-        <Button label="Guardar" icon="pi pi-check" disabled={viewProgress} className="p-button-text" onClick={uploadFile} />
+        <Button label="Guardar" icon="pi pi-check" disabled={viewProgress} className="p-button-text" onClick={()=>{
+          //uploadFile();
+        }} />
       </div>
     );
   }

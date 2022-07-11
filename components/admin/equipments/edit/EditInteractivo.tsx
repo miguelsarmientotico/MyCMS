@@ -115,7 +115,7 @@ const EditInteractivo = ({ equipment, session, setEquipment }: any) => {
       <div className='flex justify-end space-x-4 mt-10'>
         {
           <Button label="ACTUALIZAR" disabled={viewProgress} icon="pi pi-check" className="p-button-outlined p-button-success p-button-sm" onClick={() => {
-            uploadFile();
+          //  uploadFile();
           }} />
         }
         <Button label="CANCELAR" icon="pi pi-times" className="p-button-outlined p-button-danger p-button-sm" onClick={() => {
