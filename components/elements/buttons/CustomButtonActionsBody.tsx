@@ -94,3 +94,14 @@ export const CustomButtonCreate = ({ onClick, onlyIcon = false }: PropsCustomBut
 
         </span>)
 }
+
+export const CustomButtonUpload = ({ onClick, onlyIcon = false }: PropsCustomButtonDelete) => {
+    return (
+        <span className="custom-button">
+            
+            <button className="text-indigo-600 hover:text-indigo-900" onClick={onClick}>
+                {onlyIcon ? <i className='pi pi-cloud-upload '></i> : "Subir"}
+            </button>
+
+        </span>)
+}
