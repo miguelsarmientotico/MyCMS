@@ -11,7 +11,7 @@ import ModalDelete from 'components/elements/modals/ModalDelete';
 import ModalDeleteSelected from 'components/elements/modals/ModalDeleteSelected';
 
 import { CustomDataTable, CustomDataTableColums, CustomTableActions, CustomTableHeader, CustomTableToolbar } from 'components/elements/tables/CustomTable';
-import { CustomButtonDelete, CustomButtonEdit, CustomButtonShow, CustomButtonShowLink } from 'components/elements/buttons/CustomButtonActionsBody';
+import { CustomButtonDelete, CustomButtonEdit, CustomButtonShow, CustomButtonShowLink, CustomButtonUpload } from 'components/elements/buttons/CustomButtonActionsBody';
 import { CustomButtonCreate, CustomButtonDeleteToolbar } from 'components/elements/buttons/CustomButtons';
 import ModalEditPlant from './modals/ModalEditPlant';
 import ModalCreatePlant from './modals/ModalCreatePlant';
@@ -19,6 +19,7 @@ import { createPlant, deletePlantById, editPlantById, getPlantsByFile } from 'ap
 import ModalDetailPlant from './modals/ModalDetailPlant';
 import Link from 'next/link';
 import { Button } from 'primereact/button';
+import ModalUploadCompilado from './modals/ModalUploadCompilado';
 import ModalEquipments from './modals/ModalEquipments';
 const TablePlant = ({ plants }: any) => {
   const router = useRouter();
@@ -39,6 +40,7 @@ const TablePlant = ({ plants }: any) => {
   const session = useGetCustomSession();
   const [visibleCreate, setVisibleCreate] = useState(false);
   const [visibleEdit, setVisibleEdit] = useState(false);
+  const [visibleUpload, setVisibleUpload] = useState(false);
   const [visibleDetail, setVisibleDetail] = useState(false);
   const [visibleDelete, setVisibleDelete] = useState(false);
   const [visibleEquipments, setVisibleEquipments] = useState(false);
@@ -75,6 +77,13 @@ const TablePlant = ({ plants }: any) => {
   }
   const hideDelete = () => {
     setVisibleDelete(false);
+  }
+  const hideUpload = async (update: boolean) => {
+    if (update) {
+      await getDataAll().catch(errorResponse);
+    }
+    setVisibleUpload(false);
+
   }
   const hideDeleteSelected = () => {
     setVisibleDeleteSelected(false);
@@ -148,6 +157,10 @@ const TablePlant = ({ plants }: any) => {
     setCurrentItem({ ...plant });
     setVisibleEdit(true);
   }
+  const showUpload = (plant: any) => {
+    setCurrentItem({ ...plant });
+    setVisibleUpload(true);
+  }
 
   const showEquipments = (plant: any) => {
     setCurrentItem({ ...plant });
@@ -191,14 +204,15 @@ const TablePlant = ({ plants }: any) => {
     //<button className="px-2 py-1 text-white bg-blue-500 rounded-2xl" onClick={() => viewProcedure(rowData)} >
     return (
       <CustomTableActions>
+
         <CustomButtonShow label='Equipos' onClick={() => showEquipments(rowData)} />
         <CustomButtonShow onClick={() => showDetail(rowData)} />
         <CustomButtonEdit onClick={() => showEdit(rowData)} />
+        <CustomButtonUpload onClick={() => showUpload(rowData)} onlyIcon={true}/>
         <CustomButtonDelete onClick={() => showDelete(rowData)} />
       </CustomTableActions>
     );
   }
-
 
 
 
@@ -266,7 +280,12 @@ const TablePlant = ({ plants }: any) => {
                 editData={editData}
                 close={hideEdit}
               />
-
+              <ModalUploadCompilado
+                plant={currentIten}
+                visible={visibleUpload}
+                session={session}
+                close={hideUpload}
+                />
               <ModalEquipments
                 plant={currentIten}
                 visible={visibleEquipments}
