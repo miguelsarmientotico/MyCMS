@@ -145,7 +145,9 @@ const FolderData = ({ data, setData, toast, icons }: PropsFolderData) => {
         visible={updateModalFile}
         available={availableToClose}
         setAvailable={setAvailableToClose}
-        toast={toast} />
+        toast={toast}
+        setFileView={setViewModalFile}
+        setFocusFolder={setFocusFolder} />
 
       <DisplayFileModal file={focusFolder} visible={viewModalFile} setVisible={setViewModalFile} />
       <div className="flex flex-wrap w-full pb-8 overflow-y-auto border-t-4">

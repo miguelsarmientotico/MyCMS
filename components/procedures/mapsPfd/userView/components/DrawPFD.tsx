@@ -63,7 +63,6 @@ const DrawPFD = ({ shapes, currentShape, setStatusView, setCurrentShape, leyend 
           opacity: 1,
           fillOpacity: 0.5,
           fillColor: color,
-          snakingSpeed: 100,
           weight:6,
           className: "animate-flicker"
         });

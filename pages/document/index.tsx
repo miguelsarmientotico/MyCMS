@@ -23,9 +23,9 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getServerSession(context, authOptions);
   if (session) {
 
-    const getFilesById = getFilesByIdRecursisve(queryID, session.accessToken); 
+    const getFilesById = getFilesByIdRecursisve(queryID, session.accessToken);
     const getBread = getBreadCrumByFileID(queryID, session.accessToken);
-    const getMainLevel =  getMainLevelData(session.accessToken);
+    const getMainLevel = getMainLevelData(session.accessToken);
 
     const [res, response, resMain] = await Promise.all([getFilesById, getBread, getMainLevel]);
 
@@ -33,11 +33,11 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     const bread = response.data;
     const dataLevelsMain = resMain.data.data[0];
     return {
-      props: { session, dataFile, origin: { from: 2, id: queryID }, breadcrum: bread.data, dataLevelsMain  }
+      props: { session, dataFile, origin: { from: 2, id: queryID }, breadcrum: bread.data, dataLevelsMain }
     }
   } else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -95,7 +95,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum, da
 
   return (
     <div>
-      {openModal && <PDFViewer closeModal={setOpenModal} fileInfo={myFile} />}
+      {openModal && <PDFViewer closeModal={setOpenModal} fileInfo={myFile} visible={openModal} />}
 
       <Head>
         <title>Main</title>

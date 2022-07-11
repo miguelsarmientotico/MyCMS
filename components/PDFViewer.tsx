@@ -2,9 +2,16 @@ import { Viewer, DocumentLoadEvent } from '@react-pdf-viewer/core';
 import { defaultLayoutPlugin, SidebarTab } from '@react-pdf-viewer/default-layout';
 import '@react-pdf-viewer/core/lib/styles/index.css';
 import { Worker } from '@react-pdf-viewer/core';
+import { Dialog } from 'primereact/dialog';
+
+interface PropsPDFViewer {
+  closeModal: React.Dispatch<React.SetStateAction<boolean>>,
+  fileInfo: any,
+  visible: boolean
+}
 
 //https://unpkg.com/pdfjs-dist@2.6.347/build/pdf.worker.min.js
-export const PDFViewer = ({ closeModal, fileInfo }: any) => {
+export const PDFViewer = ({ closeModal, fileInfo, visible }: PropsPDFViewer) => {
   const renderToolbar = (Toolbar: (props: any) => JSX.Element) => (
     <Toolbar>
       {(slots: any) => {
@@ -90,43 +97,38 @@ export const PDFViewer = ({ closeModal, fileInfo }: any) => {
   });
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="z-50 w-11/12 bg-coloroff h-5/6">
-        {/*Titulo*/}
-        <div className="grid grid-cols-12 gap-4 justify-items-stretch">
-          <div className="flex mt-5 ml-4 col-span-10">
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="#006c84">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+    <Dialog onHide={() => { closeModal(false) }} visible={visible} showHeader={false} className="w-11/12 h-11/12">
+      <div className="grid grid-cols-12 gap-4 justify-items-stretch">
+        <div className="flex mt-5 ml-4 col-span-10">
+          <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="#006c84">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <p className="text-2xl ml-8 font-semibold text-mainfontcolor">{fileInfo.description}</p>
+        </div>
+        <div></div>
+        <div className="w-8 h-8 mt-3 mr-4 rounded bg-colorbottom1 justify-self-end">
+          <button onClick={() => { closeModal(false) }}>
+            <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 20 20" fill="white">
+              <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
             </svg>
-            <p className="text-2xl ml-8 font-semibold text-mainfontcolor">{fileInfo.description}</p>
-          </div>
-          <div></div>
-          <div className="w-8 h-8 mt-3 mr-4 rounded bg-colorbottom1 justify-self-end">
-            <button onClick={() => { closeModal(false) }}>
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8" viewBox="0 0 20 20" fill="white">
-                <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
-              </svg>
-            </button>
-          </div>
+          </button>
         </div>
-        {/*PDF Viewer*/}
-        <div className="w-full h-full mt-3">
-          {
-            <><Worker workerUrl="/resources/pdf.worker.min.js">
-              <Viewer
-                fileUrl={fileInfo.file_url}
-                defaultScale={1.3}
-                onDocumentLoad={handleDocumentLoad}
-                plugins={[
-                  defaultLayoutPluginInstance
-                ]} />
-            </Worker></>
-          }
-        </div>
-
       </div>
-
-    </div>
+      {/*PDF Viewer*/}
+      <div className="w-full h-full mt-3">
+        {
+          <><Worker workerUrl="/resources/pdf.worker.min.js">
+            <Viewer
+              fileUrl={fileInfo.file_url}
+              defaultScale={1}
+              onDocumentLoad={handleDocumentLoad}
+              plugins={[
+                defaultLayoutPluginInstance
+              ]} />
+          </Worker></>
+        }
+      </div>
+    </Dialog>
   )
 }
 export default PDFViewer;

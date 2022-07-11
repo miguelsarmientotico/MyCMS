@@ -1,5 +1,5 @@
 import apiRest from "../AxiosInstance";
-export const mainLevel = 6;
+export const mainLevel = process.env.mainLevel;
 
 export const getMainLevelData = async (token: any) => {
   return apiRest.get(`/levelEspecific/${mainLevel}`, {

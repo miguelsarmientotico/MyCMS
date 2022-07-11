@@ -75,6 +75,7 @@ const RowFileUpload = ({ file, ord, removeItem, token, parent, setAvailability, 
           documentType: 3,
           description: nombreDocument,
           slug: `${orden}`,
+          revision: version.value
         },// CSRF token
         fileType: ['pdf', 'mp4'],
         headers: {
@@ -96,6 +97,7 @@ const RowFileUpload = ({ file, ord, removeItem, token, parent, setAvailability, 
           code_secondary: secondCode,
           description: nombreDocument,
           slug: `${orden}`,
+          revision: version.value
         },// CSRF token
         fileType: ['pdf', 'mp4'],
         headers: {
