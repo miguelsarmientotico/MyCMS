@@ -14,7 +14,7 @@ const Levels = ({ levels, navigation }: PropsLevels) => {
       label: name,
     });
   }
-  return (<>
+  return (<div className=''>
 
     {levels?.map((item: any) => {
       return <p
@@ -23,6 +23,6 @@ const Levels = ({ levels, navigation }: PropsLevels) => {
         <i className='pi pi-folder mr-1 text-gray-900 dark:text-white'></i>{item.name}
       </p>
     })}
-  </>)
+  </div>)
 }
 export default Levels;

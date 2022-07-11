@@ -15,7 +15,7 @@ import { HTML_EDITOR_EQUIPMENT } from 'types/ConstantesShape';
 import { LEVEL_ROOT_ID } from 'types/Constantes';
 import useCustomSession from 'hooks/useCustomSession';
 import { getLevel } from 'api/FetchData/levelfile/LevelFilesService';
-import { getFilesById } from 'api/FetchData/rest/FilesFetch';
+import { getDocumentsSearch, getFilesById } from 'api/FetchData/rest/FilesFetch';
 import { ChevronRightIcon } from '@heroicons/react/outline';
 import CustomPDFViewer from 'components/utils/CustomPDFViewer';
 import { CustomButtonShow } from 'components/elements/buttons/CustomButtonActionsBody';
@@ -26,6 +26,9 @@ import DocumentsSelect, { FileDocument } from '../utilities/DocumentsSelect';
 import Levels from '../utilities/Levels';
 import Files from '../utilities/Files';
 import NavigationDocuments from '../utilities/NavigationDocuments';
+import CustomInputSearch from 'components/evaluations/admin/forms/CustomInputSearch';
+import FilesSearch from '../utilities/FilesSearch';
+import SearchDocuments from '../utilities/SearchDocuments';
 interface PropsEditDocuments {
   equipment: any;
 }
@@ -47,6 +50,12 @@ const EditDocuments = ({ equipment }: PropsEditDocuments) => {
   const [currentDocuments, setCurrentDocuments] = useState<FileDocument[]>([]);
 
   const [loading, setStateLoading] = useState(false);
+
+  const [loadingSearch, setLoadingSearch] = useState(false);
+  const [search, setSearch] = useState("");
+
+  const [filesSearch, setFilesSearch] = useState<any[]>([]);
+
   const initLoading = () => {
     setLoadingDocuments(true);
   }
@@ -151,6 +160,25 @@ const EditDocuments = ({ equipment }: PropsEditDocuments) => {
   const cancelar = () => {
     getCurrentDocuments();
   }
+
+  const searchDocuments = async (search: string) => {
+    setLoadingSearch(true)
+    const files = await getDocumentsSearch(search, session?.accessToken).finally(() => { setLoadingSearch(false) });
+    setFilesSearch(files);
+
+  }
+  const handleSearch = (value: string) => {
+    setSearch(value);
+    if (value) {
+      searchDocuments(value);
+    } else {
+      setFilesSearch([]);
+    }
+
+  }
+
+
+
   return (
 
     <div>
@@ -172,10 +200,23 @@ const EditDocuments = ({ equipment }: PropsEditDocuments) => {
         <BreadCrumb items={bread} navigation={navigationBread} />
       </NavigationDocuments>
 
+      <div>
+
+      </div>
+      <SearchDocuments 
+        files={filesSearch}
+        loading={loadingSearch}
+        search={search}
+        onSubmit={handleSearch}
+        addDocument={addDocument}
+        isSelectDocument={isPresentDocument}
+      />
+  
+
       <div className='flex justify-end space-x-4 mt-10'>
         <Button label="ACTUALIZAR" icon="pi pi-check"
           className="p-button-outlined p-button-success p-button-sm" onClick={saveDocuments} />
-          
+
         <Button label="CANCELAR" icon="pi pi-times"
           className="p-button-outlined p-button-danger p-button-sm" onClick={cancelar} />
       </div>

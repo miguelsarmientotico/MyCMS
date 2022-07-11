@@ -17,7 +17,7 @@ const MenuOverlay = ({ refer, files }: PropsMenuOverlay) => {
 
   return (
     <OverlayPanel ref={refer} id="overlay_panel" style={{ width: '80vw' }} className="z-100">
-      {openModal && <PDFViewer closeModal={setOpenModal} fileInfo={myFile} />}
+      {openModal && <PDFViewer visible={openModal} closeModal={setOpenModal} fileInfo={myFile} />}
       <div className='overflow-y-auto' style={{ maxHeight: '60vh' }}>
         <div>
           {
