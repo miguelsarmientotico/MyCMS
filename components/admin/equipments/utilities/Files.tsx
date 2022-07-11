@@ -11,7 +11,7 @@ interface PropsCustomButton {
   onClick: any,
   disabled?: any
 }
-const CustomButton = ({ label, onClick, disabled = false }: PropsCustomButton) => {
+export const CustomButton = ({ label, onClick, disabled = false }: PropsCustomButton) => {
   if (disabled) {
     return (
       <span className="custom-button">
@@ -56,8 +56,8 @@ const Files = ({ files, navigation, addDocument, isSelectDocument }: PropsFiles)
 
   const openPdf = (file: any) => {
     let data = {
-      // url: file.file_url,
-      url: "http://localhost:8000/api/storage?path=archivos/file_parent_1615/1656703084_storage.pdf",
+      url: file.file_url,
+      //url: "http://localhost:8000/api/storage?path=archivos/file_parent_1615/1656703084_storage.pdf",
       title: file.description,
     }
     setCurrentPdf(data);
@@ -73,7 +73,7 @@ const Files = ({ files, navigation, addDocument, isSelectDocument }: PropsFiles)
   }
 
 
-  return <>
+  return <div className=''>
     <CustomPDFViewer visible={visible} close={hidePdf} resource={currentPdf} />
     {files?.map((item: any) => {
       if (item?.documentType == EnumTypeDocument.CONTENEDORA) {
@@ -88,9 +88,9 @@ const Files = ({ files, navigation, addDocument, isSelectDocument }: PropsFiles)
         let data = isSelectDocument(item.id);
         return (<div >
           <div className='' style={{ display: "grid", gridTemplateColumns: "1fr min-content" }} >
-            <p onClick={() => openPdf(item)}
+            <p 
               className="cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600  dark:text-white truncate">
-              <i className='pi pi-file-pdf'></i> {item.description} ({item.name})
+              <i className='pi pi-file-pdf' onClick={() => openPdf(item)}></i> {item.description}
             </p>
             <p className='ml-2'>
               <CustomButton onClick={() => { addDocument(item) }} label="Agregar" disabled={data} />
@@ -103,7 +103,7 @@ const Files = ({ files, navigation, addDocument, isSelectDocument }: PropsFiles)
 
       return <></>
     })}
-  </>
+  </div>
 }
 
 export default Files;
