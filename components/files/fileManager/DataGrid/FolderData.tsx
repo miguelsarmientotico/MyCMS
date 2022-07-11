@@ -11,7 +11,6 @@ import FileOptionBtn from '../buttons/FileOptionBtn'
 import FolderOptionBtn from '../buttons/FolderOptionBtn'
 import ModalDelete from 'components/elements/modals/ModalDelete';
 import { deleteFileById } from 'api/FetchData/files/FileService'
-import PDFViewer from 'components/PDFViewer'
 import UpdateInfoFileModal from '../modal/UpdateInfoFileModal'
 import DisplayFileModal from '../modal/DisplayFileModal'
 import ModalEditFile from 'components/admin/interactivos/modals/ModalEditFile'

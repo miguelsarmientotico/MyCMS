@@ -14,7 +14,7 @@ interface DisplayProps {
 const DisplayFileModal = ({ file, visible, setVisible }: DisplayProps) => {
   if (file?.documentType == TIPO_DOCUMENTO_ARCHIVO) {
     return (
-      <>{visible && <PDFViewer fileInfo={file} closeModal={setVisible} visible={visible} />}</>
+      <PDFViewer fileInfo={file} closeModal={setVisible} visible={visible} />
     )
   }
   else if (file?.documentType == TIPO_DOCUMENTO_VIDEO) {

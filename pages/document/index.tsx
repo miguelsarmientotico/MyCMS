@@ -95,7 +95,7 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum, da
 
   return (
     <div>
-      {openModal && <PDFViewer closeModal={setOpenModal} fileInfo={myFile} visible={openModal} />}
+      <PDFViewer closeModal={setOpenModal} fileInfo={myFile} visible={openModal} />
 
       <Head>
         <title>Main</title>
