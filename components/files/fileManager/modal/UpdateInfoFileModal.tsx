@@ -306,7 +306,7 @@ const UpdateInfoFileModal = ({ current, visible, available, toast, setAvailable,
           help={"Ingresa el nombre del Folder."}
         />
         {current?.documentType == TIPO_DOCUMENTO_ARCHIVO && <CustomInput
-          label="Codigo Inco"
+          label="Codigo Primario"
           name="cod_primario"
           value={formik.values.cod_primario}
           onChange={formik.handleChange}

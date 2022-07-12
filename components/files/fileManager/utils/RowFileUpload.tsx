@@ -260,11 +260,11 @@ const RowFileUpload = ({ file, ord, removeItem, token, parent, setAvailability, 
               </span>
               <span className="p-float-label my-6">
                 <InputText id="username2" className='h-8 w-full' value={firstCode} onChange={(e) => setFirstCode(e.target.value)} />
-                <label htmlFor="username2" className='font-bold text-pantone-325'>Codigo Inco</label>
+                <label htmlFor="username2" className='font-bold text-pantone-325'>Codigo Primario</label>
               </span>
               <span className="p-float-label my-6">
                 <InputText id="username3" className='h-8 w-full' value={secondCode} onChange={(e) => setSecondCode(e.target.value)} />
-                <label htmlFor="username3" className='font-bold text-pantone-325'>Codigo Betchel</label>
+                <label htmlFor="username3" className='font-bold text-pantone-325'>Codigo Secundario</label>
               </span>
             </>
           }
