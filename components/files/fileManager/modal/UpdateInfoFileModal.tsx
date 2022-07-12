@@ -3,12 +3,13 @@ import React, { useEffect, useRef, useState } from 'react'
 import { FilesStructure } from 'types/UsefullTypes'
 import { ImCancelCircle } from "@react-icons/all-files/im/ImCancelCircle";
 import { FaRegFilePdf } from '@react-icons/all-files/fa/FaRegFilePdf'
+import { FaPhotoVideo } from '@react-icons/all-files/fa/FaPhotoVideo'
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import { useFormik } from 'formik';
 import * as Yup from 'yup'
 import { ImBoxRemove } from '@react-icons/all-files/im/ImBoxRemove';
 import DropZoneMultiple from '../utils/DropZoneMultiple';
-import { TIPO_DOCUMENTO_ARCHIVO } from 'types/FolderTypes';
+import { TIPO_DOCUMENTO_ARCHIVO, TIPO_DOCUMENTO_VIDEO } from 'types/FolderTypes';
 import Select from 'react-select';
 import { CANCEL_UPLOADING, ERROR_UPLOADING, READY_TO_UPLOAD, REV_A, REV_B, REV_C, UPLOADED_SUCCESSFULL, UPLOADING, UPLOADING_PAUSE } from 'types/Constantes';
 import { ProgressBar } from 'primereact/progressbar';
@@ -346,7 +347,8 @@ const UpdateInfoFileModal = ({ current, visible, available, toast, setAvailable,
                     file_url: history.file_url
                   })
                 }}>
-                  <FaRegFilePdf className='text-red-500 text-2xl mx-4' />
+                  {fileInfo.documentType == TIPO_DOCUMENTO_ARCHIVO && <FaRegFilePdf className='text-red-500 text-2xl mx-4' />}
+                  {fileInfo.documentType == TIPO_DOCUMENTO_VIDEO && <FaPhotoVideo className='text-blue-400 text-2xl mx-4' />}
                   <div className='w-8/12'>{fileInfo.description}</div>
                   <div className='mx-3'>
                     {history.revision == REV_A && "Revisión A"}
