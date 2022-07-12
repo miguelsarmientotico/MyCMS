@@ -97,3 +97,12 @@ export const createFolderRequest = (body: any, token: any) => {
     }
   })
 }
+export const getDocumentsSearch = async (value: string, token: any) => {
+  return apiRest.get(`/files/search-type?documentType=2&search=${value}`, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  }).then(response => {
+    return response.data.data
+  })
+}

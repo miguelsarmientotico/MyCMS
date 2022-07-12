@@ -3,14 +3,15 @@ import React, { useEffect, useRef, useState } from 'react'
 import { FilesStructure } from 'types/UsefullTypes'
 import { ImCancelCircle } from "@react-icons/all-files/im/ImCancelCircle";
 import { FaRegFilePdf } from '@react-icons/all-files/fa/FaRegFilePdf'
+import { FaPhotoVideo } from '@react-icons/all-files/fa/FaPhotoVideo'
 import CustomInput from 'components/evaluations/admin/forms/CustomInput';
 import { useFormik } from 'formik';
 import * as Yup from 'yup'
 import { ImBoxRemove } from '@react-icons/all-files/im/ImBoxRemove';
 import DropZoneMultiple from '../utils/DropZoneMultiple';
-import { TIPO_DOCUMENTO_ARCHIVO } from 'types/FolderTypes';
+import { TIPO_DOCUMENTO_ARCHIVO, TIPO_DOCUMENTO_VIDEO } from 'types/FolderTypes';
 import Select from 'react-select';
-import { CANCEL_UPLOADING, ERROR_UPLOADING, READY_TO_UPLOAD, UPLOADED_SUCCESSFULL, UPLOADING, UPLOADING_PAUSE } from 'types/Constantes';
+import { CANCEL_UPLOADING, ERROR_UPLOADING, READY_TO_UPLOAD, REV_A, REV_B, REV_C, UPLOADED_SUCCESSFULL, UPLOADING, UPLOADING_PAUSE } from 'types/Constantes';
 import { ProgressBar } from 'primereact/progressbar';
 import { MdPauseCircleFilled } from '@react-icons/all-files/md/MdPauseCircleFilled';
 import { MdPlayCircleFilled } from '@react-icons/all-files/md/MdPlayCircleFilled';
@@ -27,7 +28,9 @@ interface UpdateFileProps {
   close: React.Dispatch<React.SetStateAction<boolean>>,
   available: boolean,
   setAvailable: React.Dispatch<React.SetStateAction<boolean>>,
-  toast: any
+  toast: any,
+  setFileView: React.Dispatch<React.SetStateAction<boolean>>,
+  setFocusFolder: React.Dispatch<React.SetStateAction<FilesStructure | undefined>>,
 }
 
 interface OptionsVersion {
@@ -35,7 +38,7 @@ interface OptionsVersion {
   name: string
 }
 
-const UpdateInfoFileModal = ({ current, visible, available, toast, setAvailable, updateFunction, close }: UpdateFileProps) => {
+const UpdateInfoFileModal = ({ current, visible, available, toast, setAvailable, updateFunction, close, setFileView, setFocusFolder }: UpdateFileProps) => {
   const session = useGetCustomSession();
   const [errors, setErrors] = useState<string[]>([]);
   const [files, setFiles] = useState<File[]>([]);
@@ -44,6 +47,7 @@ const UpdateInfoFileModal = ({ current, visible, available, toast, setAvailable,
   const uploader = useRef<null | Resumable>(null);
   const [revision, setRevision] = useState<any>({ value: 1, name: "Revisión A" });
   const [revisiones, setRevisiones] = useState<OptionsVersion[]>([{ name: "Revisión A", value: 1 }, { name: "Revisión B", value: 2 }, { name: "Revisión C", value: 3 }])
+  const [fileInfo, setFileInfo] = useState<FilesStructure>();
 
 
 
@@ -114,7 +118,8 @@ const UpdateInfoFileModal = ({ current, visible, available, toast, setAvailable,
   const getDocumentInfo = async () => {
     const request = await getFilesById(current?.id, session?.accessToken);
     const resp = await request.data;
-    let infoFile: FilesStructure = resp.data[0]
+    let infoFile: FilesStructure = resp.data[0];
+    setFileInfo(infoFile);
 
     if (infoFile.historicals && infoFile.historicals.length > 0) {
 
@@ -235,10 +240,10 @@ const UpdateInfoFileModal = ({ current, visible, available, toast, setAvailable,
 
   const UploadButton = () => {
     return (
-      <button className='flex mx-auto items-center bg-gray-50 text-black p-1 rounded border-2 border-gray-900' onClick={() => {
+      <button className='flex mx-auto items-center bg-gray-50 text-green-500 p-1 rounded border-2 border-gray-900' onClick={() => {
         updateDocumentRevision(files[0])
       }} >
-        <ImBoxRemove />Actualizar Revisión
+        <ImBoxRemove />
       </button>
     )
   }
@@ -328,8 +333,32 @@ const UpdateInfoFileModal = ({ current, visible, available, toast, setAvailable,
             onChange={formik.handleChange}
             onBlur={formik.handleBlur}
             touchedError={formik.errors.orden && formik.touched.orden}
-            errors={formik.errors.orden}
-            help={"Ingresa el nombre del Folder."} />
+            errors={formik.errors.orden} />
+        </div>
+        <div className='mt-5'>
+          <div className='font-bold'>Revisiones </div>
+          {
+            fileInfo?.historicals?.map((history) => {
+              return (
+                <div className='flex cursor-pointer' onClick={() => {
+                  setFileView(true)
+                  setFocusFolder({
+                    ...fileInfo,
+                    file_url: history.file_url
+                  })
+                }}>
+                  {fileInfo.documentType == TIPO_DOCUMENTO_ARCHIVO && <FaRegFilePdf className='text-red-500 text-2xl mx-4' />}
+                  {fileInfo.documentType == TIPO_DOCUMENTO_VIDEO && <FaPhotoVideo className='text-blue-400 text-2xl mx-4' />}
+                  <div className='w-8/12'>{fileInfo.description}</div>
+                  <div className='mx-3'>
+                    {history.revision == REV_A && "Revisión A"}
+                    {history.revision == REV_B && "Revisión B"}
+                    {history.revision == REV_C && "Revisión C"}
+                  </div>
+                </div>)
+            })
+          }
+
         </div>
         <div className='flex'>
           <div className='w-1/3'>
@@ -343,11 +372,11 @@ const UpdateInfoFileModal = ({ current, visible, available, toast, setAvailable,
               multiple={false}
             />
           </div>
-          <div className='w-2/3'>
+          <div className='w-2/3 my-auto'>
             {
               files.length > 0 &&
               <div className='mt-3 flex'>
-                <div className='flex flex-wrap'>
+                <div className='flex'>
                   <FaRegFilePdf className='text-red-500 text-2xl mx-4' /> <span className='text-sm'>{files[0]?.name}</span>
                   <Select
                     className='mx-4 z-3000 w-48'
@@ -361,14 +390,14 @@ const UpdateInfoFileModal = ({ current, visible, available, toast, setAvailable,
                   />
                   <DocumentStatus />
                 </div>
-                <button className='text-2xl text-red-500' onClick={() => {
+                <button className='text-2xl text-red-500 ml-5' onClick={() => {
                   if (statusUploading == UPLOADING || statusUploading == UPLOADING_PAUSE) {
                     toast.current.show({ severity: 'warn', summary: 'Accion negada', detail: 'Cancele la subida del archivo actual' });
                   } else {
                     setFiles([])
                   }
                 }}>
-                  <BsFillTrashFill /></button>
+                  <BsFillTrashFill className='text-xl' /></button>
               </div>
             }
           </div>

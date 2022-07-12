@@ -1,11 +1,9 @@
 import { deleteFileById } from 'api/FetchData/files/FileService'
 import { getFilesById, updateFileStoreData, updateTypeFolder } from 'api/FetchData/rest/FilesFetch'
-import { deleteLevelInfoById, getLevelById, getMainLevelData, mainLevel, updateLevelInfoById } from 'api/FetchData/rest/LevelsFetch'
+import { deleteLevelInfoById, getLevelById, mainLevel, updateLevelInfoById } from 'api/FetchData/rest/LevelsFetch'
 import ModalEditFile from 'components/admin/interactivos/modals/ModalEditFile'
-//import ModalEditFile from 'components/admin/interactivos/files/ModalEditFile'
 import ModalDelete from 'components/elements/modals/ModalDelete'
 import CustomSpinner from 'components/evaluations/admin/utilities/CustomSpinner'
-import PDFViewer from 'components/PDFViewer'
 import { useGetCustomSession } from 'hooks/useCustomSession'
 import { useRouter } from 'next/router'
 import React, { useEffect, useState } from 'react'
@@ -224,7 +222,10 @@ const LevelData = ({ data, toast, icons, setData }: PropsLevelData) => {
         visible={updateModalFile}
         available={availableToClose}
         setAvailable={setAvailableToClose}
-        toast={toast} />
+        toast={toast}
+
+        setFileView={setViewModalFile}
+        setFocusFolder={setFocusFolder} />
 
       <DisplayFileModal file={focusFolder} visible={viewModalFile} setVisible={setViewModalFile} />
       {

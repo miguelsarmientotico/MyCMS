@@ -5,7 +5,7 @@ const options =
     [{ value: EnumEditEquipment.VIDEO, label: "Editar Video" },
     { value: EnumEditEquipment.DATA, label: "Editar Datos" },
     { value: EnumEditEquipment.DOCUMENTOS, label: "Editar Documentos Asociados" },
-        //    { value: EnumEditEquipment.INTERACTIVO, label: "Editar Interactivo" }
+    { value: EnumEditEquipment.INTERACTIVO, label: "Editar Interactivo" }
     ]
 
 interface PropsFilterEditEquipment {

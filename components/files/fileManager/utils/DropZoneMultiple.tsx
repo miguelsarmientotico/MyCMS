@@ -96,7 +96,7 @@ const DropZoneMultiple = ({ files, setFiles, errors, setErrors, format, size, mu
       className={`border-dashed border-2 border-gray-400 mt-3 w-full h-full m-auto py-2 px-8 rounded-lg flex flex-col items-center 
           ${dropZoneActive ? 'border-gray-600' : ''}`}
     >
-      <div>
+      <div className='modalInput'>
         <div>
           <i className='pi pi-video text-gray-400' style={{ 'fontSize': '2em' }} />
           <span className='text-lg text-gray-400'>Arrastra y suelta aquí</span>
