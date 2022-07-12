@@ -303,7 +303,6 @@ const UpdateInfoFileModal = ({ current, visible, available, toast, setAvailable,
           onBlur={formik.handleBlur}
           touchedError={formik.errors.name && formik.touched.name}
           errors={formik.errors.name}
-          help={"Ingresa el nombre del Folder."}
         />
         {current?.documentType == TIPO_DOCUMENTO_ARCHIVO && <CustomInput
           label="Codigo Inco"
@@ -312,8 +311,7 @@ const UpdateInfoFileModal = ({ current, visible, available, toast, setAvailable,
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           touchedError={formik.errors.cod_primario && formik.touched.cod_primario}
-          errors={formik.errors.cod_primario}
-          help={"Ingresa el codigo del documento."} />}
+          errors={formik.errors.cod_primario} />}
 
         {current?.documentType == TIPO_DOCUMENTO_ARCHIVO && <CustomInput
           label="Codigo Secundario"
@@ -322,8 +320,7 @@ const UpdateInfoFileModal = ({ current, visible, available, toast, setAvailable,
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
           touchedError={formik.errors.cod_secundario && formik.touched.cod_secundario}
-          errors={formik.errors.cod_secundario}
-          help={"Ingresa el nombre del Folder."} />}
+          errors={formik.errors.cod_secundario} />}
 
         <div className='w-1/4'>
           <CustomInput
