@@ -49,16 +49,16 @@ module.exports = (phase) => {
 
     const env = {
         RELENG_API_HOST: (() => {
-            if (isDev) return 'https://services-dev-mlpinco.manualinteractivo.com/api/'
-            if (isProd) return 'https://services-qa-mlpinco.manualinteractivo.com/api/'
-            if (isStart) return 'https://services-qa-mlpinco.manualinteractivo.com/api/'
+            if (isDev) return 'https://services-salares-norte.manualinteractivo.com/api/'
+            if (isProd) return 'https://services-salares-norte.manualinteractivo.com/api/'
+            if (isStart) return 'https://services-salares-norte.manualinteractivo.com/api/'
             if (isStaging) return 'http://localhost:11639'
             return 'RESTURL_SPEAKERS:not (isDev,isProd && !isStaging,isProd && isStaging)'
         })(),
         apiURL: (() => {
-            if (isDev) return 'https://services-dev-mlpinco.manualinteractivo.com/api'
-            if (isProd) return 'https://services-qa-mlpinco.manualinteractivo.com/api'
-            if (isStart) return 'https://services-qa-mlpinco.manualinteractivo.com/api'
+            if (isDev) return 'https://services-salares-norte.manualinteractivo.com/api'
+            if (isProd) return 'https://services-salares-norte.manualinteractivo.com/api'
+            if (isStart) return 'https://services-salares-norte.manualinteractivo.com/api'
             if (isStaging) return 'http://localhost:11639'
             return 'RESTURL_SPEAKERS:not (isDev,isProd && !isStaging,isProd && isStaging)'
         })(),
@@ -76,7 +76,7 @@ module.exports = (phase) => {
     }
 
     const images = {
-        domains: ['services-dev-mlpinco.manualinteractivo.com', 'services-mlpinco.manualinteractivo.com', 'localhost'],
+        domains: ['services-dev-mlpinco.manualinteractivo.com', 'services-salares-norte.manualinteractivo.com', 'localhost'],
     };
 
 
