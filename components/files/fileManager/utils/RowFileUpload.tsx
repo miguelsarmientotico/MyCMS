@@ -244,27 +244,20 @@ const RowFileUpload = ({ file, ord, removeItem, token, parent, setAvailability, 
       <td className='w-3/12 p-2 border-b-2 border-gray-50'>
         {/*  {`${file.name}`} - <span className='font-bold'>{`${(file.size / 1024000).toFixed(3)} MB`}</span> */}
         <div className='p-3'>
-          {
-            ".mp4".includes(fileName.extension) &&
-            <span className="p-float-label my-6">
-              <InputText id="username1" className='h-8 w-full' value={nombreDocument} onChange={(e) => setNombreDocument(e.target.value)} />
-              <label htmlFor="username1" className='font-bold text-pantone-325'>Nombre</label>
-            </span>
-          }
+          <span className="p-float-label my-6">
+            <InputText id="nombreDocument" className='h-8 w-full' value={nombreDocument} onChange={(e) => setNombreDocument(e.target.value)} />
+            <label htmlFor="nombreDocument" className='font-bold text-pantone-325'>Nombre</label>
+          </span>
           {
             ".pdf".includes(fileName.extension) &&
             <>
               <span className="p-float-label my-6">
-                <InputText id="username1" className='h-8 w-full' value={nombreDocument} onChange={(e) => setNombreDocument(e.target.value)} />
-                <label htmlFor="username1" className='font-bold text-pantone-325'>Nombre</label>
+                <InputText id="firstCode" className='h-8 w-full' value={firstCode} onChange={(e) => setFirstCode(e.target.value)} />
+                <label htmlFor="firstCode" className='font-bold text-pantone-325'>Codigo Primario</label>
               </span>
               <span className="p-float-label my-6">
-                <InputText id="username2" className='h-8 w-full' value={firstCode} onChange={(e) => setFirstCode(e.target.value)} />
-                <label htmlFor="username2" className='font-bold text-pantone-325'>Codigo Primario</label>
-              </span>
-              <span className="p-float-label my-6">
-                <InputText id="username3" className='h-8 w-full' value={secondCode} onChange={(e) => setSecondCode(e.target.value)} />
-                <label htmlFor="username3" className='font-bold text-pantone-325'>Codigo Secundario</label>
+                <InputText id="secondCode" className='h-8 w-full' value={secondCode} onChange={(e) => setSecondCode(e.target.value)} />
+                <label htmlFor="secondCode" className='font-bold text-pantone-325'>Codigo Secundario</label>
               </span>
             </>
           }
