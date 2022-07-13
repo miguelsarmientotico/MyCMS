@@ -24,14 +24,14 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const queryID = context.query.id;
   const session = await getServerSession(context, authOptions);
   if (session) {
-    
-    const getFilesBy =  getFilesById(queryID, session.accessToken);
+
+    const getFilesBy = getFilesById(queryID, session.accessToken);
     const getBread = getBreadCrumByFileID(queryID, session.accessToken);
     const getEquipos = getEquiposInteractivos(queryID, session.accessToken);
-    const getMainLevel =  getMainLevelData(session.accessToken);
+    const getMainLevel = getMainLevelData(session.accessToken);
 
     const [res, response, responseData, resMain] = await Promise.all([getFilesBy, getBread, getEquipos, getMainLevel]);
-   
+
     const dataFile = res.data.data[0];
     const bread = response.data;
     const equipos = responseData.data;
@@ -42,7 +42,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     }
   } else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -102,19 +102,12 @@ const Interactivo: React.FunctionComponent = ({ dataFile, origin, breadcrum, equ
 
   return (
     <div>
-
-
-      <Head>
-        <title>Main</title>
-        <meta name="description" content="Login de la aplicacion" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
       <SidebarNav session={session} origin={origin} reload={reload} />
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
 
-          <TopBanner dataLevelsMain={dataLevelsMain}/>
+          <TopBanner dataLevelsMain={dataLevelsMain} />
           <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col flex-grow min-h-full space-y-3">
               <div className="flex ">

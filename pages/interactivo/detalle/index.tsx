@@ -73,11 +73,6 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo,
 
   return (
     <div>
-      <Head>
-        <title>Main</title>
-        <meta name="description" content="Despieces" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
       <SidebarNav session={session} origin={origin} bread={breadcrum} />
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
@@ -98,17 +93,17 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo,
                 <div>
                   <div className="w-full h-auto p-3 rounded-lg bg-colorbottom2 bg-opacity-40 space-y-2">
                     <BreadManual bread={bread}></BreadManual>
-                    
+
                     <MenuOverlay refer={op} files={files} />
 
                     <div>
                       <span className='px-3 font-sans text-2xl font-bold text-green-600'>{equipo.name} </span>
-                     
-                      <span  className="flex items-center float float-right justify-center px-3  h-9 space-x-1">
-                        
-                      <i className='pi pi-folder-open mx-2 p-3 border border-green-800 hover:bg-green-200 rounded-full cursor-pointer'
-                      onClick={(e) => { op.current.toggle(e) }} />
-                     </span>
+
+                      <span className="flex items-center float float-right justify-center px-3  h-9 space-x-1">
+
+                        <i className='pi pi-folder-open mx-2 p-3 border border-green-800 hover:bg-green-200 rounded-full cursor-pointer'
+                          onClick={(e) => { op.current.toggle(e) }} />
+                      </span>
                     </div>
 
 

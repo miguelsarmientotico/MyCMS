@@ -17,20 +17,20 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const equipoID = context.query.equipo_id;
   const session = await getServerSession(context, authOptions);
   if (session) {
-    
+
     const getEquipoBy = getEquipoInteractivoById(equipoID, session.accessToken);
-    const getMainLevel =  getMainLevelData(session.accessToken);
-    
+    const getMainLevel = getMainLevelData(session.accessToken);
+
     const [responseData, resMain] = await Promise.all([getEquipoBy, getMainLevel]);
-    
+
     const equipo = await responseData.data.data;
     const dataLevelsMain = resMain.data.data[0];
     return {
-      props: { session, equipo, dataLevelsMain}
+      props: { session, equipo, dataLevelsMain }
     }
   } else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -38,16 +38,11 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const Despiece: React.FunctionComponent = ({ equipo, dataLevelsMain}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const Despiece: React.FunctionComponent = ({ equipo, dataLevelsMain }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const { session, router } = useCustomSession("/login");
   const [equipment, setEquipment] = useState<Equipments>(equipo);
   return (
     <div>
-      <Head>
-        <title>Despieces</title>
-        <meta name="Despieces" content="Despieces" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
@@ -65,10 +60,10 @@ const Despiece: React.FunctionComponent = ({ equipo, dataLevelsMain}: InferGetSe
                     <p className="px-3 font-sans text-xl font-bold text-green-800"> {`${equipment.name}`} <span className='text-base font-semibold'>{`Tag: (${equipment.code})`}</span></p>
                   </div>
                 </div>
-                {equipment?.url_iteractivo &&  <div className='w-full h-screen'>
-                  <iframe allowFullScreen src={router.query.path+""} frameBorder="0" className='w-full h-full'></iframe>
+                {equipment?.url_iteractivo && <div className='w-full h-screen'>
+                  <iframe allowFullScreen src={router.query.path + ""} frameBorder="0" className='w-full h-full'></iframe>
                 </div>}
-               
+
               </div>
             </div>
           </section>

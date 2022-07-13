@@ -47,11 +47,6 @@ const Despiece: React.FunctionComponent = ({ equipo, dataLevelsMain, files }: In
   const op = useRef<any>();
   return (
     <div>
-      <Head>
-        <title>Despieces</title>
-        <meta name="Despieces" content="Despieces" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">

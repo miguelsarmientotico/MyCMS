@@ -7,6 +7,7 @@ import { useRouter } from 'next/router'
 import { Menubar } from 'primereact/menubar'
 import React, { useEffect, useState } from 'react'
 import { transformMenuPids } from 'api/Utils/MenuPIDS';
+import Head from 'next/head';
 
 
 const MenuBar = ({ children }: { children: React.ReactNode }) => {
@@ -54,6 +55,11 @@ const MenuBar = ({ children }: { children: React.ReactNode }) => {
   return (
 
     <div>
+      <Head>
+        <title>Manual Interactivo</title>
+        <meta name="Manual Interactivo" content="Infraestructura Complementaria" />
+        <link rel="icon" href="/img/logoSolo.png" />
+      </Head>
       <div className='relative gradient-for-customNav' style={{ height: '80px', zIndex: 1102 }}>  {/**Z Index es importante, relacion con modales de imanges*/}
         <div className='flex justify-start items-center h-full'>
           <Menubar model={menu} className={'menubarpids-pdf '} start={start} />

@@ -87,11 +87,6 @@ const Especifico: React.FunctionComponent = ({ levelData, origin, dataLevelsMain
   return (
 
     <div>
-      <Head>
-        <title>Area</title>
-        <meta name="description" content="Login de la aplicacion" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
       {/* <SidebarNav session={session} origin={origen} /> */}
       <main>
         <div className="static w-full h-screen" style={{ minHeight: "25rem", maxHeight: "50rem" }}>

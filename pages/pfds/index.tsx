@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import { Menubar } from 'primereact/menubar';
-import Link from 'next/link';
 import { menuBarPFD, tituloMenuBarPFD } from 'api/FetchData/staticInteractivo/PfdsMenuBar';
 import { GetServerSideProps } from 'next';
 import { getServerSession } from 'next-auth';
@@ -10,7 +9,6 @@ import { authOptions } from 'pages/api/auth/[...nextauth]';
 import { TituloInteractivo } from 'components/pfds-pids/TituloInteractivo';
 import { LogoInteractivoBack } from 'components/pfds-pids/LogoInteractivoBack';
 import { ContenedorIframe } from 'components/pfds-pids/ContenedorIframe';
-import Router from 'next/router';
 
 
 export const getServerSideProps: GetServerSideProps = async (context) => {

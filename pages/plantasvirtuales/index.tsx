@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import { GetServerSideProps } from 'next';
 import useCustomSession from 'hooks/useCustomSession';
-import { desencryptar, encryptar } from "api/Utils/EncryptarJS";
+import { encryptar } from "api/Utils/EncryptarJS";
 import { getServerSession } from 'next-auth';
 import { authOptions } from 'pages/api/auth/[...nextauth]';
 
@@ -18,7 +18,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     }
   } else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -40,9 +40,9 @@ const PlantasVirtuales = ({ path }: any) => {
 
 
   return <div className='iframe-container'>
-      <iframe src={urlPlanta(path)} frameBorder="0" className='w-full h-full'></iframe>
-    </div>
-  
+    <iframe src={urlPlanta(path)} frameBorder="0" className='w-full h-full'></iframe>
+  </div>
+
 }
 
 (PlantasVirtuales as PageWithLayoutType).layout = MainLayout;

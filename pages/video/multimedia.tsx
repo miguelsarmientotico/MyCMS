@@ -1,11 +1,9 @@
 import { GetServerSideProps, InferGetServerSidePropsType } from "next";
-import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
 import { BreadcrumbStructure, FileRecursiveStructure, FilesStructure } from "types/UsefullTypes";
 import { getBreadCrumByFileID, getFilesById } from "api/FetchData/rest/FilesFetch";
-import Head from 'next/head'
 import SidebarNav from "components/navigation/SidebarNav";
 import TopBanner from "components/TopBanner";
 import { ChevronLeftIcon } from "@heroicons/react/outline";
@@ -61,11 +59,6 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum, data
 
   return (
     <div>
-      <Head>
-        <title>Main</title>
-        <meta name="description" content="Login de la aplicacion" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
       <SidebarNav session={session} origin={origin} bread={breadcrum} />
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
@@ -93,16 +86,16 @@ const multimedia: React.FunctionComponent = ({ dataFile, origin, breadcrum, data
                       if (sfile.documentType == 3)
                         return (
                           <>
-                            <div className='flex flex-row items-center md:p-5   hover:scale-102 transition transform duration-200 cursor-pointer hover:bg-gray-100' 
+                            <div className='flex flex-row items-center md:p-5   hover:scale-102 transition transform duration-200 cursor-pointer hover:bg-gray-100'
                               onClick={() => { router.push({ pathname: '/video/playerMultimedia', query: { id: sfile.id } }) }}>
                               <div className='relative w-1/3 h-24 md:h-48'>
-                            
+
                                 <div>
                                   {sfile.cover_url ?
                                     <Image src={sfile.cover_url} layout='fill' /> :
                                     <Image src="/img/generalvideoinco.jpg" layout='fill' objectFit="contain" />
-                                  }  
-                                 
+                                  }
+
                                 </div>
 
                               </div>
