@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import Head from 'next/head';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/solid';
 import PageWithLayoutType from '../../types/pageWithLayout';
@@ -65,11 +64,6 @@ const Main: React.FunctionComponent = ({ data }: InferGetServerSidePropsType<typ
 
   return (
     <div>
-      <Head>
-        <title>Main</title>
-        <meta name="description" content="Login de la aplicacion" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
       <main>
         <div className="fixed">
           {

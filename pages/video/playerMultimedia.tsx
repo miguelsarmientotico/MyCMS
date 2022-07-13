@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import Head from 'next/head';
 import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
@@ -55,11 +54,6 @@ const playerMultimedia: React.FunctionComponent = ({ dataFile }: InferGetServerS
 
   return (
     <div>
-      <Head>
-        <title>Main</title>
-        <meta name="description" content="Login de la aplicacion" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
         {/* body */}
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
@@ -86,12 +80,12 @@ const playerMultimedia: React.FunctionComponent = ({ dataFile }: InferGetServerS
                 <div className='md:col-span-7'>
 
                   <div className="flex items-center justify-center w-full  border-2 shadow-xl rounded-xl ">
-                    <ReactPlayer url={file.file_url}  config={{ file: { attributes: { controlsList: 'nodownload' } } }} controls={true} width="100%" height="100%"></ReactPlayer>
+                    <ReactPlayer url={file.file_url} config={{ file: { attributes: { controlsList: 'nodownload' } } }} controls={true} width="100%" height="100%"></ReactPlayer>
                   </div>
                 </div>
               </div>
 
-            
+
             </div>
           </section>
           {/* Seccion Final */}

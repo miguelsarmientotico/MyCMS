@@ -16,6 +16,7 @@ import Link from 'next/link';
 import SidebarMenu from 'components/elements/sidebar/sidebarMenu';
 import { useRouter } from 'next/router';
 import useCustomSession from 'hooks/useCustomSession';
+import Head from 'next/head';
 
 
 interface LayoutProps {
@@ -148,6 +149,11 @@ const MainMenu: React.FunctionComponent<LayoutProps> = ({ children }) => {
   const [visible, setVisible] = useState<boolean>(false);
   return (
     <div className="relative">
+      <Head>
+        <title>Administración</title>
+        <meta name="Administración" content="Infraestructura Complementaria" />
+        <link rel="icon" href="/img/logoSolo.png" />
+      </Head>
       {
         /*
       <div className="absolute w-screen h-screen">
@@ -170,7 +176,7 @@ const MainMenu: React.FunctionComponent<LayoutProps> = ({ children }) => {
             setOption={setOption}
             elementsMenu={ElementsMenu}
           />
-          
+
         </div>
         <div className="absolute lg:hidden left-6 top-6">
           <button className="flex items-center justify-center rounded-full hover:bg-gray-50 hover:bg-opacity-30 dark:hover:bg-button-option w-9 h-9 focus:outline-none " onClick={() => setVisible(true)}>
@@ -190,7 +196,7 @@ const MainMenu: React.FunctionComponent<LayoutProps> = ({ children }) => {
               elementsMenu={ElementsMenu}
               onHide={setVisible}
             />
-            
+
           </HeaderMenu>
         </div>
         <div className="flex flex-col flex-grow min-h-full overflow-y-auto bg-white dark:bg-dark-option-general">

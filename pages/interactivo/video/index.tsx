@@ -28,13 +28,13 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   const equipoID = context.query.equipo_id;
   const session = await getServerSession(context, authOptions);
   if (session) {
-    const getFilesBy =  getFilesById(queryID, session.accessToken);
+    const getFilesBy = getFilesById(queryID, session.accessToken);
     const getBread = getBreadCrumByFileID(queryID, session.accessToken);
     const getEquiposBy = getEquipoInteractivoById(equipoID, session.accessToken);
-    const getMainLevel =  getMainLevelData(session.accessToken);
+    const getMainLevel = getMainLevelData(session.accessToken);
 
     const [res, response, responseData, resMain] = await Promise.all([getFilesBy, getBread, getEquiposBy, getMainLevel]);
-   
+
     const dataFile = res.data.data[0];
     const bread = response.data;
     const equipo = responseData.data;
@@ -44,7 +44,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
     }
   } else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -52,7 +52,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
 }
 
-const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo, dataLevelsMain}: InferGetServerSidePropsType<typeof getServerSideProps>) => {
+const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo, dataLevelsMain }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
 
   const { session, router } = useCustomSession("/login");
   //Check Type
@@ -79,17 +79,12 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo,
 
   return (
     <div>
-      <Head>
-        <title>Main</title>
-        <meta name="description" content="Login de la aplicacion" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
       <SidebarNav session={session} origin={origin} bread={breadcrum} />
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">
 
-          <TopBanner dataLevelsMain={dataLevelsMain}/>
+          <TopBanner dataLevelsMain={dataLevelsMain} />
           <section className="container flex-1 h-0 px-8 py-8 mx-auto bg-white bg-opacity-80">
             <div className="flex flex-col flex-grow min-h-full space-y-3">
               <div className="flex ">
@@ -110,7 +105,7 @@ const Detalle: React.FunctionComponent = ({ dataFile, origin, breadcrum, equipo,
                 <div className="flex-1 mt-5">
                   <div className="max-w-3xl mx-auto">
                     <div className="border-2 shadow-xl rounded-xl my mb-2 ">
-                      <ReactPlayer url={equipo.video ? equipo.video : VIDEO_DEFAULT}  config={{ file: { attributes: { controlsList: 'nodownload' } } }} controls={true} width="100%" height="100%"></ReactPlayer>
+                      <ReactPlayer url={equipo.video ? equipo.video : VIDEO_DEFAULT} config={{ file: { attributes: { controlsList: 'nodownload' } } }} controls={true} width="100%" height="100%"></ReactPlayer>
                     </div>
                   </div>
                 </div>

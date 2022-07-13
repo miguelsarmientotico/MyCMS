@@ -96,12 +96,6 @@ const DocumentView: React.FunctionComponent = ({ dataFile, origin, breadcrum, da
   return (
     <div>
       <PDFViewer closeModal={setOpenModal} fileInfo={myFile} visible={openModal} />
-
-      <Head>
-        <title>Main</title>
-        <meta name="description" content="Login de la aplicacion" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
       <SidebarNav session={session} origin={origen} />
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import Head from 'next/head';
 import { ChevronLeftIcon } from '@heroicons/react/solid';
 import PageWithLayoutType from '../../types/pageWithLayout';
 import MainLayout from '../../layouts/mainLayout';
@@ -33,7 +32,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
   }
   else {
     return {
-       redirect: {
+      redirect: {
         destination: `/login?origin=${context.resolvedUrl}`,
         permanent: false,
       },
@@ -49,11 +48,6 @@ const Troubleshooting: React.FunctionComponent = ({ data }: InferGetServerSidePr
 
   return (
     <div>
-      <Head>
-        <title>Main</title>
-        <meta name="description" content="TrobuleShooting" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
       <main className="bg-center bg-no-repeat bg-cover bg-fondo-login">
 
         <div className="flex flex-col justify-end flex-1 min-h-screen bg-white bg-opacity-80">

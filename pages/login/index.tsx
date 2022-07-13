@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import Head from 'next/head';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { UserIcon, LockClosedIcon } from '@heroicons/react/solid';
@@ -100,11 +99,6 @@ const Login: React.FunctionComponent = () => {
 
   return (
     <div>
-      <Head>
-        <title>Login</title>
-        <meta name="description" content="Login de la aplicacion" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
       <main>
         <div className="flex flex-row w-full h-screen bg-center bg-cover bg-fondo-login">
           <div className="flex-1 hidden md:block">
