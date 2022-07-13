@@ -3,7 +3,7 @@ import { Dialog } from "primereact/dialog"
 import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from 'yup'
-import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_DOCUMENTO_CARPETA_CONTENEDORA_VIDEOS, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_PLANTA_VIRTUAL, TIPO_SHARE_POINT, TIPO_SISTEMA_EVALUACION, TIPO_TROUBLESHOOTING } from "types/FolderTypes";
+import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_DOCUMENTO_CARPETA_CONTENEDORA_VIDEOS, TIPO_INSTRUCTIVOS_OPERACIONEALES, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_PLANTA_VIRTUAL, TIPO_SHARE_POINT, TIPO_SISTEMA_EVALUACION, TIPO_TROUBLESHOOTING } from "types/FolderTypes";
 import { FilesStructure } from "types/UsefullTypes";
 import Select from 'react-select';
 import CustomInput from "components/evaluations/admin/forms/CustomInput";
@@ -120,6 +120,21 @@ const ModalEditFile = ({ currentFile, visible, editData, close, icons, folderTyp
             touchedError={formik.errors.description && formik.touched.description}
             errors={formik.errors.description}
             help={"Localización en el mapa."}
+          />
+
+        </>
+      )
+      else if (tipoFolder?.id == TIPO_INSTRUCTIVOS_OPERACIONEALES)
+      return (
+        <>
+          <CustomInput
+            label="Enlace"
+            name="description"
+            value={formik.values.description}
+            onChange={formik.handleChange}
+            onBlur={formik.handleBlur}
+            touchedError={formik.errors.description && formik.touched.description}
+            errors={formik.errors.description}
           />
 
         </>

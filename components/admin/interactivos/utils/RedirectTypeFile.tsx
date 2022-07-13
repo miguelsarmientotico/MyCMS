@@ -1,8 +1,8 @@
 import { FilesStructure } from "types/UsefullTypes";
 import { MenuItem } from "primereact/menuitem";
 import { EnumInteractivoType } from "types/interactivo/InteractivoProcedure";
-import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_PLANTA_VIRTUAL } from "types/FolderTypes";
-import Router  from "next/router";
+import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_INSTRUCTIVOS_OPERACIONEALES, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_PLANTA_VIRTUAL } from "types/FolderTypes";
+import Router from "next/router";
 
 export const typeDocumentImgItemsRedirect = (file: FilesStructure, items: MenuItem) => {
   const redirectType = imgAndRedirectTypeDocument(file);
@@ -75,6 +75,13 @@ const imgAndRedirectTypeDocument = (file: FilesStructure): null | {
         imgSrc: "/folder/fDarkGreen.svg",
         redirect: () => redirectPlantaVirtual(file),
         isRedirect: true
+      }
+
+    case TIPO_INSTRUCTIVOS_OPERACIONEALES:
+      return {
+        imgSrc: "/folder/fLigthGray.svg",
+        redirect: () => {},
+        isRedirect: false
       }
 
     default:

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { FilesStructure, IconStructure, LevelEstructure } from 'types/UsefullTypes';
 import { updateTypeFolder } from 'api/FetchData/rest/FilesFetch';
-import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_DOCUMENTO_CARPETA_CONTENEDORA_VIDEOS, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_PLANTA_VIRTUAL, TIPO_SHARE_POINT, TIPO_SISTEMA_EVALUACION, TIPO_TROUBLESHOOTING } from 'types/FolderTypes';
+import { TIPO_DOCUMENTO_CARPETA_CONTENEDORA, TIPO_DOCUMENTO_CARPETA_CONTENEDORA_VIDEOS, TIPO_INSTRUCTIVOS_OPERACIONEALES, TIPO_INTERACTIVO, TIPO_PFD, TIPO_PIDS, TIPO_PLANTA_VIRTUAL, TIPO_SHARE_POINT, TIPO_SISTEMA_EVALUACION, TIPO_TROUBLESHOOTING } from 'types/FolderTypes';
 import { Toast } from 'primereact/toast';
 import useCustomSession from 'hooks/useCustomSession';
 import { getLevelById, getMainLevelData } from 'api/FetchData/rest/LevelsFetch';
@@ -26,7 +26,8 @@ const folderTypes = [
   { name: "Carpeta Plano PFD's", id: TIPO_PFD },
   { name: "Carpeta Plano PID's", id: TIPO_PIDS },
   // { name: "Carpeta TroubleShooting", id: TIPO_TROUBLESHOOTING },
-  { name: "Carpeta Plantas Virtuales", id: TIPO_PLANTA_VIRTUAL }
+  { name: "Carpeta Plantas Virtuales", id: TIPO_PLANTA_VIRTUAL },
+  { name: "Instructivos Operacionales Interactivas", id: TIPO_INSTRUCTIVOS_OPERACIONEALES }
 ]
 
 

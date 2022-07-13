@@ -15,6 +15,7 @@ export const TIPO_BUILDER = 20;
 export const BREADCRUMB_LEVEL = 1;
 export const BREADCRUMB_FILE = 2;
 export const TIPO_PLANTA_VIRTUAL = 14;
+export const TIPO_INSTRUCTIVOS_OPERACIONEALES = 30;
 
 //FronEnd
 export const TIPO_DOCUMENTO_CARPETA_CONTENEDORA_VIDEOS = 90; 
