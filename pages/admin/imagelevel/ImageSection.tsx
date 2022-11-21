@@ -31,8 +31,8 @@ function FileSection() {
   return (
     <>
       <Head>
-        <title>Admin. Imágenes</title>
-        <meta name="description" content="Admin" />
+        <title>Gestión de Imágenes</title>
+        <meta name="Gestión de imagenes" content="Gestion de imagenes por nivel" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <ImageMenu />

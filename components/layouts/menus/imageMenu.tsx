@@ -1,21 +1,15 @@
 import React, {useState, useRef} from 'react';
 import useSWR from 'swr'; 
-import IconAdmin from '../../elements/headers/iconAdmin';
-import HeaderAdmin from '../../elements/headers/headerAdmin';
 import { DatasImage } from '../../elements/views/ViewLevelsAndImages';
 import { useSession } from "next-auth/client"
 import type {UserToken} from '../../../services/auth-header';
 import {
-  PlusCircleIcon,
   PlusIcon,
-  ArrowCircleUpIcon,
 } from '@heroicons/react/outline';
 import { 
   ChevronDownIcon,
   ChevronRightIcon,
   CloudIcon,
-  ViewGridIcon,
-  ViewListIcon,
   HeartIcon,
 } from '@heroicons/react/solid';
 import type { Level } from 'types/fileManager'
@@ -218,71 +212,6 @@ const DialogOpen = (dialogParams:DialogParams) => {
       />
     )
   }
-  /**
-  if(dialogParams.type === "UpdateLevel"){
-    return(
-      <DialogUpdateLevel
-      />
-    )
-  }
-  if(dialogParams.type === "UpdateFile"){
-    return(
-      <DialogUpdateFile />) }
-  if(dialogParams.type === "OpenPDF"){
-    return(
-      <DialogOpenPDF
-      />
-    )
-  }
-  if(dialogParams.type === "OpenVideo"){
-    return(
-      <DialogOpenVideo
-      />
-    )
-  }
-  if(dialogParams.type === "ViewInfo"){
-    return(
-      <DialogViewInfo
-      />
-    )
-  } if(dialogParams.type === "MoveFile"){
-    return(
-      <DialogMoveFile
-      />
-    )
-  }
-  if(dialogParams.type === "MoveLevel"){
-    return(
-      <DialogMoveLevel
-      />
-    )
-  }
-  if(dialogParams.type === "CopiarLevel"){
-    return(
-      <DialogOpenVideo
-      />
-    )
-  }
-  if(dialogParams.type === "CopiarFile"){
-    return(
-      <DialogAddLevel
-      />
-    )
-  }
-  if(dialogParams.type === "RomoveLevel"){
-    return(
-      <DialogRemoveLevel
-      />
-    )
-  }
-  if(dialogParams.type === "RemoveFile"){
-    return(
-      <RemoveFile
-      />
-    )
-  }
-  
-    */
 
   return (
     <>
@@ -322,7 +251,7 @@ const ImageMenu = () => {
   const isRefreshing = isValidating && (typeof data !== 'undefined');
 
   /**Funcion de Historial de Navegación*/
-  const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Home", id:'', type:"level"}]);
+  const [enlaceHistory, setEnlaceHistory] = useState<EnlaceHistory[]>([{name: "Inicio", id:'', type:"level"}]);
   /**Funcion de Abrir Dialog*/ 
   const [isLevel, setIsLevel] = useState<boolean>(true);
   const [isFolder, setIsFolder] = useState<boolean>(false);
@@ -473,7 +402,7 @@ const ImageMenu = () => {
             <div className="flex flex-col w-full space-y-5">
               <div className="flex flex-row justify-between w-full ">
                 <p className="text-xl font-extrabold font-nunito dark:text-white">
-                  Imagenes
+                  Gestión de Imágenes
                 </p>
                 <div className="flex flex-row items-center flex-none invisible h-8 px-2 lg:visible space-x-6">
                   {

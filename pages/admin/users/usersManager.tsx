@@ -4,24 +4,18 @@ import MainMenu from '../../../components/layouts/menus/mainMenu';
 import Pagination from 'components/evaluations/pagination/Pagination';
 import { getSession, useSession } from 'next-auth/client';
 import { useRouter } from 'next/router';
-import SearchAdmin from 'components/elements/searchs/searchAdmin';
-import HeaderAdmin from 'components/elements/headers/headerAdmin'; 
-
 
 import { Button } from 'primereact/button';
 import { confirmDialog } from 'primereact/confirmdialog';
-import { Dialog } from 'primereact/dialog';
 import { Toast } from 'primereact/toast';
 import React, { useEffect, useRef, useState } from 'react'
-import { InputText } from 'primereact/inputtext';
 import { Badge } from 'primereact/badge';
 import UserDetailModal from 'components/users/UserDetailModal';
 import UserCreateModal from 'components/users/UserCreateModal';
 import UserEditModal from 'components/users/UserEditModal';
 import { GetServerSideProps, InferGetServerSidePropsType } from 'next';
 import { deleteUsersById, getUsersAll } from 'api/FetchData/evaluations/UserService';
-import searchAdmin from 'components/elements/searchs/searchAdmin';
-import headerAdmin from 'components/elements/headers/headerAdmin';
+import Search from 'components/elements/searchs/Search';
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context);
@@ -52,6 +46,22 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
   const toast = useRef<any>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [currentTableData, setCurrentTableData] = useState<any>([]);
+  const [usersTable, setUsersTable] = useState<any[]>(dataUsers)
+  const [searchUser, setSearchUser] = useState("")
+
+  const handleChangeUser = e => {
+    setSearchUser(e.target.value)
+    filtrar(e.target.value)
+  }
+
+  const filtrar = (terminoBusqueda: any) => {
+    var resultadosBusqueda = usersTable.filter((elemento) => {
+      if (elemento.name.toString().toLowerCase().includes(terminoBusqueda.toLowerCase())) {
+        return elemento;
+      }
+    });
+    setUsers(resultadosBusqueda);
+  }
 
   const PageSize = 20;
 
@@ -92,9 +102,10 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
   const getUsers = async () => {
     const res = await getUsersAll(session?.accessToken);
     const payloadLevelData = await res.data;
-    console.log(payloadLevelData);
+    console.log("Informacion obtenida", payloadLevelData);
     try {
       setUsers(payloadLevelData.data);
+      setUsersTable(payloadLevelData.data);
     } catch (err) {
       console.log(err)
     }
@@ -178,10 +189,23 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
         </button>
       )
   }
+  const ButtonResetPassword = (userItem: any) => {
+    return userItem.sso ? (
+      <button className="disabled:text-gray-300 disabled:opacity-50 cursor-not-allowed mx-4" disabled >
+        Reiniciar
+      </button>
+    )
+      :
+      (
+        <button className="text-red-600 hover:text-red-800 mx-4" onClick={() => confirm2(userItem.id)}>
+          Reiniciar
+        </button>
+      )
+  }
 
   return (
     <div className="w-full  bg-white dark:bg-dark-option-general">
-      
+
       <div className="max-w-7xl mt-4">
 
         <div className="grid grid-flow-col justify-items-end mb-1 mx-4">
@@ -190,10 +214,14 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
               Usuarios
             </div>
           </div>
+          <div className="justify-self-center w-full">
+            <Search users={users} searchUser={searchUser} handleChangeUser={handleChangeUser} />
+          </div>
           <div className="">
             <Button label="Crear" icon="pi pi-plus" className=" p-button-sm p-button-info" onClick={() => setStateCreate(true)} />
           </div>
         </div>
+
         <Toast ref={toast} />
 
         <div className="mx-2">
@@ -216,13 +244,13 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
                           scope="col"
                           className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-4/12"
                         >
-                          Email
+                          Correo Electrónico
                         </th>
                         <th
                           scope="col"
                           className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider w-4/12"
                         >
-                          Rol
+                          Rol Asignado
                         </th>
                         <th
                           scope="col"
@@ -269,7 +297,7 @@ const UsersManager = ({ dataUsers }: InferGetServerSidePropsType<typeof getServe
                             </button>
                             {ButtonEditar(userItem)}
                             {ButtonEliminar(userItem)}
-
+                            {ButtonResetPassword(userItem)}
                           </td>
                         </tr>
                       ))}

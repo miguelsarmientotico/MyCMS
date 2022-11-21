@@ -9,9 +9,9 @@ import UserPasswordModal from './users/UserPasswordModal';
 import router from 'next/router';
 
 const navigation = [
-  { name: 'Documentos', href: '/admin/files/FileSection', current: false },
-  { name: 'Imagen Nivel', href: '/admin/imagelevel/ImageSection', current: false },
-  { name: 'Evaluaciones', href: '/evaluacion/admin/QuestionManager', current: false },
+  { name: 'Gestión de documentos', href: '/admin/files/FileSection', current: false },
+  { name: 'Gestión de imágenes', href: '/admin/imagelevel/ImageSection', current: false },
+  { name: 'Gestión de usuarios', href: '/admin/users/usersManager', current: false },
 ]
 function classNames(...classes: any) {
   return classes.filter(Boolean).join(' ')
@@ -89,7 +89,7 @@ export default function AdminTopBanner() {
                 </div>
                 <div className="hidden sm:block sm:ml-6">
                   <div className="flex space-x-4">
-                    <Link href="/main">
+                    {/* <Link href="/main">
                       <button
                         className={classNames(false ? 'bg-gray-900 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white',
                           'px-3 py-2 rounded-md text-sm font-medium'
@@ -98,7 +98,7 @@ export default function AdminTopBanner() {
                       >
                         Inicio
                       </button>
-                    </Link>
+                    </Link> */}
                     {session?.rol == 'admin' && navigation.map((item) => (
                       <Link href={item.href}>
                         <button

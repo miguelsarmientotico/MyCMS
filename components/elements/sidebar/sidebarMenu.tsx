@@ -30,7 +30,7 @@ const SidebarMenu:React.FC<PropsMenu> = (props:PropsMenu) => {
               Antapaccay
             </p>
             <p className="text-xs dark:text-dark-text">
-              Admin
+              Administrador
             </p>
           </div>
         </div>

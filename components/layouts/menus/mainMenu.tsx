@@ -40,96 +40,56 @@ const StateMain = () => {
 };
 
 const ElementsMenu = [
-  {
-    name: "GENERAL",
-    href: null,
-    icon: null
-  },
+  // {
+  //   name: "GENERAL",
+  //   href: null,
+  //   icon: null
+  // },
   // {
   //   name: "Dashboard",
   //   href: "/admin/Dashboard",
   //   icon: <CloudIcon className="h-6 " />
   // },
   {
-    name: "DOCUMENTOS",
+    name: "GESTIÓN DE DOCUMENTOS",
     href: null,
     icon: null,
   },
   {
-    name: "Gestion de Documentos",
+    name: "Documentos",
     href: "/admin/files/FileSection",
     icon: <CloudIcon className="h-6 " />,
   },
   {
-    name: "Gestion de Imagenes por Nivel",
+    name: "Imágenes por nivel",
     href: "/admin/imagelevel/ImageSection",
     icon: <CloudIcon className="h-6 " />,
   },
   {
-    name: "Gestion de Iconos",
+    name: "Íconos",
     href: "/admin/icons/IconSection",
     icon: <CloudIcon className="h-6 "/>
   },
   {
-    name: "PROCEDIMIENTOS",
+    name: "GESTIÓN DE USUARIOS",
     href: null,
     icon: null,
   },
   {
-    name: "Registrar Procedimiento",
-    href: "/admin/registroplanos/registerProcedure",
-    icon: <CloudIcon className="h-6 " />,
-  },
-  {
-    name: "Registrar Map Types",
-    href: "/admin/registroplanos/registerMapType",
-    icon: <CloudIcon className="h-6 " />,
-  },
-  {
-    name: "Registrar Map",
-    href: "/admin/registroplanos/registerMap",
-    icon: <CloudIcon className="h-6 " />,
-  },
-  {
-    name: "Registrar Categorias",
-    href: "/admin/registroplanos/registerCategory",
-    icon: <CloudIcon className="h-6 " />,
-  },
-  {
-    name: "Registrar Shapes",
-    href: "/admin/registroplanos/registerShape",
-    icon: <CloudIcon className="h-6 " />,
-  },
-  {
-    name: "Registrar Action",
-    href: "/admin/registroplanos/registerAction",
-    icon: <CloudIcon className="h-6 " />,
-  },
-  {
-    name: "Registrar Section",
-    href: "/admin/registroplanos/registerSection",
-    icon: <CloudIcon className="h-6 " />,
-  },
-  {
-    name: "USUARIOS",
-    href: null,
-    icon: null,
-  },
-  {
-    name: "Registrar Usuarios",
+    name: "Usuarios",
     href: "/admin/users/usersManager",
     icon: <CloudIcon className="h-6 "/>
   },
-  {
-    name: "EQUIPOS INTERACTIVOS",
-    href: null,
-    icon: null,
-  },
-  {
-    name: "Equipos Interactivos",
-    href: "/equipments",
-    icon: <CloudIcon className="h-6 "/>
-  },
+  // {
+  //   name: "GESTIÓN DE INTERACTIVOS",
+  //   href: null,
+  //   icon: null,
+  // },
+  // {
+  //   name: "Equipos Interactivos",
+  //   href: "/equipments",
+  //   icon: <CloudIcon className="h-6 "/>
+  // },
 ]
 
 const MainMenu:React.FunctionComponent<LayoutProps> = ({children}) => {

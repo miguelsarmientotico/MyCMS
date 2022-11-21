@@ -73,7 +73,16 @@ const General: React.FunctionComponent = ({
       <main className='h-screen'>
         <div className="static w-full h-4/5">
           <div className="relative w-full h-full">
-            <div className='absolute top-0 w-full z-50'><TopBanner /></div>
+            <div className='absolute top-0 w-full z-50'><TopBanner />
+            <div className="flex mt-4 ml-8">
+              <button className="w-auto px-3 bg-white border-2 border-black rounded-lg bg-opacity-70" onClick={() => { router.back() }}>
+                <div className="flex items-center">
+                  <ChevronLeftIcon className="w-auto h-6 m-0 -ml-2 text-black" />
+                  <p className="text-black">Atras</p>
+                </div>
+              </button>
+            </div>
+            </div>
             <div className='absolute w-full z-50 md:top-32 2xl:top-96 top-32 flex'>
               <p className="px-2 py-4 text-5xl font-semibold m-auto text-center text-white bg-black rounded-lg bg-opacity-40">
                 {data?.name}<br></br>

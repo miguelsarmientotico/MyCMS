@@ -46,7 +46,7 @@ module.exports = {
       'dark-option-general': '#161C24',
       'menu-light': '#031926',
       'menu-dark': '#3066BE',
-      'button-option': '#59C3C3',
+      'button-option': '#285ecc',
 
     }),
     textColor: {
